@@ -1,43 +1,99 @@
-# Astro Starter Kit: Minimal
+# Website Spark (spark-website)
 
-```sh
-npm create astro@latest -- --template minimal
+Website công ty Spark, đối tác chính thức của Lark tại Đông Nam Á. Nội dung lấy từ site cũ **sparktech.top**, giao diện theo phong cách **beside.com**.
+
+- Công nghệ: [Astro](https://astro.build) (trang tĩnh) + Tailwind CSS
+- 3 ngôn ngữ: **English** (mặc định, `/`), **Tiếng Việt** (`/vi/`), **中文** (`/zh/`)
+- Gồm 17 trang mỗi ngôn ngữ: Trang chủ, Lark, Chuyển đổi số doanh nghiệp, Sản phẩm (danh sách + 9 sản phẩm), Công ty, Đối tác, Bài viết (blog)
+
+## 1. Chạy trên máy
+
+Yêu cầu: Node.js 22 trở lên.
+
+```powershell
+cd C:\Users\Admin\Projects\spark-website
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Mở http://localhost:4321. Sửa file nào thì trình duyệt tự tải lại.
 
-## 🚀 Project Structure
+Build bản chạy thật (thư mục `dist/`): `npm run build`. Xem thử bản build: `npm run preview`.
 
-Inside of your Astro project, you'll see the following folders and files:
+## 2. Cấu trúc thư mục
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```
+src/
+  data/content.ts          ← TOÀN BỘ nội dung tiếng Anh của các trang
+  data/jobs.json           ← tin tuyển dụng (3 ngôn ngữ, sinh tự động)
+  i18n/dict.json           ← bảng dịch EN → VI/ZH lấy từ site cũ (sinh tự động)
+  i18n/ui.ts               ← các câu mới viết cho site này, kèm bản dịch VI/ZH
+  i18n/index.ts            ← hàm t() để dịch
+  content/insights/<lang>/ ← bài viết blog (Markdown)
+  layouts/Layout.astro     ← header, menu, chọn ngôn ngữ, footer, SEO
+  pages/[...lang]/         ← các trang (mỗi file tự sinh đủ 3 ngôn ngữ)
+  styles/global.css        ← màu, chữ, khoảng cách
+public/images/             ← logo, ảnh, mã QR
+scripts/build-dict.mjs     ← tạo lại dict.json + jobs.json từ scripts/lang-source.json
+DESIGN.md                  ← quy chuẩn giao diện
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## 3. Sửa nội dung
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+**Cách dịch hoạt động:** mọi câu trên trang được viết bằng tiếng Anh trong `src/data/content.ts`. Khi hiển thị tiếng Việt hay tiếng Trung, hàm `t()` tìm bản dịch theo thứ tự:
+1. `src/i18n/ui.ts`: câu mới viết cho site này;
+2. `src/i18n/dict.json`: bảng dịch có sẵn của site cũ (khoảng 500 câu);
+3. nếu không tìm thấy thì giữ tiếng Anh, và lệnh `npm run build` in cảnh báo `[i18n] missing translation: …`.
 
-Any static assets, like images, can be placed in the `public/` directory.
+**Sửa một câu đã có:**
+- Tiếng Anh: sửa trong `content.ts`. Sau khi đổi câu tiếng Anh, bản dịch cũ sẽ không còn khớp. Thêm bản dịch mới cho câu đó vào `ui.ts`.
+- Tiếng Việt hoặc Trung: thêm hoặc sửa một dòng trong `ui.ts`. Khóa là câu tiếng Anh viết thường, ví dụ:
+  ```ts
+  'contact us': { vi: 'Liên hệ', zh: '联系我们' },
+  ```
+  Dòng trong `ui.ts` được ưu tiên hơn `dict.json`.
 
-## 🧞 Commands
+**Thông tin liên hệ, mã QR:** nằm trong `contact` ở đầu `content.ts`. Ảnh QR ở `public/images/qr-*.png`.
 
-All commands are run from the root of the project, from a terminal:
+> ⚠ **Cần duyệt:** các bản dịch trong `src/i18n/ui.ts` là câu mới viết cho site này, không lấy từ site cũ (menu, nút, tên quốc gia, tiêu đề phụ…). Nhờ người bản ngữ đọc lại.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## 4. Đăng bài viết mới
 
-## 👀 Want to learn more?
+1. Tạo file Markdown trong `src/content/insights/<ngôn ngữ>/`, ví dụ `src/content/insights/vi/trien-khai-lark-cho-chuoi-ban-le.md`. Tên file sẽ thành đường dẫn bài viết.
+2. Đầu file:
+   ```md
+   ---
+   title: Tiêu đề bài viết
+   description: Một câu tóm tắt (hiện ở danh sách và trên Google)
+   date: 2026-12-15
+   lang: vi
+   cover: /images/ten-anh.png
+   ---
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+   Nội dung bài viết, dùng ## cho tiêu đề phụ…
+   ```
+3. Bỏ ảnh bìa vào `public/images/`.
+4. Muốn có bài ở cả 3 ngôn ngữ thì tạo 3 file trong 3 thư mục `en`, `vi`, `zh`.
+
+Hiện có 1 bài mẫu (`sample: true`, có nhãn "Bài mẫu") ở mỗi ngôn ngữ. Xóa khi đã có bài thật.
+
+## 5. Sau này: đưa lên GitHub, deploy, gắn tên miền
+
+1. **Đẩy lên GitHub:** tạo repo trống trên GitHub, rồi chạy:
+   ```powershell
+   git remote add origin https://github.com/<tai-khoan>/spark-website.git
+   git push -u origin main
+   ```
+2. **Deploy** (miễn phí). Chọn một trong hai:
+   - **Vercel:** vercel.com → Add New Project → chọn repo. Vercel tự nhận Astro (Build: `npm run build`, Output: `dist`).
+   - **Cloudflare Pages:** dash.cloudflare.com → Workers & Pages → Create → Pages → Connect to Git. Framework preset chọn Astro.
+3. **Gắn tên miền:** trong Vercel/Cloudflare vào Settings → Domains → thêm tên miền, rồi tạo bản ghi DNS (A/CNAME) đúng như trang đó hướng dẫn, ở nơi bạn mua tên miền. HTTPS được cấp tự động.
+4. **Đổi `site`** trong `astro.config.mjs` thành tên miền thật (đang tạm để `https://sparktech.top`). Giá trị này dùng cho canonical, hreflang và sitemap.
+
+Từ đó, mỗi lần `git push` thì site tự build và cập nhật.
+
+## 6. Ghi chú
+
+- **Form liên hệ:** hiện site chưa có form gửi đi, chỉ hiện số điện thoại, email, WeChat, địa chỉ và mã QR. Muốn có form, có thể nối với Lark Base form hoặc Formspree.
+- **Phần không chuyển sang:** trên site cũ còn 2 trang ẩn, không có trong menu: "飞书业务" (đại lý Feishu Vân Nam của 彩创) và "社交平台" (一见星球). 2 trang này thuộc công ty khác trong tập đoàn nên không chuyển sang. Mục tin tức cũ có 3 bài tiếng Trung, trong đó 1 bài đăng lại từ 国际商报. Các bài này chưa chuyển sang; nếu muốn đăng thì thêm theo mục 4.
+- **Chế độ màu:** site đang cố định giao diện sáng. Muốn bật giao diện tối thì sửa `color-scheme: light` thành `light dark` trong `src/styles/global.css` (bảng màu tối đã có sẵn).
