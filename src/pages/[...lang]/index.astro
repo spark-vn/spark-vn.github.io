@@ -15,8 +15,7 @@ const stats = [
 const logoStrips = [1, 2, 3, 4].map((n) => img('lark', `caseStudy-icon_0${n}`));
 const larkApps = lark.features.map(([h], i) => [h, img('lark', `feature_icon_0${i + 1}`)]);
 const digi = home.business[1];
-const ecoL = [0, 1, 3, 5, 7, 8].map((i) => larkApps[i]);
-const ecoR = ['hr-system', 'erp-system', 'bi-system', 'terminal-management', 'fixed-assets', 'evaluation-system'].map((s) => products.find((p) => p.slug === s)!);
+const sols = ['hr-system', 'erp-system', 'bi-system', 'terminal-management', 'fixed-assets', 'evaluation-system'].map((s) => products.find((p) => p.slug === s)!);
 ---
 <Layout lang={lang}>
   <!-- HERO -->
@@ -31,24 +30,28 @@ const ecoR = ['hr-system', 'erp-system', 'bi-system', 'terminal-management', 'fi
       </div>
     </div>
     <div class="wrap">
-      <div class="eco" aria-label={L(homeHero.hub)}>
-        <svg class="wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          {ecoL.map((_, i) => <path d={`M27 ${(i + .5) * 100 / ecoL.length} C40 ${(i + .5) * 100 / ecoL.length} 38 50 50 50`} />)}
-          {ecoR.map((_, i) => <path d={`M50 50 C62 50 60 ${(i + .5) * 100 / ecoR.length} 73 ${(i + .5) * 100 / ecoR.length}`} />)}
-        </svg>
-        <div class="col">
-          <p class="col-t">{L(homeHero.left)}</p>
-          {ecoL.map(([h, src]) => <span class="chip"><img src={src} alt="" width="28" height="28" />{t(h, lang)}</span>)}
-        </div>
-        <div class="hub">
-          <span class="ring" aria-hidden="true"></span>
-          <img src="/images/site/lark-official/lark-app-icon.webp" alt="Lark" width="512" height="512" />
-          <b>{L(homeHero.hub)}</b>
-          <span class="by"><img src="/images/spark-logo.png" alt="Spark" width="92" height="36" /> Platinum Partner</span>
-        </div>
-        <div class="col">
-          <p class="col-t">{L(homeHero.right)}</p>
-          {ecoR.map((p) => <a class="chip" href={href(lang, `/products/${p.slug}`)}><img src={p.icon} alt="" width="28" height="28" />{t(p.title, lang)}</a>)}
+      <div class="duo">
+        <a href={href(lang, '/lark')} class="duo-c lark-c">
+          <div class="duo-h">
+            <img src="/images/site/lark-official/lark-logo.webp" alt="Lark" width="250" height="73" class="dl-lark" />
+            <span class="tier">Platinum Partner</span>
+          </div>
+          <p class="duo-s">{L(homeHero.larkSub)}</p>
+          <ul class="app-grid">
+            {larkApps.map(([h, src]) => <li><img src={src} alt="" width="40" height="40" /><span>{t(h, lang).replace(/^Lark /, '')}</span></li>)}
+          </ul>
+          <span class="arrow">{L(homeHero.larkMore)}</span>
+        </a>
+        <div class="duo-c spark-c">
+          <div class="duo-h">
+            <img src="/images/spark-logo.png" alt="Spark" width="92" height="36" class="dl-spark" />
+            <b>{L(homeHero.sparkTitle)}</b>
+          </div>
+          <p class="duo-s">{L(homeHero.sparkSub)}</p>
+          <ul class="sol-grid">
+            {sols.map((p) => <li><a href={href(lang, `/products/${p.slug}`)}><img src={p.icon} alt="" width="28" height="28" /><span>{t(p.title, lang)}</span></a></li>)}
+          </ul>
+          <a href={href(lang, '/products')} class="arrow">{L(homeHero.sparkMore)}</a>
         </div>
       </div>
       <dl class="stats">
@@ -82,9 +85,6 @@ const ecoR = ['hr-system', 'erp-system', 'bi-system', 'terminal-management', 'fi
         </div>
         <div class="lark-pic"><img src={limg('lark', 'Lark-img_06', lang)} alt="" width="1520" height="1280" loading="lazy" /></div>
       </div>
-      <ul class="apps">
-        {larkApps.map(([h, src]) => <li><img src={src} alt="" width="48" height="48" loading="lazy" /><span>{t(h, lang)}</span></li>)}
-      </ul>
     </div>
   </section>
 
@@ -144,33 +144,31 @@ const ecoR = ['hr-system', 'erp-system', 'bi-system', 'terminal-management', 'fi
   .hero .lead { margin: 14px auto 0; text-align: center; font-size: 17px; }
   .hero .cta-row { justify-content: center; margin-top: 24px; }
 
-  /* ecosystem diagram */
-  .eco { position: relative; display: grid; grid-template-columns: 27% 1fr 27%; height: 400px; margin-top: clamp(28px, 4vw, 48px); padding: 28px; border-radius: 28px; background: linear-gradient(180deg, #ffffffcc, #f3f6ffcc); box-shadow: inset 0 0 0 1px #2350f014, 0 30px 60px -40px rgb(30 60 160 / .35); }
-  .wires { position: absolute; inset: 56px 28px 28px; width: calc(100% - 56px); height: calc(100% - 84px); overflow: visible; }
-  .wires path { fill: none; stroke: #2f5bff; stroke-opacity: .35; stroke-width: 1.4; vector-effect: non-scaling-stroke; stroke-dasharray: 4 6; animation: flow 1.6s linear infinite; }
-  @keyframes flow { to { stroke-dashoffset: -20; } }
-  .col { position: relative; display: flex; flex-direction: column; justify-content: space-around; gap: 6px; padding-top: 28px; }
-  .col-t { position: absolute; top: -6px; left: 0; margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  .col:last-child .col-t { left: auto; right: 0; }
-  .chip { display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 14px 0 8px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 6px 16px -10px rgb(20 40 120 / .3); font-size: 14px; font-weight: 500; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: transform .2s, box-shadow .2s; }
-  .chip img { width: 28px; height: 28px; border-radius: 8px; object-fit: contain; flex: none; }
-  a.chip:hover { transform: translateX(-3px); box-shadow: 0 0 0 1px #2f5bff55, 0 10px 20px -10px rgb(20 40 120 / .4); }
-  .hub { position: relative; align-self: center; justify-self: center; display: grid; justify-items: center; gap: 10px; padding: 26px 26px 20px; border-radius: 26px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -24px rgb(30 60 160 / .35); text-align: center; z-index: 1; }
-  .hub > img { width: 76px; height: 76px; }
-  .hub b { font: 600 17px var(--font-d); }
-  .hub .by { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
-  .hub .by img { height: 14px; width: auto; }
-  .ring { position: absolute; inset: -12px; border-radius: 34px; border: 1px solid #2f5bff22; animation: pulse 2.6s ease-out infinite; z-index: -1; }
-  @keyframes pulse { from { transform: scale(.94); opacity: 1; } to { transform: scale(1.12); opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .wires path, .ring { animation: none; } }
+  /* Lark | Spark solutions (two separate cards) */
+  .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-top: clamp(28px, 4vw, 48px); }
+  .duo-c { display: flex; flex-direction: column; gap: 14px; padding: 26px 28px; border-radius: 24px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -44px rgb(30 60 160 / .4); text-align: left; }
+  .lark-c { background: linear-gradient(160deg, #eef3ff, #fff 55%); transition: box-shadow .2s; }
+  a.lark-c:hover { box-shadow: 0 0 0 1px #2f5bff44, 0 30px 60px -40px rgb(30 60 160 / .5); }
+  .duo-h { display: flex; align-items: center; gap: 12px; }
+  .dl-lark { height: 28px; width: auto; }
+  .dl-spark { height: 26px; width: auto; }
+  .duo-h b { font: 600 18px var(--font-d); padding-left: 12px; border-left: 1px solid var(--line); }
+  .tier { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #2a3042; background: linear-gradient(90deg, #eef1f7, #c4ccdb 50%, #eef1f7); }
+  .duo-s { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .app-grid { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px 8px; }
+  .app-grid li { display: grid; justify-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-2); text-align: center; }
+  .app-grid img { width: 40px; height: 40px; border-radius: 11px; background: #fff; box-shadow: 0 4px 12px -6px rgb(20 40 120 / .35); }
+  .sol-grid { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sol-grid a { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 12px; border-radius: 12px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); font-size: 14px; font-weight: 500; transition: box-shadow .2s; }
+  .sol-grid a:hover { box-shadow: inset 0 0 0 1px #2f5bff66; }
+  .sol-grid img { width: 26px; height: 26px; object-fit: contain; flex: none; }
+  .sol-grid span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .duo-c .arrow { margin-top: auto; }
   @media (max-width: 860px) {
-    .eco { grid-template-columns: 1fr 1fr; height: auto; gap: 18px; padding: 20px; }
-    .wires { display: none; }
-    .hub { grid-column: 1 / -1; grid-row: 1; }
-    .col { justify-content: start; padding-top: 24px; }
-    .col:last-child .col-t { left: 0; right: auto; }
-    .chip { height: 38px; font-size: 13px; }
+    .duo { grid-template-columns: minmax(0, 1fr); }
+    .app-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
+  @media (max-width: 420px) { .sol-grid { grid-template-columns: minmax(0, 1fr); } }
   .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-bottom: 1px solid var(--line); }
   .stats div { padding: 28px 24px 28px 0; }
   .stats div + div { padding-left: 24px; border-left: 1px solid var(--line); }

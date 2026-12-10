@@ -442,10 +442,12 @@ export const svcIcons: Record<string, string> = {
 
 /** Home hero: headline + ecosystem diagram labels. */
 export const homeHero = {
-  title: { en: 'Run your whole company on Lark — rolled out by Spark', vi: 'Vận hành cả doanh nghiệp trên Lark, triển khai bởi Spark', zh: '用 Lark 运营整个企业，由 Spark 落地实施' },
-  left: { en: 'Lark apps', vi: 'Ứng dụng Lark', zh: 'Lark 应用' },
-  right: { en: 'Spark solutions', vi: 'Giải pháp Spark', zh: 'Spark 解决方案' },
-  hub: { en: 'One workspace', vi: 'Một nền tảng duy nhất', zh: '一站式协作平台' },
+  title: { en: 'Lark and digital solutions for your business, with Spark', vi: 'Lark và giải pháp chuyển đổi số cho doanh nghiệp, cùng Spark', zh: 'Lark 与企业数字化解决方案，尽在 Spark' },
+  larkSub: { en: 'The all-in-one collaboration suite. Spark is an official Platinum Partner.', vi: 'Bộ công cụ cộng tác tất cả trong một. Spark là Đối tác Platinum chính thức.', zh: '一站式协作套件，Spark 为官方白金合作伙伴。' },
+  sparkTitle: { en: 'Spark solutions', vi: 'Giải pháp Spark', zh: 'Spark 解决方案' },
+  sparkSub: { en: 'Management systems built by Spark for your operations.', vi: 'Các hệ thống quản trị do Spark xây dựng cho vận hành doanh nghiệp.', zh: 'Spark 为企业运营打造的管理系统。' },
+  larkMore: { en: 'Explore Lark', vi: 'Tìm hiểu Lark', zh: '了解 Lark' },
+  sparkMore: { en: 'All solutions', vi: 'Tất cả giải pháp', zh: '全部解决方案' },
 };
 
 /** Home: closing call to action. */
