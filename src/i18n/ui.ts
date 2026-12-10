@@ -1,6 +1,8 @@
 // Strings added for the new site (not in the original site's translation table).
 // Keys are the English text in lower case. ⚠ Vietnamese/Chinese here were written for the new site — please review.
 export const ui: Record<string, { vi?: string; zh?: string }> = {
+  'back to top': { vi: 'Lên đầu trang', zh: '返回顶部' },
+  'one-stop digital transformation solutions': { vi: 'Giải pháp chuyển đổi số toàn diện', zh: '一站式数字化转型解决方案' },
   'tax code': { vi: 'Mã số thuế', zh: '税号' },
   'partner tier': { vi: 'Cấp đối tác', zh: '合作级别' },
   'solutions': { vi: 'Giải pháp', zh: '解决方案' },

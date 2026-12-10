@@ -18,22 +18,28 @@ const path = stripLang(Astro.url.pathname);
 const site = Astro.site ?? new URL('https://sparktech.top');
 const canonical = new URL(href(lang, path), site).toString();
 
-/** Top bar uses short labels so every language fits one line at the same height; the mobile menu shows the full names. */
+/** Same structure as the original site: Business capability ▾ / Products and Services ▾ / Company Profile / Our Partners (+ Insights, new here).
+ *  Top bar uses short labels so every language fits one line at the same height; the mobile menu shows the full names. */
 const short: Record<Lang, string[]> = {
-  en: ['Lark', 'Digitalization', 'Products', 'Company', 'Partners', 'Insights'],
-  vi: ['Lark', 'Chuyển đổi số', 'Sản phẩm', 'Về Spark', 'Đối tác', 'Tin tức'],
-  zh: ['Lark', '企业数字化', '产品', '公司介绍', '合作伙伴', '资讯'],
+  en: ['Solutions', 'Products', 'Company', 'Partners', 'Insights'],
+  vi: ['Giải pháp', 'Sản phẩm', 'Về Spark', 'Đối tác', 'Tin tức'],
+  zh: ['业务能力', '产品与服务', '公司介绍', '合作伙伴', '资讯'],
 };
+const business = [
+  { title: 'Lark', sub: 'Official Lark Partner in Southeast Asia', path: '/lark', icon: '/images/icon-lark.png' },
+  { title: 'Enterprise Digitalization', sub: 'One-stop digital transformation solutions', path: '/digitalization', icon: img('digitalization', 'advantages_icon') },
+];
 const nav = [
-  { full: 'Lark', path: '/lark' },
-  { full: 'Enterprise Digitalization', path: '/digitalization' },
-  { full: 'Products', path: '/products', menu: true },
+  { full: 'Business capability', path: '/lark', menu: 'biz' },
+  { full: 'Products and Services', path: '/products', menu: 'products' },
   { full: 'Company Profile', path: '/company' },
   { full: 'Our Partners', path: '/partners' },
   { full: 'Insights', path: '/insights' },
 ].map((n, i) => ({ ...n, label: short[lang][i], full: t(n.full, lang) }));
 const langCode: Record<Lang, string> = { en: 'EN', vi: 'VI', zh: '中文' };
 const isActive = (p: string) => path === p || path.startsWith(p + '/');
+const navOn = (n: { menu?: string; path: string }) => n.menu === 'biz' ? business.some((b) => isActive(b.path)) : isActive(n.path);
+const flag = (l: Lang) => `/images/flags/${l}.svg`;
 const switchHref = (l: Lang) => (singleLang && l !== lang ? href(l, singleLang) : href(l, path));
 const alternates = singleLang ? [lang] : langs;
 const year = new Date().getFullYear();
@@ -60,7 +66,7 @@ const year = new Date().getFullYear();
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href={`https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&display=swap${lang === 'zh' ? '&family=Noto+Sans+SC:wght@400;500' : ''}`} rel="stylesheet" />
   </head>
-  <body>
+  <body id="top">
     <header class="hdr">
       <div class="wrap hdr-in">
         <a href={href(lang, '/')} class="logo" aria-label="Spark home"><img src="/images/spark-logo.png" alt="Spark" width="92" height="36" /></a>
@@ -68,15 +74,26 @@ const year = new Date().getFullYear();
         <nav class="nav" aria-label="Main">
           {nav.map((n) => n.menu ? (
             <div class="dd">
-              <a href={href(lang, n.path)} class:list={['nav-a', { on: isActive(n.path) }]}>{n.label}<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 4l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
-              <div class="dd-panel">
-                {products.map((p) => (
-                  <a href={href(lang, `/products/${p.slug}`)} class="dd-item">
-                    <span class="icon-tile"><img src={p.icon} alt="" /></span>
-                    <span><b>{t(p.title, lang)}</b></span>
-                  </a>
-                ))}
-              </div>
+              <a href={href(lang, n.path)} class:list={['nav-a', { on: navOn(n) }]}>{n.label}<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 4l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+              {n.menu === 'biz' ? (
+                <div class="dd-panel dd-biz">
+                  {business.map((b) => (
+                    <a href={href(lang, b.path)} class="dd-item">
+                      <span class="icon-tile"><img src={b.icon} alt="" /></span>
+                      <span><b>{t(b.title, lang)}</b><small>{t(b.sub, lang)}</small></span>
+                    </a>
+                  ))}
+                </div>
+              ) : (
+                <div class="dd-panel">
+                  {products.map((p) => (
+                    <a href={href(lang, `/products/${p.slug}`)} class="dd-item">
+                      <span class="icon-tile"><img src={p.icon} alt="" /></span>
+                      <span><b>{t(p.title, lang)}</b></span>
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
           ) : (
             <a href={href(lang, n.path)} class:list={['nav-a', { on: isActive(n.path) }]}>{n.label}</a>
@@ -86,18 +103,20 @@ const year = new Date().getFullYear();
         <div class="hdr-r">
           <details class="lang">
             <summary aria-label={t('Language', lang)}>
-              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              <img src={flag(lang)} alt="" width="22" height="15" class="flag" />
               <span class="lang-code">{langCode[lang]}</span>
+              <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 4l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
             </summary>
             <div class="lang-panel">
-              {langs.map((l) => <a href={switchHref(l)} hreflang={htmlLang[l]} class:list={{ on: l === lang }}>{langLabel[l]}</a>)}
+              {langs.map((l) => <a href={switchHref(l)} hreflang={htmlLang[l]} class:list={{ on: l === lang }}><img src={flag(l)} alt="" width="22" height="15" class="flag" />{langLabel[l]}</a>)}
             </div>
           </details>
           <a href="#contact" class="btn btn-sm hide-sm">{t('Contact us', lang)}</a>
           <details class="mnav">
             <summary aria-label={t('Menu', lang)}><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
             <div class="mnav-panel">
-              {nav.map((n) => <a href={href(lang, n.path)}>{n.full}</a>)}
+              {business.map((b) => <a href={href(lang, b.path)}>{t(b.title, lang)}</a>)}
+              {nav.slice(1).map((n) => <a href={href(lang, n.path)}>{n.full}</a>)}
               <a href="#contact" class="btn" style="margin-top:12px;justify-content:center">{t('Contact us', lang)}</a>
             </div>
           </details>
@@ -111,16 +130,14 @@ const year = new Date().getFullYear();
       <div class="wrap">
         <div class="ftr-cta">
           <div>
-            <p class="label">{t('Contact Us', lang)}</p>
-            <h2 class="h2">{t('Get in touch', lang)}</h2>
-            <p class="lead">{t('Tell us about your team and we will design the right Lark rollout for you.', lang)}</p>
+            <h2 class="h3 ftr-h">{t('Get in touch', lang)}</h2>
+            <p class="ftr-lead">{t('Tell us about your team and we will design the right Lark rollout for you.', lang)}</p>
+            <ul class="ftr-contact">
+              <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><a href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a></li>
+              <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg></span><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+              <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg></span><span>WeChat · {contact.wechat}</span></li>
+            </ul>
           </div>
-          <dl class="ftr-contact">
-            <div><img src={img('home', 'map-icon_01')} alt="" width="20" height="20" /><dt>{t('Phone', lang)}</dt><dd><a href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a></dd></div>
-            <div><img src={img('home', 'map-icon_02')} alt="" width="20" height="20" /><dt>{t('Email', lang)}</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
-            <div><img src={img('home', 'map-icon_03')} alt="" width="20" height="20" /><dt>{t('WeChat', lang)}</dt><dd>{contact.wechat}</dd></div>
-            <div><img src={img('home', 'map-icon_04')} alt="" width="20" height="20" /><dt>{t('Address', lang)}</dt><dd>{contact.address}</dd></div>
-          </dl>
           <div class="qrs">
             {contact.qr.map((q) => (
               <figure><img src={q.img} alt={`QR ${q.label}`} width="96" height="96" loading="lazy" /><figcaption><b>{q.via}</b><span>{q.label}</span></figcaption></figure>
@@ -134,47 +151,37 @@ const year = new Date().getFullYear();
               <img src="/images/spark-logo.png" alt="Spark" width="92" height="36" />
               <span aria-hidden="true">×</span>
               <img src="/images/site/lark-official/lark-partner-white.webp" alt="Lark Partner" width="346" height="102" class="lp" />
+              <span class="plat-tag">Platinum</span>
             </div>
             <p class="ftr-legal">{lang === 'vi' ? contact.legalVi : contact.legalEn}</p>
             <p class="ftr-legal-2">{lang === 'vi' ? contact.legalEn : contact.legalVi}</p>
-            <dl class="ftr-reg">
-              <div><dt>{t('Tax code', lang)}</dt><dd>{contact.taxCode}</dd></div>
-              <div><dt>{t('Address', lang)}</dt><dd>{contact.address}</dd></div>
-              <div><dt>{t('Partner tier', lang)}</dt><dd><span class="plat-tag">Lark Platinum Partner</span></dd></div>
-            </dl>
+            <p class="ftr-reg">{t('Tax code', lang)}: {contact.taxCode}<br />{contact.address}</p>
           </div>
           <div>
             <b>{t('Company', lang)}</b>
             <a href={href(lang, '/company')}>{t('Company Profile', lang)}</a>
             <a href={href(lang, '/partners')}>{t('Our Partners', lang)}</a>
             <a href={href(lang, '/insights')}>{t('Insights', lang)}</a>
-            <a href="#contact">{t('Contact us', lang)}</a>
-          </div>
-          <div>
-            <b>{t('Solutions', lang)}</b>
-            <a href={href(lang, '/lark')}>{t('Lark', lang)}</a>
-            <a href={href(lang, '/digitalization')}>{t('Enterprise Digitalization', lang)}</a>
+            <b class="mt">{t('Business capability', lang)}</b>
+            {business.map((b) => <a href={href(lang, b.path)}>{t(b.title, lang)}</a>)}
             <a href="https://spark-vn.github.io/spark-lib/" target="_blank" rel="noopener">Spark Library ↗</a>
           </div>
-          <div>
-            <b>{t('Products', lang)}</b>
-            {products.map((p) => <a href={href(lang, `/products/${p.slug}`)}>{t(p.title, lang)}</a>)}
+          <div class="ftr-prod">
+            <b>{t('Products and Services', lang)}</b>
+            <div>{products.map((p) => <a href={href(lang, `/products/${p.slug}`)}>{t(p.title, lang)}</a>)}</div>
           </div>
         </div>
-        <div class="ftr-bottom">
-          <p class="small">© {year} {contact.legalEn}. {t('All rights reserved.', lang)}</p>
-          <div class="ftr-social">
-            <a href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a>
-            <a href={`mailto:${contact.email}`}>{contact.email}</a>
-            <a href={contact.tiktok} target="_blank" rel="noopener">TikTok</a>
-          </div>
-        </div>
+        <p class="ftr-copy">© {year} {contact.legalEn}</p>
       </div>
     </footer>
 
+    <a href="#top" class="to-top" aria-label={t('Back to top', lang)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+
     <script>
       const hdr = document.querySelector('.hdr');
-      const onScroll = () => hdr?.classList.toggle('scrolled', scrollY > 8);
+      const toTop = document.querySelector('.to-top');
+      const onScroll = () => { hdr?.classList.toggle('scrolled', scrollY > 8); toTop?.classList.toggle('show', scrollY > 700); };
+      toTop?.addEventListener('click', (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); });
       addEventListener('scroll', onScroll, { passive: true }); onScroll();
       // close open <details> menus on outside click / Escape
       const menus = () => document.querySelectorAll('details.lang[open], details.mnav[open]');
@@ -223,46 +230,50 @@ const year = new Date().getFullYear();
   @media (max-width: 1100px) { .nav { display: none; } .mnav { display: block; } }
   @media (max-width: 560px) { .hide-sm { display: none; } .lang summary span { display: none; } }
 
-  .ftr { background: var(--night); color: #eef0f7; padding-block: clamp(64px, 8vw, 104px) 32px; }
-  .ftr .label { color: #9aa1bd; }
-  .ftr .label::after { background: #ffffff22; }
-  .ftr .lead { color: #9aa1bd; }
-  .ftr-cta { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) auto; gap: clamp(28px, 4vw, 64px); align-items: start; padding-bottom: 56px; border-bottom: 1px solid #ffffff1a; }
-  .ftr-contact { margin: 0; display: grid; gap: 18px; }
-  .ftr-contact div { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 12px; }
-  .ftr-contact img { grid-row: span 2; width: 36px; height: 36px; padding: 8px; border-radius: 10px; background: #fff; object-fit: contain; }
-  .ftr-contact dt { font-size: 13px; color: #9aa1bd; }
-  .ftr-contact dd { margin: 2px 0 0; font-size: 15px; overflow-wrap: anywhere; }
+  .ftr { background: var(--night); color: #eef0f7; padding-block: 56px 28px; }
+  .ftr-cta { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: center; padding-bottom: 36px; border-bottom: 1px solid #ffffff1a; }
+  .ftr-h { margin: 0; color: #fff; }
+  .ftr-lead { margin: 8px 0 20px; color: #9aa1bd; max-width: 560px; }
+  .ftr-contact { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 15px; }
+  .ftr-contact li { display: flex; align-items: center; gap: 10px; }
   .ftr-contact a:hover { color: #9db1ff; }
-  .qrs { display: flex; gap: 12px; }
-  .qrs figure { margin: 0; background: #fff; color: var(--ink); border-radius: 16px; padding: 10px; text-align: center; }
-  .qrs img { width: 100px; height: 100px; border-radius: 6px; }
-  .qrs figcaption { display: grid; font-size: 12px; margin-top: 6px; line-height: 1.35; color: var(--muted); max-width: 100px; overflow-wrap: anywhere; }
+  .ci { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(145deg, #2f5bff33, #2f5bff14); box-shadow: inset 0 0 0 1px #6f8cff40; flex: none; }
+  .ci svg { width: 17px; height: 17px; fill: none; stroke: #a9bbff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .qrs { display: flex; gap: 10px; }
+  .qrs figure { margin: 0; background: #fff; color: var(--ink); border-radius: 14px; padding: 8px; text-align: center; }
+  .qrs img { width: 84px; height: 84px; border-radius: 6px; }
+  .qrs figcaption { display: grid; font-size: 11.5px; margin-top: 4px; line-height: 1.3; color: var(--muted); max-width: 84px; overflow-wrap: anywhere; }
   .qrs figcaption b { color: var(--ink); font-weight: 600; }
-  .ftr-links { display: grid; grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr)); gap: 32px; padding-top: 48px; }
-  .ftr-links > div { display: grid; align-content: start; gap: 10px; font-size: 14.5px; }
-  .ftr-links b { font-weight: 500; font-size: 13px; color: #9aa1bd; margin-bottom: 4px; letter-spacing: .04em; text-transform: uppercase; }
+  .ftr-links { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr) minmax(0, 1.3fr); gap: 32px; padding-top: 36px; }
+  .ftr-links > div { display: grid; align-content: start; gap: 9px; font-size: 14px; }
+  .ftr-links b { font-weight: 500; font-size: 12px; color: #9aa1bd; margin-bottom: 2px; letter-spacing: .06em; text-transform: uppercase; }
+  .ftr-links b.mt { margin-top: 12px; }
   .ftr-links a { color: #dfe3f0; }
   .ftr-links a:hover { color: #fff; }
-  .ftr-brand img { height: 28px; width: auto; filter: brightness(0) invert(1); }
-  .ftr-logos { display: flex; align-items: center; gap: 12px; color: #6f7794; margin-bottom: 18px; }
-  .ftr-brand .lp { height: 30px; filter: none; }
-  .ftr-legal { margin: 0; font: 600 16px/1.35 var(--font-d); letter-spacing: .02em; color: #fff; }
-  .ftr-legal-2 { margin: 2px 0 16px; font-size: 13px; color: #9aa1bd; letter-spacing: .02em; }
-  .ftr-reg { margin: 0; display: grid; gap: 8px; font-size: 14px; }
-  .ftr-reg div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px; }
-  .ftr-reg dt { color: #9aa1bd; }
-  .ftr-reg dd { margin: 0; color: #dfe3f0; }
-  .plat-tag { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: #1b1f2e; background: linear-gradient(90deg, #e9edf5, #b9c2d4 50%, #e9edf5); }
-  .ftr-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: 48px; padding-top: 24px; border-top: 1px solid #ffffff1a; color: #6f7694; }
-  .ftr-bottom p { margin: 0; }
-  .ftr-social { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13.5px; }
-  .ftr-social a { color: #9aa1bd; } .ftr-social a:hover { color: #fff; }
-  .ftr-copy { margin: 48px 0 0; color: #6f7694; }
+  .ftr-prod > div { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 20px; }
+  .ftr-brand img { height: 26px; width: auto; filter: brightness(0) invert(1); }
+  .ftr-logos { display: flex; align-items: center; gap: 10px; color: #6f7794; margin-bottom: 16px; }
+  .ftr-brand .lp { height: 28px; filter: none; }
+  .ftr-legal { margin: 0; font: 600 15px/1.35 var(--font-d); letter-spacing: .02em; color: #fff; }
+  .ftr-legal-2 { margin: 2px 0 10px; font-size: 12.5px; color: #9aa1bd; letter-spacing: .02em; }
+  .ftr-reg { margin: 0; font-size: 13.5px; line-height: 1.6; color: #b4bad0; }
+  .plat-tag { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #1b1f2e; background: linear-gradient(90deg, #e9edf5, #b9c2d4 50%, #e9edf5); }
+  .ftr-copy { margin: 32px 0 0; padding-top: 20px; border-top: 1px solid #ffffff1a; color: #6f7694; font-size: 13px; }
   @media (max-width: 1000px) {
     .ftr-cta { grid-template-columns: minmax(0, 1fr); }
-    .ftr-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ftr-links { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
     .ftr-brand { grid-column: 1 / -1; }
   }
-  @media (max-width: 420px) { .qrs { gap: 8px; } .qrs img { width: 84px; height: 84px; } }
+  @media (max-width: 560px) { .ftr-links { grid-template-columns: minmax(0, 1fr); } .ftr-prod > div { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) { .qrs { gap: 8px; } .qrs img { width: 76px; height: 76px; } .qrs figcaption { max-width: 76px; } }
+
+  .to-top { position: fixed; right: 22px; bottom: 22px; z-index: 40; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--accent); color: #fff; box-shadow: 0 12px 30px -10px rgb(37 84 255 / .6); opacity: 0; visibility: hidden; transform: translateY(10px); transition: .2s; }
+  .to-top.show { opacity: 1; visibility: visible; transform: none; }
+  .to-top:hover { filter: brightness(1.1); }
+  .to-top svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .flag { width: 22px; height: 15px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px #0c0e141f; flex: none; }
+  .lang-panel a { display: flex; align-items: center; gap: 10px; }
+  .dd-biz { width: 400px; grid-template-columns: 1fr; }
+  .dd-item small { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
 </style>

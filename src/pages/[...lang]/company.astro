@@ -106,14 +106,16 @@ const awardPics = ['v-star-img', 'xtc-img', 'vivo-img'];
   <!-- AWARDS -->
   <section class="sec dark awards-sec" style={`--bgimg:url(${img('company', 'awards-bgc')})`}>
     <div class="wrap">
-      <div class="head"><div><p class="label"><b>06</b>{t(c.awardsTitle, lang)}</p><h2 class="h2">{t(c.awardsTitle, lang)}</h2></div></div>
-      <div class="grid g3">
-        {c.awards.map(([y, a], i) => (
-          <figure class="award">
-            <div class="photo"><img src={img('company', awardPics[i])} alt="" width="600" height="760" loading="lazy" /></div>
-            <figcaption><span class="y">{y}</span>{t(a, lang)}</figcaption>
-          </figure>
-        ))}
+      <div class="awards">
+        <div><p class="label"><b>06</b>{t(c.awardsTitle, lang)}</p><h2 class="h2">{t(c.awardsTitle, lang)}</h2></div>
+        <ol class="award-list">
+          {c.awards.map(([y, a], i) => (
+            <li class="award">
+              <img src={img('company', awardPics[i])} alt="" width="600" height="760" loading="lazy" />
+              <div><span class="y">{y}</span><p>{t(a, lang)}</p></div>
+            </li>
+          ))}
+        </ol>
       </div>
     </div>
   </section>
@@ -144,10 +146,14 @@ const awardPics = ['v-star-img', 'xtc-img', 'vivo-img'];
   .member .photo { aspect-ratio: 376 / 400; margin-bottom: 18px; max-width: 250px; }
   .member p { margin: 6px 0 0; }
   .awards-sec { background: linear-gradient(#070b1fd9, #070b1fd9), var(--bgimg) center / cover no-repeat, var(--night); }
-  .award { margin: 0; }
-  .award .photo { aspect-ratio: 600 / 700; background: #fff; }
-  .award figcaption { margin-top: 16px; font-size: 17px; display: grid; gap: 4px; }
-  .award .y { font: 600 15px var(--font-d); color: #9db1ff; }
+  .awards { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+  .award-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .award { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 22px; align-items: center; padding: 12px 22px 12px 12px; border-radius: 18px; background: #ffffff0d; box-shadow: inset 0 0 0 1px #ffffff1f; }
+  .award img { width: 112px; height: 112px; object-fit: cover; border-radius: 12px; background: #fff; }
+  .award p { margin: 6px 0 0; font-size: 16.5px; line-height: 1.45; color: #eef0f7; }
+  .award .y { font: 600 14px var(--font-d); color: #9db1ff; letter-spacing: .04em; }
+  @media (max-width: 900px) { .awards { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 480px) { .award { grid-template-columns: 84px minmax(0, 1fr); gap: 14px; } .award img { width: 84px; height: 84px; } .award p { font-size: 15px; } }
   @media (max-width: 760px) {
     .region, .founder { grid-template-columns: minmax(0, 1fr); }
     .region { padding: 0 0 24px; }
