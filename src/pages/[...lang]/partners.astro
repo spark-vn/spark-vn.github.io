@@ -24,9 +24,9 @@ const benIcons = ['revenue', 'smile', 'globe', 'growth'];
     <div class="wrap ph-in">
       <div>
         <div class="cobrand">
-          <img src={off('lark-logo')} alt="Lark" width="250" height="73" class="cb-lark" />
+          <img src="/images/spark-logo.png" alt="Spark" width="345" height="152" class="cb-spark" />
           <span aria-hidden="true">×</span>
-          <img src="/images/spark-logo.png" alt="Spark" width="92" height="36" class="cb-spark" />
+          <img src={off('lark-logo')} alt="Lark" width="250" height="73" class="cb-lark" />
           <span class="tier">{L(pp.kicker)}</span>
         </div>
         <h1 class="display">{L(pp.title)}</h1>
@@ -148,7 +148,7 @@ const benIcons = ['revenue', 'smile', 'globe', 'growth'];
   <section class="sec-sm">
     <div class="wrap">
       <div class="by">
-        <img src={off('lark-app-icon')} alt="Lark" width="512" height="512" class="by-icon" />
+        <img src={off('lark-app-tile')} alt="Lark" width="381" height="382" class="by-icon" />
         <div><h2 class="h3">{L(pp.brought)}</h2><p>{L(pp.kicker)} · {L(homeHero.pill)}</p></div>
         <a href="#contact" class="btn">{t('Contact us', lang)}</a>
       </div>
@@ -162,7 +162,7 @@ const benIcons = ['revenue', 'smile', 'globe', 'growth'];
   .ph .display { font-size: clamp(32px, 4vw, 52px); margin: 20px 0 16px; }
   .cobrand { display: inline-flex; align-items: center; gap: 12px; padding: 10px 16px; border-radius: 14px; background: var(--paper); box-shadow: 0 0 0 1px var(--line); color: var(--muted); }
   .cb-lark { height: 24px; width: auto; }
-  .cb-spark { height: 22px; width: auto; }
+  .cb-spark { height: 26px; width: auto; margin-top: -6px; }
   .tier { margin-left: 4px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: #2a3042; background: linear-gradient(90deg, #eef1f7, #c4ccdb 50%, #eef1f7); }
   .checks { list-style: none; padding: 0; margin: 22px 0 28px; display: grid; gap: 10px; }
   .checks li { display: flex; align-items: center; gap: 10px; font-size: 16px; color: var(--ink-2); }

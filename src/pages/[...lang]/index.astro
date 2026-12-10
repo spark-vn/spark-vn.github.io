@@ -10,7 +10,7 @@ const off = (n: string) => `/images/site/lark-official/${n}.webp`;
 const logoStrips = [1, 2, 3, 4].map((n) => img('lark', `caseStudy-icon_0${n}`));
 const larkApps = lark.features.map(([h], i) => [h, img('lark', `feature_icon_0${i + 1}`)]);
 const sols = ['hr-system', 'erp-system', 'bi-system', 'terminal-management', 'fixed-assets', 'evaluation-system'].map((s) => products.find((p) => p.slug === s)!);
-const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${String(n).padStart(2, '0')}`));
+const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${String(n).padStart(2, '0')}-t`));
 ---
 <Layout lang={lang}>
   <!-- HERO (layout after larksuite.com) -->
@@ -36,11 +36,6 @@ const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${Strin
     </div>
     <div class="wrap">
       <div class="stage">
-        <a href={href(lang, '/insights/' + ({ vi: 'dola-work-la-gi', en: 'what-is-dola-work', zh: 'shen-me-shi-dola-work' } as Record<string, string>)[lang])} class="dola-chip">
-          <img src={off('dola-mascot')} alt="" width="512" height="512" />
-          <span><b>Dola Work</b><small>{L(homeHero.dola)}</small></span>
-          <i aria-hidden="true">→</i>
-        </a>
         <video autoplay muted loop playsinline preload="metadata" poster={off('hero-workspace-poster')} width="1008" height="521" aria-label="Lark workspace">
           <source src="/images/site/lark-official/hero-workspace.mp4" type="video/mp4" />
         </video>
@@ -102,7 +97,6 @@ const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${Strin
           <ul class="app-grid">
             {larkApps.map(([h, src]) => <li><img src={src} alt="" width="40" height="40" loading="lazy" /><span>{t(h, lang).replace(/^Lark /, '')}</span></li>)}
           </ul>
-          <p class="duo-dola"><img src={off('dola-mascot')} alt="" width="512" height="512" /><span><b>Dola Work</b> · {L(homeHero.dola)}</span></p>
           <span class="arrow">{L(homeHero.larkMore)}</span>
         </a>
         <div class="duo-c">
@@ -123,7 +117,7 @@ const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${Strin
   <section class="sec-sm">
     <div class="wrap strip">
       <div><h2 class="h3">{L(pp.securityTitle)}</h2><p class="muted">{L(pp.securitySub)}</p></div>
-      <div class="certs">{certs.map((src) => <img src={src} alt="" width="320" height="200" loading="lazy" />)}</div>
+      <div class="certs">{certs.map((src) => <span><img src={src} alt="" loading="lazy" /></span>)}</div>
     </div>
   </section>
 
@@ -156,21 +150,10 @@ const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${Strin
   .stage { position: relative; margin-top: clamp(28px, 4vw, 44px); padding: clamp(8px, 1.2vw, 14px); border-radius: 26px; background: linear-gradient(135deg, #e9efff, #f6efff 60%, #ffeee6); box-shadow: 0 40px 80px -50px rgb(30 60 160 / .5); }
   .stage video { display: block; width: 100%; height: auto; border-radius: 18px; background: #f4f6fb; }
 
-  .dola-chip { position: absolute; z-index: 2; top: 24%; left: 50.5%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px; border-radius: 999px; background: rgb(255 255 255 / .96); backdrop-filter: blur(8px); box-shadow: 0 0 0 1px rgb(139 92 246 / .35), 0 18px 40px -16px rgb(60 40 140 / .5); white-space: nowrap; transition: box-shadow .2s, transform .2s; animation: dolaIn .6s .4s both; }
-  @keyframes dolaIn { from { opacity: 0; transform: translate(-50%, calc(-50% + 10px)); } }
-  .dola-chip:hover { box-shadow: 0 0 0 1px #8b5cf6, 0 16px 32px -18px rgb(60 40 140 / .45); }
-  .dola-chip img { width: 40px; height: 40px; border-radius: 50%; }
-  .dola-chip span { display: grid; line-height: 1.25; }
-  .dola-chip b { font: 600 14px var(--font-d); }
-  .dola-chip small { font-size: 12.5px; color: var(--muted); }
-  .dola-chip i { font-style: normal; color: #6b3fd6; }
-  @media (max-width: 600px) { .dola-chip small { display: none; } .dola-chip { padding: 4px 12px 4px 4px; gap: 6px; } .dola-chip img { width: 28px; height: 28px; } .dola-chip b { font-size: 12.5px; } }
 
   .sol-h { display: grid; gap: 2px; }
   .sol-h b { font: 600 20px/1.2 var(--font-d); }
   .sol-h small { font-size: 13px; color: var(--muted); }
-  .duo-dola { display: flex; align-items: center; gap: 10px; margin: 16px 0 0; padding: 10px 12px; border-radius: 14px; background: #f5f0ff; font-size: 14px; color: var(--ink-2); }
-  .duo-dola img { width: 32px; height: 32px; border-radius: 50%; }
 
   /* how lark helps */
   .center-head { text-align: center; margin-bottom: clamp(28px, 4vw, 44px); }
@@ -215,7 +198,10 @@ const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${Strin
 
   /* services */
   .svc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-  .svc-c { padding: 26px 24px; border-radius: 18px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
+  .svc-c { position: relative; padding: 26px 24px; border-radius: 18px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); transition: background .25s, box-shadow .25s, transform .25s; }
+  .svc-c::after { content: ''; position: absolute; left: 24px; right: 24px; top: 0; height: 2px; border-radius: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+  .svc-c:hover { background: #fff; transform: translateY(-3px); box-shadow: inset 0 0 0 1px #2350f030, 0 20px 40px -28px rgb(35 80 240 / .5); }
+  .svc-c:hover::after { transform: scaleX(1); }
   .svc-c h3 { margin: 18px 0 8px; }
   .svc-c p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
   .svc-i { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; background: linear-gradient(145deg, #e8eeff, #d6e1ff); }
@@ -226,7 +212,9 @@ const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${Strin
   .strip .h3 { margin: 0 0 8px; }
   .strip p { margin: 0; }
   .certs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
-  .certs img { width: 88px; height: 58px; object-fit: contain; padding: 6px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+  .certs span { width: 96px; height: 64px; display: grid; place-items: center; padding: 10px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 8px 20px -16px rgb(30 50 120 / .35); transition: transform .2s, box-shadow .2s; }
+  .certs span:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px #2350f040, 0 14px 26px -16px rgb(35 80 240 / .45); }
+  .certs img { max-width: 76px; max-height: 42px; width: auto; height: auto; object-fit: contain; }
 
   /* cta */
   .cta-band { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; padding: clamp(28px, 4vw, 48px); border-radius: 26px; background: radial-gradient(70% 120% at 90% 0%, #2f5bff66, transparent 60%), var(--night); color: #fff; }

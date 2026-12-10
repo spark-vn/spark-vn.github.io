@@ -164,7 +164,7 @@ export const home = {
       title: 'Lark',
       path: '/lark',
       icon: '/images/icon-lark.png',
-      text: 'Lark is a global collaboration platform launched by ByteDance. As its official partner in Southeast Asia, Spark integrates modules including instant messaging, audio & video conferencing, calendars, workflow approvals, task management, online documents, data management, project management, business management, lightweight no-code application development, cloud disk and an app center. It empowers enterprises to build a seamless all-in-one collaboration experience.',
+      text: 'Lark is a global collaboration platform launched by ByteDance. As an official Lark partner, Spark integrates modules including instant messaging, audio & video conferencing, calendars, workflow approvals, task management, online documents, data management, project management, business management, lightweight no-code application development, cloud disk and an app center. It empowers enterprises to build a seamless all-in-one collaboration experience.',
     },
     {
       title: 'Enterprise Digitalization',
@@ -200,7 +200,7 @@ export const home = {
 
 export const lark = {
   intro:
-    'As Lark’s official authorized service partner across Southeast Asia, we deliver end-to-end premium services to enterprises in multiple countries throughout the region. We facilitate seamless adoption of the Lark workspace through standardized pre-deployment download support, tailored in-depth operational training, and customized system architecture solutions aligned with each company’s unique business requirements.',
+    'As an official authorized Lark service partner, we deliver end-to-end premium services to enterprises across multiple countries. We facilitate seamless adoption of the Lark workspace through standardized pre-deployment download support, tailored in-depth operational training, and customized system architecture solutions aligned with each company’s unique business requirements.',
   title: 'The Next-Generation Enterprise Collaboration Platform',
   sub: 'An AI-powered all-in-one workplace platform, your cost-effective, high-efficiency ideal solution.',
   stat: ['100,000+', 'Globally Exceed over 100,000 The Preferred Choice of Enterprises'],

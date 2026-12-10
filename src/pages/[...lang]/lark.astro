@@ -130,7 +130,7 @@ const inAction: [string, string, string][] = [
       </div>
       <ul class="certs">
         {lark.certs.map((c, i) => (
-          <li title={t(c, lang)}><img src={img('lark', `safety-icon_${String(i + 1).padStart(2, '0')}`)} alt={t(c, lang)} width="320" height="160" loading="lazy" /><span>{certCodes[i]}</span></li>
+          <li title={t(c, lang)}><img src={img('lark', `safety-icon_${String(i + 1).padStart(2, '0')}-t`)} alt={t(c, lang)} loading="lazy" /><span>{certCodes[i]}</span></li>
         ))}
       </ul>
     </div>
@@ -296,7 +296,7 @@ const inAction: [string, string, string][] = [
   .certs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
   .certs li { display: grid; justify-items: center; gap: 6px; padding: 14px 10px 12px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px var(--line); transition: box-shadow .2s, transform .2s; }
   .certs li:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px #2350f055, 0 14px 28px -18px rgb(30 60 160 / .45); }
-  .certs img { width: 100%; max-width: 132px; aspect-ratio: 2 / 1; object-fit: contain; }
+  .certs img { width: 100%; max-width: 104px; height: 46px; object-fit: contain; }
   .certs span { font-size: 12px; font-weight: 500; color: var(--muted); text-align: center; white-space: nowrap; }
   .global { width: 100%; border-radius: 16px; }
   .stories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }

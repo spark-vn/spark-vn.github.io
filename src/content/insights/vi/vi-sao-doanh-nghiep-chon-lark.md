@@ -1,5 +1,5 @@
 ---
-title: Vì sao doanh nghiệp đang tăng trưởng ở Đông Nam Á chuyển sang Lark
+title: Vì sao doanh nghiệp đang tăng trưởng chuyển sang Lark
 description: Một nền tảng tất cả trong một giúp đội ngũ đa quốc gia bớt rối công cụ, và Spark triển khai như thế nào.
 date: 2026-12-01
 lang: vi
@@ -19,6 +19,6 @@ Nhiều đội ngũ làm việc giữa Việt Nam, Thái Lan, Singapore… đang
 
 ## Spark hỗ trợ ra sao
 
-Là đối tác chính thức của Lark tại Đông Nam Á, Spark lo triển khai, đào tạo và giải pháp tùy chỉnh, từ lúc dựng workspace đầu tiên đến hỗ trợ lâu dài.
+Là đối tác chính thức của Lark, Spark lo triển khai, đào tạo và giải pháp tùy chỉnh, từ lúc dựng workspace đầu tiên đến hỗ trợ lâu dài.
 
 [Liên hệ](#contact) để lên kế hoạch triển khai.

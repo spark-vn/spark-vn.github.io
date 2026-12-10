@@ -1,5 +1,5 @@
 ---
-title: Why growing teams in Southeast Asia move to Lark
+title: Why growing teams move to Lark
 description: How an all-in-one workspace cuts tool sprawl for multi-country teams, and what a Spark rollout looks like.
 date: 2026-12-01
 lang: en
@@ -19,6 +19,6 @@ Teams that work across Vietnam, Thailand, Singapore and beyond often run on a pa
 
 ## How Spark helps
 
-As Lark's official partner in Southeast Asia, Spark handles deployment, training and custom solutions, from the first workspace setup to long-term support.
+As an official Lark partner, Spark handles deployment, training and custom solutions, from the first workspace setup to long-term support.
 
 [Contact us](#contact) to plan your rollout.
