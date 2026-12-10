@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { t, langPaths, type Lang } from '../../i18n';
-import { lark, img, limg } from '../../data/content';
+import { lark, larkSupport, img, limg } from '../../data/content';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
@@ -19,7 +19,7 @@ const inAction: [string, string, string][] = [
 <Layout lang={lang} title="Lark" description={t(lark.sub, lang)}>
   <section class="phero lhero">
     <div class="wrap">
-      <img src={img('lark', 'Lark-icon_01')} alt="Lark" width="111" height="39" class="lark-logo" />
+      <img src="/images/site/lark-official/lark-logo.webp" alt="Lark" width="250" height="73" class="lark-logo" />
       <h1 class="display">{t(lark.title, lang)}</h1>
       <p class="lead">{t(lark.sub, lang)}</p>
       <div class="cta-row"><a href="#contact" class="btn">{t('Contact us', lang)}</a></div>
@@ -39,7 +39,7 @@ const inAction: [string, string, string][] = [
     <div class="wrap grid g3">
       {lark.why.map(([h, p], i) => (
         <div class="why">
-          <div class="shot why-pic"><img src={limg('lark', whyPics[i], lang)} alt="" width="1520" height="1280" loading="lazy" /></div>
+          <div class:list={['shot', 'why-pic', { fit: lang !== 'zh' }]}><img src={limg('lark', whyPics[i], lang)} alt="" width="1520" height="1280" loading="lazy" /></div>
           <h2 class="h3 cap">{t(h, lang)}</h2>
           <p class="muted small">{t(p, lang)}</p>
         </div>
@@ -143,12 +143,17 @@ const inAction: [string, string, string][] = [
           </div>
         ))}
       </div>
-      {/* text baked into these six cards: Chinese and Vietnamese versions exist, no English one */}
-      {lang !== 'en' && (
-        <div class="support">
-          {[1, 2, 3, 4, 5, 6].map((n) => <img src={limg('lark', `structure-img_0${n}`, lang)} alt="" width="1128" height={n < 3 ? 1664 : 784} loading="lazy" class={n < 3 ? 'tall' : ''} />)}
-        </div>
-      )}
+      {/* the original site shows these six cards as pictures with text baked in (and only 282px wide in Vietnamese): rebuilt as real text */}
+      <div class="support">
+        {larkSupport.map(([h, a, b], i) => (
+          <div class:list={['sup', `sup-${i + 1}`]}>
+            <h3 class="h3">{t(h, lang)}</h3>
+            <p>{t(a, lang)}{b && <><br />{t(b, lang)}</>}</p>
+            {i === 0 && <img src={img('lark', 'support-advisor')} alt="" width="1128" height="1104" loading="lazy" />}
+            {i === 1 && <img src={img('lark', 'support-24h')} alt="" width="1128" height="1064" loading="lazy" />}
+          </div>
+        ))}
+      </div>
       <img src={limg('lark', 'system-bgc', lang)} alt="" width="2400" height="750" loading="lazy" class="sys" />
     </div>
   </section>
@@ -160,7 +165,7 @@ const inAction: [string, string, string][] = [
           <img src={img('lark-official', 'lark-partner-white')} alt="Lark Partner" width="346" height="102" class="lib-badge" />
           <h2 class="h2">{t('Spark Library: Lark guides for businesses in Vietnam', lang)}</h2>
           <p class="lib-p">{t('From first steps to Lark Base and AI, guides written in Vietnamese by Spark and updated with each release. Plus Spark Academy, our free training series.', lang)}</p>
-          <a href="https://spark-vn.github.io/spark-lib/" class="btn btn-2" target="_blank" rel="noopener">{t('Open the library', lang)}<span class="arrow" aria-hidden="true">→</span></a>
+          <a href="https://spark-vn.github.io/spark-lib/" class="btn btn-2" target="_blank" rel="noopener">{t('Open the library', lang)}</a>
         </div>
         <img src={img('lark-official', 'ecosystem')} alt="" width="1422" height="1392" loading="lazy" class="lib-art" />
       </div>
@@ -170,7 +175,7 @@ const inAction: [string, string, string][] = [
 
 <style>
   .lhero { padding-bottom: 0; }
-  .lark-logo { height: 30px; width: auto; margin-bottom: 26px; }
+  .lark-logo { height: 36px; width: auto; margin-bottom: 26px; }
   .lhero .display { max-width: 16ch; }
   .intro { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: end; }
   .big { font: 500 clamp(19px, 1.8vw, 24px)/1.5 var(--font-d); letter-spacing: -0.01em; margin: 0; }
@@ -179,6 +184,8 @@ const inAction: [string, string, string][] = [
   .stat span { color: var(--muted); font-size: 15px; }
   .why-pic { aspect-ratio: 1 / 1; padding: 0; }
   .why-pic img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; box-shadow: none; }
+  .why-pic.fit { padding: 18px; }
+  .why-pic.fit img { object-fit: contain; border-radius: 10px; }
   .why .h3 { margin-top: 22px; }
   .cap::first-letter { text-transform: uppercase; }
   .why p { margin: 8px 0 0; }
@@ -204,8 +211,13 @@ const inAction: [string, string, string][] = [
   .phase img { height: 56px; width: auto; margin-bottom: 18px; }
   .phase p { margin: 10px 0 0; }
   .support { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
-  .support img { width: 100%; border-radius: 16px; background: var(--sky); }
-  .support .tall { grid-row: span 2; height: 100%; object-fit: cover; }
+  .sup { background: #fff; border-radius: 18px; padding: 24px; box-shadow: 0 0 0 1px var(--line); display: flex; flex-direction: column; min-height: 190px; overflow: hidden; }
+  .sup .h3 { margin: 0; }
+  .sup p { margin: auto 0 0; padding-top: 18px; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+  .sup-1, .sup-2 { grid-row: span 2; background: linear-gradient(180deg, #eaf3ff, #f5f9ff); }
+  .sup-2 { background: linear-gradient(180deg, #f1edff, #f8f6ff); }
+  .sup-1 p, .sup-2 p { margin-top: 12px; padding-top: 0; }
+  .sup img { width: calc(100% + 48px); margin: auto -24px -24px; display: block; }
   .sys { width: 100%; margin-top: 16px; border-radius: 20px; }
   .bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .act { display: flex; flex-direction: column; background: var(--paper); }
@@ -227,5 +239,6 @@ const inAction: [string, string, string][] = [
     .lib-art { max-width: 240px; }
     .certs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .support { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sup-1, .sup-2 { grid-row: auto; }
   }
 </style>

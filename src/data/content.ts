@@ -5,7 +5,12 @@ export const contact = {
   phone: '+84 359791893',
   email: 'wengjiajun@sparklark.group',
   wechat: '13987177342',
-  address: '140 Đường B2, Phường An Khánh, Thành phố Hồ Chí Minh, Việt Nam',
+  address: 'Tầng 1, Số 140 Đường B2, Phường An Khánh, Thành phố Hồ Chí Minh, Việt Nam',
+  legalVi: 'CÔNG TY TNHH CÔNG NGHỆ SPARK',
+  legalEn: 'SPARK TECHNOLOGY COMPANY LIMITED',
+  taxCode: '0318871464',
+  tiktok: 'https://www.tiktok.com/@sparktech.larkpartner',
+  site: 'https://sparktech.top',
   qr: [
     { img: '/images/qr-weng-jia-jun.png', label: 'Weng Jia Jun', via: 'Lark' },
     { img: '/images/qr-tina.png', label: 'Tina', via: 'Lark' },
@@ -377,6 +382,16 @@ export const partners = {
 };
 
 // ── Images from the original site (downloaded + converted to WebP by scripts/optimize-images.mjs) ──
+/** Lark page: Spark's six support services (text of the original site's structure-img_01–06 cards). */
+export const larkSupport: [string, string, string?][] = [
+  ['Enterprise efficiency advisor', 'Identify organizational issues', 'Design efficiency improvement plans'],
+  ['AI + human service', '24/7 online customer support'],
+  ['Technical support', 'During business hours', '1:1 online support'],
+  ['Help center', 'Employee self-service Q&A', 'Lower operating costs'],
+  ['Consulting service', 'Organizational management upgrade consulting'],
+  ['Migration service', 'A professional team with you all the way', 'Make full use of your existing digital infrastructure'],
+];
+
 export const img = (group: string, name: string) => `/images/site/${group}/${name}.webp`;
 
 /**
@@ -385,23 +400,25 @@ export const img = (group: string, name: string) => `/images/site/${group}/${nam
  * (Lark product shots), so English pages use it too; otherwise only Vietnamese pages do.
  */
 const localized: Record<string, { vn: string; both?: boolean }> = {
-  'lark/Lark-img_05': { vn: 'Lark-img_05_vn', both: true },
-  'lark/Lark-img_06': { vn: 'Lark-img_06_vn', both: true },
-  'lark/Lark-img_07': { vn: 'Lark-img_07_vn', both: true },
-  'lark/lark-describe-bg': { vn: 'lark-describe-bg_vn', both: true },
-  'lark/system-bgc': { vn: 'system-bgc_vn', both: true },
-  ...Object.fromEntries([1, 2, 3, 4, 5, 6].map((n) => [`lark/structure-img_0${n}`, { vn: `structure-img_0${n}_vn` }])),
-  'products/hr_3': { vn: 'icon_product_hr_des_3_vn' },
-  'products/hr_5': { vn: 'icon_product_hr_des_5_vn' },
-  'products/asset_5': { vn: 'icon_product_asset_des_5_vn' },
-  'products/icon_product_terminal_after_ales_bg': { vn: 'icon_product_terminal_after_ales_bg_vn' },
+  // the original site's `_vn` copies of these three are only 380px wide (blurry), so EN/VI use sharp official Lark screenshots instead
+  'lark/Lark-img_05': { vn: 'lark-official/all-in-one', both: true },
+  'lark/Lark-img_06': { vn: 'lark-official/why-chat', both: true },
+  'lark/Lark-img_07': { vn: 'lark-official/why-devices', both: true },
+  'lark/lark-describe-bg': { vn: 'vn/lark-describe-bg_vn', both: true },
+  'lark/system-bgc': { vn: 'vn/system-bgc_vn', both: true },
+  'products/hr_3': { vn: 'vn/icon_product_hr_des_3_vn' },
+  'products/hr_5': { vn: 'vn/icon_product_hr_des_5_vn' },
+  'products/asset_5': { vn: 'vn/icon_product_asset_des_5_vn' },
+  'products/icon_product_terminal_after_ales_bg': { vn: 'vn/icon_product_terminal_after_ales_bg_vn' },
 };
-/** The picture in the page's language: Chinese → original file, Vietnamese → `_vn`, English → `_vn` when it is English. */
+/** The picture in the page's language: Chinese → original file, Vietnamese → `_vn`, English → the English copy when there is one. */
 export function limg(group: string, name: string, lang: string) {
   const l = localized[`${group}/${name}`];
-  if (l && (lang === 'vi' || (lang === 'en' && l.both))) return img('vn', l.vn);
+  if (l && (lang === 'vi' || (lang === 'en' && l.both))) { const [g, n] = l.vn.split('/'); return img(g, n); }
   return img(group, name);
 }
+/** True when the picture is a full product screenshot (show whole, not cropped). */
+export const isOfficial = (url: string) => url.includes('/lark-official/');
 /** Customer case cards: one file per language. */
 export const caseCard = (n: number, lang: string) =>
   lang === 'vi' ? img('vn', `custom_0${n}_vn`) : img('digitalization', `custom_0${n}_${lang === 'zh' ? 'zh' : 'en'}`);

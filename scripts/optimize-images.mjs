@@ -8,9 +8,9 @@ for (const group of fs.readdirSync(src)) {
   for (const f of fs.readdirSync(path.join(src, group))) {
     const file = path.join(src, group, f);
     const meta = await sharp(file).metadata();
-    const max = meta.width >= 3000 ? 2400 : 1600;
+    const max = 2400; // keep originals up to 2400px wide so screenshots stay sharp on 2x screens
     const dest = path.join(out, group, f.replace(/\.(png|jpe?g)$/i, '.webp'));
-    await sharp(file).resize({ width: Math.min(meta.width, max), withoutEnlargement: true }).webp({ quality: meta.width <= 200 ? 90 : 80, alphaQuality: 90 }).toFile(dest);
+    await sharp(file).resize({ width: Math.min(meta.width, max), withoutEnlargement: true }).webp({ quality: 90, alphaQuality: 95, smartSubsample: true }).toFile(dest);
     before += fs.statSync(file).size; after += fs.statSync(dest).size; n++;
   }
 }

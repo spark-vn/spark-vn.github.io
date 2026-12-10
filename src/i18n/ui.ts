@@ -1,6 +1,27 @@
 // Strings added for the new site (not in the original site's translation table).
 // Keys are the English text in lower case. ⚠ Vietnamese/Chinese here were written for the new site — please review.
 export const ui: Record<string, { vi?: string; zh?: string }> = {
+  'tax code': { vi: 'Mã số thuế', zh: '税号' },
+  'partner tier': { vi: 'Cấp đối tác', zh: '合作级别' },
+  'solutions': { vi: 'Giải pháp', zh: '解决方案' },
+  'vietnam & southeast asia': { vi: 'Việt Nam & Đông Nam Á', zh: '越南及东南亚' },
+  // Lark page support cards: VI/ZH copied from the original site's structure-img_0N(_vn) pictures
+  'enterprise efficiency advisor': { vi: 'Chuyên gia tư vấn nâng cao hiệu quả doanh nghiệp', zh: '企业效能顾问' },
+  'identify organizational issues': { vi: 'Phân tích và xác định các vấn đề trong tổ chức', zh: '定位组织问题' },
+  'design efficiency improvement plans': { vi: 'Xây dựng giải pháp nâng cao hiệu quả vận hành', zh: '制定效能提升方案' },
+  'ai + human service': { vi: 'AI + Hỗ trợ trực tiếp', zh: 'AI+人工服务' },
+  '24/7 online customer support': { vi: 'Phục vụ 24/7, giải đáp nhanh chóng bởi đội ngũ chăm sóc khách hàng', zh: '7×24h 在线客服解答' },
+  'technical support': { vi: 'Hỗ trợ kỹ thuật', zh: '技术支持' },
+  'during business hours': { vi: 'Hỗ trợ trong giờ hành chính', zh: '工作时段' },
+  '1:1 online support': { vi: 'Hỗ trợ trực tuyến 1:1', zh: '一对一在线支持' },
+  'help center': { vi: 'Trung tâm trợ giúp', zh: '帮助中心' },
+  'employee self-service q&a': { vi: 'Nhân viên tự tra cứu và giải đáp', zh: '员工自助答疑' },
+  'lower operating costs': { vi: 'Tối ưu chi phí vận hành doanh nghiệp', zh: '降低企业运营成本' },
+  'consulting service': { vi: 'Dịch vụ tư vấn', zh: '咨询服务' },
+  'organizational management upgrade consulting': { vi: 'Cung cấp giải pháp nâng cao năng lực quản trị tổ chức', zh: '提供组织管理升级咨询服务' },
+  'migration service': { vi: 'Dịch vụ chuyển đổi', zh: '迁移服务' },
+  'a professional team with you all the way': { vi: 'Đội ngũ chuyên gia đồng hành xuyên suốt quá trình triển khai', zh: '专业团队全程陪伴' },
+  'make full use of your existing digital infrastructure': { vi: 'Tận dụng tối đa hạ tầng số hiện có', zh: '数字化基建充分利旧' },
   // Lark page: official Lark product screenshots + Spark Library (added 2026-12-10)
   'lark in action': { vi: 'Lark trong thực tế', zh: 'Lark 实际应用' },
   'one workspace for chat, meetings, data and ai': { vi: 'Một không gian làm việc cho nhắn tin, họp, dữ liệu và AI', zh: '聊天、会议、数据与 AI，尽在一个工作空间' },

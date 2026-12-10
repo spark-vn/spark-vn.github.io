@@ -135,29 +135,40 @@ const year = new Date().getFullYear();
               <span aria-hidden="true">×</span>
               <img src="/images/site/lark-official/lark-partner-white.webp" alt="Lark Partner" width="346" height="102" class="lp" />
             </div>
-            <p class="small">{tagline}</p>
-          </div>
-          <div>
-            <b>{t('Business capability', lang)}</b>
-            <a href={href(lang, '/lark')}>{t('Lark', lang)}</a>
-            <a href={href(lang, '/digitalization')}>{t('Enterprise Digitalization', lang)}</a>
-          </div>
-          <div>
-            <b>{t('Products and Services', lang)}</b>
-            {products.slice(0, 5).map((p) => <a href={href(lang, `/products/${p.slug}`)}>{t(p.title, lang)}</a>)}
-          </div>
-          <div>
-            <b>&nbsp;</b>
-            {products.slice(5).map((p) => <a href={href(lang, `/products/${p.slug}`)}>{t(p.title, lang)}</a>)}
+            <p class="ftr-legal">{lang === 'vi' ? contact.legalVi : contact.legalEn}</p>
+            <p class="ftr-legal-2">{lang === 'vi' ? contact.legalEn : contact.legalVi}</p>
+            <dl class="ftr-reg">
+              <div><dt>{t('Tax code', lang)}</dt><dd>{contact.taxCode}</dd></div>
+              <div><dt>{t('Address', lang)}</dt><dd>{contact.address}</dd></div>
+              <div><dt>{t('Partner tier', lang)}</dt><dd><span class="plat-tag">Lark Platinum Partner</span></dd></div>
+            </dl>
           </div>
           <div>
             <b>{t('Company', lang)}</b>
             <a href={href(lang, '/company')}>{t('Company Profile', lang)}</a>
             <a href={href(lang, '/partners')}>{t('Our Partners', lang)}</a>
             <a href={href(lang, '/insights')}>{t('Insights', lang)}</a>
+            <a href="#contact">{t('Contact us', lang)}</a>
+          </div>
+          <div>
+            <b>{t('Solutions', lang)}</b>
+            <a href={href(lang, '/lark')}>{t('Lark', lang)}</a>
+            <a href={href(lang, '/digitalization')}>{t('Enterprise Digitalization', lang)}</a>
+            <a href="https://spark-vn.github.io/spark-lib/" target="_blank" rel="noopener">Spark Library ↗</a>
+          </div>
+          <div>
+            <b>{t('Products', lang)}</b>
+            {products.map((p) => <a href={href(lang, `/products/${p.slug}`)}>{t(p.title, lang)}</a>)}
           </div>
         </div>
-        <p class="ftr-copy small">© {year} Spark Technology Company Limited. {t('All rights reserved.', lang)}</p>
+        <div class="ftr-bottom">
+          <p class="small">© {year} {contact.legalEn}. {t('All rights reserved.', lang)}</p>
+          <div class="ftr-social">
+            <a href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a>
+            <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            <a href={contact.tiktok} target="_blank" rel="noopener">TikTok</a>
+          </div>
+        </div>
       </div>
     </footer>
 
@@ -228,15 +239,25 @@ const year = new Date().getFullYear();
   .qrs img { width: 100px; height: 100px; border-radius: 6px; }
   .qrs figcaption { display: grid; font-size: 12px; margin-top: 6px; line-height: 1.35; color: var(--muted); max-width: 100px; overflow-wrap: anywhere; }
   .qrs figcaption b { color: var(--ink); font-weight: 600; }
-  .ftr-links { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr)); gap: 24px; padding-top: 48px; }
+  .ftr-links { display: grid; grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr)); gap: 32px; padding-top: 48px; }
   .ftr-links > div { display: grid; align-content: start; gap: 10px; font-size: 14.5px; }
-  .ftr-links b { font-weight: 500; font-size: 13px; color: #9aa1bd; margin-bottom: 4px; }
+  .ftr-links b { font-weight: 500; font-size: 13px; color: #9aa1bd; margin-bottom: 4px; letter-spacing: .04em; text-transform: uppercase; }
   .ftr-links a { color: #dfe3f0; }
   .ftr-links a:hover { color: #fff; }
   .ftr-brand img { height: 28px; width: auto; filter: brightness(0) invert(1); }
-  .ftr-logos { display: flex; align-items: center; gap: 12px; color: #6f7794; }
+  .ftr-logos { display: flex; align-items: center; gap: 12px; color: #6f7794; margin-bottom: 18px; }
   .ftr-brand .lp { height: 30px; filter: none; }
-  .ftr-brand p { color: #9aa1bd; }
+  .ftr-legal { margin: 0; font: 600 16px/1.35 var(--font-d); letter-spacing: .02em; color: #fff; }
+  .ftr-legal-2 { margin: 2px 0 16px; font-size: 13px; color: #9aa1bd; letter-spacing: .02em; }
+  .ftr-reg { margin: 0; display: grid; gap: 8px; font-size: 14px; }
+  .ftr-reg div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px; }
+  .ftr-reg dt { color: #9aa1bd; }
+  .ftr-reg dd { margin: 0; color: #dfe3f0; }
+  .plat-tag { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: #1b1f2e; background: linear-gradient(90deg, #e9edf5, #b9c2d4 50%, #e9edf5); }
+  .ftr-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: 48px; padding-top: 24px; border-top: 1px solid #ffffff1a; color: #6f7694; }
+  .ftr-bottom p { margin: 0; }
+  .ftr-social { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13.5px; }
+  .ftr-social a { color: #9aa1bd; } .ftr-social a:hover { color: #fff; }
   .ftr-copy { margin: 48px 0 0; color: #6f7694; }
   @media (max-width: 1000px) {
     .ftr-cta { grid-template-columns: minmax(0, 1fr); }

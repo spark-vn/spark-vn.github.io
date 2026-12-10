@@ -20,7 +20,7 @@ const larkApps = lark.features.map(([h], i) => [h, img('lark', `feature_icon_0${
   <!-- HERO -->
   <section class="hero" style={`--bgimg:url(${img('home', 'back')})`}>
     <div class="wrap hero-in">
-      <a href={href(lang, '/lark')} class="pill"><img src="/images/icon-lark.png" alt="" />{t('Official Lark Partner in Southeast Asia', lang)}<span class="go" aria-hidden="true">→</span></a>
+      <a href={href(lang, '/lark')} class="pill plat-pill"><img src="/images/site/lark-official/lark-logo.webp" alt="Lark" width="250" height="73" class="pl-logo" /><b class="pl-tier">Platinum Partner</b><span class="pl-where">{t('Vietnam & Southeast Asia', lang)}</span><span class="go" aria-hidden="true">→</span></a>
       <h1 class="display">{t(home.heroTitle, lang)}</h1>
       <p class="lead">{t(home.heroSub, lang)}</p>
       <div class="cta-row">
@@ -85,8 +85,8 @@ const larkApps = lark.features.map(([h], i) => [h, img('lark', `feature_icon_0${
       </div>
       <div class="svc-pics">
         <div class="photo p1"><img src={img('company', 'companyValues1')} alt="" width="1600" height="1067" loading="lazy" /></div>
-        <div class="photo p2"><img src={img('digitalization', 'team-img2')} alt="" width="361" height="323" loading="lazy" /></div>
-        <div class="photo p3"><img src={img('digitalization', 'team-img5')} alt="" width="361" height="323" loading="lazy" /></div>
+        <div class="photo p2"><img src={img('company', 'companyValues2')} alt="" width="1300" height="700" loading="lazy" /></div>
+        <div class="photo p3"><img src={img('company', 'companyValues3')} alt="" width="1300" height="700" loading="lazy" /></div>
       </div>
     </div>
   </section>
@@ -121,6 +121,7 @@ const larkApps = lark.features.map(([h], i) => [h, img('lark', `feature_icon_0${
     <div class="wrap">
       <div class="row">
         <div>
+          <div class="plat"><img src="/images/site/lark-official/lark-partner-white.webp" alt="Lark Partner" width="346" height="102" /><span>Platinum</span></div>
           <p class="label"><b>04</b>Lark</p>
           <h2 class="h2">{t(home.larkSlogan, lang)}</h2>
           <p class="lead">{t(home.larkText, lang)}</p>
@@ -143,7 +144,7 @@ const larkApps = lark.features.map(([h], i) => [h, img('lark', `feature_icon_0${
       <div>
         <p class="label"><b>05</b>{t(home.joinTitle, lang)}</p>
         <h2 class="h2">{t(home.joinSub, lang)}</h2>
-        <div class="photo join-pic"><img src={img('digitalization', 'team-img1')} alt="" width="459" height="239" loading="lazy" /></div>
+        <div class="photo join-pic"><img src={img('company', 'companyValues5')} alt="" width="1273" height="594" loading="lazy" /></div>
       </div>
       <div class="grid">
         {jobs.map((j) => (
@@ -293,4 +294,12 @@ const larkApps = lark.features.map(([h], i) => [h, img('lark', `feature_icon_0${
     .track img { height: 48px; }
     .apps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
+  .plat-pill { height: 38px; padding: 0 14px 0 12px; gap: 10px; }
+  .plat-pill .pl-logo { width: auto; height: 20px; border-radius: 0; }
+  .pl-tier { font-weight: 600; background: linear-gradient(90deg, #5b6478, #a3acbf 45%, #5b6478); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: .01em; }
+  .pl-where { color: var(--muted); padding-left: 10px; border-left: 1px solid var(--line); }
+  @media (max-width: 560px) { .pl-where { display: none; } }
+  .plat { display: inline-flex; align-items: center; gap: 14px; margin-bottom: 26px; padding: 10px 16px 10px 14px; border-radius: 14px; background: #ffffff0f; box-shadow: inset 0 0 0 1px #ffffff26; }
+  .plat img { height: 30px; width: auto; }
+  .plat span { font: 600 15px/1 var(--font-d); letter-spacing: .12em; text-transform: uppercase; background: linear-gradient(90deg, #e8ecf5, #9aa6bf 50%, #e8ecf5); -webkit-background-clip: text; background-clip: text; color: transparent; padding-left: 14px; border-left: 1px solid #ffffff33; }
 </style>
