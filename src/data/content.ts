@@ -368,9 +368,9 @@ export const partners = {
   title: 'Looking for local Lark partners',
   sub: 'Connect with our trusted local channel partners to streamline your Lark experience.',
   list: [
-    ['HongKong', 'SAFEWAY (HONGKONG) CORPORATION LIMITED', '安路（香港）有限公司'],
-    ['Singapore', 'CHATUP TECHNOLOGY PTE. LTD.', ''],
-    ['Dubai', 'Anshun Consulting', '安顺咨询'],
+    ['HongKong', 'SAFEWAY (HONGKONG) CORPORATION LIMITED', '安路（香港）有限公司', 'hk'],
+    ['Singapore', 'CHATUP TECHNOLOGY PTE. LTD.', '', 'sg'],
+    ['Dubai', 'Anshun Consulting', '安顺咨询', 'ae'],
   ],
   ecoTitle: 'Join Our Partner Ecosystem',
   ecoSub: 'Your business success starts here.',
@@ -380,6 +380,48 @@ export const partners = {
     ['Market Exposure', 'Expand local markets leveraging Lark’s network.'],
     ['Grow', 'Grow with Lark, create lasting value and enduring success.'],
   ],
+};
+
+/** Partners page, co-branded Spark × Lark (layout inspired by Lark's official partner pages; text is ours). */
+type L = { en: string; vi: string; zh: string };
+export const partnerPage: {
+  kicker: L; title: L; sub: L; checks: L[]; suiteTitle: L; suiteSub: L; servicesTitle: L; services: [string, L, L][];
+  networkTitle: L; networkSub: L; securityTitle: L; securitySub: L; brought: L;
+} = {
+  kicker: { en: 'Lark Platinum Partner', vi: 'Đối tác Platinum của Lark', zh: 'Lark 白金合作伙伴' },
+  title: { en: 'Lark, brought to you by Spark', vi: 'Lark, triển khai cùng Spark', zh: 'Spark 为您带来 Lark' },
+  sub: {
+    en: 'Spark is an official Lark Platinum Partner in Vietnam and Southeast Asia. We help your company buy, roll out and get the most from Lark — the all-in-one workspace for chat, meetings, docs, Base and AI.',
+    vi: 'Spark là Đối tác Platinum chính thức của Lark tại Việt Nam và Đông Nam Á. Chúng tôi đồng hành cùng doanh nghiệp từ mua bản quyền, triển khai đến khai thác tối đa Lark — không gian làm việc tất cả trong một cho nhắn tin, họp, tài liệu, Base và AI.',
+    zh: 'Spark 是 Lark 在越南及东南亚的官方白金合作伙伴，帮助企业完成 Lark 的采购、部署与深度使用——一个集即时沟通、视频会议、云文档、多维表格与 AI 于一体的协作平台。',
+  },
+  checks: [
+    { en: 'Official Lark licences at partner pricing', vi: 'Bản quyền Lark chính hãng với giá đối tác', zh: '官方授权 Lark 许可，享合作伙伴价格' },
+    { en: 'Rollout, migration and training by a local team', vi: 'Đội ngũ tại Việt Nam triển khai, chuyển đổi dữ liệu và đào tạo', zh: '本地团队负责部署、迁移与培训' },
+    { en: 'AI + human support, 24/7', vi: 'Hỗ trợ AI + chuyên viên 24/7', zh: 'AI + 人工 7×24 小时支持' },
+  ],
+  suiteTitle: { en: 'One workspace for every team', vi: 'Một không gian làm việc cho mọi phòng ban', zh: '一个平台，服务所有团队' },
+  suiteSub: {
+    en: 'Lark brings chat, meetings, calendar, docs, approvals, Base and AI together, so information and work stay in one place.',
+    vi: 'Lark gom nhắn tin, họp trực tuyến, lịch, tài liệu, phê duyệt, Base và AI về một nơi, để thông tin và công việc không còn rời rạc.',
+    zh: 'Lark 将即时沟通、视频会议、日历、云文档、审批、多维表格与 AI 整合在一起，让信息与工作集中在同一处。',
+  },
+  servicesTitle: { en: 'What Spark does for you', vi: 'Spark đồng hành cùng bạn', zh: 'Spark 为您提供' },
+  services: [
+    ['licence', { en: 'Licensing', vi: 'Bản quyền', zh: '许可采购' },
+      { en: 'Choose the right Lark plan and buy official licences through Spark at partner pricing.', vi: 'Tư vấn gói Lark phù hợp và cung cấp bản quyền chính hãng với giá đối tác.', zh: '协助选择合适的 Lark 方案，通过 Spark 以合作伙伴价格购买官方许可。' }],
+    ['rollout', { en: 'Rollout & migration', vi: 'Triển khai & chuyển đổi', zh: '部署与迁移' },
+      { en: 'Set up your organisation, permissions and workflows, and move data over from the tools you use today.', vi: 'Thiết lập tổ chức, phân quyền, quy trình và chuyển dữ liệu từ các công cụ đang dùng sang Lark.', zh: '配置组织架构、权限与流程，并将现有工具的数据迁移至 Lark。' }],
+    ['training', { en: 'Training', vi: 'Đào tạo', zh: '培训赋能' },
+      { en: 'Hands-on training for admins and teams, plus Spark Library guides written in Vietnamese.', vi: 'Đào tạo thực hành cho quản trị viên và từng phòng ban, kèm thư viện hướng dẫn tiếng Việt Spark Library.', zh: '为管理员与各团队提供实操培训，并提供越南语 Spark Library 指南。' }],
+    ['solutions', { en: 'Custom solutions', vi: 'Giải pháp riêng', zh: '定制方案' },
+      { en: 'Lark Base apps, automations and integrations built around how your business works.', vi: 'Xây dựng ứng dụng Lark Base, tự động hóa và tích hợp theo đúng cách doanh nghiệp vận hành.', zh: '围绕企业业务搭建 Lark 多维表格应用、自动化与系统集成。' }],
+  ],
+  networkTitle: { en: 'Our regional partner network', vi: 'Mạng lưới đối tác khu vực', zh: '区域合作伙伴网络' },
+  networkSub: { en: 'Trusted local channel partners who work with Spark to support Lark customers in their markets.', vi: 'Các đối tác kênh tại địa phương cùng Spark hỗ trợ khách hàng Lark tại thị trường của họ.', zh: '与 Spark 合作、在当地市场为 Lark 客户提供支持的可信渠道伙伴。' },
+  securityTitle: { en: 'Enterprise-grade security and compliance', vi: 'Bảo mật và tuân thủ chuẩn doanh nghiệp', zh: '企业级安全与合规' },
+  securitySub: { en: 'Lark holds ISO/IEC 27001, 27017, 27018, 27701, SOC 1/2/3, CSA STAR and more.', vi: 'Lark đạt các chứng nhận ISO/IEC 27001, 27017, 27018, 27701, SOC 1/2/3, CSA STAR và nhiều chứng nhận khác.', zh: 'Lark 已获 ISO/IEC 27001、27017、27018、27701、SOC 1/2/3、CSA STAR 等认证。' },
+  brought: { en: 'Brought to you by Lark and Spark', vi: 'Lark và Spark đồng hành cùng bạn', zh: 'Lark 与 Spark 携手为您服务' },
 };
 
 // ── Images from the original site (downloaded + converted to WebP by scripts/optimize-images.mjs) ──

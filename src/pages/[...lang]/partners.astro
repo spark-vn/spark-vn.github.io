@@ -1,27 +1,96 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { t, langPaths, type Lang } from '../../i18n';
-import { partners as p, home, img } from '../../data/content';
+import { t, href, langPaths, type Lang } from '../../i18n';
+import { partners as p, partnerPage as pp, home, lark, img } from '../../data/content';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
+const L = (x: { en: string; vi: string; zh: string }) => x[lang];
+const off = (n: string) => `/images/site/lark-official/${n}.webp`;
+const apps = lark.features.map(([h, d], i) => ({ h, d, icon: img('lark', `feature_icon_0${i + 1}`) }));
+// line icons for Spark's services
+const icons: Record<string, string> = {
+  licence: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h6M7 14h4"/><circle cx="17" cy="13" r="2"/>',
+  rollout: '<path d="M4 17l6-6 4 4 6-7"/><path d="M14 8h6v6"/>',
+  training: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+  solutions: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17.5 14v7M14 17.5h7"/>',
+};
 ---
-<Layout lang={lang} title={t('Our Partners', lang)} description={t(p.sub, lang)}>
-  <section class="phero dark pthero" style={`--bgimg:url(${img('partners', 'bg-banner')})`}>
-    <div class="wrap">
-      <p class="label">{t('Our Partners', lang)}</p>
-      <h1 class="display">{t(p.title, lang)}</h1>
-      <p class="lead">{t(p.sub, lang)}</p>
+<Layout lang={lang} title={t('Our Partners', lang)} description={L(pp.sub)}>
+  <!-- HERO: co-branded -->
+  <section class="ph">
+    <div class="wrap ph-in">
+      <div>
+        <div class="cobrand">
+          <img src={off('lark-logo')} alt="Lark" width="250" height="73" class="cb-lark" />
+          <span aria-hidden="true">×</span>
+          <img src="/images/spark-logo.png" alt="Spark" width="92" height="36" class="cb-spark" />
+          <span class="tier">{L(pp.kicker)}</span>
+        </div>
+        <h1 class="display">{L(pp.title)}</h1>
+        <p class="lead">{L(pp.sub)}</p>
+        <ul class="checks">
+          {pp.checks.map((c) => <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.2l2.7 2.6L14 7.6"/></svg>{L(c)}</li>)}
+        </ul>
+        <div class="cta-row">
+          <a href="#contact" class="btn">{t('Contact us', lang)}</a>
+          <a href={href(lang, '/lark')} class="btn btn-2">{t('Learn more', lang)}</a>
+        </div>
+      </div>
+      <div class="ph-pic"><img src={off('why-devices')} alt="Lark" width="1467" height="579" fetchpriority="high" /></div>
     </div>
   </section>
 
+  <!-- LARK SUITE -->
   <section class="sec white">
+    <div class="wrap suite">
+      <div class="suite-l">
+        <p class="label"><b>01</b>Lark</p>
+        <h2 class="h2">{L(pp.suiteTitle)}</h2>
+        <p class="lead">{L(pp.suiteSub)}</p>
+        <img src={off('app-wheel')} alt="" width="578" height="578" loading="lazy" class="wheel" />
+      </div>
+      <ul class="apps">
+        {apps.map((a) => (
+          <li><img src={a.icon} alt="" width="40" height="40" loading="lazy" /><div><h3>{t(a.h, lang)}</h3><p>{t(a.d, lang)}</p></div></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- SPARK SERVICES -->
+  <section class="sec">
     <div class="wrap">
+      <div class="head"><div><p class="label"><b>02</b>Spark</p><h2 class="h2">{L(pp.servicesTitle)}</h2></div></div>
+      <div class="svc">
+        {pp.services.map(([k, h, d]) => (
+          <div class="svc-c">
+            <span class="svc-i"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[k]} /></span>
+            <h3 class="h3">{L(h)}</h3>
+            <p>{L(d)}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SECURITY -->
+  <section class="sec white sec-strip">
+    <div class="wrap strip">
+      <div><p class="label"><b>03</b>{t('Security', lang)}</p><h2 class="h3">{L(pp.securityTitle)}</h2><p class="muted">{L(pp.securitySub)}</p></div>
+      <div class="certs">{[1, 2, 3, 4, 5, 9, 11].map((n) => <img src={img('lark', `safety-icon_${String(n).padStart(2, '0')}`)} alt="" width="320" height="200" loading="lazy" />)}</div>
+    </div>
+  </section>
+
+  <!-- REGIONAL NETWORK -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="head"><div><p class="label"><b>04</b>{t('Our Partners', lang)}</p><h2 class="h2">{L(pp.networkTitle)}</h2><p class="lead">{L(pp.networkSub)}</p></div></div>
       <div class="grid g3">
-        {p.list.map(([region, name, local]) => (
+        {p.list.map(([region, name, local, cc]) => (
           <div class="card ptn">
-            <span class="where"><img src={img('home', 'map-icon_04')} alt="" width="16" height="20" />{t(region, lang)}</span>
-            <h2 class="h3">{name}</h2>
+            <span class="where"><img src={`/images/flags/${cc}.svg`} alt="" width="28" height="19" class="flag" />{t(region, lang)}</span>
+            <h3 class="h3">{name}</h3>
             {local && <p class="muted small">{local}</p>}
           </div>
         ))}
@@ -29,10 +98,11 @@ const { lang } = Astro.props as { lang: Lang };
     </div>
   </section>
 
-  <section class="sec eco">
+  <!-- JOIN -->
+  <section class="sec white">
     <div class="wrap row">
       <div>
-        <p class="label"><b>01</b>{t(home.joinLarkTitle, lang)}</p>
+        <p class="label"><b>05</b>{t(home.joinLarkTitle, lang)}</p>
         <h2 class="h2">{t(p.ecoTitle, lang)}</h2>
         <p class="lead">{t(p.ecoSub, lang)} {t(home.joinLarkText, lang)}</p>
         <div class="cta-row"><a href="#contact" class="btn">{t('Contact us', lang)}</a></div>
@@ -49,31 +119,75 @@ const { lang } = Astro.props as { lang: Lang };
     </div>
   </section>
 
-  <section class="sec white" style={`background:url(${img('home', 'join_hands_bgc')}) center bottom / cover no-repeat, var(--paper)`}>
+  <!-- BROUGHT TO YOU BY -->
+  <section class="sec-sm">
     <div class="wrap">
-      <div class="head"><div><p class="label"><b>02</b>{t('Partners', lang)}</p><h2 class="h2">{t(home.teamUpTitle, lang)}</h2><p class="lead">{t(home.teamUpSub, lang)}</p></div></div>
-      <div class="grid g2">
-        {home.teamUp.map(([h, d], i) => (
-          <div class="card ben">
-            <img src={img('home', `join-icon_0${i + 1}`)} alt="" width="56" height="56" loading="lazy" />
-            <h3 class="h3">{t(h, lang)}</h3>
-            <p class="muted small">{t(d, lang)}</p>
-          </div>
-        ))}
+      <div class="by">
+        <img src={off('lark-app-icon')} alt="Lark" width="512" height="512" class="by-icon" />
+        <div><h2 class="h3">{L(pp.brought)}</h2><p>{L(pp.kicker)} · {t('Vietnam & Southeast Asia', lang)}</p></div>
+        <a href="#contact" class="btn">{t('Contact us', lang)}</a>
       </div>
     </div>
   </section>
 </Layout>
 
 <style>
-  .pthero { background: linear-gradient(90deg, #070b1f 30%, #070b1f99 65%, transparent), var(--bgimg) right center / auto 100% no-repeat, var(--night); }
-  .pthero .display { max-width: 14ch; }
+  .ph { padding-block: clamp(48px, 7vw, 96px) clamp(40px, 6vw, 80px); background: radial-gradient(60% 80% at 85% 30%, #dfe8ff 0%, transparent 70%), var(--bg); }
+  .ph-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .ph .display { font-size: clamp(40px, 5.4vw, 72px); margin: 20px 0 16px; }
+  .cobrand { display: inline-flex; align-items: center; gap: 12px; padding: 10px 16px; border-radius: 14px; background: var(--paper); box-shadow: 0 0 0 1px var(--line); color: var(--muted); }
+  .cb-lark { height: 24px; width: auto; }
+  .cb-spark { height: 22px; width: auto; }
+  .tier { margin-left: 4px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: #2a3042; background: linear-gradient(90deg, #eef1f7, #c4ccdb 50%, #eef1f7); }
+  .checks { list-style: none; padding: 0; margin: 22px 0 28px; display: grid; gap: 10px; }
+  .checks li { display: flex; align-items: center; gap: 10px; font-size: 16px; color: var(--ink-2); }
+  .checks svg { width: 20px; height: 20px; flex: none; fill: var(--sky); stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .ph-pic img { width: 100%; height: auto; filter: drop-shadow(0 30px 50px rgb(30 60 160 / .18)); }
+
+  .suite { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+  .wheel { width: min(100%, 360px); height: auto; margin-top: 28px; }
+  .apps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .apps li { display: flex; gap: 14px; padding: 18px; border-radius: 16px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+  .apps li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .apps img { width: 40px; height: 40px; flex: none; }
+  .apps h3 { margin: 0 0 4px; font-size: 16px; font-weight: 600; }
+  .apps p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+
+  .svc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .svc-c { padding: 26px 24px; border-radius: 18px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+  .svc-c h3 { margin: 18px 0 8px; }
+  .svc-c p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+  .svc-i { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; background: linear-gradient(145deg, #e8eeff, #d6e1ff); }
+  .svc-i svg { width: 22px; height: 22px; fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+  .strip { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); gap: 32px; align-items: center; }
+  .strip .h3 { margin: 0 0 8px; }
+  .strip p { margin: 0; }
+  .certs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+  .certs img { width: 92px; height: 60px; object-fit: contain; padding: 6px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+
   .ptn { display: grid; gap: 12px; align-content: start; }
-  .where { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--accent); }
-  .where img { width: 14px; height: auto; }
+  .where { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+  .flag { width: 28px; height: 19px; border-radius: 4px; object-fit: cover; box-shadow: 0 0 0 1px #0c0e141f; }
   .ptn p { margin: 0; }
+  .ptn .h3 { margin: 0; }
   .ben { display: grid; gap: 10px; align-content: start; }
   .ben img { width: 40px; height: 40px; margin-bottom: 10px; object-fit: contain; }
   .ben p { margin: 0; }
-  @media (max-width: 760px) { .pthero { background: var(--night); } }
+
+  .by { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: 26px 30px; border-radius: 22px; background: linear-gradient(110deg, #eef3ff, #f6f0ff); box-shadow: inset 0 0 0 1px var(--line); }
+  .by-icon { width: 64px; height: 64px; }
+  .by .h3 { margin: 0 0 4px; }
+  .by p { margin: 0; color: var(--muted); }
+
+  @media (max-width: 1000px) {
+    .ph-in, .suite, .strip { grid-template-columns: minmax(0, 1fr); }
+    .svc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .certs { justify-content: flex-start; }
+  }
+  @media (max-width: 600px) {
+    .apps, .svc { grid-template-columns: minmax(0, 1fr); }
+    .by { grid-template-columns: minmax(0, 1fr); text-align: left; }
+    .cobrand { flex-wrap: wrap; }
+  }
 </style>
