@@ -90,6 +90,10 @@ const toc = headings.filter((h: any) => h.depth === 2);
   .prose :global(ul li::marker) { color: var(--accent); }
   .prose :global(img) { width: 100%; height: auto; border-radius: 16px; box-shadow: 0 0 0 1px var(--line); background: #fff; }
   .prose :global(figure) { margin: 28px 0; }
+  .prose :global(video) { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 0 0 1px var(--line); background: #f4f6fb; }
+  .prose :global(.duo) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 24px 0; }
+  .prose :global(.duo figure) { margin: 0; }
+  .prose :global(h3) { margin-top: 32px; }
   .prose :global(figcaption) { margin-top: 10px; font-size: 13.5px; color: var(--muted); text-align: center; }
   .prose :global(blockquote) { margin: 24px 0; padding: 14px 18px; border-left: 3px solid var(--accent); border-radius: 0 14px 14px 0; background: var(--paper); color: var(--ink-2); }
   .prose :global(blockquote p) { margin: 0; }
@@ -108,5 +112,5 @@ const toc = headings.filter((h: any) => h.depth === 2);
   .art-cta p { margin: 0; color: #c3c9dd; max-width: 56ch; }
   .art-cta .btn-2 { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px #ffffff55; }
   @media (max-width: 900px) { .art-body { grid-template-columns: minmax(0, 1fr); } .toc { position: static; } }
-  @media (max-width: 600px) { .prose :global(.cards) { grid-template-columns: minmax(0, 1fr); } .prose :global(table) { display: block; overflow-x: auto; } }
+  @media (max-width: 600px) { .prose :global(.cards), .prose :global(.duo) { grid-template-columns: minmax(0, 1fr); } .prose :global(table) { display: block; overflow-x: auto; } }
 </style>

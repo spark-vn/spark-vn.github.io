@@ -64,6 +64,7 @@ const team: { exp: T; tags: T[] }[] = [
         </div>
       </div>
       <div class="way">
+        <div class="way-pic"><img src="/images/site/news/news-technology-export.webp" alt="" width="1356" height="952" fetchpriority="high" /></div>
         <p class="way-t">{L(way.title)}</p>
         <ol class="way-l">
           {way.steps.map(([h, d], i) => <li><span class="way-n">{i + 1}</span><div><b>{L(h)}</b><p>{L(d)}</p></div></li>)}
@@ -242,13 +243,13 @@ const team: { exp: T; tags: T[] }[] = [
 
 
   .members { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
-  .member { display: flex; flex-direction: column; border-radius: 20px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
-  .m-body { padding: 18px 20px 20px; display: grid; gap: 8px; }
-  .m-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .member { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: start; padding: 16px; border-radius: 20px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+  .m-body { padding: 2px 0 0; display: grid; gap: 6px; }
+  .m-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
   .m-top .h4 { margin: 0; }
   .m-role { padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--accent); background: var(--sky); white-space: nowrap; }
   .m-k { margin: 4px 0 0; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-  .m-exp { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+  .m-exp { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
   .m-tags { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
   .m-tags li { padding: 3px 9px; border-radius: 8px; font-size: 12.5px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); }
   .role { color: var(--accent); margin: 6px 0 14px !important; font-weight: 500; }
@@ -299,7 +300,9 @@ const team: { exp: T; tags: T[] }[] = [
     .award { grid-template-columns: 84px minmax(0, 1fr); gap: 14px; } .award img { width: 84px; height: 84px; } .award p { font-size: 15px; }
     .cobrand { flex-wrap: wrap; }
   }
-  .way { justify-self: end; width: 100%; max-width: 500px; padding: 28px; border-radius: 22px; background: var(--paper); box-shadow: 0 0 0 1px var(--line), 0 30px 60px -44px rgb(30 60 160 / .45); }
+  .way { justify-self: end; width: 100%; max-width: 500px; padding: 10px 28px 24px; border-radius: 22px; background: var(--paper); box-shadow: 0 0 0 1px var(--line), 0 30px 60px -44px rgb(30 60 160 / .45); }
+  .way-pic { margin: 0 -18px 22px; aspect-ratio: 16 / 7; border-radius: 16px; overflow: hidden; background: var(--sky); }
+  .way-pic img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
   .way-t { margin: 0 0 18px; font: 600 18px/1.3 var(--font-d); }
   .way-l { list-style: none; margin: 0; padding: 0; display: grid; }
   .way-l li { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 14px; padding-bottom: 18px; }
@@ -336,7 +339,7 @@ const team: { exp: T; tags: T[] }[] = [
   .f-pts div + div { padding-left: 16px; border-left: 1px solid var(--line); }
   .f-pts dt { font: 600 18px/1.25 var(--font-d); }
   .f-pts dd { margin: 4px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
-  .member img { width: 100%; aspect-ratio: 376 / 464; height: auto; object-fit: cover; object-position: center top; background: var(--sky); }
+  .member img { width: 112px; aspect-ratio: 4 / 5; height: auto; border-radius: 14px; object-fit: cover; object-position: center top; background: var(--sky); }
   .caps-sec .caps { margin-top: 0; }
   .caps-sec .caps li { background: var(--bg); }
   @media (max-width: 900px) { .mv { grid-template-columns: minmax(0, 1fr); } .founder { grid-template-columns: minmax(0, 1fr); } .f-pic { max-width: 340px; } }
