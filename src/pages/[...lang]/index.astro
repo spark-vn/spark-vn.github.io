@@ -1,98 +1,101 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { t, href, langPaths, type Lang } from '../../i18n';
-import { home, lark, products, partnerPage as pp, homeCta, homeHero, svcIcons, img, limg } from '../../data/content';
+import { lark, products, partnerPage as pp, homeCta, homeHero, homeLark as hl, svcIcons, img } from '../../data/content';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const L = (x: { en: string; vi: string; zh: string }) => x[lang];
-const stats = [
-  ['100,000+', 'Enterprises worldwide'],
-  ['125+', 'Countries & regions'],
-  ['50+', 'Dedicated services'],
-  ['13', 'Service footprint'],
-];
+const off = (n: string) => `/images/site/lark-official/${n}.webp`;
 const logoStrips = [1, 2, 3, 4].map((n) => img('lark', `caseStudy-icon_0${n}`));
 const larkApps = lark.features.map(([h], i) => [h, img('lark', `feature_icon_0${i + 1}`)]);
-const digi = home.business[1];
 const sols = ['hr-system', 'erp-system', 'bi-system', 'terminal-management', 'fixed-assets', 'evaluation-system'].map((s) => products.find((p) => p.slug === s)!);
+const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${String(n).padStart(2, '0')}`));
 ---
 <Layout lang={lang}>
-  <!-- HERO -->
+  <!-- HERO (layout after larksuite.com) -->
   <section class="hero">
     <div class="wrap hero-in">
-      <a href={href(lang, '/partners')} class="pill plat-pill"><img src="/images/site/lark-official/lark-logo.webp" alt="Lark" width="250" height="73" class="pl-logo" /><b class="pl-tier">Platinum Partner</b><span class="pl-where">{t('Vietnam & Southeast Asia', lang)}</span><span class="go" aria-hidden="true">→</span></a>
+      <a href={href(lang, '/partners')} class="pill plat-pill"><img src={off('lark-logo')} alt="Lark" width="250" height="73" class="pl-logo" /><b class="pl-tier">Platinum Partner</b><span class="pl-where">{t('Vietnam & Southeast Asia', lang)}</span><span class="go" aria-hidden="true">→</span></a>
       <h1 class="hero-h">{L(homeHero.title)}</h1>
-      <p class="lead">{t(home.heroSub, lang)}</p>
+      <p class="lead">{L(hl.sub)}</p>
       <div class="cta-row">
         <a href="#contact" class="btn">{t('Contact us', lang)}</a>
         <a href={href(lang, '/lark')} class="btn btn-2">{t('Learn more', lang)}</a>
       </div>
+      <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span>{L(hl.rating)}</p>
+    </div>
+    <div class="marquee" aria-label="vivo, Xiaomi, Anker, 7-Eleven, POP MART…">
+      <div class="track">
+        {[...logoStrips, ...logoStrips].map((src, i) => <img src={src} alt="" width="392" height="120" aria-hidden={i >= 4 ? 'true' : undefined} />)}
+      </div>
     </div>
     <div class="wrap">
+      <div class="stage">
+        <video autoplay muted loop playsinline preload="metadata" poster={off('hero-workspace-poster')} width="1008" height="521" aria-label="Lark workspace">
+          <source src="/images/site/lark-official/hero-workspace.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW LARK HELPS -->
+  <section class="sec white">
+    <div class="wrap">
+      <div class="center-head">
+        <h2 class="h2">{L(hl.title)}</h2>
+      </div>
+      <div class="cases">
+        {hl.cases.map((c) => (
+          <a href={href(lang, '/lark')} class="case">
+            <div class="case-pic"><img src={off(lang === 'vi' ? c.vi : c.alt)} alt="" width="544" height="552" loading="lazy" /></div>
+            <div class="case-txt"><h3 class="h4">{L(c.h)}</h3><p>{L(c.d)}</p><span class="arrow">{t('Learn more', lang)}</span></div>
+          </a>
+        ))}
+      </div>
+      <div class="kpis">
+        <div><h3 class="h4">{L(hl.statsTitle)}</h3><p class="muted small">{L(hl.statsNote)}</p></div>
+        {hl.stats.map(([n, l]) => <div class="kpi"><b>{n}</b><span>{L(l)}</span></div>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- LARK APPS | L·CHUANG SOLUTIONS -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="center-head"><h2 class="h2">{L(hl.duoTitle)}</h2></div>
       <div class="duo">
         <a href={href(lang, '/lark')} class="duo-c lark-c">
           <div class="duo-h">
-            <img src="/images/site/lark-official/lark-logo.webp" alt="Lark" width="250" height="73" class="dl-lark" />
+            <img src={off('lark-logo')} alt="Lark" width="250" height="73" class="dl-lark" />
             <span class="tier">Platinum Partner</span>
           </div>
           <p class="duo-s">{L(homeHero.larkSub)}</p>
           <ul class="app-grid">
-            {larkApps.map(([h, src]) => <li><img src={src} alt="" width="40" height="40" /><span>{t(h, lang).replace(/^Lark /, '')}</span></li>)}
+            {larkApps.map(([h, src]) => <li><img src={src} alt="" width="40" height="40" loading="lazy" /><span>{t(h, lang).replace(/^Lark /, '')}</span></li>)}
           </ul>
           <span class="arrow">{L(homeHero.larkMore)}</span>
         </a>
-        <div class="duo-c spark-c">
+        <div class="duo-c">
           <div class="duo-h">
             <img src="/images/brand/liangchuang-logo_blue.png" alt="L·Chuang 亮创集团" width="368" height="84" class="dl-lc" />
             <b>{L(homeHero.sparkTitle)}</b>
           </div>
           <p class="duo-s">{L(homeHero.sparkSub)}</p>
           <ul class="sol-grid">
-            {sols.map((p) => <li><a href={href(lang, `/products/${p.slug}`)}><img src={p.icon} alt="" width="28" height="28" /><span>{t(p.title, lang)}</span></a></li>)}
+            {sols.map((p) => <li><a href={href(lang, `/products/${p.slug}`)}><img src={p.icon} alt="" width="28" height="28" loading="lazy" /><span>{t(p.title, lang)}</span></a></li>)}
           </ul>
           <a href={href(lang, '/products')} class="arrow">{L(homeHero.sparkMore)}</a>
         </div>
       </div>
-      <dl class="stats">
-        {stats.map(([n, l]) => <div><dt>{n}</dt><dd>{t(l, lang)}</dd></div>)}
-      </dl>
     </div>
   </section>
 
-  <!-- CUSTOMER LOGOS -->
-  <section class="sec-sm logos-sec">
-    <p class="wrap logos-cap">{t(lark.trusted, lang)}</p>
-    <div class="marquee" aria-label="vivo, Xiaomi, Anker, 7-Eleven, POP MART, ATL…">
-      <div class="track">
-        {[...logoStrips, ...logoStrips].map((src, i) => <img src={src} alt="" width="392" height="120" loading="lazy" aria-hidden={i >= 4 ? 'true' : undefined} />)}
-      </div>
-    </div>
-  </section>
-
-  <!-- 01 LARK -->
-  <section class="sec dark lark-sec">
-    <div class="wrap">
-      <div class="row">
-        <div>
-          <div class="plat"><img src="/images/site/lark-official/lark-partner-white.webp" alt="Lark Partner" width="346" height="102" /><span>Platinum</span></div>
-          <h2 class="h2">{t(home.larkSlogan, lang)}</h2>
-          <p class="lead">{t(home.larkText, lang)}</p>
-          <div class="cta-row">
-            <a href={href(lang, '/lark')} class="btn">{t('Learn more', lang)}</a>
-            <a href="#contact" class="btn btn-2">{t('Talk to us', lang)}</a>
-          </div>
-        </div>
-        <div class="lark-pic"><img src={limg('lark', 'Lark-img_06', lang)} alt="" width="1520" height="1280" loading="lazy" /></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02 SPARK SERVICES -->
+  <!-- SPARK SERVICES -->
   <section class="sec white">
     <div class="wrap">
       <div class="head">
-        <div><p class="label"><b>02</b>Spark</p><h2 class="h2">{L(pp.servicesTitle)}</h2></div>
+        <div><p class="label">Spark</p><h2 class="h2">{L(pp.servicesTitle)}</h2></div>
         <a href={href(lang, '/partners')} class="btn btn-2">{t('Learn more', lang)}</a>
       </div>
       <div class="svc">
@@ -107,20 +110,11 @@ const sols = ['hr-system', 'erp-system', 'bi-system', 'terminal-management', 'fi
     </div>
   </section>
 
-  <!-- 03 SOLUTIONS & PRODUCTS -->
-  <section class="sec">
-    <div class="wrap sol">
-      <div>
-        <p class="label"><b>03</b>{t('Products and Services', lang)}</p>
-        <h2 class="h2">{t(digi.title, lang)}</h2>
-        <p class="lead">{t(digi.text, lang)}</p>
-        <div class="cta-row"><a href={href(lang, '/digitalization')} class="btn btn-2">{t('Learn more', lang)}</a></div>
-      </div>
-      <ul class="plist">
-        {products.map((p) => (
-          <li><a href={href(lang, `/products/${p.slug}`)}><span class="pi"><img src={p.icon} alt="" width="28" height="28" loading="lazy" /></span><span class="pt">{t(p.title, lang)}</span><span class="go" aria-hidden="true">→</span></a></li>
-        ))}
-      </ul>
+  <!-- SECURITY -->
+  <section class="sec-sm">
+    <div class="wrap strip">
+      <div><h2 class="h3">{L(pp.securityTitle)}</h2><p class="muted">{L(pp.securitySub)}</p></div>
+      <div class="certs">{certs.map((src) => <img src={src} alt="" width="320" height="200" loading="lazy" />)}</div>
     </div>
   </section>
 
@@ -137,15 +131,42 @@ const sols = ['hr-system', 'erp-system', 'bi-system', 'terminal-management', 'fi
 
 <style>
   /* hero */
-  .hero { padding-top: clamp(36px, 5vw, 64px); background: radial-gradient(50% 60% at 50% 70%, #dfe8ff 0%, transparent 70%), var(--bg); }
+  .hero { padding-top: clamp(36px, 5vw, 64px); background: radial-gradient(60% 50% at 50% 80%, #e3e9ff 0%, transparent 70%), var(--bg); }
   .hero-in { display: flex; flex-direction: column; align-items: center; text-align: center; }
   .hero .pill .go { color: var(--accent); }
   .hero-h { margin: 22px 0 0; max-width: 22ch; font: 600 clamp(30px, 3.6vw, 48px)/1.12 var(--font-d); letter-spacing: -.03em; text-wrap: balance; }
   .hero .lead { margin: 14px auto 0; text-align: center; font-size: 17px; }
   .hero .cta-row { justify-content: center; margin-top: 24px; }
+  .rating { margin: 16px 0 0; font-size: 13.5px; color: var(--muted); display: inline-flex; align-items: center; gap: 8px; }
+  .stars { color: #f5a524; letter-spacing: 1px; }
+  .marquee { margin-top: 28px; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }
+  .track { display: flex; gap: 28px; width: max-content; animation: slide 40s linear infinite; }
+  .track img { height: 48px; width: auto; }
+  @keyframes slide { to { transform: translateX(calc(-50% - 14px)); } }
+  .stage { margin-top: clamp(28px, 4vw, 44px); padding: clamp(8px, 1.2vw, 14px); border-radius: 26px; background: linear-gradient(135deg, #e9efff, #f6efff 60%, #ffeee6); box-shadow: 0 40px 80px -50px rgb(30 60 160 / .5); }
+  .stage video { display: block; width: 100%; height: auto; border-radius: 18px; background: #f4f6fb; }
 
-  /* Lark | Spark solutions (two separate cards) */
-  .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-top: clamp(28px, 4vw, 48px); }
+  /* how lark helps */
+  .center-head { text-align: center; margin-bottom: clamp(28px, 4vw, 44px); }
+  .center-head .h2 { margin-inline: auto; max-width: 24ch; }
+  .cases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .case { display: flex; flex-direction: column; border-radius: 20px; background: linear-gradient(180deg, #eef3ff, #fbfcff 55%); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; transition: box-shadow .2s, transform .2s; }
+  .case:hover { box-shadow: inset 0 0 0 1px #2f5bff44, var(--shadow); transform: translateY(-2px); }
+  .case-pic { aspect-ratio: 544 / 470; overflow: hidden; }
+  .case-pic img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+  .case-txt { padding: 6px 22px 22px; display: grid; gap: 8px; flex: 1; align-content: start; }
+  .case-txt .h4 { margin: 0; }
+  .case-txt p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+  .case-txt .arrow { margin-top: 4px; font-size: 14px; }
+  .kpis { display: grid; grid-template-columns: 1.3fr repeat(3, 1fr); gap: 24px; align-items: center; margin-top: 28px; padding: 24px 28px; border-radius: 20px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
+  .kpis .h4 { margin: 0 0 4px; }
+  .kpis p { margin: 0; }
+  .kpi { display: grid; gap: 4px; padding-left: 24px; border-left: 1px solid var(--line); }
+  .kpi b { font: 600 clamp(30px, 3.4vw, 44px)/1 var(--font-d); letter-spacing: -.04em; }
+  .kpi span { color: var(--muted); font-size: 14px; }
+
+  /* Lark | L·Chuang solutions */
+  .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
   .duo-c { display: flex; flex-direction: column; gap: 14px; padding: 26px 28px; border-radius: 24px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -44px rgb(30 60 160 / .4); text-align: left; }
   .lark-c { background: linear-gradient(160deg, #eef3ff, #fff 55%); transition: box-shadow .2s; }
   a.lark-c:hover { box-shadow: 0 0 0 1px #2f5bff44, 0 30px 60px -40px rgb(30 60 160 / .5); }
@@ -164,31 +185,6 @@ const sols = ['hr-system', 'erp-system', 'bi-system', 'terminal-management', 'fi
   .sol-grid img { width: 26px; height: 26px; object-fit: contain; flex: none; }
   .sol-grid span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .duo-c .arrow { margin-top: auto; }
-  @media (max-width: 860px) {
-    .duo { grid-template-columns: minmax(0, 1fr); }
-    .app-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
-  @media (max-width: 420px) { .sol-grid { grid-template-columns: minmax(0, 1fr); } }
-  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-bottom: 1px solid var(--line); }
-  .stats div { padding: 28px 24px 28px 0; }
-  .stats div + div { padding-left: 24px; border-left: 1px solid var(--line); }
-  .stats dt { font: 600 clamp(30px, 3.6vw, 46px)/1 var(--font-d); letter-spacing: -0.04em; white-space: nowrap; }
-  .stats dd { margin: 8px 0 0; color: var(--muted); font-size: 14.5px; }
-
-  /* logos */
-  .logos-cap { text-align: center; color: var(--muted); font-size: 14.5px; margin-bottom: 28px; }
-  .marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
-  .track { display: flex; gap: 28px; width: max-content; animation: slide 40s linear infinite; }
-  .track img { height: 64px; width: auto; }
-  .marquee:hover .track { animation-play-state: paused; }
-  @keyframes slide { to { transform: translateX(calc(-50% - 14px)); } }
-
-  /* lark */
-  .lark-sec { background: radial-gradient(80% 60% at 85% 20%, #1c2f9a55, transparent 70%), var(--night); }
-  .lark-pic img { border-radius: 20px; width: 100%; max-height: 360px; object-fit: contain; }
-  .apps { list-style: none; margin: clamp(48px, 6vw, 80px) 0 0; padding: 28px 0 0; border-top: 1px solid #ffffff1a; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 12px; }
-  .apps li { display: grid; justify-items: center; gap: 10px; text-align: center; font-size: 13px; color: #c3c8dc; }
-  .apps img { width: 48px; height: 48px; border-radius: 12px; }
 
   /* services */
   .svc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
@@ -198,17 +194,12 @@ const sols = ['hr-system', 'erp-system', 'bi-system', 'terminal-management', 'fi
   .svc-i { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; background: linear-gradient(145deg, #e8eeff, #d6e1ff); }
   .svc-i svg { width: 22px; height: 22px; fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
-  /* solutions */
-  .sol { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
-  .sol .lead { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
-  .plist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .plist a { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .2s, transform .2s; }
-  .plist a:hover { box-shadow: inset 0 0 0 1px var(--line-2), var(--shadow); transform: translateY(-1px); }
-  .pi { width: 40px; height: 40px; border-radius: 11px; background: var(--sky); display: grid; place-items: center; flex: none; }
-  .pi img { width: 24px; height: 24px; object-fit: contain; }
-  .pt { flex: 1; font-weight: 500; font-size: 15px; }
-  .plist .go { color: var(--muted); }
-  .plist a:hover .go { color: var(--accent); }
+  /* security */
+  .strip { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); gap: 32px; align-items: center; }
+  .strip .h3 { margin: 0 0 8px; }
+  .strip p { margin: 0; }
+  .certs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+  .certs img { width: 88px; height: 58px; object-fit: contain; padding: 6px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
 
   /* cta */
   .cta-band { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; padding: clamp(28px, 4vw, 48px); border-radius: 26px; background: radial-gradient(70% 120% at 90% 0%, #2f5bff66, transparent 60%), var(--night); color: #fff; }
@@ -217,26 +208,31 @@ const sols = ['hr-system', 'erp-system', 'bi-system', 'terminal-management', 'fi
   .btn-ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px #ffffff40; }
   .btn-ghost:hover { background: #ffffff14; }
 
-  @media (max-width: 1000px) {
-    .apps { grid-template-columns: repeat(5, minmax(0, 1fr)); row-gap: 24px; }
-    .svc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .sol { grid-template-columns: minmax(0, 1fr); }
-  }
-  @media (max-width: 760px) {
-    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .stats div:nth-child(3) { padding-left: 0; border-left: 0; }
-    .stats div:nth-child(n+3) { border-top: 1px solid var(--line); }
-    .track img { height: 48px; }
-    .apps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .svc, .plist { grid-template-columns: minmax(0, 1fr); }
-  }
   .plat-pill { height: 40px; padding: 0 16px 0 14px; gap: 10px; align-items: center; line-height: 1; }
   .plat-pill > * { display: block; line-height: 1; }
   .plat-pill .pl-logo { width: auto; height: 20px; border-radius: 0; margin-top: -1px; }
   .pl-tier { font-weight: 600; background: linear-gradient(90deg, #5b6478, #a3acbf 45%, #5b6478); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: .01em; }
   .pl-where { color: var(--muted); padding-left: 10px; border-left: 1px solid var(--line); }
-  @media (max-width: 560px) { .pl-where { display: none; } }
-  .plat { display: inline-flex; align-items: center; gap: 14px; margin-bottom: 26px; padding: 10px 16px 10px 14px; border-radius: 14px; background: #ffffff0f; box-shadow: inset 0 0 0 1px #ffffff26; }
-  .plat img { height: 30px; width: auto; }
-  .plat span { font: 600 15px/1 var(--font-d); letter-spacing: .12em; text-transform: uppercase; background: linear-gradient(90deg, #e8ecf5, #9aa6bf 50%, #e8ecf5); -webkit-background-clip: text; background-clip: text; color: transparent; padding-left: 14px; border-left: 1px solid #ffffff33; }
+
+  @media (max-width: 1000px) {
+    .cases, .svc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpis { grid-template-columns: repeat(3, 1fr); }
+    .kpis > div:first-child { grid-column: 1 / -1; }
+    .kpi:nth-child(2) { padding-left: 0; border-left: 0; }
+    .strip { grid-template-columns: minmax(0, 1fr); }
+    .certs { justify-content: flex-start; }
+  }
+  @media (max-width: 860px) {
+    .duo { grid-template-columns: minmax(0, 1fr); }
+    .app-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .pl-where { display: none; }
+    .cases, .svc { grid-template-columns: minmax(0, 1fr); }
+    .kpis { padding: 20px; gap: 16px; }
+    .kpi { padding-left: 14px; }
+    .track img { height: 40px; }
+  }
+  @media (max-width: 420px) { .sol-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { .track { animation: none; } }
 </style>

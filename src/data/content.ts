@@ -450,6 +450,35 @@ export const homeHero = {
   sparkMore: { en: 'All solutions', vi: 'Tất cả giải pháp', zh: '全部解决方案' },
 };
 
+/** Home: Lark use cases (layout after larksuite.com/vi_vn; images are Lark's own). */
+export const homeLark = {
+  rating: { en: '4.9 · 2,300+ reviews of Lark on the App Store', vi: '4.9 · Hơn 2.300 đánh giá về Lark trên App Store', zh: '4.9 · App Store 上 2,300+ 条 Lark 评价' },
+  title: { en: 'How Lark helps every team work better', vi: 'Lark giúp mọi đội ngũ làm việc hiệu quả hơn', zh: 'Lark 如何助力每个团队高效协作' },
+  sub: { en: 'AI built into chat, docs, meetings and workflows — in one app.', vi: 'AI có sẵn trong nhắn tin, tài liệu, họp và quy trình — trên cùng một ứng dụng.', zh: 'AI 内置于消息、文档、会议与流程，一个应用全搞定。' },
+  cases: [
+    { vi: 'vi-usecase-global-collab', alt: 'why-chat',
+      h: { en: 'Global collaboration', vi: 'Cộng tác toàn cầu', zh: '全球协作' },
+      d: { en: 'Work across offices and time zones, with messages auto-translated into 100+ languages.', vi: 'Làm việc liền mạch giữa các văn phòng và múi giờ, tin nhắn tự dịch sang hơn 100 ngôn ngữ.', zh: '跨办公室、跨时区协作，消息自动翻译为 100+ 种语言。' } },
+    { vi: 'vi-usecase-ai-workflow', alt: 'base-automation',
+      h: { en: 'AI-powered workflows', vi: 'Quy trình có AI hỗ trợ', zh: 'AI 驱动的工作流' },
+      d: { en: 'Automate approvals, alerts and reports with Base and AI inside Lark.', vi: 'Tự động hoá phê duyệt, cảnh báo và báo cáo bằng Base và AI ngay trong Lark.', zh: '在 Lark 内用多维表格与 AI 自动化审批、提醒和报表。' } },
+    { vi: 'vi-usecase-smart-meetings', alt: 'meetings-ai-notes',
+      h: { en: 'Smarter meetings', vi: 'Cuộc họp thông minh hơn', zh: '更智能的会议' },
+      d: { en: 'AI takes notes, summarises and assigns follow-ups after every meeting.', vi: 'AI ghi chú, tóm tắt và giao việc ngay sau mỗi cuộc họp.', zh: 'AI 自动记录、总结会议并分配待办事项。' } },
+    { vi: 'vi-usecase-frontline', alt: 'ops-agent',
+      h: { en: 'Frontline operations', vi: 'Vận hành tuyến đầu', zh: '一线运营' },
+      d: { en: 'Push notices and SOPs to stores and sites, and collect feedback in seconds.', vi: 'Gửi thông báo, SOP tới cửa hàng, công trường và thu phản hồi chỉ trong vài giây.', zh: '向门店与一线即时推送通知和 SOP，并快速收集反馈。' } },
+  ],
+  stats: [
+    ['10x', { en: 'operational efficiency', vi: 'hiệu quả vận hành', zh: '运营效率' }],
+    ['39%', { en: 'more productive', vi: 'năng suất tăng thêm', zh: '生产力提升' }],
+    ['70%', { en: 'lower tool costs', vi: 'tiết kiệm chi phí công cụ', zh: '工具成本节省' }],
+  ] as [string, { en: string; vi: string; zh: string }][],
+  statsTitle: { en: 'Fewer tools, lower costs', vi: 'Ít công cụ hơn, chi phí thấp hơn', zh: '更少工具，更低成本' },
+  statsNote: { en: 'Figures published by Lark.', vi: 'Số liệu do Lark công bố.', zh: '数据来自 Lark 官方。' },
+  duoTitle: { en: 'Lark, plus solutions for your industry', vi: 'Lark và các giải pháp chuyên sâu theo ngành', zh: 'Lark 与行业解决方案' },
+};
+
 /** Home: closing call to action. */
 export const homeCta = {
   title: { en: 'Ready to bring your team onto Lark?', vi: 'Sẵn sàng đưa đội ngũ của bạn lên Lark?', zh: '准备好让团队用上 Lark 了吗？' },
