@@ -1,0 +1,83 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { t, href, langPaths, type Lang } from '../../i18n';
+import { digitalization as d, products } from '../../data/content';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+---
+<Layout lang={lang} title={t('Enterprise Digitalization', lang)} description={t(d.intro, lang)}>
+  <section class="page-hero wrap">
+    <span class="eyebrow">{t('business capability', lang)}</span>
+    <h1 class="display">{t('Enterprise Digitalization', lang)}</h1>
+    <p class="lead">{t(d.intro, lang)}</p>
+  </section>
+
+  <section class="wrap">
+    <div class="pic"><img src="/images/enterprise-digitalization.png" alt="" width="1120" height="816" /></div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div class="sticky-col">
+        <span class="eyebrow">{t(d.strengthsTitle, lang)}</span>
+        <h2 class="h2">{t(d.advisorTitle, lang)}</h2>
+        <p class="lead">{t(d.advisorText, lang)}</p>
+      </div>
+      <ol class="numlist">
+        {d.strengths.map(([h, ps], i) => (
+          <li><span class="n">{i + 1}</span><div><h3 class="h3">{t(h, lang)}</h3>{ps.map((p) => <p>{t(p, lang)}</p>)}</div></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band surface">
+    <div class="wrap">
+      <span class="eyebrow">{t('HR System', lang)}</span>
+      <h2 class="h2">{t('Core Features', lang)}</h2>
+      <div class="grid g3" style="margin-top:36px">
+        {d.hrHighlights.map((h) => (
+          <div class="card-line">
+            <h3 class="h3">{t(h.title, lang)}</h3>
+            <div class="tags">{h.tags.map((x) => <span class="tag">{t(x, lang)}</span>)}</div>
+            <p class="muted small">{t(h.text, lang)}</p>
+          </div>
+        ))}
+      </div>
+      <div class="prod-links">
+        {products.map((p) => <a href={href(lang, `/products/${p.slug}`)} class="chip"><img src={p.icon} alt="" width="16" height="16" />{t(p.title, lang)}</a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <span class="eyebrow">{t(d.teamTitle, lang)}</span>
+      <h2 class="h2">{t(d.casesSub, lang)}</h2>
+      <div class="grid g3" style="margin-top:36px">
+        {d.team.map(([h, p]) => <div class="card"><h3 class="h3">{t(h, lang)}</h3><p class="muted small">{t(p, lang)}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band-tight">
+    <div class="wrap">
+      <p class="eyebrow" style="display:block;text-align:center">{t(d.casesTitle, lang)}</p>
+      <img src="/images/partner-logos.png" alt="" width="2532" height="1072" loading="lazy" style="width:min(980px,100%);margin:0 auto" />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero .display { max-width: 16ch; margin-inline: auto; }
+  .pic { border-radius: 28px; overflow: hidden; aspect-ratio: 16 / 7; }
+  .pic img { width: 100%; height: 100%; object-fit: cover; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
+  .tags .tag { white-space: normal; height: auto; min-height: 26px; }
+  .card p { margin: 10px 0 0; }
+  .prod-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+  .prod-links .chip img { width: 16px; height: 16px; }
+  .prod-links .chip:hover { color: var(--accent); }
+  @media (max-width: 720px) { .pic { aspect-ratio: 4 / 3; border-radius: 20px; } }
+</style>

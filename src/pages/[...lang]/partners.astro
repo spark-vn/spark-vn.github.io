@@ -1,0 +1,55 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { t, langPaths, type Lang } from '../../i18n';
+import { partners as p, home } from '../../data/content';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+---
+<Layout lang={lang} title={t('Our Partners', lang)} description={t(p.sub, lang)}>
+  <section class="page-hero wrap">
+    <span class="eyebrow">{t('Our Partners', lang)}</span>
+    <h1 class="display">{t(p.title, lang)}</h1>
+    <p class="lead">{t(p.sub, lang)}</p>
+  </section>
+
+  <section class="wrap">
+    <div class="grid g3">
+      {p.list.map(([region, name, local]) => (
+        <div class="card-line">
+          <span class="tag">{t(region, lang)}</span>
+          <h2 class="h3" style="margin-top:18px">{name}</h2>
+          {local && <p class="muted small">{local}</p>}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div class="sticky-col">
+        <span class="eyebrow">{t(home.joinLarkTitle, lang)}</span>
+        <h2 class="h2">{t(p.ecoTitle, lang)}</h2>
+        <p class="lead">{t(home.joinLarkText, lang)}</p>
+        <a href="#contact" class="btn" style="margin-top:28px">{t('Contact us', lang)}</a>
+      </div>
+      <div class="grid g2">
+        {p.benefits.map(([h, d]) => <div class="card"><h3 class="h3">{t(h, lang)}</h3><p class="muted small">{t(d, lang)}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band surface">
+    <div class="wrap">
+      <span class="eyebrow">{t(home.teamUpTitle, lang)}</span>
+      <div class="grid g2">
+        {home.teamUp.map(([h, d]) => <div class="card-line"><h3 class="h3">{t(h, lang)}</h3><p class="muted small">{t(d, lang)}</p></div>)}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero .display { max-width: 16ch; margin-inline: auto; }
+  .card p, .card-line p { margin: 10px 0 0; }
+</style>

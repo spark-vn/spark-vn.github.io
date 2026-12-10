@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../../layouts/Layout.astro';
+import { t, href, langPaths, htmlLang, type Lang } from '../../../i18n';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const posts = (await getCollection('insights', (p) => p.data.lang === lang)).sort((a, b) => +b.data.date - +a.data.date);
+const fmt = new Intl.DateTimeFormat(htmlLang[lang], { year: 'numeric', month: 'long', day: 'numeric' });
+const slugOf = (id: string) => id.split('/').pop();
+---
+<Layout lang={lang} title={t('Insights', lang)} description={t('News, product updates and customer stories from Spark.', lang)}>
+  <section class="page-hero wrap">
+    <span class="eyebrow">{t('Insights', lang)}</span>
+    <h1 class="display">{t('Insights', lang)}</h1>
+    <p class="lead">{t('News, product updates and customer stories from Spark.', lang)}</p>
+  </section>
+  <section class="wrap" style="padding-bottom:clamp(56px,8vw,112px)">
+    {posts.length === 0 && <p class="muted" style="text-align:center">{t('No articles in this language yet.', lang)}</p>}
+    <div class="grid g3">
+      {posts.map((p) => (
+        <a href={href(lang, `/insights/${slugOf(p.id)}`)} class="post">
+          {p.data.cover && <div class="cover"><img src={p.data.cover} alt="" loading="lazy" /></div>}
+          <div class="meta small muted">
+            <time datetime={p.data.date.toISOString()}>{fmt.format(p.data.date)}</time>
+            {p.data.sample && <span class="tag">{t('Sample', lang)}</span>}
+          </div>
+          <h2 class="h3">{p.data.title}</h2>
+          <p class="muted small">{p.data.description}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .post { display: grid; gap: 10px; align-content: start; }
+  .cover { aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden; background: var(--surface); }
+  .cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+  .post:hover .cover img { transform: scale(1.03); }
+  .post:hover .h3 { color: var(--accent); }
+  .meta { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+  .post p { margin: 0; }
+</style>

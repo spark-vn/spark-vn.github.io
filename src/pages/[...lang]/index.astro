@@ -1,0 +1,218 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { t, href, langPaths, type Lang } from '../../i18n';
+import { home, products, homeProducts } from '../../data/content';
+import jobs from '../../data/jobs.json';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const featured = homeProducts.map((s) => products.find((p) => p.slug === s)!);
+// floating Lark/Spark module chips over the hero visual (position in % of the stage)
+const chips = [
+  ['Messages', 'left:5%;top:12%'], ['Video Meetings', 'right:6%;top:10%'], ['Approval', 'left:8%;bottom:22%'],
+  ['Lark Base Form', 'right:7%;bottom:30%'], ['HR System', 'left:24%;top:30%'], ['ERP System', 'right:22%;top:36%'],
+];
+const stats = [
+  ['100,000+', 'Enterprises worldwide'],
+  ['125+', 'Countries & regions'],
+  ['50+', 'Dedicated services'],
+  ['13', 'Service footprint'],
+];
+---
+<Layout lang={lang}>
+  <section class="hero wrap">
+    <span class="chip"><img src="/images/icon-lark.png" alt="" width="16" height="16" />{t('Official Lark Partner in Southeast Asia', lang)}</span>
+    <h1 class="display">{t(home.heroTitle, lang)}</h1>
+    <p class="lead">{t(home.heroSub, lang)}</p>
+    <div class="cta">
+      <a href="#contact" class="btn">{t('Contact us', lang)}</a>
+      <a href={href(lang, '/lark')} class="btn btn-ghost">{t('Lark', lang)} →</a>
+    </div>
+
+    <div class="stage">
+      <img src="/images/enterprise-digitalization.png" alt="" width="1120" height="816" class="stage-img" fetchpriority="high" />
+      {chips.map(([label, pos], i) => (
+        <span class="chip float" style={`${pos};animation-delay:${i * -1.3}s`}>
+          <i class="dot"></i>{t(label, lang)}
+        </span>
+      ))}
+      <div class="stage-card">
+        <img src="/images/spark-logo.png" alt="Spark" width="92" height="36" />
+        <span class="small muted">× Lark</span>
+      </div>
+    </div>
+
+    <dl class="stats">
+      {stats.map(([n, l]) => <div><dt>{n}</dt><dd>{t(l, lang)}</dd></div>)}
+    </dl>
+  </section>
+
+  <section class="band-tight">
+    <div class="wrap">
+      <p class="eyebrow center">{t('Our Partners', lang)}</p>
+      <img src="/images/partner-logos.png" alt="vivo, OPPO, realme, iQOO, BBK, Shanghai Electric, Xiaotiancai, imoo, Botanee, Shokz, Insta360, Grand Home…" width="2532" height="1072" loading="lazy" class="logos" />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <span class="eyebrow">{t('business capability', lang)}</span>
+      <div class="grid g2">
+        {home.business.map((b) => (
+          <a href={href(lang, b.path)} class="card biz">
+            <span class="icon-tile"><img src={b.icon} alt="" /></span>
+            <h2 class="h2" style="font-size:clamp(26px,3vw,36px);margin-top:28px">{t(b.title, lang)}</h2>
+            <p class="muted">{t(b.text, lang)}</p>
+            <span class="more">{t('Learn more', lang)} →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band surface">
+    <div class="wrap split">
+      <div class="sticky-col">
+        <span class="eyebrow">{t(home.servicesTitle, lang)}</span>
+        <h2 class="h2">{t(home.servicesSub, lang)}</h2>
+        <a href="#contact" class="btn" style="margin-top:28px">{t('Talk to us', lang)}</a>
+      </div>
+      <ol class="numlist">
+        {home.services.map(([h, p], i) => <li><span class="n">{i + 1}</span><div><h3 class="h3">{t(h, lang)}</h3><p>{t(p, lang)}</p></div></li>)}
+        <li><span class="n">3</span><div><h3 class="h3">{t(home.larkTitle, lang)}</h3><p>{t(home.larkText, lang)}</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <span class="eyebrow">{t(home.featuresTitle, lang)}</span>
+          <h2 class="h2">{t(home.featuresSub, lang)}</h2>
+        </div>
+        <a href={href(lang, '/products')} class="btn btn-ghost">{t('All products', lang)} →</a>
+      </div>
+      <div class="grid g3">
+        {featured.map((p) => (
+          <a href={href(lang, `/products/${p.slug}`)} class="card-line prod">
+            <span class="icon-tile"><img src={p.icon} alt="" /></span>
+            <h3 class="h3">{t(p.title, lang)}</h3>
+            <p class="muted small">{t(p.short, lang)}</p>
+            <span class="more">{t('Learn more', lang)} →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band lark-band">
+    <div class="wrap lark-in">
+      <div>
+        <span class="eyebrow">{t('Lark', lang)}</span>
+        <h2 class="h2">{t(home.larkSlogan, lang)}</h2>
+        <p class="lead">{t(home.larkText, lang)}</p>
+        <a href={href(lang, '/lark')} class="btn" style="margin-top:28px">{t('Learn more', lang)} →</a>
+      </div>
+      <img src="/images/lark-visual.png" alt="" width="560" height="408" loading="lazy" />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">{t(home.joinTitle, lang)}</span>
+        <h2 class="h2">{t(home.joinSub, lang)}</h2>
+      </div>
+      <div class="grid">
+        {jobs.map((j) => (
+          <details class="card-line job">
+            <summary class="job-h">
+              <h3 class="h3">{j.title}</h3>
+              <span class="small muted">{j[lang][0]?.items[0]}</span>
+              <span class="btn btn-sm btn-ghost">{t('View positions', lang)}</span>
+            </summary>
+            {j[lang].map((s) => (
+              <div class="job-s"><b>{s.title}</b><ol class="job-p">{s.items.map((p) => <li>{p}</li>)}</ol></div>
+            ))}
+            <a href="#contact" class="btn btn-sm" style="margin-top:18px">{t('Apply now', lang)}</a>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band surface">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <span class="eyebrow">{t('Partners', lang)}</span>
+          <h2 class="h2">{t(home.teamUpTitle, lang)}</h2>
+          <p class="lead">{t(home.teamUpSub, lang)}</p>
+        </div>
+      </div>
+      <div class="grid g3">
+        {home.teamUp.map(([h, p]) => <div class="card-line"><h3 class="h3">{t(h, lang)}</h3><p class="muted small">{t(p, lang)}</p></div>)}
+        <a href={href(lang, '/partners')} class="card-line join">
+          <h3 class="h3">{t(home.joinLarkTitle, lang)}</h3>
+          <p class="small">{t(home.joinLarkText, lang)}</p>
+          <span class="more">{t('Learn more', lang)} →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero { text-align: center; padding-top: clamp(48px, 8vw, 104px); display: flex; flex-direction: column; align-items: center; }
+  .hero .display { margin-top: 26px; max-width: 16ch; }
+  .hero .lead { margin-inline: auto; }
+  .chip img { width: 16px; height: 16px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 32px; }
+  .stage { position: relative; width: 100%; margin-top: clamp(40px, 6vw, 72px); border-radius: 28px; overflow: hidden; aspect-ratio: 16 / 8; background: #0b1230; }
+  .stage-img { width: 100%; height: 100%; object-fit: cover; opacity: .92; }
+  .stage .float { position: absolute; animation: float 6s ease-in-out infinite; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .stage-card { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 16px; background: #fff; box-shadow: 0 20px 40px -18px rgb(0 0 0 / .5); }
+  .stage-card img { height: 24px; width: auto; }
+  .stage-card .muted { color: #6b6966; }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; margin: 40px 0 0; text-align: left; }
+  .stats div { padding: 4px 20px; border-left: 1px solid var(--line); }
+  .stats dt { font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -0.03em; font-weight: 400; white-space: nowrap; }
+  .stats dd { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+  .center { display: block; text-align: center; }
+  .logos { width: min(980px, 100%); margin: 8px auto 0; }
+  .biz { display: flex; flex-direction: column; }
+  .biz p { margin: 14px 0 24px; }
+  .more { margin-top: auto; font-size: 14px; color: var(--accent); }
+  .head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
+  .prod { display: flex; flex-direction: column; gap: 12px; }
+  .prod .h3 { margin-top: 12px; }
+  .prod p { margin: 0 0 8px; }
+  .lark-band { background: #0d1024; color: #f2f1ee; }
+  .lark-band .eyebrow, .lark-band .lead { color: #a7acc4; }
+  .lark-band .btn { background: #fff; color: #111; }
+  .lark-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
+  .lark-in img { border-radius: 24px; width: 100%; }
+  .job summary { list-style: none; cursor: pointer; }
+  .job summary::-webkit-details-marker { display: none; }
+  .job-h { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: center; }
+  .job-h .h3 { grid-column: 1; }
+  .job-h .small { grid-column: 1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .job-h .btn { grid-column: 2; grid-row: 1 / span 2; }
+  .job[open] .job-h .small { display: none; }
+  .job-s { margin-top: 18px; }
+  .job-s b { font-weight: 500; font-size: 15px; }
+  .job-p { margin: 8px 0 0; padding-left: 20px; color: var(--muted); font-size: 15px; display: grid; gap: 6px; }
+  .join { background: var(--accent); color: #fff; box-shadow: none; display: flex; flex-direction: column; gap: 10px; }
+  .join .more { color: #fff; }
+  .join:hover { box-shadow: none; filter: brightness(1.08); }
+  .grid .card-line h3 + p { margin: 10px 0 0; }
+  @media (max-width: 720px) {
+    .stage { aspect-ratio: 4 / 5; border-radius: 20px; }
+    .stage .float:nth-of-type(n+5) { display: none; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
+    .lark-in { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

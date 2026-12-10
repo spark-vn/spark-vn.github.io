@@ -1,0 +1,109 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { t, langPaths, type Lang } from '../../i18n';
+import { company as c } from '../../data/content';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+---
+<Layout lang={lang} title={t('Company Profile', lang)} description={t(c.about, lang)}>
+  <section class="page-hero wrap">
+    <span class="eyebrow">{t(c.title, lang)}</span>
+    <h1 class="display">{t(c.name, lang).replace(/\s*[（(][^)）]*[)）]\s*$/, '')}</h1>
+    <p class="lead">{t(c.about, lang)}</p>
+  </section>
+
+  <section class="wrap">
+    <div class="grid g3">
+      {c.pillars.map(([h, p]) => <div class="card"><h2 class="h3">{t(h, lang)}</h2><p class="muted small">{t(p, lang)}</p></div>)}
+    </div>
+    <div class="regions">
+      <span class="eyebrow" style="margin:0">{t('Service footprint', lang)}</span>
+      {c.regions.map((r) => <span class="chip">{t(r, lang)}</span>)}
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <span class="eyebrow">{t(c.visionTitle, lang)}</span>
+      <div class="grid g2">
+        {[c.mission, c.vision].map(([h, p]) => <div class="card-line mv"><span class="tag">{t(h, lang)}</span><p class="h2">{t(p, lang)}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band surface">
+    <div class="wrap">
+      <span class="eyebrow">{t(c.valuesTitle, lang)}</span>
+      <div class="grid g3">
+        {c.values.map(([h, ps]) => (
+          <div class="card-line"><h3 class="h3">{t(h, lang)}</h3><ul class="vals">{ps.map((p) => <li>{t(p, lang)}</li>)}</ul></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">{t(c.founderTitle, lang)}</span>
+        <h2 class="h2">{c.founder.name}</h2>
+        <p class="muted">{t(c.founder.role, lang)}</p>
+      </div>
+      <p class="bio">{t(c.founder.bio, lang)}</p>
+    </div>
+  </section>
+
+  <section class="band surface">
+    <div class="wrap split">
+      <div class="sticky-col">
+        <span class="eyebrow">{t(c.teamTitle, lang)}</span>
+        <h2 class="h2">{t(c.teamSub, lang)}</h2>
+      </div>
+      <ol class="numlist">
+        {c.team.map(([h, p], i) => <li><span class="n">{i + 1}</span><div><h3 class="h3">{t(h, lang)}</h3><p>{t(p, lang)}</p></div></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <span class="eyebrow">{t(c.membersTitle, lang)}</span>
+      <div class="grid g3">
+        {c.members.map(([n, r, p]) => (
+          <div class="card-line member">
+            <span class="avatar" aria-hidden="true">{n.split(' ').map((w) => w[0]).join('')}</span>
+            <h3 class="h3">{n}</h3><p class="accent small">{r}</p><p class="muted small">{t(p, lang)}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band surface">
+    <div class="wrap">
+      <span class="eyebrow">{t(c.awardsTitle, lang)}</span>
+      <ol class="awards">
+        {c.awards.map(([y, a]) => <li><span class="y">{y}</span><span>{t(a, lang)}</span></li>)}
+      </ol>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero .display { max-width: 22ch; margin-inline: auto; font-size: clamp(32px, 4.6vw, 54px); }
+  .card p { margin: 12px 0 0; }
+  .regions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 28px; }
+  .mv { display: grid; gap: 20px; align-content: start; }
+  .mv .tag { justify-self: start; }
+  .mv .h2 { font-size: clamp(24px, 2.6vw, 32px); }
+  .vals { margin: 12px 0 0; padding-left: 18px; color: var(--muted); font-size: 15px; display: grid; gap: 6px; }
+  .bio { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.6; margin: 0; }
+  .avatar { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 15px; margin-bottom: 18px; }
+  .member p { margin: 6px 0 0; }
+  .awards { list-style: none; margin: 0; padding: 0; }
+  .awards li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 22px 0; border-top: 1px solid var(--line); font-size: clamp(17px, 1.8vw, 22px); letter-spacing: -0.01em; }
+  .awards li:last-child { border-bottom: 1px solid var(--line); }
+  .awards .y { color: var(--accent); font-variant-numeric: tabular-nums; }
+  @media (max-width: 520px) { .awards li { grid-template-columns: 64px minmax(0, 1fr); } }
+</style>

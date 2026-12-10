@@ -1,0 +1,218 @@
+---
+import '../styles/global.css';
+import { t, href, stripLang, langs, langLabel, htmlLang, type Lang } from '../i18n';
+import { products, contact } from '../data/content';
+
+interface Props {
+  lang: Lang; title?: string; description?: string;
+  /** Page exists only in this language (blog posts, 404): the language menu then points to this path in other languages. */
+  singleLang?: string;
+}
+const { lang, title, description, singleLang } = Astro.props;
+
+const brand = 'Spark';
+const tagline = t('Official Lark Partner in Southeast Asia', lang);
+const pageTitle = title ? `${title} | ${brand}` : `${brand} - ${tagline}`;
+const desc = description ?? t('Lark implementation and one-stop enterprise digital transformation solutions: HR, ERP, BI, terminal management and more.', lang);
+const path = stripLang(Astro.url.pathname);
+const site = Astro.site ?? new URL('https://sparktech.top');
+const canonical = new URL(href(lang, path), site).toString();
+
+const nav = [
+  { label: t('Lark', lang), path: '/lark' },
+  { label: t('Enterprise Digitalization', lang), path: '/digitalization' },
+  { label: t('Products', lang), path: '/products', menu: true },
+  { label: t('Company Profile', lang), path: '/company' },
+  { label: t('Our Partners', lang), path: '/partners' },
+  { label: t('Insights', lang), path: '/insights' },
+];
+const isActive = (p: string) => path === p || path.startsWith(p + '/');
+const switchHref = (l: Lang) => (singleLang && l !== lang ? href(l, singleLang) : href(l, path));
+const alternates = singleLang ? [lang] : langs;
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang={htmlLang[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    {alternates.map((l) => <link rel="alternate" hreflang={htmlLang[l]} href={new URL(href(l, path), site).toString()} />)}
+    {!singleLang && <link rel="alternate" hreflang="x-default" href={new URL(href('en', path), site).toString()} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={brand} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/images/og.png', site).toString()} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href={`https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap${lang === 'zh' ? '&family=Noto+Sans+SC:wght@400;500' : ''}`} rel="stylesheet" />
+  </head>
+  <body>
+    <header class="hdr">
+      <div class="wrap hdr-in">
+        <a href={href(lang, '/')} class="logo" aria-label="Spark home"><img src="/images/spark-logo.png" alt="Spark" width="92" height="36" /></a>
+
+        <nav class="nav" aria-label="Main">
+          {nav.map((n) => n.menu ? (
+            <div class="dd">
+              <a href={href(lang, n.path)} class:list={['nav-a', { on: isActive(n.path) }]}>{n.label}<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 4l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+              <div class="dd-panel">
+                {products.map((p) => (
+                  <a href={href(lang, `/products/${p.slug}`)} class="dd-item">
+                    <span class="icon-tile"><img src={p.icon} alt="" /></span>
+                    <span><b>{t(p.title, lang)}</b></span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <a href={href(lang, n.path)} class:list={['nav-a', { on: isActive(n.path) }]}>{n.label}</a>
+          ))}
+        </nav>
+
+        <div class="hdr-r">
+          <details class="lang">
+            <summary aria-label={t('Language', lang)}>
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              <span>{langLabel[lang]}</span>
+            </summary>
+            <div class="lang-panel">
+              {langs.map((l) => <a href={switchHref(l)} hreflang={htmlLang[l]} class:list={{ on: l === lang }}>{langLabel[l]}</a>)}
+            </div>
+          </details>
+          <a href="#contact" class="btn btn-sm hide-sm">{t('Contact us', lang)}</a>
+          <details class="mnav">
+            <summary aria-label={t('Menu', lang)}><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+            <div class="mnav-panel">
+              {nav.map((n) => <a href={href(lang, n.path)}>{n.label}</a>)}
+              <a href="#contact" class="btn" style="margin-top:12px;justify-content:center">{t('Contact us', lang)}</a>
+            </div>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main><slot /></main>
+
+    <footer id="contact" class="ftr">
+      <div class="wrap">
+        <div class="ftr-cta">
+          <div>
+            <span class="eyebrow">{t('Contact Us', lang)}</span>
+            <h2 class="h2">{t('Get in touch', lang)}</h2>
+            <p class="lead">{t('Tell us about your team and we will design the right Lark rollout for you.', lang)}</p>
+          </div>
+          <dl class="ftr-contact">
+            <div><dt>{t('Phone', lang)}</dt><dd><a href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a></dd></div>
+            <div><dt>{t('Email', lang)}</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
+            <div><dt>{t('WeChat', lang)}</dt><dd>{contact.wechat}</dd></div>
+            <div><dt>{t('Address', lang)}</dt><dd>{contact.address}</dd></div>
+          </dl>
+          <div class="qrs">
+            {contact.qr.map((q) => (
+              <figure><img src={q.img} alt={`QR ${q.label}`} width="96" height="96" loading="lazy" /><figcaption><b>{q.via}</b><span>{q.label}</span></figcaption></figure>
+            ))}
+          </div>
+        </div>
+
+        <div class="ftr-links">
+          <div class="ftr-brand">
+            <img src="/images/spark-logo.png" alt="Spark" width="92" height="36" />
+            <p class="small muted">{tagline}</p>
+          </div>
+          <div>
+            <b>{t('business capability', lang)}</b>
+            <a href={href(lang, '/lark')}>{t('Lark', lang)}</a>
+            <a href={href(lang, '/digitalization')}>{t('Enterprise Digitalization', lang)}</a>
+          </div>
+          <div>
+            <b>{t('Products and Services', lang)}</b>
+            {products.slice(0, 5).map((p) => <a href={href(lang, `/products/${p.slug}`)}>{t(p.title, lang)}</a>)}
+          </div>
+          <div>
+            <b>&nbsp;</b>
+            {products.slice(5).map((p) => <a href={href(lang, `/products/${p.slug}`)}>{t(p.title, lang)}</a>)}
+          </div>
+          <div>
+            <b>{t('Company', lang)}</b>
+            <a href={href(lang, '/company')}>{t('Company Profile', lang)}</a>
+            <a href={href(lang, '/partners')}>{t('Our Partners', lang)}</a>
+            <a href={href(lang, '/insights')}>{t('Insights', lang)}</a>
+          </div>
+        </div>
+        <p class="ftr-copy small muted">© {year} Spark Technology Company Limited. {t('All rights reserved.', lang)}</p>
+      </div>
+    </footer>
+
+    <script>
+      // close open <details> menus on outside click / Escape
+      const menus = () => document.querySelectorAll('details.lang[open], details.mnav[open]');
+      document.addEventListener('click', (e) => { for (const d of menus()) if (!d.contains(e.target as Node)) d.removeAttribute('open'); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') for (const d of menus()) d.removeAttribute('open'); });
+      document.querySelectorAll('.mnav-panel a').forEach((a) => a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')));
+    </script>
+  </body>
+</html>
+
+<style>
+  .hdr { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+  .hdr-in { display: flex; align-items: center; gap: 24px; height: 68px; }
+  .logo img { height: 30px; width: auto; }
+  .nav { display: flex; align-items: center; gap: 4px; margin-right: auto; }
+  .nav-a { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 999px; font-size: 14px; color: var(--muted); white-space: nowrap; }
+  .nav-a:hover, .nav-a.on { color: var(--ink); background: var(--surface); }
+  .dd { position: relative; }
+  .dd-panel { position: absolute; top: calc(100% + 8px); left: -12px; width: 520px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 10px; background: var(--bg); border-radius: 18px; box-shadow: 0 0 0 1px var(--line), 0 24px 48px -20px rgb(0 0 0 / .25); opacity: 0; visibility: hidden; transform: translateY(-4px); transition: .18s; }
+  .dd:hover .dd-panel, .dd:focus-within .dd-panel { opacity: 1; visibility: visible; transform: none; }
+  .dd-panel::before { content: ''; position: absolute; inset: -10px 0 auto; height: 10px; }
+  .dd-item { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 12px; font-size: 14px; }
+  .dd-item b { font-weight: 500; }
+  .dd-item:hover { background: var(--surface); }
+  .hdr-r { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  .lang { position: relative; }
+  .lang summary { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 999px; font-size: 13px; color: var(--muted); }
+  .lang summary:hover, .lang[open] summary { background: var(--surface); color: var(--ink); }
+  .lang-panel { position: absolute; right: 0; top: calc(100% + 8px); min-width: 160px; padding: 6px; background: var(--bg); border-radius: 14px; box-shadow: 0 0 0 1px var(--line), 0 24px 48px -20px rgb(0 0 0 / .25); display: grid; }
+  .lang-panel a { padding: 9px 12px; border-radius: 9px; font-size: 14px; }
+  .lang-panel a:hover { background: var(--surface); }
+  .lang-panel a.on { color: var(--accent); }
+  .mnav { display: none; }
+  .mnav summary { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 999px; }
+  .mnav-panel { position: fixed; inset: 68px 0 auto; background: var(--bg); padding: 12px max(5vw, 16px) 24px; display: grid; border-bottom: 1px solid var(--line); box-shadow: 0 24px 48px -24px rgb(0 0 0 / .25); }
+  .mnav-panel a:not(.btn) { padding: 14px 4px; border-bottom: 1px solid var(--line); font-size: 16px; }
+  @media (max-width: 1080px) { .nav { display: none; } .mnav { display: block; } }
+  @media (max-width: 560px) { .hide-sm { display: none; } .lang summary span { display: none; } }
+
+  .ftr { background: var(--surface); border-top: 1px solid var(--line); margin-top: 0; padding-block: clamp(56px, 8vw, 96px) 32px; }
+  .ftr-cta { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: clamp(24px, 4vw, 56px); align-items: start; padding-bottom: 56px; border-bottom: 1px solid var(--line); }
+  .ftr-contact { margin: 0; display: grid; gap: 14px; }
+  .ftr-contact dt { font-size: 13px; color: var(--muted); }
+  .ftr-contact dd { margin: 2px 0 0; font-size: 15px; overflow-wrap: anywhere; }
+  .ftr-contact a:hover { color: var(--accent); }
+  .qrs { display: flex; gap: 12px; }
+  .qrs figure { margin: 0; background: var(--bg); border-radius: 16px; padding: 10px; text-align: center; box-shadow: inset 0 0 0 1px var(--line); }
+  .qrs img { width: 96px; height: 96px; border-radius: 6px; }
+  .qrs figcaption { display: grid; font-size: 12px; margin-top: 6px; line-height: 1.35; color: var(--muted); max-width: 96px; overflow-wrap: anywhere; }
+  .qrs figcaption b { color: var(--ink); font-weight: 500; }
+  .ftr-links { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr)); gap: 24px; padding-top: 48px; }
+  .ftr-links > div { display: grid; align-content: start; gap: 10px; font-size: 14px; }
+  .ftr-links b { font-weight: 500; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+  .ftr-links a { color: var(--ink); }
+  .ftr-links a:hover { color: var(--accent); }
+  .ftr-brand img { height: 28px; width: auto; }
+  .ftr-copy { margin: 48px 0 0; }
+  @media (max-width: 960px) {
+    .ftr-cta { grid-template-columns: minmax(0, 1fr); }
+    .ftr-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ftr-brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 420px) { .qrs { gap: 8px; } .qrs img { width: 84px; height: 84px; } }
+</style>

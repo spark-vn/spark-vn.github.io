@@ -1,0 +1,377 @@
+// All page content, in English, taken from the original site (sparktech.top).
+// Vietnamese and Chinese come from the original site's translation table via t() — see src/i18n.
+
+export const contact = {
+  phone: '+84 359791893',
+  email: 'wengjiajun@sparklark.group',
+  wechat: '13987177342',
+  address: '140 Đường B2, Phường An Khánh, Thành phố Hồ Chí Minh, Việt Nam',
+  qr: [
+    { img: '/images/qr-weng-jia-jun.png', label: 'Weng Jia Jun', via: 'Lark' },
+    { img: '/images/qr-tina.png', label: 'Tina', via: 'Lark' },
+    { img: '/images/qr-tiktok.png', label: 'sparktech.larkpartner', via: 'Tik Tok' },
+  ],
+};
+
+export const products = [
+  {
+    slug: 'terminal-management',
+    icon: '/images/product-icon-1.png',
+    title: 'Terminal Management',
+    short:
+      'We provide management tools for retail stores and staff to sales-oriented companies. The system supports end-to-end deployment across the distribution network covering brands, distributors and retailers, and can also be independently deployed for individual enterprises.',
+    intro:
+      'We provide management tools for retail stores and personnel tailored to sales-oriented enterprises. The system supports end-to-end deployment across the distribution system covering brands, distributors and retailers, and can also be deployed independently for individual companies.',
+    features: [
+      ['Flexible Customizable Operation Units', 'Break the constraints of traditional human resource organizational structures. Freely construct operation units based on business demands and build your own architecture system. This grants operation teams greater flexibility and autonomy, ensuring organizational structures perfectly align with business development.'],
+      ['Refined Zoned Task Management', 'Realizes precise regional division and task distribution for different work assignments to match real business scenarios. Management requirements can be flexibly adjusted to guarantee efficient and adaptable workflows.'],
+      ['Multi-Role Permission Configuration', 'Supports permission configuration for multiple roles to realize hierarchical role and permission management. Granular permission settings define the scope of data visibility for different employees, safeguarding information security while boosting work efficiency.'],
+      ['Integration of Sales Regional Architecture and Enterprise HR System', 'Build sales regional architecture and seamlessly integrate with the enterprise’s native HR system and WeCom contact structure to realize real-time synchronization of organizational information, enhancing team collaboration and information flow.'],
+      ['Native Unitized Store Management for Enterprises', 'Conduct operation and management with stores as the basic units to ensure all operational activities revolve closely around the actual demands of stores. This store-centric management model helps improve management precision and boost store autonomy. Meanwhile, it facilitates the effective allocation and utilization of corporate resources, comprehensively elevating the overall operational efficiency of the enterprise.'],
+    ],
+  },
+  {
+    slug: 'hr-system',
+    icon: '/images/product-icon-3.png',
+    title: 'HR System',
+    short: 'Full-process, all-in-one digital human resources platform is committed to supporting enterprises in achieving digital transformation of human resources.',
+    intro:
+      'An end-to-end and integrated digital human resources platform empowers enterprises to complete HR digital transformation. Equipped with OA approval workflows, employee self-service, data dashboards and other functions, it boosts HR work efficiency and employee satisfaction.',
+    features: [
+      ['All-Round Integrated HR Platform', 'We provide full-stack HR SaaS services. Featuring standardized product design and modular functions that can be activated on demand, we deliver a flexible and efficient HR management experience for enterprises.'],
+      ['User-friendly & Low Entry Barriers', 'Enable online operations for all staff to effectively cut labor costs. The product is designed with user experience as a priority, featuring a concise and intuitive interface with simple operations, creating a comfortable working environment for employees.'],
+      ['Full-process HR Management', 'Leverage advanced technologies to optimize management workflows and drive business growth through management upgrading. The functional modules cover the entire lifecycle from resume submission to employee resignation, satisfying all business scenario demands of human resource management.'],
+      ['Global-ready HR Services', 'Product supports multiple languages, adapts to time zones and currency units of different countries and regions, meets the global human resource management needs of multinational enterprises, and helps companies expand into international markets.'],
+    ],
+  },
+  {
+    slug: 'erp-system',
+    icon: '/images/product-icon-2.png',
+    title: 'ERP System',
+    short: 'We provide enterprises with full-lifecycle merchandise management covering the entire workflow of procurement, warehousing, sales and outbound delivery.',
+    intro:
+      'Provide enterprises with full-lifecycle goods management covering the entire process from procurement, warehousing, sales to outbound delivery. Supports refined inventory management and connects all circulation data of each inventory item from warehousing to outbound transfer.',
+    features: [
+      ['Flexible Inbound, Outbound & Transfer Management', 'System supports manual entry and QR code scanning to easily complete goods inbound, outbound and transfer operations. Inventory data is synchronized in real time to guarantee accurate information and improve the precision and efficiency of inventory management. One-click operations make inventory management more convenient and efficient.'],
+      ['Multi-dimensional Sales Statistics & Analysis', 'System provides sales statistics and analysis across three dimensions: products, stores and the overall market, enabling real-time monitoring of sales trends and inventory status. This comprehensive data view helps you accurately grasp market dynamics, conduct efficient management and decision-making, optimize resource allocation, and drive sustainable business growth.'],
+      ['Data-Driven Dashboard & Store Monitoring', 'Adopt data-based management tools to track sales performance of the overall business and all stores in real time, and gain in-depth insights into store operation results. With precise data feedback, you can quickly capture market trends, provide scientific support for store operations, assist management in making timely and effective decisions, and drive steady growth in sales performance.'],
+      ['Real-time Inventory Management & Data Insights', 'Efficiently integrate inventory information of all product SKUs and monitor real-time inventory dynamics across all stores. The data dashboard clearly presents statistics on inventory levels, sales volumes and inventory costs of each outlet, enabling you to grasp inventory fluctuations at a glance. Leveraging intelligent data analysis, the system supports decision-making, optimizes inventory structure and improves operational efficiency.'],
+    ],
+  },
+  {
+    slug: 'bi-system',
+    icon: '/images/icon-digitalization.png',
+    title: 'BI System',
+    short: 'We build simple, intelligent and professional data visualization tools that display analytical results through intuitive charts, reports and other forms.',
+    intro:
+      'We build simple, intelligent and professional data visualization tools that display analytical results through intuitive charts, reports and other forms. We deliver outstanding data analysis and decision-support solutions, empowering enterprises to gain competitive edges in the data-driven era.',
+    features: [
+      ['Data Integration and Management', 'It supports multi-source data integration and seamlessly connects internal and external enterprise data sources to achieve efficient data consolidation and unified management. Equipped with intelligent data cleaning and preprocessing functions, it guarantees high-quality and consistent data, laying a solid data foundation for corporate decision-making.'],
+      ['Data Analysis and Visualization', 'Equipped with robust data analysis tools, the platform supports multi-dimensional data analysis. Through an intuitive visual interface, users can effortlessly build various charts and dashboards, monitor key business metrics in real time, and deeply explore the trends and rules behind data.'],
+      ['Self-Service Data Analysis', 'Empower business staff to independently conduct data queries and analysis without relying on the IT department. Users can flexibly build customized reports and analysis views as needed, and access required business insights anytime and anywhere.'],
+    ],
+  },
+  {
+    slug: 'data-low-code',
+    icon: '/images/icon-digitalization.png',
+    title: 'Data & Low-code',
+    short: 'Simplify data docking among multiple systems: acquire, process and output cross-system data via visual configuration.',
+    intro:
+      'Committed to simplifying the complexity of data docking among multiple systems, it enables rapid acquisition, processing and output of cross-system data effortlessly via visual configuration. This significantly lowers technical barriers and boosts data integration efficiency.',
+    features: [
+      ['Database Integration', 'It boasts robust database integration capabilities, supporting direct connections to external APIs and a wide range of database types to ensure flexible and convenient data interaction.'],
+      ['Business Orchestration', 'Provides visual editing tools for easy configuration of backend logic. Supports combining multiple APIs and database tables to orchestrate complex business processes. Data can be retrieved via various methods including APIs and SQL to meet diverse scenario requirements. Parallel and serial calls are available to improve data processing efficiency. Process controls such as loops and branches are supported to fulfill varied business demands. Custom extensions via scripts are allowed to enhance platform functionality.'],
+      ['Business Process', 'Adopt permission control to ensure each node can only view and edit authorized data. Equipped with workflow judgment logic to automatically execute subsequent steps based on business rules. Support workflow rollback, allowing users to revert to the previous node or any earlier node. Provide real-time workflow notifications to relevant responsible persons for smooth process execution.'],
+      ['Permission Control', 'Resource control based on roles enables precise permission management. Supports component-level access control within pages, for example, hiding specific buttons from designated users. All operations are logged to facilitate audit and traceability.'],
+      ['Private Deployment', 'Supports on-premises deployment to meet enterprises’ demands for data security and privacy protection. There is no limit on instance quantity, enabling flexible scaling according to business scale. Deployment is streamlined with only Docker, MySQL and Redis required, cutting operation and maintenance costs. It supports OAuth 2.0 authentication as well as customized login protocols to satisfy diverse security authentication requirements. The platform can integrate with existing enterprise organizational structures to realize synchronized management of organizational information.'],
+    ],
+  },
+  {
+    slug: 'instant-messaging',
+    icon: '/images/product-icon-1.png',
+    title: 'Instant Messaging',
+    short: 'A professional instant messaging solution designed to deliver efficient, secure and multi-functional communication services.',
+    intro:
+      'A professional instant messaging solution designed to deliver efficient, secure and multi-functional communication services. The platform supports end-to-end encryption and cross-platform compatibility, catering to diverse demands of enterprises and individual users while guaranteeing convenient communication and data security.',
+    features: [
+      ['Full-link encryption safeguards communication security', "The platform adopts cutting-edge end-to-end encryption technology to protect users' communication privacy and data security. It delivers a safe and reliable operating environment, providing robust security guarantee for every communication."],
+      ['Cross-platform Coverage, Meet All Diverse Needs', 'The platform supports cross-platform access including Android, iOS, Web, H5 and mini-programs, enabling seamless connection across multiple terminals. It fits a wide range of business scenarios such as e-commerce customer service, social interaction and remote corporate office work, ensuring users receive a consistent service experience on all devices.'],
+      ['Group-level deployment to optimize organizational management', 'The platform supports multi-level corporate organizational structures and personnel management, making it suitable for large group enterprises. It breaks down information silos and facilitates efficient internal management and team collaboration within the enterprise.'],
+      ['Customizable card messages to enrich interactive forms', 'Users can freely create and send personalized card messages, and leverage various formats including graphics, buttons and links to boost information transmission efficiency and interactivity.'],
+      ['Intelligent customer service robot to boost service efficiency', 'Integrated with an efficient intelligent customer service robot, the system can automatically identify user intentions and deliver instant responses to reduce the workload of customer service staff. When necessary, the robot can seamlessly transfer conversations to human agents to ensure users receive professional solutions, thus improving customer satisfaction and service efficiency.'],
+      ['Customizable operations for conversation scenarios to enhance user experience', 'Users may customize operation buttons according to different conversation scenarios, such as quick replies and shortcut operations, to improve communication efficiency and user experience.'],
+    ],
+  },
+  {
+    slug: 'fixed-assets',
+    icon: '/images/product-icon-4.png',
+    title: 'Fixed Assets',
+    short: 'Full-process management of fixed assets, covering procurement, warehousing, collection, maintenance, inventory checking, transfer and scrap disposal',
+    intro:
+      'Realize closed-loop full-process management of fixed assets covering procurement, warehousing, requisition, maintenance, inventory checking, transfer and scrap disposal.',
+    features: [
+      ['Multi-terminal application with seamless data interconnection', 'The platform adopts cutting-edge end-to-end encryption technology to protect the privacy of user communications and data security. It delivers a secure and reliable operating environment, providing robust safety guarantees for every communication.'],
+      ['QR Code Inventory Check, Efficient Asset Management', 'Supports asset inventory scanning via mobile phones and infrared barcode scanning on handheld data terminals, streamlining asset management significantly. With simple scanning operations, a single staff member can easily manage hundreds of assets, greatly cutting down the time and manpower required for physical stocktaking.'],
+      ['Print Asset Labels with One Click to Streamline Operations', 'The platform automatically generates asset barcodes and seamlessly connects to printing devices to enable one-click batch printing of asset labels. It streamlines the label creation workflow and improves the accuracy and efficiency of asset identification.'],
+      ['Data Isolation for Branches to Ensure Information Security', 'Under the group organizational structure, each subsidiary and branch company can maintain its own asset data independently to achieve data isolation. This design not only improves the efficiency of data management, but also safeguards the security and privacy of information for all branches.'],
+    ],
+  },
+  {
+    slug: 'evaluation-system',
+    icon: '/images/product-icon-5.png',
+    title: 'Evaluation System',
+    short: 'We are committed to delivering outstanding assessment and training solutions for enterprises, helping them achieve remarkable results in talent selection, employee development and performance improvement.',
+    intro:
+      'We are committed to delivering outstanding assessment and training solutions for enterprises, helping businesses achieve remarkable results in talent selection, employee development and performance improvement.',
+    features: [
+      ['Exam Paper Services', 'We offer comprehensive professional question banks and intelligent paper generation functions to meet assessment requirements covering vocational skills, professional expertise, management capabilities and more. Our services include but are not limited to pre-employment tests, training effectiveness evaluation and regular staff assessments. We can customize exam papers tailored to corporate demands and deliver in-depth analytical reports, helping enterprises accurately identify and effectively develop talents, and continuously upgrade overall workforce competency.'],
+      ['Assessment Services', 'With scientific and rigorous assessment tools such as MBTI personality test and career anchor evaluation, we help enterprises gain in-depth insights into employees’ personality traits, career inclinations and potential capabilities. These assessment tools play a vital role in staff recruitment, selection, career planning and team building, supporting companies to achieve optimal person-job fit and rational allocation of organizational structure'],
+      ['360-Degree Assessment', "Based on the 360-degree feedback system, we comprehensively collect employees' self-evaluations, peer feedback and supervisors' assessments to deliver a full-spectrum view of staff performance for enterprises. Through 360-degree assessment, companies can conduct all-round leadership evaluation, optimize performance management and improve team collaboration, driving continuous corporate progress and achieving outstanding development."],
+    ],
+  },
+  {
+    slug: 'senke-employment',
+    icon: '/images/product-icon-6.png',
+    title: 'Senke Employment',
+    short: 'An innovative, efficient and professional recruitment platform designed to build a seamless connection between enterprises and job seekers. It facilitates optimal matching for both parties to help them achieve their respective development goals',
+    intro:
+      'Senke Lingong is an innovative, efficient and professional recruitment and job-seeking platform. Integrating cutting-edge technology and human-centered design, it builds a seamless connection bridge between enterprises and job seekers, helping both sides achieve optimal talent matching and fulfill their respective development goals.',
+    features: [
+      ['Mass pool of high-quality talents gathered', 'The platform boasts a large, wide-sourced and professionally segmented talent database. You can find all types of talents here, ranging from innovative professionals in emerging industries and senior specialists in traditional sectors to entry-level staff and middle & senior management personnel.'],
+      ['Intelligent Precision Matching System', "Backed by powerful algorithms and in-depth big data analysis, the system can precisely match job requirements posted by enterprises with job seekers' resumes. It takes into account basic job criteria such as education background, work experience and professional skills, while further digging into latent job demands and candidates' career aspirations to deliver truly accurate talent matching."],
+      ['Abundant and Diverse Job Resources', 'The platform gathers numerous job vacancies from enterprises of all sectors and sizes. Whether you aim to display your talent in large corporations or grow alongside startups, whether you are looking for full-time roles, part-time positions or internships, you can find your ideal match here.'],
+      ['Personalized Job Recommendation Service', 'Based on your resume, job preferences and career goals, our system intelligently recommends highly-matched positions for you. You will no longer get lost in massive recruitment information and can easily discover opportunities tailored to you.'],
+      ['Real-time Job Application Progress Tracking', 'You can track your job application progress in real time and view information including resume delivery status, interview schedules and employment results. Stay proactive throughout your job hunt and never miss any opportunity.'],
+      ['Online Career Chat Support', 'The platform supports one-on-one chat between individuals and enterprises. Job seekers can communicate in real time directly with recruiters from target companies to learn in depth about job details, corporate culture, working environment and more. Meanwhile, enterprises can gain a more direct understanding of candidates’ capabilities and career intentions, greatly boosting the efficiency and success rate of recruitment and job hunting.'],
+    ],
+  },
+] as const;
+
+/** The six products featured on the home page ("All Your Need, All In Lark"). */
+export const homeProducts = ['terminal-management', 'erp-system', 'hr-system', 'fixed-assets', 'evaluation-system', 'senke-employment'];
+
+export const home = {
+  heroTitle: 'Intelligent Empowerment · Renew Everything',
+  heroSub: 'Digital and intelligent technologies help enterprises explore new business areas',
+  business: [
+    {
+      title: 'Lark',
+      path: '/lark',
+      icon: '/images/icon-lark.png',
+      text: 'Lark is a global collaboration platform launched by ByteDance. As its official partner in Southeast Asia, Spark integrates modules including instant messaging, audio & video conferencing, calendars, workflow approvals, task management, online documents, data management, project management, business management, lightweight no-code application development, cloud disk and an app center. It empowers enterprises to build a seamless all-in-one collaboration experience.',
+    },
+    {
+      title: 'Enterprise Digitalization',
+      path: '/digitalization',
+      icon: '/images/icon-digitalization.png',
+      text: 'We provide one-stop services covering all scenarios. Driven by real-time data for intelligent decision-making, customized process optimization solutions help enterprises cut costs and boost efficiency.',
+    },
+  ],
+  servicesTitle: 'Our Services',
+  servicesSub: 'Comprehensive Digitalized Office Application to Boost Corporate Efficiency',
+  services: [
+    ['Deeply engaged in the industry', 'We are deeply rooted in the retail industry. We provide one-stop operation and management solutions for enterprises through software systems including retail store staff management, online store, fixed asset management, collaborative office, and human resource management.'],
+    ['System Integration', 'Integrated with data analytics and Business Intelligence tools, our system delivers real-time business insights and forecasting to empower enterprises to make more informed decisions. We also provide customized services tailored to each enterprise’s actual demands and operational conditions, helping businesses better manage their operations and workflows.'],
+  ],
+  larkTitle: 'Lark - Next-Generation Enterprise Collaboration Platform',
+  larkText:
+    'Lark is a global office system under TikTok Group. It integrates a full array of capabilities including instant messaging, audio & video conferences, calendars, workflow approvals, task management, online documents, data management, project management, business management, lightweight code application building, cloud Drive and an app center into one platform.',
+  larkSlogan: 'ALL THE APPS YOU NEED,IN ONE LARK',
+  featuresTitle: 'Core Features',
+  featuresSub: 'All Your Need, All In Lark',
+  joinTitle: 'Join Us',
+  joinSub: 'We’re looking for like-minded people to join us.',
+  // Job openings come from src/data/jobs.json (generated by scripts/build-dict.mjs).
+  teamUpTitle: 'Team up with Spark for mutual success',
+  teamUpSub: 'Join our partnership program now and let’s unlock endless possibilities together.',
+  teamUp: [
+    ['Resource Sharing', 'Maximize Value & Empower Clients of Both Sides'],
+    ['Business Blueprint', 'Hand in hand to create a shared business blueprint and achieve mutual benefit and win-win results.'],
+  ],
+  joinLarkTitle: 'Join Lark',
+  joinLarkText: 'Join the Lark Partner Program, partner with the industry-leading collaboration platform to expand your business footprint and jointly drive customer success.',
+};
+
+export const lark = {
+  intro:
+    'As Lark’s official authorized service partner across Southeast Asia, we deliver end-to-end premium services to enterprises in multiple countries throughout the region. We facilitate seamless adoption of the Lark workspace through standardized pre-deployment download support, tailored in-depth operational training, and customized system architecture solutions aligned with each company’s unique business requirements.',
+  title: 'The Next-Generation Enterprise Collaboration Platform',
+  sub: 'An AI-powered all-in-one workplace platform, your cost-effective, high-efficiency ideal solution.',
+  stat: ['100,000+', 'Globally Exceed over 100,000 The Preferred Choice of Enterprises'],
+  why: [
+    ['one-stop', 'Consolidate all your essential workplace functions in one place to streamline and optimize your workflows.'],
+    ['Message-Centric', 'Fast Decision-Making via Instant Communication'],
+    ['Mobile-Friendly', 'Work Anywhere for Greater Flexibility & Responsiveness'],
+  ],
+  features: [
+    ['Messages', 'The essence of work lies in communication.', 'Messages are clearly categorized to reduce ineffective communication and highlight key content at a glance.'],
+    ['Video Meetings', 'Deliver richer experience and greater information depth than offline meetings.', 'Real-time subtitles & translation, intelligent meeting minutes, and collaborative sharing double work efficiency.'],
+    ['Calendar', 'The most direct and efficient tool for time management', 'Book meetings instantly, get automated reminders to avoid oversights, and schedule time efficiently.'],
+    ['Docs', 'The aggregation of individual value and knowledge across an organization', 'Real-time collaborative editing for multiple users enables convenient knowledge management and eliminates version chaos.'],
+    ['Task', 'Department Strategic Command Center', 'Quick task creation & real-time task status sync'],
+    ['Approval', 'One of the most critical management practices for business operations', 'Unified approval, unified task management, unified personnel management, and unified business management'],
+    ['Lark Wiki', 'A treasure chest for corporate knowledge accumulation', 'Customize knowledge bases to build enterprise and personal knowledge management systems'],
+    ['Lark Base Form', 'Zero-code and zero-cost deployment turns everyone into a professional business manager.', 'Visual dashboards, smart forms, automated workflows and flexible permission control'],
+    ['Lark & Ai', 'Equipped with state-of-the-art AI capabilities, it elevates your entire workplace experience', 'AI-powered meeting summaries, together with Base data extraction and analysis, help you accomplish twice the work with half the effort.'],
+  ],
+  build: ['Build Every System You Need', 'Build user-friendly business apps without coding', 'Integrate & Automate AI Solutions via Lark Base', 'Full Lifecycle Support System, Empower Your Business Success'],
+  secureTitle: 'Trusted & Secure',
+  secureText: 'Thanks to its all-in-one architecture, Lark delivers superior protection for all information and safeguards against data leaks.',
+  certs: [
+    'ISO 27001 Information Security Management System',
+    'ISO/IEC 27018 Public Cloud Personal Identifiable Information Protection Management System',
+    'ISO/IEC 27701 Privacy Information Management System',
+    'ISO/IEC 27017 Cloud Information Security Management System',
+    'ISO 14001 Environmental Management System',
+    'ISO 22301 Business Continuity Management System',
+    'ISO/IEC 20000 Information Technology Service Management System',
+    'ISO 9001 Quality Management System',
+    'CSA STAR Cloud Security Certification',
+    'ISO 45001 Occupational Health and Safety Management System',
+    'Independent Security Audits: SOC 1, SOC 2 & SOC 3',
+    'Classified Protection of Cybersecurity Level 3',
+    'Trusted Cloud Services Certification',
+    'ITSS Cloud Service Capability Assessment (SaaS)',
+    'CAICT Zhuji Initiative – Office Instant Messaging Software Security Capability Assessment, Excellent Level (Highest Grade)',
+  ],
+  trusted: 'Trusted by leading enterprises across 125+ countries and regions worldwide',
+  storiesTitle: 'Customer Stories & Industry Solutions',
+  stories: [
+    {
+      title: 'Catering Industry: Streamline Store Operations with Lark',
+      items: [
+        ['Simplify catering store operation inspections and reduce manual costs', 'Automatically manage store inspections, raw material inventory, daily supervision and more with a single spreadsheet.'],
+        ['Service desk bots and approval workflows streamline financial management for catering stores.', 'Intelligent bots auto-match answers for inquiries; online approvals for store financial accounting deliver high efficiency and convenience.'],
+        ['Official subscription accounts, attendance and scheduling tools facilitate information exchange between headquarters and stores.', 'Subscription accounts serve as a communication channel for headquarters to release corporate policies and stores to promote marketing campaigns. Flexible attendance and shift scheduling enable unobstructed information sharing.'],
+      ],
+    },
+    {
+      title: 'Consumer Electronics Industry: Lark Eliminates Value Chain Information Silos',
+      items: [
+        ['Associated Organizations Help Enterprises Integrate Upstream and Downstream Businesses', 'Create multiple enterprise and outsourced organizations via Lark to enable seamless communication across upstream and downstream partners.'],
+        ['Build a professional management platform with Knowledge Base and Corporate Dictionary', 'Unify Knowledge Base & Dictionary to run the full knowledge lifecycle: creation, accumulation & sharing; deliver efficient information flow from single points to comprehensive networks.'],
+        ['Diverse tools empower enterprises to conduct efficient cross-regional collaboration', 'Inline message translation, real-time meeting subtitles and multi-language tools simplify efficient asynchronous global teamwork.'],
+      ],
+    },
+    {
+      title: 'Advanced Manufacturing Industry: Lark Enables Flexible Enterprise Management',
+      items: [
+        ['Drive the upgrading of organizational management.', 'Linked Organizations enable cross-enterprise communication, OKR & performance tools align objectives for solid progress.'],
+        ['Empower production and supply chain management.', 'Real-time production tracking, collaborative stock control and instant order sync eliminate hassles of multi-stage production, messy procurement and tedious order filling.'],
+        ['Optimize approval workflows for production operations in advanced manufacturing.', 'One-stop processing for all production requests with real-time approval data to accelerate review workflows.'],
+      ],
+    },
+    {
+      title: 'Retail Industry: Lark Empowers Enterprises to Upgrade Customer-Goods-Scenario Operations & Management',
+      items: [
+        ['Elevate Member Operation & Customer Retention Management', 'Centralize members via Lark Groups; manage member data accurately with Lark Base form'],
+        ['Optimize merchandise procurement and management.', 'Documented approvals resolve communication and archiving issues for qualification reviews, while Lark Base form streamline inventory management for merchandise libraries.'],
+        ['Empower the operation and management of retail stores.', 'A variety of subscription content enables efficient user outreach, and Lark Live empowers retail store operational activities.'],
+      ],
+    },
+  ],
+  servicesTitle: '50+ Dedicated Empowerment Services for Lark',
+  phases: [
+    ['Full employees successfully launched the system', 'All employees are fully equipped to use Lark in daily operations.', 'Digital Collaborative Foundation: Full Lark Adoption Across the Enterprise'],
+    ['Phase 2: Business Value Implementation', 'Full Lark Utilization Across the Enterprise', 'Business Scenario Enhancement: Improved Collaborative Efficiency'],
+    ['Phase 3: Long-term Win-Win Partnership', 'Employees enjoy a smooth, efficient experience using Lark for daily work.', ''],
+  ],
+};
+
+export const digitalization = {
+  intro: 'We are deeply rooted in the retail industry. We provide one-stop operation and management solutions for enterprises through software systems including retail store staff management, online store, fixed asset management, collaborative office, and human resource management.',
+  strengthsTitle: 'Our Strengths',
+  strengths: [
+    ['Group & Global Operations', ['Supports independent deployment for each subsidiary with unified group-level governance.', 'Implementation and deployment across regions including Vietnam, Cambodia, Thailand, Colombia, the Philippines and more']],
+    ['Integrated data & BI analytics', ['Unified visualization of integrated business workflows and data pipelines', 'Customize business performance reports according to management requirements']],
+    ['Coding & Program', ['Build clean, maintainable webpage architecture with HTML5, and implement responsive designs via CSS3 Flexbox layout.', 'Capable of building and managing microservices architecture to deliver highly scalable and flexible systems.']],
+    ['Comprehensive Security Assurance', ['Security Management System Covering the Full Data Lifecycle', 'Security measures including data confidentiality, disaster recovery mechanisms and resource-aligned data backups.']],
+    ['Modular business functions', ['Business-oriented design with functional modules divided based on distinct business scenarios.', 'Subscribe to required functional modules on a paid basis to build a management system highly tailored to your business operations.']],
+  ] as [string, string[]][],
+  advisorTitle: 'Your Dedicated Software Advisor',
+  advisorText: 'Our consultants provide professional guidance to spare you the trouble of figuring out the software on your own. We also deliver customized training for quick onboarding, supported by a professional operation and maintenance team available 24/7.',
+  hrHighlights: [
+    { title: 'Smart Payroll Calculation', tags: ['Preset Payroll Items', 'Custom Payroll Items', 'Payroll templates', 'Differentiated Solutions'], text: 'The system comes with over 30 preset payroll items and supports custom payroll item configuration, covering seniority pay, performance pay, annual leave cash-out, marriage allowance, birthday benefits, leave deductions, attendance deductions, individual income tax, social insurance and housing fund.' },
+    { title: 'Carry out systematic talent inventory for enterprises', tags: ['Visualized Setup', 'Talent 9-box Grid', 'Talent Pipeline Development', 'Succession reserve & talent development'], text: 'Visualize talent data to facilitate internal talent deployment and decision-making; build an organizational key talent pool, establish a talent 9-box grid to identify high-priority talents; develop talent pipelines, including succession planning, talent reserve and development for key positions.' },
+    { title: 'Full Lifecycle Recruitment Management', tags: ['Diversified Assessment Tools', 'Custom Configuration of Recruitment Workflows'], text: 'The system supports mainstream assessment tools including Career Anchor, MBTI, DISC, Belbin Team Roles and PDP. Assessment results are displayed in charts and graphs to provide HR teams with intuitive evaluation references. It also enables customized interview and written test workflows, facilitates collaboration between HR staff and interviewers, and optimizes the overall recruitment experience.' },
+  ],
+  teamTitle: 'Team Strengths',
+  team: [
+    ['Rigorous Review', 'PRD Review, UX Review, Technical Solution Review & Test Case Reviews'],
+    ['Multi-Round Acceptance Checks', 'Test Acceptance, UX Acceptance, Product Acceptance & Customer Acceptance Stages'],
+    ['Regular Follow-Up Visits', 'Customer Feedback Collection & User Satisfaction Surveys'],
+    ['Continuous Iteration', 'We continuously optimize functional modules based on user feedback and release regular version updates.'],
+    ['Robust Communication Framework', 'Weekly Project Meetings & Business Team Participation Reviews'],
+    ['Business Customization Supported', 'Interface, Report, Business Logic & Workflow Customization'],
+  ],
+  casesTitle: 'Customer Cases',
+  casesSub: 'Empower enterprises in digital transformation and safeguard your journey every step of the way.',
+};
+
+export const company = {
+  title: 'About Us',
+  name: 'Spark Technology Company Limited (hereinafter referred to as Spark)',
+  about: 'We are a high-tech Internet company engaged in cloud computing, integrating product management, design, R&D and operation. The core management team of the company all comes from technology enterprises including Tencent and vivo, and keeps absorbing advanced management concepts from leading tech firms. Adopting state-of-the-art product and research methodologies, it is committed to delivering comprehensive cloud computing services for traditional enterprises.',
+  pillars: [
+    ['Focus on Enterprise Needs', "The company focuses on enterprises' core demands and provides collaborative office products and services covering project management, customer management, supply chain management, retail management, financial management, fixed asset management and other fields, delivering one-stop solutions to management pain points in corporate operation."],
+    ['Multi-regional Business Coverage', 'Relying on its professional service capabilities, Spark has achieved multi-regional business coverage and continuously empowers enterprises in various regions. Its service footprint spans regions and countries including China (Yunnan, Hunan, Hubei, Dalian, Jilin, Shandong), Vietnam, Myanmar, Singapore, Cambodia, Thailand, Malaysia, South Africa, Brazil, Bangladesh, India, Indonesia, and Colombia.'],
+    ['Lark Partner', 'In 2024, Spark became an official partner of Lark under ByteDance. We specialize in developing professional Lark service solutions. We carefully design customized strategies tailored to clients’ specific needs and challenges to accommodate their diverse requirements.'],
+  ],
+  regions: ['China', 'Vietnam', 'Myanmar', 'Singapore', 'Cambodia', 'Thailand', 'Malaysia', 'South Africa', 'Brazil', 'Bangladesh', 'India', 'Indonesia', 'Colombia'],
+  visionTitle: 'Vision & Mission',
+  mission: ['Mission', 'Enable all stakeholders of enterprises to receive fair and reasonable returns and live fulfilling lives.'],
+  vision: ['Vision', 'Become an industry leader in the region'],
+  valuesTitle: 'Corporate Values',
+  values: [
+    ['Integrity & Down-to-Earth', ['Stay undisturbed by external distractions and maintain an unwavering calm mind.', 'Self-reflection mindset', 'Do the right things, and do things right.', 'Refuse to seek undue gains']],
+    ['Integrity', ['Keep promises and deliver on every word']],
+    ['Team', ['Integrate individuals into the team, trust one another and communicate openly.', 'Value every employee’s worth and pursue shared growth of staff and the company.']],
+    ['Innovation', ['Innovation = New Ideas + Actions That Bring Improvements or Value', 'Encourage colleagues to adopt innovative thinking to create, improve and optimize.', 'Adopt a consumer-oriented approach, with improving user experience as our fundamental pursuit.']],
+    ['Learning', ['Empty-cup mindset', 'Build a learning-oriented team']],
+    ['Results-Oriented', ['Take initiative to shoulder responsibilities', 'Value lies only in delivered results.']],
+  ] as [string, string[]][],
+  founderTitle: 'Founder',
+  founder: {
+    name: 'Shuo Min',
+    role: 'General Manager & CEO',
+    bio: 'Mr. Min Shuo, Founder of Spark Technology, has 15 years of experience in the internet industry. He previously worked at renowned internet companies including Tencent, Sina and iQIYI, and has led multiple end-to-end business development projects from scratch. During his tenure at Tencent, he spearheaded projects such as brand upgrading and offline file transfer, which helped QQ achieve a milestone of 100 million concurrent online users.',
+  },
+  teamTitle: 'Team Profile',
+  teamSub: 'Our business team is committed to delivering comprehensive, high-quality service experiences covering a wide range of professional fields and product lines.',
+  team: [
+    ['Product Promotion & Market Expansion', 'Team members have an in-depth grasp of the features and competitive edges of all the company’s products. They elaborate efficient marketing promotion plans and adopt diversified communication channels to ensure product information accurately reaches and influences target customer groups.'],
+    ['Customer Development', 'We are dedicated to developing new customer resources. Through thorough market research, industry insights and active participation in various business exchanges, we have built an extensive network of potential clients. Meanwhile, we conduct in-depth exploration of existing customers to continuously tap into new cooperation opportunities and maximize long-term partnership value with clients.'],
+    ['Solution Provision', 'Our team specializes in creating professional service solutions. We design customized strategies tailored to clients’ specific demands and challenges to accommodate their diverse needs and ultimately boost customer satisfaction.'],
+    ['Communication & Negotiation Skills', 'Equipped with outstanding communication and negotiation capabilities, team members establish solid cooperative relationships with clients. We maintain close follow-up throughout the whole process from initial contact to contract signing to ensure smooth transactions. Adhering to the tenet of "Client First, Mutual Growth", the team takes meeting and exceeding clients’ expectations as the core of our work, and strives to deliver top-tier products and service experience.'],
+  ],
+  membersTitle: 'Core Team Members',
+  members: [
+    ['JiaMing Chen', 'Lark CSM', 'Has served large multinational enterprises including China Southern Power Grid.'],
+    ['RuoWei Xu', 'Lark CSM', 'Has served major local Vietnamese enterprises including Vivo Vietnam.'],
+    ['Nguyen Thu', 'Lark CSM', 'Served major local enterprises in Vietnam'],
+  ],
+  awardsTitle: 'Awards & Honors',
+  awards: [
+    ['2025', 'Won the V-Star Innovation Contribution Award'],
+    ['2024', 'Won the Best Technical Partner Award from Xiaotiancai'],
+    ['2023', 'Won the Best Technical Partner Award from vivo'],
+  ],
+};
+
+export const partners = {
+  title: 'Looking for local Lark partners',
+  sub: 'Connect with our trusted local channel partners to streamline your Lark experience.',
+  list: [
+    ['HongKong', 'SAFEWAY (HONGKONG) CORPORATION LIMITED', '安路（香港）有限公司'],
+    ['Singapore', 'CHATUP TECHNOLOGY PTE. LTD.', ''],
+    ['Dubai', 'Anshun Consulting', '安顺咨询'],
+  ],
+  ecoTitle: 'Join Our Partner Ecosystem',
+  ecoSub: 'Your business success starts here.',
+  benefits: [
+    ['Revenue', 'Create new revenue streams to drive business growth.'],
+    ['Customer Satisfaction', 'Improve satisfaction through personalized solutions.'],
+    ['Market Exposure', 'Expand local markets leveraging Lark’s network.'],
+    ['Grow', 'Grow with Lark, create lasting value and enduring success.'],
+  ],
+};

@@ -1,0 +1,55 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { t, href, langs, defaultLang, type Lang } from '../../../i18n';
+import { products } from '../../../data/content';
+
+export function getStaticPaths() {
+  return langs.flatMap((lang) =>
+    products.map((p) => ({ params: { lang: lang === defaultLang ? undefined : lang, slug: p.slug }, props: { lang, slug: p.slug } })),
+  );
+}
+const { lang, slug } = Astro.props as { lang: Lang; slug: string };
+const p = products.find((x) => x.slug === slug)!;
+const others = products.filter((x) => x.slug !== slug);
+---
+<Layout lang={lang} title={t(p.title, lang)} description={t(p.short, lang)}>
+  <section class="page-hero wrap">
+    <a href={href(lang, '/products')} class="eyebrow back">← {t('Products and Services', lang)}</a>
+    <div class="icon-tile big"><img src={p.icon} alt="" /></div>
+    <h1 class="display">{t(p.title, lang)}</h1>
+    <p class="lead">{t(p.intro, lang)}</p>
+    <div class="cta"><a href="#contact" class="btn">{t('Talk to us', lang)}</a></div>
+  </section>
+
+  <section class="band surface">
+    <div class="wrap split">
+      <div class="sticky-col">
+        <span class="eyebrow">{t('Key features', lang)}</span>
+        <h2 class="h2">{t(p.title, lang)}</h2>
+      </div>
+      <ol class="numlist">
+        {p.features.map(([h, d], i) => <li><span class="n">{i + 1}</span><div><h3 class="h3">{t(h, lang)}</h3><p>{t(d, lang)}</p></div></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <span class="eyebrow">{t('Other products', lang)}</span>
+      <div class="others">
+        {others.map((o) => <a href={href(lang, `/products/${o.slug}`)} class="chip"><img src={o.icon} alt="" width="16" height="16" />{t(o.title, lang)}</a>)}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .back:hover { color: var(--ink); }
+  .icon-tile.big { width: 64px; height: 64px; border-radius: 18px; margin: 8px auto 24px; }
+  .icon-tile.big img { width: 36px; height: 36px; }
+  .page-hero .display { max-width: 16ch; margin-inline: auto; }
+  .cta { margin-top: 28px; display: flex; justify-content: center; }
+  .others { display: flex; flex-wrap: wrap; gap: 8px; }
+  .others .chip img { width: 16px; height: 16px; }
+  .others .chip:hover { color: var(--accent); }
+</style>

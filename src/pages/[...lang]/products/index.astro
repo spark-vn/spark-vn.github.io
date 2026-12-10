@@ -1,0 +1,35 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { t, href, langPaths, type Lang } from '../../../i18n';
+import { products } from '../../../data/content';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+---
+<Layout lang={lang} title={t('Products and Services', lang)}>
+  <section class="page-hero wrap">
+    <span class="eyebrow">{t('Products and Services', lang)}</span>
+    <h1 class="display">{t('All Your Need, All In Lark', lang)}</h1>
+    <p class="lead">{t('Comprehensive Digitalized Office Application to Boost Corporate Efficiency', lang)}</p>
+  </section>
+  <section class="wrap" style="padding-bottom:clamp(56px,8vw,112px)">
+    <div class="grid g3">
+      {products.map((p) => (
+        <a href={href(lang, `/products/${p.slug}`)} class="card prod">
+          <span class="icon-tile"><img src={p.icon} alt="" /></span>
+          <h2 class="h3">{t(p.title, lang)}</h2>
+          <p class="muted small">{t(p.short, lang)}</p>
+          <span class="more">{t('Learn more', lang)} →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero .display { max-width: 14ch; margin-inline: auto; }
+  .prod { display: flex; flex-direction: column; gap: 12px; }
+  .prod .h3 { margin-top: 14px; }
+  .prod p { margin: 0 0 8px; }
+  .more { margin-top: auto; font-size: 14px; color: var(--accent); }
+</style>

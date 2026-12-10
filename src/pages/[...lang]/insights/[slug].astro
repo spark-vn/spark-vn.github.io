@@ -1,0 +1,38 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../../layouts/Layout.astro';
+import { t, href, htmlLang, defaultLang, type Lang } from '../../../i18n';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('insights');
+  return posts.map((post) => ({
+    params: { lang: post.data.lang === defaultLang ? undefined : post.data.lang, slug: post.id.split('/').pop() },
+    props: { post, lang: post.data.lang },
+  }));
+}
+const { post, lang } = Astro.props as { post: any; lang: Lang };
+const { Content } = await render(post);
+const fmt = new Intl.DateTimeFormat(htmlLang[lang], { year: 'numeric', month: 'long', day: 'numeric' });
+---
+<Layout lang={lang} title={post.data.title} description={post.data.description} singleLang="/insights">
+  <article class="wrap art">
+    <a href={href(lang, '/insights')} class="eyebrow back">← {t('Back to Insights', lang)}</a>
+    <p class="small muted">
+      <time datetime={post.data.date.toISOString()}>{fmt.format(post.data.date)}</time>
+      {post.data.sample && <span class="tag" style="margin-left:8px">{t('Sample', lang)}</span>}
+    </p>
+    <h1 class="display">{post.data.title}</h1>
+    <p class="lead">{post.data.description}</p>
+    {post.data.cover && <img src={post.data.cover} alt="" class="cover" />}
+    <div class="prose"><Content /></div>
+  </article>
+</Layout>
+
+<style>
+  .art { padding-block: clamp(48px, 7vw, 96px); max-width: 760px; }
+  .art .display { font-size: clamp(32px, 4.6vw, 52px); margin-top: 10px; }
+  .back:hover { color: var(--ink); }
+  .cover { width: 100%; border-radius: 22px; margin: 36px 0 12px; aspect-ratio: 16 / 9; object-fit: cover; }
+  .prose :global(blockquote) { margin: 24px 0; padding: 14px 18px; border-radius: 14px; background: var(--surface); color: var(--muted); }
+  .prose :global(blockquote p) { margin: 0; }
+</style>
