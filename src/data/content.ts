@@ -444,8 +444,8 @@ export const svcIcons: Record<string, string> = {
 export const homeHero = {
   title: { en: 'Lark and digital solutions for your business, with Spark', vi: 'Lark và giải pháp chuyển đổi số cho doanh nghiệp, cùng Spark', zh: 'Lark 与企业数字化解决方案，尽在 Spark' },
   larkSub: { en: 'The all-in-one collaboration suite. Spark is an official Platinum Partner.', vi: 'Bộ công cụ cộng tác tất cả trong một. Spark là Đối tác Platinum chính thức.', zh: '一站式协作套件，Spark 为官方白金合作伙伴。' },
-  sparkTitle: { en: 'Spark solutions', vi: 'Giải pháp Spark', zh: 'Spark 解决方案' },
-  sparkSub: { en: 'Management systems built by Spark for your operations.', vi: 'Các hệ thống quản trị do Spark xây dựng cho vận hành doanh nghiệp.', zh: 'Spark 为企业运营打造的管理系统。' },
+  sparkTitle: { en: 'L·Chuang Group solutions', vi: 'Giải pháp L·Chuang', zh: '亮创集团解决方案' },
+  sparkSub: { en: "Management systems developed by L·Chuang Group (亮创集团), Spark's parent company.", vi: 'Các hệ thống quản trị do Tập đoàn L·Chuang (亮创集团), công ty mẹ của Spark, phát triển.', zh: '由 Spark 母公司亮创集团研发的企业管理系统。' },
   larkMore: { en: 'Explore Lark', vi: 'Tìm hiểu Lark', zh: '了解 Lark' },
   sparkMore: { en: 'All solutions', vi: 'Tất cả giải pháp', zh: '全部解决方案' },
 };
