@@ -338,9 +338,9 @@ export const company = {
   ] as [string, string[]][],
   founderTitle: 'Founder',
   founder: {
-    name: 'Min Shuo',
+    name: 'Shou Min',
     role: 'General Manager & CEO',
-    bio: 'Mr. Min Shuo, Founder of Spark Technology, has 15 years of experience in the internet industry. He previously worked at renowned internet companies including Tencent, Sina and iQIYI, and has led multiple end-to-end business development projects from scratch. During his tenure at Tencent, he spearheaded projects such as brand upgrading and offline file transfer, which helped QQ achieve a milestone of 100 million concurrent online users.',
+    bio: 'Mr. Shou Min, Founder of Spark Technology, has 15 years of experience in the internet industry. He previously worked at renowned internet companies including Tencent, Sina and iQIYI, and has led multiple end-to-end business development projects from scratch. During his tenure at Tencent, he spearheaded projects such as brand upgrading and offline file transfer, which helped QQ achieve a milestone of 100 million concurrent online users.',
   },
   teamTitle: 'Team Profile',
   teamSub: 'Our business team is committed to delivering comprehensive, high-quality service experiences covering a wide range of professional fields and product lines.',
@@ -389,7 +389,7 @@ export const partnerPage: {
   networkTitle: L; networkSub: L; securityTitle: L; securitySub: L; brought: L;
 } = {
   kicker: { en: 'Lark Platinum Partner', vi: 'Đối tác Platinum của Lark', zh: 'Lark 白金合作伙伴' },
-  title: { en: 'From license to daily use, one partner for Lark', vi: 'Từ bản quyền đến vận hành, một đối tác lo trọn', zh: '从授权到落地，一个伙伴全程负责' },
+  title: { en: 'Roll out Lark the right way with Spark', vi: 'Triển khai Lark bài bản cùng Spark', zh: '与 Spark 一起，规范落地 Lark' },
   sub: {
     en: 'Spark is an official Lark Platinum Partner. We help your company buy, roll out and get the most from Lark - the all-in-one workspace for chat, meetings, docs, Base and AI.',
     vi: 'Spark là Đối tác Platinum chính thức của Lark. Chúng tôi đồng hành cùng doanh nghiệp từ mua bản quyền, triển khai đến khai thác tối đa Lark - không gian làm việc tất cả trong một cho nhắn tin, họp, tài liệu, Base và AI.',

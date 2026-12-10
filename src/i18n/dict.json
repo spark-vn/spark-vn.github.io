@@ -1735,17 +1735,9 @@
   "vi": "Người sáng lập",
   "zh": "创始人"
  },
- "min shuo": {
-  "vi": "Min Shuo",
-  "zh": "闵烁"
- },
  "general manager & ceo": {
   "vi": "Tổng Giám đốc (CEO)",
   "zh": "总经理 CEO"
- },
- "mr. min shuo, founder of spark technology, has 15 years of experience in the internet industry. he previously worked at renowned internet companies including tencent, sina and iqiyi, and has led multiple end-to-end business development projects from scratch. during his tenure at tencent, he spearheaded projects such as brand upgrading and offline file transfer, which helped qq achieve a milestone of 100 million concurrent online users.": {
-  "vi": "Ông Min Shuo, Nhà sáng lập Spark Technology, có hơn 15 năm kinh nghiệm trong lĩnh vực Internet và công nghệ. Trước khi thành lập Spark, ông từng đảm nhiệm nhiều vị trí quan trọng tại Tencent, Sina và iQIYI, dẫn dắt nhiều dự án từ giai đoạn khởi tạo đến triển khai thành công. Trong thời gian làm việc tại Tencent, ông phụ trách các dự án chiến lược như nâng cấp thương hiệu và tính năng truyền tệp ngoại tuyến, góp phần đưa QQ đạt cột mốc 100 triệu người dùng trực tuyến đồng thời",
-  "zh": "Spark科技创始人闵烁先生，从事互联网工作15年，曾任职于腾讯、新浪、爱奇艺等知名互联网企业，多次领导构建0-1的业务搭建。在腾讯任职期间，主导品牌升级，离线传文件等项目，实现QQ一亿用户同时在线的业务突破。"
  },
  "team profile": {
   "vi": "Đội ngũ của chúng tôi",
@@ -2030,5 +2022,13 @@
  "as an official authorized lark service partner, we deliver end-to-end premium services to enterprises across multiple countries. we facilitate seamless adoption of the lark workspace through standardized pre-deployment download support, tailored in-depth operational training, and customized system architecture solutions aligned with each company’s unique business requirements.": {
   "vi": "Là Đối tác Platinum chính thức của Lark, Spark đồng hành cùng doanh nghiệp trong suốt quá trình triển khai và vận hành Lark. Từ hỗ trợ thiết lập ban đầu, đào tạo chuyên sâu đến xây dựng giải pháp phù hợp với nhu cầu thực tế, chúng tôi giúp doanh nghiệp triển khai Lark nhanh chóng, hiệu quả và tối ưu giá trị sử dụng",
   "zh": "作为Lark官方白金合作伙伴，凭借专业服务能力，已为多个国家的企业提供全流程优质服务，通过标准化的前期下载协助、精细化的后期实操培训，以及适配企业需求的系统搭建方案，助力企业顺畅启用 Lark 办公系统。"
+ },
+ "shou min": {
+  "vi": "Shou Min",
+  "zh": "闵烁"
+ },
+ "mr. shou min, founder of spark technology, has 15 years of experience in the internet industry. he previously worked at renowned internet companies including tencent, sina and iqiyi, and has led multiple end-to-end business development projects from scratch. during his tenure at tencent, he spearheaded projects such as brand upgrading and offline file transfer, which helped qq achieve a milestone of 100 million concurrent online users.": {
+  "vi": "Ông Shou Min, Nhà sáng lập Spark Technology, có hơn 15 năm kinh nghiệm trong lĩnh vực Internet và công nghệ. Trước khi thành lập Spark, ông từng đảm nhiệm nhiều vị trí quan trọng tại Tencent, Sina và iQIYI, dẫn dắt nhiều dự án từ giai đoạn khởi tạo đến triển khai thành công. Trong thời gian làm việc tại Tencent, ông phụ trách các dự án chiến lược như nâng cấp thương hiệu và tính năng truyền tệp ngoại tuyến, góp phần đưa QQ đạt cột mốc 100 triệu người dùng trực tuyến đồng thời",
+  "zh": "Spark科技创始人闵烁先生，从事互联网工作15年，曾任职于腾讯、新浪、爱奇艺等知名互联网企业，多次领导构建0-1的业务搭建。在腾讯任职期间，主导品牌升级，离线传文件等项目，实现QQ一亿用户同时在线的业务突破。"
  }
 }

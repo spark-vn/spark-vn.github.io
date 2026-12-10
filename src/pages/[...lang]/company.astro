@@ -153,10 +153,10 @@ const team: { exp: T; tags: T[] }[] = [
     <div class="wrap">
       <div class="head"><div><p class="label"><b>03</b>{L(cp.leadTitle)}</p><h2 class="h2">{L(cp.leadTitle)}</h2></div></div>
       <div class="founder">
-        <div class="f-pic"><img src={img('company', 'creator')} alt={c.founder.name} width="810" height="912" loading="lazy" /></div>
+        <div class="f-pic"><img src={img('company', 'creator')} alt={t(c.founder.name, lang)} width="810" height="912" loading="lazy" /></div>
         <div class="f-body">
           <span class="tag">{t(c.founderTitle, lang)}</span>
-          <h3 class="f-name">{c.founder.name}</h3>
+          <h3 class="f-name">{t(c.founder.name, lang)}</h3>
           <p class="role">{t(c.founder.role, lang)}</p>
           <p class="bio">{t(c.founder.bio, lang).replace(/([^.。])$/, '$1.')}</p>
           <dl class="f-pts">{founderPts.map(([k, v]) => <div><dt>{L(k)}</dt><dd>{L(v)}</dd></div>)}</dl>
@@ -165,9 +165,9 @@ const team: { exp: T; tags: T[] }[] = [
       <div class="members">
         {c.members.map(([n, r], i) => (
           <article class="member">
-            <img src={img('company', memberPics[i])} alt={n} width="376" height="464" loading="lazy" />
+            <img src={img('company', memberPics[i])} alt={t(n, lang)} width="376" height="464" loading="lazy" />
             <div class="m-body">
-              <div class="m-top"><h3 class="h4">{n}</h3><span class="m-role">{r}</span></div>
+              <div class="m-top"><h3 class="h4">{t(n, lang)}</h3><span class="m-role">{r}</span></div>
               <p class="m-k">{L(expLabel)}</p>
               <p class="m-exp">{L(team[i].exp)}</p>
               <ul class="m-tags">{team[i].tags.map((g) => <li>{L(g)}</li>)}</ul>
