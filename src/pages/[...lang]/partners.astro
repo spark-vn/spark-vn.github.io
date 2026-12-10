@@ -27,7 +27,7 @@ const benIcons = ['revenue', 'smile', 'globe', 'growth'];
           <img src="/images/spark-logo.png" alt="Spark" width="345" height="152" class="cb-spark" />
           <span aria-hidden="true">×</span>
           <img src={off('lark-logo')} alt="Lark" width="250" height="73" class="cb-lark" />
-          <span class="tier">{L(pp.kicker)}</span>
+          <span class="tier">Platinum Partner</span>
         </div>
         <h1 class="display">{L(pp.title)}</h1>
         <p class="lead">{L(pp.sub)}</p>
@@ -39,12 +39,7 @@ const benIcons = ['revenue', 'smile', 'globe', 'growth'];
           <a href={href(lang, '/lark')} class="btn btn-2">{t('Learn more', lang)}</a>
         </div>
       </div>
-      <div class="ph-stack">
-        <div class="ps-main"><img src={off('why-chat')} alt="Lark Messenger group chat" width="2400" height="1800" fetchpriority="high" /></div>
-        <div class="ps-card"><img src={off('vi-usecase-ai-workflow')} alt="Lark AI workflow" width="544" height="552" loading="eager" /></div>
-        <img class="ps-tile" src={off('lark-app-tile')} alt="Lark" width="381" height="382" />
-        <span class="ph-badge"><img src="/images/spark-logo.png" alt="Spark" width="345" height="152" />{L(pp.kicker)}</span>
-      </div>
+      <div class="ph-art"><img src={off('tw-docs')} alt="Lark Docs, Sheets, Mindnotes and Slides working together" width="1920" height="1080" fetchpriority="high" /></div>
     </div>
   </section>
 
@@ -172,18 +167,9 @@ const benIcons = ['revenue', 'smile', 'globe', 'growth'];
   .checks { list-style: none; padding: 0; margin: 22px 0 28px; display: grid; gap: 10px; }
   .checks li { display: flex; align-items: center; gap: 10px; font-size: 16px; color: var(--ink-2); }
   .checks svg { width: 20px; height: 20px; flex: none; fill: var(--sky); stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .ph-stack { position: relative; width: 100%; max-width: 600px; justify-self: end; aspect-ratio: 1.12 / 1; }
-  .ph-stack::before { content: ''; position: absolute; inset: 4% 0 0 8%; border-radius: 32px; background: linear-gradient(140deg, #dfe8ff 0%, #ece6ff 55%, #fde9e1 100%); }
-  .ps-main { position: absolute; right: 4%; top: 10%; width: 84%; padding: 8px; border-radius: 22px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 40px 70px -40px rgb(30 50 140 / .55); }
-  .ps-main img { display: block; width: 100%; height: auto; border-radius: 15px; }
-  .ps-card { position: absolute; left: 0; bottom: 2%; width: 40%; padding: 6px; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 30px 50px -28px rgb(30 50 140 / .6); animation: psFloat 6s ease-in-out infinite; }
-  .ps-card img { display: block; width: 100%; height: auto; border-radius: 14px; }
-  .ps-tile { position: absolute; left: 4%; top: 0; width: 76px; height: auto; filter: drop-shadow(0 16px 22px rgb(30 50 140 / .3)); animation: psFloat 6s -3s ease-in-out infinite; }
-  @keyframes psFloat { 50% { transform: translateY(-8px); } }
-  .ph-badge { position: absolute; right: 6%; bottom: 6%; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #ffffffee; backdrop-filter: blur(6px); font-size: 13px; font-weight: 600; color: var(--ink-2); box-shadow: 0 0 0 1px var(--line), 0 12px 28px -16px rgb(40 50 150 / .55); }
-  .ph-badge img { height: 18px; width: auto; margin-top: -4px; }
-  @media (max-width: 600px) { .ps-tile { width: 52px; } .ph-badge { font-size: 11.5px; padding: 6px 10px; } }
-  @media (prefers-reduced-motion: reduce) { .ps-card, .ps-tile { animation: none; } }
+  .ph-art { justify-self: end; width: 100%; max-width: 680px; border-radius: 26px; overflow: hidden; box-shadow: 0 0 0 1px #ffffff, 0 50px 90px -50px rgb(40 50 160 / .55); transition: transform .4s ease, box-shadow .4s ease; }
+  .ph-art img { display: block; width: 100%; height: auto; }
+  .ph-art:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px #ffffff, 0 60px 100px -50px rgb(40 50 160 / .6); }
 
   .suite { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
   .wheel { width: min(100%, 360px); height: auto; margin-top: 28px; }
