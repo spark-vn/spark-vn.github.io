@@ -424,6 +424,41 @@ export const partnerPage: {
   brought: { en: 'Brought to you by Lark and Spark', vi: 'Lark và Spark đồng hành cùng bạn', zh: 'Lark 与 Spark 携手为您服务' },
 };
 
+/** Line icons (SVG inner markup, 24×24) for Spark's services. */
+export const svcIcons: Record<string, string> = {
+  licence: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h6M7 14h4"/><circle cx="17" cy="13" r="2"/>',
+  rollout: '<path d="M4 17l6-6 4 4 6-7"/><path d="M14 8h6v6"/>',
+  training: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+  solutions: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17.5 14v7M14 17.5h7"/>',
+  focus: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/>',
+  partner: '<path d="M8 12l3 3 5-6"/><path d="M12 3l2.4 1.8 3-.2.9 2.9 2.4 1.8-1 2.8 1 2.8-2.4 1.8-.9 2.9-3-.2L12 21l-2.4-1.8-3 .2-.9-2.9L3.3 14.7l1-2.8-1-2.8 2.4-1.8.9-2.9 3 .2z"/>',
+  shield: '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  people: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.6c2.4.3 4 2 4.5 4.9"/>',
+  bulb: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
+  book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M19 19v2H6"/>',
+  target: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
+};
+
+/** Home: closing call to action. */
+export const homeCta = {
+  title: { en: 'Ready to bring your team onto Lark?', vi: 'Sẵn sàng đưa đội ngũ của bạn lên Lark?', zh: '准备好让团队用上 Lark 了吗？' },
+  sub: { en: 'Talk to Spark — we plan the rollout with you, from licences to training.', vi: 'Trao đổi với Spark — chúng tôi cùng bạn lên kế hoạch triển khai, từ bản quyền đến đào tạo.', zh: '联系 Spark，从许可采购到培训，我们与您一起规划部署。' },
+};
+
+/** Company page: headline and key facts (Spark's own figures from the original site). */
+export const companyPage = {
+  kicker: { en: 'About Spark', vi: 'Về Spark', zh: '关于 Spark' },
+  title: { en: 'We help businesses run better on Lark', vi: 'Giúp doanh nghiệp vận hành hiệu quả hơn với Lark', zh: '助力企业借助 Lark 高效运营' },
+  facts: [
+    ['2024', { en: 'Official Lark partner since', vi: 'Trở thành đối tác chính thức của Lark', zh: '成为 Lark 官方合作伙伴' }],
+    ['13', { en: 'Countries & regions served', vi: 'Quốc gia & khu vực phục vụ', zh: '服务国家和地区' }],
+    ['50+', { en: 'Dedicated services', vi: 'Dịch vụ chuyên biệt', zh: '专项服务' }],
+    ['15', { en: 'Years of founder experience in tech', vi: 'Năm kinh nghiệm công nghệ của nhà sáng lập', zh: '创始人互联网从业年限' }],
+  ] as [string, { en: string; vi: string; zh: string }][],
+  leadTitle: { en: 'Leadership & team', vi: 'Ban lãnh đạo & đội ngũ', zh: '管理团队' },
+};
+
 // ── Images from the original site (downloaded + converted to WebP by scripts/optimize-images.mjs) ──
 /** Terminal management: the original site's after-sales panel (a picture with text), rebuilt as text. */
 export const afterSales = {

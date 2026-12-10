@@ -12,7 +12,7 @@ const { lang, title, description, singleLang } = Astro.props;
 
 const brand = 'Spark';
 const tagline = t('Official Lark Partner in Southeast Asia', lang);
-const pageTitle = title ? `${title} | ${brand}` : `${brand} - ${tagline}`;
+const pageTitle = `${brand} | ${title ?? tagline}`;
 const desc = description ?? t('Lark implementation and one-stop enterprise digital transformation solutions: HR, ERP, BI, terminal management and more.', lang);
 const path = stripLang(Astro.url.pathname);
 const site = Astro.site ?? new URL('https://sparktech.top');

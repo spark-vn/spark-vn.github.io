@@ -1,20 +1,14 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { t, href, langPaths, type Lang } from '../../i18n';
-import { partners as p, partnerPage as pp, home, lark, img } from '../../data/content';
+import { partners as p, partnerPage as pp, home, lark, svcIcons, img } from '../../data/content';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const L = (x: { en: string; vi: string; zh: string }) => x[lang];
 const off = (n: string) => `/images/site/lark-official/${n}.webp`;
 const apps = lark.features.map(([h, d], i) => ({ h, d, icon: img('lark', `feature_icon_0${i + 1}`) }));
-// line icons for Spark's services
-const icons: Record<string, string> = {
-  licence: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h6M7 14h4"/><circle cx="17" cy="13" r="2"/>',
-  rollout: '<path d="M4 17l6-6 4 4 6-7"/><path d="M14 8h6v6"/>',
-  training: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
-  solutions: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17.5 14v7M14 17.5h7"/>',
-};
+const icons = svcIcons;
 ---
 <Layout lang={lang} title={t('Our Partners', lang)} description={L(pp.sub)}>
   <!-- HERO: co-branded -->
