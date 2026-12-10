@@ -1,10 +1,11 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { t, href, langPaths, type Lang } from '../../i18n';
-import { lark, larkSupport, img, limg } from '../../data/content';
+import { lark, larkSupport, dola, img, limg } from '../../data/content';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
+const L = (x: { en: string; vi: string; zh: string }) => x[lang];
 const whyPics = ['Lark-img_05', 'Lark-img_06', 'Lark-img_07'];
 /** Product screenshots from larksuite.com (official Lark marketing images). */
 const inAction: [string, string, string][] = [
@@ -25,7 +26,7 @@ const inAction: [string, string, string][] = [
         <p class="lead">{t(lark.sub, lang)}</p>
         <div class="cta-row"><a href="#contact" class="btn">{t('Contact us', lang)}</a><a href={href(lang, '/partners')} class="btn btn-2">Spark × Lark</a></div>
       </div>
-      <img src="/images/site/lark-official/all-in-one.webp" alt="Lark" width="1340" height="936" fetchpriority="high" class="lh-pic" />
+      <img src="/images/site/lark-official/lark-desktop-mobile.webp" alt="Lark Messenger trên máy tính và điện thoại" width="1932" height="1075" fetchpriority="high" class="lh-pic" />
     </div>
   </section>
 
@@ -88,6 +89,27 @@ const inAction: [string, string, string][] = [
     </div>
   </section>
 
+  <!-- DOLA WORK -->
+  <section class="sec dola-sec">
+    <div class="wrap">
+      <div class="dola-top">
+        <img src="/images/site/lark-official/dola-mascot.webp" alt="Dola" width="512" height="512" class="dola-mascot" loading="lazy" />
+        <span class="dola-tag">{L(dola.kicker)}</span>
+        <h2 class="h2">{L(dola.title)}</h2>
+        <p class="lead">{L(dola.sub)}</p>
+      </div>
+      <ol class="dola-steps">
+        {dola.steps.map(([h, d], i) => <li><span class="n">{i + 1}</span><div><h3 class="h4">{L(h)}</h3><p>{L(d)}</p></div></li>)}
+      </ol>
+      <div class="dola-grid">
+        <img src="/images/site/lark-official/lark-ai-hub.webp" alt="" width="820" height="660" loading="lazy" class="dola-hub" />
+        <ul class="dola-pts">
+          {dola.points.map(([h, d]) => <li><h3 class="h4">{L(h)}</h3><p>{L(d)}</p></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <!-- SECURITY -->
   <section class="sec dark sec-safe" style={`--bgimg:url(${img('lark', 'safety-bgc')})`}>
     <div class="wrap">
@@ -138,7 +160,7 @@ const inAction: [string, string, string][] = [
       <div class="grid g3">
         {lark.phases.map(([h, a, b], i) => (
           <div class="card phase">
-            <img src={img('lark', `number_0${i + 1}`)} alt={`0${i + 1}`} width="96" height="72" loading="lazy" />
+            <span class="num">0{i + 1}</span>
             <h3 class="h3">{t(h, lang)}</h3>
             <p class="muted small">{t(a, lang)}</p>
             {b && <p class="small">{t(b, lang)}</p>}
@@ -156,7 +178,6 @@ const inAction: [string, string, string][] = [
           </div>
         ))}
       </div>
-      <img src={limg('lark', 'system-bgc', lang)} alt="" width="2400" height="750" loading="lazy" class="sys" />
     </div>
   </section>
   <!-- SPARK LIBRARY -->
@@ -178,7 +199,7 @@ const inAction: [string, string, string][] = [
 <style>
   .lhero { background: radial-gradient(50% 70% at 80% 40%, #dfe8ff, transparent 70%), var(--bg); }
   .lh-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
-  .lh-pic { width: 100%; max-width: 560px; height: auto; justify-self: end; }
+  .lh-pic { width: 100%; max-width: 640px; height: auto; justify-self: end; border-radius: 18px; filter: drop-shadow(0 30px 50px rgb(30 60 160 / .18)); }
   @media (max-width: 900px) { .lh-in { grid-template-columns: minmax(0, 1fr); } }
   .lark-logo { height: 36px; width: auto; margin-bottom: 26px; }
   .lhero .display { max-width: 16ch; }
@@ -246,4 +267,22 @@ const inAction: [string, string, string][] = [
     .support { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .sup-1, .sup-2 { grid-row: auto; }
   }
+  .dola-sec { background: radial-gradient(50% 40% at 50% 0%, #efe6ff, transparent 70%), var(--bg); }
+  .dola-top { display: grid; justify-items: center; text-align: center; gap: 12px; max-width: 760px; margin: 0 auto; }
+  .dola-mascot { width: 120px; height: 120px; }
+  .dola-tag { padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #6b3fd6; background: #efe6ff; }
+  .dola-top .h2 { margin: 4px 0 0; }
+  .dola-top .lead { margin: 0; }
+  .dola-steps { list-style: none; margin: clamp(32px, 4vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .dola-steps li { display: flex; gap: 14px; padding: 22px; border-radius: 18px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+  .dola-steps .n { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 600 14px var(--font-d); color: #fff; background: linear-gradient(135deg, #8b5cf6, #5b7cff); }
+  .dola-steps .h4 { margin: 3px 0 6px; }
+  .dola-steps p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .dola-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; margin-top: clamp(28px, 4vw, 44px); }
+  .dola-hub { width: 100%; max-width: 480px; height: auto; justify-self: center; border-radius: 22px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+  .dola-pts { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .dola-pts li { padding: 18px 20px; border-radius: 16px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); border-left: 3px solid #8b5cf6; }
+  .dola-pts .h4 { margin: 0 0 4px; }
+  .dola-pts p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  @media (max-width: 860px) { .dola-steps, .dola-grid { grid-template-columns: minmax(0, 1fr); } }
 </style>

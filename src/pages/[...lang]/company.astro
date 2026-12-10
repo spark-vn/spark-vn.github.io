@@ -9,8 +9,19 @@ const { lang } = Astro.props as { lang: Lang };
 const L = (x: { en: string; vi: string; zh: string }) => x[lang];
 const memberPics = ['chenjiaming', 'xurunwei', 'NguyenThu'];
 const awardPics = ['v-star-img', 'xtc-img', 'vivo-img'];
-const pillarIcons = ['focus', 'globe', 'partner'];
-const valueIcons = ['shield', 'partner', 'people', 'bulb', 'book', 'target'];
+const pillarIcons = ['briefcase', 'globe', 'partner'];
+const valueIcons = ['shield', 'handshake', 'people', 'bulb', 'book', 'focus'];
+const expLabel = { en: 'Highlighted experience', vi: 'Kinh nghiệm nổi bật', zh: '代表经验' };
+const reachSub = { en: 'countries & regions served', vi: 'quốc gia & khu vực đã phục vụ', zh: '个服务国家和地区' };
+type T = { en: string; vi: string; zh: string };
+const team: { exp: T; tags: T[] }[] = [
+  { exp: { en: 'Has led Lark rollouts for large multinational groups, including China Southern Power Grid.', vi: 'Dẫn dắt triển khai Lark cho các tập đoàn đa quốc gia quy mô lớn, trong đó có China Southern Power Grid (Lưới điện Phương Nam Trung Quốc).', zh: '曾主导大型跨国集团的 Lark 落地项目，服务客户包括中国南方电网。' },
+    tags: [{ en: 'Multinational groups', vi: 'Tập đoàn đa quốc gia', zh: '跨国集团' }, { en: 'Energy', vi: 'Năng lượng', zh: '能源' }] },
+  { exp: { en: 'Has supported major enterprises in Vietnam, most notably vivo Vietnam.', vi: 'Đồng hành cùng nhiều doanh nghiệp lớn tại Việt Nam, tiêu biểu là vivo Việt Nam.', zh: '服务越南多家大型企业，代表客户为 vivo 越南。' },
+    tags: [{ en: 'Retail & devices', vi: 'Bán lẻ & thiết bị', zh: '零售与终端' }, { en: 'vivo Vietnam', vi: 'vivo Việt Nam', zh: 'vivo 越南' }] },
+  { exp: { en: 'Advises and onboards leading local enterprises in Vietnam onto Lark.', vi: 'Tư vấn và đưa các doanh nghiệp nội địa hàng đầu tại Việt Nam lên Lark.', zh: '为越南本土领先企业提供 Lark 咨询与上线服务。' },
+    tags: [{ en: 'Vietnamese enterprises', vi: 'Doanh nghiệp Việt Nam', zh: '越南本土企业' }, { en: 'Onboarding', vi: 'Tư vấn & triển khai', zh: '咨询与上线' }] },
+];
 ---
 <Layout lang={lang} title={L(cp.kicker)} description={t(c.about, lang)}>
   <!-- HERO -->
@@ -31,12 +42,12 @@ const valueIcons = ['shield', 'partner', 'people', 'bulb', 'book', 'target'];
           <a href={href(lang, '/partners')} class="btn btn-2">Spark × Lark</a>
         </div>
       </div>
-      <div class="map">
-        <img src={img('company', 'region-pc-img')} alt="" width="1080" height="752" fetchpriority="high" />
-        <div class="map-c">
-          <p class="label">{t('Service footprint', lang)}</p>
-          <ul class="countries">{c.regions.map((r) => <li>{t(r, lang)}</li>)}</ul>
+      <div class="reach">
+        <div class="reach-h">
+          <b>13</b>
+          <div><p>{t('Service footprint', lang)}</p><span>{L(reachSub)}</span></div>
         </div>
+        <ul class="countries">{c.regions.map((r) => <li><i aria-hidden="true"></i>{t(r, lang)}</li>)}</ul>
       </div>
     </div>
     <div class="wrap">
@@ -50,7 +61,7 @@ const valueIcons = ['shield', 'partner', 'people', 'bulb', 'book', 'target'];
       <div class="grid g3">
         {c.pillars.map(([h, p], i) => (
           <div class="pill-c">
-            <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={svcIcons[pillarIcons[i]]} /></span>
+            <span class={`gi g${i}`}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={svcIcons[pillarIcons[i]]} /></span>
             <h2 class="h3">{t(h, lang)}</h2>
             <p>{t(p, lang)}</p>
           </div>
@@ -64,7 +75,7 @@ const valueIcons = ['shield', 'partner', 'people', 'bulb', 'book', 'target'];
     <div class="wrap">
       <p class="label"><b>01</b>{t(c.visionTitle, lang)}</p>
       <div class="mv">
-        {[c.mission, c.vision].map(([h, p]) => <div><span class="tag">{t(h, lang)}</span><p class="mv-t">{t(p, lang)}</p></div>)}
+        {[c.mission, c.vision].map(([h, p], i) => <div><div class="mv-h"><span class={`gi g${i ? 2 : 0}`}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={svcIcons[i ? 'globe' : 'focus']} /></span><span class="mv-k">{t(h, lang)}</span></div><p class="mv-t">{t(p, lang)}</p></div>)}
       </div>
     </div>
   </section>
@@ -76,7 +87,7 @@ const valueIcons = ['shield', 'partner', 'people', 'bulb', 'book', 'target'];
       <div class="vals">
         {c.values.map(([h, ps], i) => (
           <div class="val">
-            <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={svcIcons[valueIcons[i]]} /></span>
+            <span class={`gi g${i}`}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={svcIcons[valueIcons[i]]} /></span>
             <div><h3 class="h4">{t(h, lang)}</h3><p>{ps.slice(0, 2).map((p) => t(p, lang)).join(' · ')}</p></div>
           </div>
         ))}
@@ -88,24 +99,27 @@ const valueIcons = ['shield', 'partner', 'people', 'bulb', 'book', 'target'];
   <section class="sec">
     <div class="wrap">
       <div class="head"><div><p class="label"><b>03</b>{L(cp.leadTitle)}</p><h2 class="h2">{L(cp.leadTitle)}</h2></div></div>
-      <div class="lead-grid">
-        <div class="founder">
-          <img src={img('company', 'creator')} alt={c.founder.name} width="810" height="912" loading="lazy" />
-          <div>
-            <p class="small muted">{t(c.founderTitle, lang)}</p>
-            <h3 class="h3">{c.founder.name}</h3>
-            <p class="role">{t(c.founder.role, lang)}</p>
-            <p class="bio">{t(c.founder.bio, lang)}</p>
-          </div>
+      <div class="founder">
+        <img src={img('company', 'creator')} alt={c.founder.name} width="810" height="912" loading="lazy" />
+        <div>
+          <span class="tag">{t(c.founderTitle, lang)}</span>
+          <h3 class="h3">{c.founder.name}</h3>
+          <p class="role">{t(c.founder.role, lang)}</p>
+          <p class="bio">{t(c.founder.bio, lang)}</p>
         </div>
-        <div class="members">
-          {c.members.map(([n, r, p], i) => (
-            <div class="member">
-              <img src={img('company', memberPics[i])} alt={n} width="376" height="464" loading="lazy" />
-              <div><h3 class="h4">{n}</h3><p class="accent small">{r}</p><p class="muted small">{t(p, lang)}</p></div>
+      </div>
+      <div class="members">
+        {c.members.map(([n, r], i) => (
+          <article class="member">
+            <img src={img('company', memberPics[i])} alt={n} width="376" height="464" loading="lazy" />
+            <div class="m-body">
+              <div class="m-top"><h3 class="h4">{n}</h3><span class="m-role">{r}</span></div>
+              <p class="m-k">{L(expLabel)}</p>
+              <p class="m-exp">{L(team[i].exp)}</p>
+              <ul class="m-tags">{team[i].tags.map((g) => <li>{L(g)}</li>)}</ul>
             </div>
-          ))}
-        </div>
+          </article>
+        ))}
       </div>
       <ul class="caps">
         {c.team.map(([h, p], i) => <li><span class="num">0{i + 1}</span><h3 class="h4">{t(h, lang)}</h3><p>{t(p, lang)}</p></li>)}
@@ -148,7 +162,7 @@ const valueIcons = ['shield', 'partner', 'people', 'bulb', 'book', 'target'];
               <span class="plus" aria-hidden="true"></span>
             </summary>
             {j[lang].map((s) => (
-              <div class="job-s"><b>{s.title}</b><ol>{s.items.map((p) => <li>{p}</li>)}</ol></div>
+              <div class="job-s"><b>{s.title}</b><ul class="bul">{s.items.map((p) => <li>{p}</li>)}</ul></div>
             ))}
             <a href="#contact" class="btn btn-sm" style="margin-top:20px">{t('Apply now', lang)}</a>
           </details>
@@ -167,13 +181,16 @@ const valueIcons = ['shield', 'partner', 'people', 'bulb', 'book', 'target'];
   .cb-lark { height: 24px; width: auto; }
   .cb-spark { height: 22px; width: auto; }
   .tier { margin-left: 4px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: #2a3042; background: linear-gradient(90deg, #eef1f7, #c4ccdb 50%, #eef1f7); }
-  .map { max-width: 460px; justify-self: end; border-radius: 24px; background: var(--night); color: #fff; overflow: hidden; }
-  .map img { width: 100%; height: auto; display: block; }
-  .map-c { padding: 0 24px 24px; }
-  .map .label { color: #9aa1bd; }
-  .map .label::after { background: #ffffff22; }
+  .reach { justify-self: end; width: 100%; max-width: 480px; padding: 26px; border-radius: 24px; background: radial-gradient(circle at 1px 1px, #2f5bff22 1px, transparent 1.2px) 0 0 / 14px 14px, linear-gradient(160deg, #eef3ff, #fff 60%); box-shadow: 0 0 0 1px var(--line), 0 30px 60px -40px rgb(30 60 160 / .45); }
+  .reach-h { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+  .reach-h b { font: 600 64px/1 var(--font-d); letter-spacing: -.05em; background: linear-gradient(135deg, #2f5bff, #8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .reach-h p { margin: 0; font-weight: 600; }
+  .reach-h span { color: var(--muted); font-size: 14px; }
   .countries { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .countries li { padding: 5px 11px; border-radius: 999px; background: #ffffff12; box-shadow: inset 0 0 0 1px #ffffff22; font-size: 13.5px; }
+  .reach .countries li i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: inline-block; margin-right: 7px; vertical-align: middle; }
+  .reach-f { display: flex; align-items: center; gap: 10px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); }
+  .reach-f img { height: 20px; width: auto; }
+  .countries li { padding: 5px 11px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); font-size: 13.5px; }
   .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: clamp(40px, 5vw, 64px) 0 0; border-block: 1px solid var(--line); }
   .facts div { padding: 26px 24px 26px 0; }
   .facts div + div { padding-left: 24px; border-left: 1px solid var(--line); }
@@ -187,30 +204,42 @@ const valueIcons = ['shield', 'partner', 'people', 'bulb', 'book', 'target'];
   .pill-c p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.6; }
 
   .mv { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; }
-  .mv > div { display: grid; gap: 18px; justify-items: start; padding: clamp(24px, 3vw, 40px); border-radius: 22px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
-  .mv-t { margin: 0; font: 600 clamp(22px, 2.6vw, 34px)/1.25 var(--font-d); letter-spacing: -.02em; }
+  .mv > div { display: flex; flex-direction: column; gap: 18px; padding: clamp(24px, 3vw, 36px); border-radius: 22px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+  .mv-h { display: flex; align-items: center; gap: 12px; }
+  .mv-k { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .mv-t { margin: 0; font: 600 clamp(20px, 2vw, 26px)/1.35 var(--font-d); letter-spacing: -.015em; }
 
   .vals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   .val { display: flex; gap: 16px; padding: 22px; border-radius: 18px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
   .val .h4 { margin: 2px 0 6px; }
   .val p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
 
-  .lead-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; }
-  .founder { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 26px; padding: 22px; border-radius: 22px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
-  .founder img { width: 200px; height: 240px; object-fit: cover; object-position: top; border-radius: 14px; }
+
+
+  .founder { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: center; padding: 24px; border-radius: 22px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+  .founder img { width: 240px; height: 280px; object-fit: cover; object-position: top; border-radius: 16px; }
+  .members { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+  .member { display: flex; flex-direction: column; border-radius: 20px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+  .member img { width: 100%; aspect-ratio: 4 / 3.2; object-fit: cover; object-position: top; background: var(--sky); }
+  .m-body { padding: 18px 20px 20px; display: grid; gap: 8px; }
+  .m-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .m-top .h4 { margin: 0; }
+  .m-role { padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--accent); background: var(--sky); white-space: nowrap; }
+  .m-k { margin: 4px 0 0; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .m-exp { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+  .m-tags { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .m-tags li { padding: 3px 9px; border-radius: 8px; font-size: 12.5px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); }
   .founder .h3 { margin: 4px 0 0; }
   .founder p { margin: 0; }
   .role { color: var(--accent); margin: 6px 0 14px !important; font-weight: 500; }
   .bio { font-size: 15px; line-height: 1.65; color: var(--ink-2); }
-  .members { display: grid; gap: 14px; }
-  .member { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px; border-radius: 18px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
-  .member img { width: 84px; height: 84px; object-fit: cover; object-position: top; border-radius: 12px; }
-  .member .h4 { margin: 0; }
-  .member p { margin: 2px 0 0; }
+
+
+
   .caps { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
   .caps li { padding: 22px; border-radius: 18px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
   .caps .h4 { margin: 8px 0 8px; }
-  .caps p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .caps p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
 
   .awards-sec { background: linear-gradient(#070b1fd9, #070b1fd9), var(--bgimg) center / cover no-repeat, var(--night); }
   .awards { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
@@ -232,10 +261,12 @@ const valueIcons = ['shield', 'partner', 'people', 'bulb', 'book', 'target'];
   .job[open] .plus { transform: rotate(45deg); }
   .job-s { margin-top: 20px; }
   .job-s b { font-weight: 600; font-size: 15px; }
-  .job-s ol { margin: 8px 0 0; padding-left: 20px; color: var(--muted); font-size: 15px; display: grid; gap: 6px; }
+  .bul { list-style: none; margin: 8px 0 0; padding: 0; color: var(--muted); font-size: 15px; display: grid; gap: 6px; }
+  .bul li { position: relative; padding-left: 18px; }
+  .bul li::before { content: ''; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
   @media (max-width: 1000px) {
-    .ch-in, .lead-grid, .awards { grid-template-columns: minmax(0, 1fr); }
+    .ch-in, .awards { grid-template-columns: minmax(0, 1fr); }
     .vals, .caps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 680px) {
@@ -244,7 +275,8 @@ const valueIcons = ['shield', 'partner', 'people', 'bulb', 'book', 'target'];
     .facts div:nth-child(n+3) { border-top: 1px solid var(--line); }
     .mv, .vals, .caps { grid-template-columns: minmax(0, 1fr); }
     .founder { grid-template-columns: minmax(0, 1fr); }
-    .founder img { width: 100%; height: 280px; }
+    .founder img { width: 100%; height: 300px; }
+    .members { grid-template-columns: minmax(0, 1fr); }
     .award { grid-template-columns: 84px minmax(0, 1fr); gap: 14px; } .award img { width: 84px; height: 84px; } .award p { font-size: 15px; }
     .cobrand { flex-wrap: wrap; }
   }

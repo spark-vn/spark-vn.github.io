@@ -1,18 +1,51 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { t, href, langPaths, type Lang } from '../../i18n';
-import { digitalization as d, products, productCover, cover, img, limg, caseCard } from '../../data/content';
+import { digitalization as d, products, productCover, cover, img, limg } from '../../data/content';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const advIcons = ['advantages_icon', 'advantages_icon1', 'advantages_icon2', 'advantages_icon3', 'advantages_icon4', 'advantages_icon5'];
 const hrPics = [limg('products', 'hr_5', lang), limg('products', 'hr_3', lang), img('products', 'job_3')];
-// customer case cards from the original site: English artwork for en/vi, Chinese artwork for zh
-const cases = [1, 2, 3, 4, 5, 6, 7].map((n) => caseCard(n, lang));
 const casePhotos = [
   [img('news', 'case-philippines'), 'vivo Philippines'],
   [img('news', 'case-vivo-factory'), 'vivo'],
   [img('news', 'case-xiaotiancai'), 'Xiaotiancai'],
+];
+const L = (x: { en: string; vi: string; zh: string }) => x[lang];
+type T = { en: string; vi: string; zh: string };
+type Stat = [T, string, T?];
+const up = { en: 'Significantly reduced', vi: 'Giảm mạnh', zh: '显著降低' };
+const pd = { en: 'person-days / month', vi: 'ngày công / tháng', zh: '人天 / 月' };
+const caseList: { logo?: string; name: T; h: T; d: T; stats: Stat[] }[] = [
+  { logo: 'vivo', name: { en: 'Global HQ', vi: 'Trụ sở toàn cầu', zh: '全球总部' },
+    h: { en: 'Automated payroll for vivo’s global agent network', vi: 'Tự động hóa tính lương cho hệ thống đại lý toàn cầu của vivo', zh: '为 vivo 全球代理体系实现薪资自动计算' },
+    d: { en: 'Managers and franchisees see store performance in real time and decide faster, on one efficient SaaS platform.', vi: 'Nhà quản lý và đại lý nắm tình hình kinh doanh cửa hàng theo thời gian thực, ra quyết định nhanh hơn trên một nền tảng SaaS gọn nhẹ.', zh: '管理者与加盟商实时掌握门店经营情况，在高效的 SaaS 平台上更快决策。' },
+    stats: [[{ en: 'Stores rolled out', vi: 'Cửa hàng triển khai', zh: '覆盖门店' }, '160,000'], [{ en: 'Shopping-guide users', vi: 'Người dùng là tư vấn bán hàng', zh: '导购用户' }, '50,000']] },
+  { logo: 'vivo', name: { en: 'Vietnam', vi: 'Việt Nam', zh: '越南' },
+    h: { en: 'Nationwide frontline HR for 2,000+ sales consultants', vi: 'Quản lý nhân sự tuyến đầu toàn quốc cho hơn 2.000 tư vấn bán hàng', zh: '覆盖全国 2,000+ 导购的终端人事管理' },
+    d: { en: 'Attendance, brand-image checks and commission are calculated automatically every month.', vi: 'Chấm công, kiểm tra hình ảnh thương hiệu và tính doanh số, thưởng được tự động hóa hằng tháng.', zh: '考勤、形象检查与业绩提成每月自动计算。' },
+    stats: [[{ en: 'Attendance records auto-calculated', vi: 'Dữ liệu chấm công tự tính / tháng', zh: '每月自动计算考勤数据' }, '100,000'], [{ en: 'Brand-image checks saved', vi: 'Kiểm tra hình ảnh thương hiệu', zh: '形象管理节省' }, '10', pd], [{ en: 'Sales & bonus calculation saved', vi: 'Tính doanh số, lương thưởng', zh: '业绩薪酬计算节省' }, '100', pd]] },
+  { logo: 'vivo', name: { en: 'Philippines', vi: 'Philippines', zh: '菲律宾' },
+    h: { en: 'Digital services for the national agent’s full business growth', vi: 'Dịch vụ số hóa giúp đại lý quốc gia tăng trưởng toàn diện', zh: '助力国家级代理全域业务增长的数字化服务' },
+    d: { en: 'Modules for each business line that can be used and managed independently.', vi: 'Các phân hệ cho từng mảng nghiệp vụ, có thể dùng và quản lý độc lập.', zh: '按业务线提供模块，可独立使用与管理。' },
+    stats: [] },
+  { logo: 'xiaotiancai', name: { en: 'imoo · Xiaotiancai', vi: 'imoo · Xiaotiancai', zh: '小天才' },
+    h: { en: 'A new-generation channel marketing platform', vi: 'Nền tảng số hóa marketing kênh phân phối thế hệ mới', zh: '新一代“渠道营销数字化”平台' },
+    d: { en: 'Built with the brand team, covering supply chain, merchandise and products across the whole network.', vi: 'Cùng xây dựng nền tảng, quản lý chuỗi cung ứng, hàng hóa và sản phẩm trên toàn hệ thống.', zh: '深度参与平台建设，覆盖全链路供应链、商品与产品管理。' },
+    stats: [] },
+  { logo: 'shanghai-electric', name: { en: 'Shanghai Electric', vi: 'Shanghai Electric', zh: '上海电气' },
+    h: { en: 'Customer research, behaviour analysis and custom software', vi: 'Nghiên cứu khách hàng, phân tích hành vi và phần mềm thiết kế riêng', zh: '目标客户访谈、用户行为分析与高品质定制开发' },
+    d: { en: 'An annual strategic framework agreement for premium custom software development.', vi: 'Thỏa thuận hợp tác chiến lược thường niên, phát triển phần mềm tùy chỉnh cao cấp.', zh: '签订年度战略合作框架协议，提供高端定制软件开发。' },
+    stats: [[{ en: 'Customer complaints', vi: 'Tỷ lệ khiếu nại', zh: '客户投诉率' }, '↓', up], [{ en: 'Service satisfaction', vi: 'Mức độ hài lòng', zh: '服务满意度' }, '↑', { en: 'Significantly improved', vi: 'Tăng mạnh', zh: '显著提升' }]] },
+  { name: { en: 'Hunan Junmei Group', vi: 'Tập đoàn Quân Mỹ (Hồ Nam)', zh: '湖南 · 君美集团' },
+    h: { en: 'No more manual payroll errors, far more efficient', vi: 'Hết sai sót khi tính tay, hiệu quả tăng rõ rệt', zh: '告别人工计算差错，效率大幅提升' },
+    d: { en: 'Work that took a week now takes 1–2 hours, freeing HR for higher-value tasks.', vi: 'Việc trước đây mất một tuần nay chỉ còn 1–2 giờ, HR có thời gian cho việc giá trị hơn.', zh: '原需一周的工作现在只需 1–2 小时，HR 可专注更有价值的工作。' },
+    stats: [[{ en: 'Countries & regions', vi: 'Quốc gia & khu vực', zh: '国家和地区' }, '10'], [{ en: 'Calculation accuracy', vi: 'Độ chính xác', zh: '计算准确率' }, '99.7%'], [{ en: 'Stores', vi: 'Cửa hàng', zh: '门店' }, '1,000']] },
+  { name: { en: 'Jinniu Advertising', vi: 'Quảng cáo Kim Ngưu', zh: '金牛广告' },
+    h: { en: 'Automatic purchase orders, shipment tracking and receipt', vi: 'Tự động tạo đơn mua, theo dõi vận chuyển và nhận hàng', zh: '自动生成采购单、物流跟踪与收货' },
+    d: { en: 'Advertising materials managed as one system for leaner inventory and purchasing.', vi: 'Hệ thống hóa vật tư quảng cáo, tối ưu quy trình kho và mua sắm.', zh: '广告物料系统化管理，优化库存与采购流程。' },
+    stats: [[{ en: 'Labour saved', vi: 'Chi phí nhân công tiết kiệm', zh: '节省人力' }, '8', pd]] },
 ];
 ---
 <Layout lang={lang} title={t('Enterprise Digitalization', lang)} description={t(d.intro, lang)}>
@@ -104,8 +137,22 @@ const casePhotos = [
       <div class="case-photos">
         {casePhotos.map(([src, alt]) => <div class="photo"><img src={src} alt={alt} width="1496" height="992" loading="lazy" /></div>)}
       </div>
-      <div class="cases" tabindex="0" aria-label={t(d.casesTitle, lang)}>
-        {cases.map((src) => <img src={src} alt="" width="768" height="764" loading="lazy" />)}
+      <div class="cases">
+        {caseList.map((c) => (
+          <article class="case">
+            <div class="case-brand">
+              {c.logo && <img src={`/images/logos/${c.logo}.png`} alt={c.logo} height="26" loading="lazy" class:list={['case-logo', c.logo]} />}
+              <span>{L(c.name)}</span>
+            </div>
+            <h3 class="h4">{L(c.h)}</h3>
+            <p class="case-d">{L(c.d)}</p>
+            {c.stats.length > 0 && (
+              <dl class="case-stats">
+                {c.stats.map(([k, v, u]) => <div><dt>{L(k)}</dt><dd><b class:list={{ up: v === '↑', down: v === '↓' }}>{v}</b>{u && <small>{L(u)}</small>}</dd></div>)}
+              </dl>
+            )}
+          </article>
+        ))}
       </div>
     </div>
   </section>
@@ -144,8 +191,24 @@ const casePhotos = [
   .cases-sec { background: var(--bgimg) center / cover no-repeat, var(--paper); }
   .case-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
   .case-photos .photo { aspect-ratio: 3 / 2; }
-  .cases { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 1fr); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
-  .cases img { scroll-snap-align: start; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--line); background: #fff; }
+  .cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .case:first-child, .case:last-child { grid-column: span 2; }
+  @media (max-width: 1000px) { .cases { grid-template-columns: repeat(2, minmax(0, 1fr)); } .case:first-child, .case:last-child { grid-column: auto; } .case:last-child { grid-column: span 2; } }
+  @media (max-width: 640px) { .cases { grid-template-columns: minmax(0, 1fr); } .case:last-child { grid-column: auto; } }
+  .case { display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 20px; background: #fff; box-shadow: inset 0 0 0 1px var(--line), 0 20px 40px -32px rgb(30 60 160 / .35); }
+  .case-brand { display: flex; align-items: center; gap: 10px; min-height: 30px; margin-bottom: 6px; font: 600 15px var(--font-d); color: var(--ink); }
+  .case-logo { height: 24px; width: auto; }
+  .case-logo.vivo { height: 18px; }
+  .case-logo + span { padding-left: 10px; border-left: 1px solid var(--line); color: var(--muted); font-weight: 500; }
+  .case .h4 { margin: 0; line-height: 1.35; }
+  .case-d { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.6; }
+  .case-stats { margin: auto 0 0; padding-top: 14px; display: grid; gap: 8px; }
+  .case-stats div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 12px; background: var(--bg); }
+  .case-stats dt { font-size: 13.5px; color: var(--muted); }
+  .case-stats dd { margin: 0; text-align: right; display: grid; justify-items: end; }
+  .case-stats b { font: 600 18px var(--font-d); color: var(--ink); font-variant-numeric: tabular-nums; }
+  .case-stats b.up { color: #f07a12; } .case-stats b.down { color: var(--accent); }
+  .case-stats small { font-size: 11.5px; color: var(--muted); }
   .partners-img { width: min(980px, 100%); margin: 0 auto 40px; }
   .contact-band { background: var(--bgimg) center / cover no-repeat, var(--sky); }
   .cb { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding-block: 36px; }

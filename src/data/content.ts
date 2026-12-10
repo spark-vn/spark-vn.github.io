@@ -426,8 +426,13 @@ export const partnerPage: {
 
 /** Line icons (SVG inner markup, 24×24) for Spark's services. */
 export const svcIcons: Record<string, string> = {
-  licence: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h6M7 14h4"/><circle cx="17" cy="13" r="2"/>',
-  rollout: '<path d="M4 17l6-6 4 4 6-7"/><path d="M14 8h6v6"/>',
+  licence: '<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3M14 9l2 2"/>',
+  rollout: '<path d="M5 15c-1.5 1.5-2 4-2 6 2 0 4.5-.5 6-2"/><path d="M9 15l-3-3c1.5-4 5-9 13-9 0 8-5 11.5-9 13z"/><circle cx="15" cy="9" r="1.6"/>',
+  revenue: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  smile: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1.8 2 5.2 2 7 0M9 9.5h.01M15 9.5h.01"/>',
+  growth: '<path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 14c0-3-2.5-5.5-7-5.5 0 4 2.5 5.5 7 5.5z"/>',
+  briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"/>',
+  handshake: '<path d="M8 11l3-3 2 1 3-3 5 5-6 6-2-2"/><path d="M3 10l4-4 3 2M3 10l6 6 2-2M11 18l2-2"/>',
   training: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
   solutions: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17.5 14v7M14 17.5h7"/>',
   focus: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
@@ -477,6 +482,23 @@ export const homeLark = {
   statsTitle: { en: 'Fewer tools, lower costs', vi: 'Ít công cụ hơn, chi phí thấp hơn', zh: '更少工具，更低成本' },
   statsNote: { en: 'Figures published by Lark.', vi: 'Số liệu do Lark công bố.', zh: '数据来自 Lark 官方。' },
   duoTitle: { en: 'Lark, plus solutions for your industry', vi: 'Lark và các giải pháp chuyên sâu theo ngành', zh: 'Lark 与行业解决方案' },
+};
+
+/** Dola Work — Lark's AI agent (insight from Spark's Dola Hands-on workshop, HCMC). */
+export const dola = {
+  kicker: { en: 'New · Dola Work', vi: 'Mới · Dola Work', zh: '全新 · Dola Work' },
+  title: { en: 'Dola: set the goal, get the finished work', vi: 'Dola: bạn đặt mục tiêu, Dola làm ra thành phẩm', zh: 'Dola：你定目标，Dola 交付成果' },
+  sub: { en: 'Beyond AI Teammate, Lark now includes Dola Work — an AI agent built into Lark that plans the steps, pulls context from your chats, docs and Base, uses the right tools and delivers a ready-to-use result.', vi: 'Bên cạnh AI Teammate, Lark nay có Dola Work — AI agent nằm ngay trong Lark: tự lập kế hoạch, lấy bối cảnh từ tin nhắn, tài liệu, Base và dùng đúng công cụ để trả về kết quả dùng được ngay.', zh: '在 AI Teammate 之外，Lark 现已推出 Dola Work——内置于 Lark 的 AI 智能体：自动规划步骤，从消息、文档和多维表格获取上下文，调用合适的工具，直接交付可用成果。' },
+  steps: [
+    [{ en: 'Set the goal', vi: 'Đặt mục tiêu', zh: '设定目标' }, { en: '“Prepare the Q4 review for leadership.”', vi: '“Chuẩn bị buổi review quý 4 với ban lãnh đạo.”', zh: '“为管理层准备第四季度复盘。”' }],
+    [{ en: 'Dola does the rest', vi: 'Dola làm phần còn lại', zh: 'Dola 完成其余工作' }, { en: 'Plans the steps, gathers context from Lark, uses the tools.', vi: 'Lên kế hoạch, lấy bối cảnh từ Lark, dùng công cụ phù hợp.', zh: '规划步骤、从 Lark 获取上下文、调用工具。' }],
+    [{ en: 'Done', vi: 'Hoàn thành', zh: '完成' }, { en: 'A deck ready to present, saved to Drive.', vi: 'Bản trình bày sẵn sàng, lưu vào Drive của bạn.', zh: '可直接演示的文稿，已保存至云盘。' }],
+  ] as [{ en: string; vi: string; zh: string }, { en: string; vi: string; zh: string }][],
+  points: [
+    [{ en: 'Delivers, not just suggests', vi: 'Làm ra thành phẩm', zh: '交付成果，而非建议' }, { en: 'Reports, decks, sheets and dashboards — not drafts to fix.', vi: 'Báo cáo, slide, bảng tính, dashboard — không phải bản nháp phải sửa lại.', zh: '报告、演示文稿、表格和仪表盘，而非待修改的草稿。' }],
+    [{ en: 'Knows your business', vi: 'Hiểu doanh nghiệp của bạn', zh: '懂你的业务' }, { en: 'Works from your Docs, Wiki, Base and meeting notes.', vi: 'Làm việc dựa trên Docs, Wiki, Base và biên bản họp của chính công ty.', zh: '基于企业自己的文档、知识库、多维表格和会议纪要。' }],
+    [{ en: 'Safe and governed', vi: 'An toàn, quản trị được', zh: '安全可管控' }, { en: 'Only sees what you can access; admins control it in the console.', vi: 'Chỉ thấy những gì bạn có quyền xem; quản trị viên kiểm soát trong Admin console.', zh: '仅可访问你有权限的内容，管理员可在后台统一管控。' }],
+  ] as [{ en: string; vi: string; zh: string }, { en: string; vi: string; zh: string }][],
 };
 
 /** Home: closing call to action. */

@@ -99,9 +99,9 @@ const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${Strin
         <a href={href(lang, '/partners')} class="btn btn-2">{t('Learn more', lang)}</a>
       </div>
       <div class="svc">
-        {pp.services.map(([k, h, d]) => (
+        {pp.services.map(([k, h, d], i) => (
           <div class="svc-c">
-            <span class="svc-i"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={svcIcons[k]} /></span>
+            <span class={`gi g${i}`}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={svcIcons[k]} /></span>
             <h3 class="h3">{L(h)}</h3>
             <p>{L(d)}</p>
           </div>
