@@ -16,7 +16,7 @@ const fmt = new Intl.DateTimeFormat(htmlLang[lang], { year: 'numeric', month: 'l
 ---
 <Layout lang={lang} title={post.data.title} description={post.data.description} singleLang="/insights">
   <article class="wrap art">
-    <a href={href(lang, '/insights')} class="eyebrow back">← {t('Back to Insights', lang)}</a>
+    <a href={href(lang, '/insights')} class="label back">← {t('Back to Insights', lang)}</a>
     <p class="small muted">
       <time datetime={post.data.date.toISOString()}>{fmt.format(post.data.date)}</time>
       {post.data.sample && <span class="tag" style="margin-left:8px">{t('Sample', lang)}</span>}

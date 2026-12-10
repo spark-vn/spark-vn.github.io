@@ -1,46 +1,57 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { t, langPaths, type Lang } from '../../i18n';
-import { lark } from '../../data/content';
+import { lark, img } from '../../data/content';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
+const whyPics = ['Lark-img_05', 'Lark-img_06', 'Lark-img_07'];
 ---
-<Layout lang={lang} title={t('Lark', lang)} description={t(lark.sub, lang)}>
-  <section class="page-hero wrap">
-    <span class="eyebrow">{t('Lark', lang)}</span>
-    <h1 class="display">{t(lark.title, lang)}</h1>
-    <p class="lead">{t(lark.sub, lang)}</p>
-    <div class="cta"><a href="#contact" class="btn">{t('Contact us', lang)}</a></div>
-  </section>
-
-  <section class="wrap">
-    <div class="intro card">
-      <img src="/images/lark-visual.png" alt="" width="560" height="408" />
-      <div>
-        <p class="big">{t(lark.intro, lang)}</p>
-        <div class="stat"><b>{lark.stat[0]}</b><span>{t(lark.stat[1], lang)}</span></div>
-      </div>
+<Layout lang={lang} title="Lark" description={t(lark.sub, lang)}>
+  <section class="phero lhero">
+    <div class="wrap">
+      <img src={img('lark', 'Lark-icon_01')} alt="Lark" width="111" height="39" class="lark-logo" />
+      <h1 class="display">{t(lark.title, lang)}</h1>
+      <p class="lead">{t(lark.sub, lang)}</p>
+      <div class="cta-row"><a href="#contact" class="btn">{t('Contact us', lang)}</a></div>
+      <div class="phero-media"><img src={img('lark', 'lark-describe-bg')} alt="" width="1600" height="516" fetchpriority="high" /></div>
     </div>
   </section>
 
-  <section class="band">
+  <section class="sec-sm">
+    <div class="wrap intro">
+      <p class="big">{t(lark.intro, lang)}</p>
+      <div class="stat"><b>{lark.stat[0]}</b><span>{t(lark.stat[1], lang)}</span></div>
+    </div>
+  </section>
+
+  <!-- WHY: three screenshots -->
+  <section class="sec white">
+    <div class="wrap grid g3">
+      {lark.why.map(([h, p], i) => (
+        <div class="why">
+          <div class="shot why-pic"><img src={img('lark', whyPics[i])} alt="" width="1520" height="1280" loading="lazy" /></div>
+          <h2 class="h3 cap">{t(h, lang)}</h2>
+          <p class="muted small">{t(p, lang)}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="sec">
     <div class="wrap">
-      <span class="eyebrow">{t('Why Lark', lang)}</span>
+      <div class="head">
+        <div>
+          <p class="label"><b>01</b>{t('Core Features', lang)}</p>
+          <h2 class="h2">{t(lark.build[0], lang)}</h2>
+        </div>
+        <ul class="build">{lark.build.slice(1).map((b) => <li>{t(b, lang)}</li>)}</ul>
+      </div>
       <div class="grid g3">
-        {lark.why.map(([h, p]) => <div class="card-line"><h3 class="h3" style="text-transform:capitalize">{t(h, lang)}</h3><p class="muted small">{t(p, lang)}</p></div>)}
-      </div>
-    </div>
-  </section>
-
-  <section class="band surface">
-    <div class="wrap">
-      <span class="eyebrow">{t('Core Features', lang)}</span>
-      <h2 class="h2" style="max-width:20ch">{t(lark.build[0], lang)}</h2>
-      <div class="build">{lark.build.slice(1).map((b) => <span class="chip">{t(b, lang)}</span>)}</div>
-      <div class="grid g3 feats">
-        {lark.features.map(([h, s, p]) => (
-          <div class="card-line">
+        {lark.features.map(([h, s, p], i) => (
+          <div class="card feat">
+            <img src={img('lark', `feature_icon_0${i + 1}`)} alt="" width="48" height="48" loading="lazy" />
             <h3 class="h3">{t(h, lang)}</h3>
             <p class="s">{t(s, lang)}</p>
             <p class="muted small">{t(p, lang)}</p>
@@ -50,27 +61,42 @@ const { lang } = Astro.props as { lang: Lang };
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap split">
-      <div class="sticky-col">
-        <span class="eyebrow">{t(lark.secureTitle, lang)}</span>
-        <h2 class="h2">{t(lark.secureText, lang)}</h2>
-        <p class="lead">{t(lark.trusted, lang)}</p>
+  <!-- SECURITY -->
+  <section class="sec dark sec-safe" style={`--bgimg:url(${img('lark', 'safety-bgc')})`}>
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="label"><b>02</b>{t(lark.secureTitle, lang)}</p>
+          <h2 class="h2">{t(lark.secureText, lang)}</h2>
+        </div>
       </div>
-      <ul class="certs">{lark.certs.map((c) => <li>{t(c, lang)}</li>)}</ul>
+      <ul class="certs">
+        {lark.certs.map((c, i) => (
+          <li><img src={img('lark', `safety-icon_${String(i + 1).padStart(2, '0')}`)} alt="" width="320" height="160" loading="lazy" /><span>{t(c, lang)}</span></li>
+        ))}
+      </ul>
     </div>
   </section>
 
-  <section class="band surface">
+  <!-- TRUSTED -->
+  <section class="sec white">
     <div class="wrap">
-      <span class="eyebrow">{t('Customers', lang)}</span>
-      <h2 class="h2">{t(lark.storiesTitle, lang)}</h2>
+      <div class="head"><div><p class="label"><b>03</b>{t('Customers', lang)}</p><h2 class="h2">{t(lark.trusted, lang)}</h2></div></div>
+      <img src={img('lark', 'global-img')} alt="vivo, Xiaomi, Anker, Atome, 7-Eleven, POP MART…" width="2400" height="544" loading="lazy" class="global" />
+    </div>
+  </section>
+
+  <!-- STORIES -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="head"><div><p class="label"><b>04</b>{t('Customer Cases', lang)}</p><h2 class="h2">{t(lark.storiesTitle, lang)}</h2></div></div>
       <div class="stories">
-        {lark.stories.map((s) => (
-          <article class="card-line">
+        {lark.stories.map((s, i) => (
+          <article class="card story">
+            <img src={img('lark', `caseStudy-icon_0${i + 1}`)} alt="" width="392" height="120" loading="lazy" class="story-logos" />
             <h3 class="h3">{t(s.title, lang)}</h3>
-            <ol class="numlist">
-              {s.items.map(([h, p], i) => <li><span class="n">{i + 1}</span><div><b>{t(h, lang)}</b><p>{t(p, lang)}</p></div></li>)}
+            <ol class="lines">
+              {s.items.map(([h, p]) => <li><b>{t(h, lang)}</b><p>{t(p, lang)}</p></li>)}
             </ol>
           </article>
         ))}
@@ -78,46 +104,74 @@ const { lang } = Astro.props as { lang: Lang };
     </div>
   </section>
 
-  <section class="band">
+  <!-- SERVICES / PHASES -->
+  <section class="sec white phases-sec" style={`--bgimg:url(${img('lark', 'empowerment-bgc')})`}>
     <div class="wrap">
-      <span class="eyebrow">{t('Dedicated services', lang)}</span>
-      <h2 class="h2">{t(lark.servicesTitle, lang)}</h2>
-      <div class="grid g3 phases">
+      <div class="head"><div><p class="label"><b>05</b>{t('Dedicated services', lang)}</p><h2 class="h2">{t(lark.servicesTitle, lang)}</h2></div></div>
+      <div class="grid g3">
         {lark.phases.map(([h, a, b], i) => (
-          <div class="card">
-            <span class="ph">{i + 1}</span>
+          <div class="card phase">
+            <img src={img('lark', `number_0${i + 1}`)} alt={`0${i + 1}`} width="96" height="72" loading="lazy" />
             <h3 class="h3">{t(h, lang)}</h3>
             <p class="muted small">{t(a, lang)}</p>
             {b && <p class="small">{t(b, lang)}</p>}
           </div>
         ))}
       </div>
+      {/* these six cards have Chinese text baked into the image, so they are shown on the Chinese page only */}
+      {lang === 'zh' && (
+        <div class="support">
+          {[1, 2, 3, 4, 5, 6].map((n) => <img src={img('lark', `structure-img_0${n}`)} alt="" width="1128" height={n < 3 ? 1664 : 784} loading="lazy" class={n < 3 ? 'tall' : ''} />)}
+        </div>
+      )}
+      <img src={img('lark', 'system-bgc')} alt="" width="2400" height="750" loading="lazy" class="sys" />
     </div>
   </section>
 </Layout>
 
 <style>
-  .page-hero .display { max-width: 18ch; margin-inline: auto; }
-  .cta { margin-top: 28px; display: flex; justify-content: center; }
-  .intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(20px, 4vw, 48px); align-items: center; }
-  .intro img { border-radius: 18px; width: 100%; }
-  .big { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.55; margin: 0; }
-  .stat { display: flex; gap: 14px; align-items: baseline; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
-  .stat b { font-weight: 400; font-size: 40px; letter-spacing: -0.03em; color: var(--accent); white-space: nowrap; }
-  .stat span { color: var(--muted); font-size: 14px; }
-  .build { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 36px; }
-  .build .chip { white-space: normal; height: auto; min-height: 30px; padding-block: 4px; }
-  .feats .s { margin: 10px 0 6px; font-size: 15px; }
-  .feats .card-line p:last-child { margin: 0; }
-  .certs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .certs li { padding: 14px 16px; border-radius: 14px; background: var(--surface); font-size: 14px; line-height: 1.45; }
-  .stories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 36px; }
-  .stories .h3 { margin-bottom: 14px; }
-  .stories .numlist p { font-size: 14px; }
-  .phases { margin-top: 36px; }
-  .ph { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 14px; margin-bottom: 18px; }
-  .phases p { margin: 10px 0 0; }
-  @media (max-width: 720px) {
-    .intro, .stories, .certs { grid-template-columns: minmax(0, 1fr); }
+  .lhero { padding-bottom: 0; }
+  .lark-logo { height: 30px; width: auto; margin-bottom: 26px; }
+  .lhero .display { max-width: 16ch; }
+  .intro { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: end; }
+  .big { font: 500 clamp(19px, 1.8vw, 24px)/1.5 var(--font-d); letter-spacing: -0.01em; margin: 0; }
+  .stat { display: grid; gap: 6px; padding-left: 24px; border-left: 2px solid var(--accent); }
+  .stat b { font: 600 clamp(44px, 5vw, 64px)/1 var(--font-d); letter-spacing: -0.04em; color: var(--accent); }
+  .stat span { color: var(--muted); font-size: 15px; }
+  .why-pic { aspect-ratio: 1 / 1; padding: 0; }
+  .why-pic img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; box-shadow: none; }
+  .why .h3 { margin-top: 22px; }
+  .cap::first-letter { text-transform: uppercase; }
+  .why p { margin: 8px 0 0; }
+  .build { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-width: 420px; }
+  .build li { padding-left: 26px; position: relative; font-size: 15px; color: var(--ink-2); }
+  .build li::before { content: ''; position: absolute; left: 0; top: 5px; width: 14px; height: 14px; border-radius: 4px; background: var(--accent); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7.5l2.5 2.5L11 4.5' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .feat img { width: 48px; height: 48px; border-radius: 12px; margin-bottom: 20px; }
+  .feat .s { margin: 10px 0 8px; font-size: 15px; color: var(--ink-2); }
+  .feat p:last-child { margin: 0; }
+  .sec-safe { background: linear-gradient(#070b1fcc, #070b1f 60%), var(--bgimg) center top / cover no-repeat, var(--night); }
+  .certs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  .certs li { background: #fff; color: var(--ink); border-radius: 16px; padding: 14px; display: grid; gap: 10px; align-content: start; font-size: 12.5px; line-height: 1.4; }
+  .certs img { width: 100%; aspect-ratio: 2 / 1; object-fit: contain; }
+  .certs span { color: var(--muted); }
+  .global { width: 100%; border-radius: 16px; }
+  .stories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .story { background: url(/images/site/lark/caseStudy-li-bgc.webp) right -60px top -60px / 220px auto no-repeat, var(--paper); }
+  .story-logos { height: 52px; width: auto; margin-bottom: 22px; }
+  .story .h3 { margin-bottom: 18px; }
+  .story .lines b { font-weight: 600; font-size: 15px; }
+  .story .lines p { font-size: 14.5px; }
+  .phases-sec { background: var(--bgimg) center bottom / 100% auto no-repeat, var(--paper); }
+  .phase img { height: 56px; width: auto; margin-bottom: 18px; }
+  .phase p { margin: 10px 0 0; }
+  .support { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+  .support img { width: 100%; border-radius: 16px; background: var(--sky); }
+  .support .tall { grid-row: span 2; height: 100%; object-fit: cover; }
+  .sys { width: 100%; margin-top: 16px; border-radius: 20px; }
+  @media (max-width: 1000px) { .certs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 760px) {
+    .intro, .stories { grid-template-columns: minmax(0, 1fr); }
+    .certs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .support { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>

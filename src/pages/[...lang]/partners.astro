@@ -1,55 +1,79 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { t, langPaths, type Lang } from '../../i18n';
-import { partners as p, home } from '../../data/content';
+import { partners as p, home, img } from '../../data/content';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 ---
 <Layout lang={lang} title={t('Our Partners', lang)} description={t(p.sub, lang)}>
-  <section class="page-hero wrap">
-    <span class="eyebrow">{t('Our Partners', lang)}</span>
-    <h1 class="display">{t(p.title, lang)}</h1>
-    <p class="lead">{t(p.sub, lang)}</p>
-  </section>
-
-  <section class="wrap">
-    <div class="grid g3">
-      {p.list.map(([region, name, local]) => (
-        <div class="card-line">
-          <span class="tag">{t(region, lang)}</span>
-          <h2 class="h3" style="margin-top:18px">{name}</h2>
-          {local && <p class="muted small">{local}</p>}
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap split">
-      <div class="sticky-col">
-        <span class="eyebrow">{t(home.joinLarkTitle, lang)}</span>
-        <h2 class="h2">{t(p.ecoTitle, lang)}</h2>
-        <p class="lead">{t(home.joinLarkText, lang)}</p>
-        <a href="#contact" class="btn" style="margin-top:28px">{t('Contact us', lang)}</a>
-      </div>
-      <div class="grid g2">
-        {p.benefits.map(([h, d]) => <div class="card"><h3 class="h3">{t(h, lang)}</h3><p class="muted small">{t(d, lang)}</p></div>)}
-      </div>
-    </div>
-  </section>
-
-  <section class="band surface">
+  <section class="phero dark pthero" style={`--bgimg:url(${img('partners', 'bg-banner')})`}>
     <div class="wrap">
-      <span class="eyebrow">{t(home.teamUpTitle, lang)}</span>
+      <p class="label">{t('Our Partners', lang)}</p>
+      <h1 class="display">{t(p.title, lang)}</h1>
+      <p class="lead">{t(p.sub, lang)}</p>
+    </div>
+  </section>
+
+  <section class="sec white">
+    <div class="wrap">
+      <div class="grid g3">
+        {p.list.map(([region, name, local]) => (
+          <div class="card ptn">
+            <span class="where"><img src={img('home', 'map-icon_04')} alt="" width="16" height="20" />{t(region, lang)}</span>
+            <h2 class="h3">{name}</h2>
+            {local && <p class="muted small">{local}</p>}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec eco">
+    <div class="wrap row">
+      <div>
+        <p class="label"><b>01</b>{t(home.joinLarkTitle, lang)}</p>
+        <h2 class="h2">{t(p.ecoTitle, lang)}</h2>
+        <p class="lead">{t(p.ecoSub, lang)} {t(home.joinLarkText, lang)}</p>
+        <div class="cta-row"><a href="#contact" class="btn">{t('Contact us', lang)}</a></div>
+      </div>
       <div class="grid g2">
-        {home.teamUp.map(([h, d]) => <div class="card-line"><h3 class="h3">{t(h, lang)}</h3><p class="muted small">{t(d, lang)}</p></div>)}
+        {p.benefits.map(([h, d], i) => (
+          <div class="card ben">
+            <img src={img('partners', `icon-block-${i + 1}`)} alt="" width="40" height="40" loading="lazy" />
+            <h3 class="h3">{t(h, lang)}</h3>
+            <p class="muted small">{t(d, lang)}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec white" style={`background:url(${img('home', 'join_hands_bgc')}) center bottom / cover no-repeat, var(--paper)`}>
+    <div class="wrap">
+      <div class="head"><div><p class="label"><b>02</b>{t('Partners', lang)}</p><h2 class="h2">{t(home.teamUpTitle, lang)}</h2><p class="lead">{t(home.teamUpSub, lang)}</p></div></div>
+      <div class="grid g2">
+        {home.teamUp.map(([h, d], i) => (
+          <div class="card ben">
+            <img src={img('home', `join-icon_0${i + 1}`)} alt="" width="56" height="56" loading="lazy" />
+            <h3 class="h3">{t(h, lang)}</h3>
+            <p class="muted small">{t(d, lang)}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 </Layout>
 
 <style>
-  .page-hero .display { max-width: 16ch; margin-inline: auto; }
-  .card p, .card-line p { margin: 10px 0 0; }
+  .pthero { background: linear-gradient(90deg, #070b1f 30%, #070b1f99 65%, transparent), var(--bgimg) right center / auto 100% no-repeat, var(--night); }
+  .pthero .display { max-width: 14ch; }
+  .ptn { display: grid; gap: 12px; align-content: start; }
+  .where { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--accent); }
+  .where img { width: 14px; height: auto; }
+  .ptn p { margin: 0; }
+  .ben { display: grid; gap: 10px; align-content: start; }
+  .ben img { width: 40px; height: 40px; margin-bottom: 10px; object-fit: contain; }
+  .ben p { margin: 0; }
+  @media (max-width: 760px) { .pthero { background: var(--night); } }
 </style>

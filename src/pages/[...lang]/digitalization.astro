@@ -1,83 +1,153 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { t, href, langPaths, type Lang } from '../../i18n';
-import { digitalization as d, products } from '../../data/content';
+import { digitalization as d, products, productCover, img } from '../../data/content';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
+const advIcons = ['advantages_icon', 'advantages_icon1', 'advantages_icon2', 'advantages_icon3', 'advantages_icon4', 'advantages_icon5'];
+const hrPics = [img('products', 'hr_5'), img('products', 'hr_3'), img('products', 'job_3')];
+// customer case cards from the original site: English artwork for en/vi, Chinese artwork for zh
+const cases = [1, 2, 3, 4, 5, 6, 7].map((n) => img('digitalization', `custom_0${n}_${lang === 'zh' ? 'zh' : 'en'}`));
+const casePhotos = [
+  [img('news', 'case-philippines'), 'vivo Philippines'],
+  [img('news', 'case-vivo-factory'), 'vivo'],
+  [img('news', 'case-xiaotiancai'), 'Xiaotiancai'],
+];
 ---
 <Layout lang={lang} title={t('Enterprise Digitalization', lang)} description={t(d.intro, lang)}>
-  <section class="page-hero wrap">
-    <span class="eyebrow">{t('business capability', lang)}</span>
-    <h1 class="display">{t('Enterprise Digitalization', lang)}</h1>
-    <p class="lead">{t(d.intro, lang)}</p>
-  </section>
-
-  <section class="wrap">
-    <div class="pic"><img src="/images/enterprise-digitalization.png" alt="" width="1120" height="816" /></div>
-  </section>
-
-  <section class="band">
-    <div class="wrap split">
-      <div class="sticky-col">
-        <span class="eyebrow">{t(d.strengthsTitle, lang)}</span>
-        <h2 class="h2">{t(d.advisorTitle, lang)}</h2>
-        <p class="lead">{t(d.advisorText, lang)}</p>
-      </div>
-      <ol class="numlist">
-        {d.strengths.map(([h, ps], i) => (
-          <li><span class="n">{i + 1}</span><div><h3 class="h3">{t(h, lang)}</h3>{ps.map((p) => <p>{t(p, lang)}</p>)}</div></li>
-        ))}
-      </ol>
+  <section class="phero dhero" style={`--bgimg:url(${img('digitalization', 'banner')})`}>
+    <div class="wrap">
+      <p class="label">{t('Business capability', lang)}</p>
+      <h1 class="display">{t('Enterprise Digitalization', lang)}</h1>
+      <p class="lead">{t(d.intro, lang)}</p>
+      <div class="cta-row"><a href="#contact" class="btn">{t('Talk to us', lang)}</a><a href={href(lang, '/products')} class="btn btn-2">{t('All products', lang)}</a></div>
     </div>
   </section>
 
-  <section class="band surface">
+  <!-- STRENGTHS -->
+  <section class="sec white">
     <div class="wrap">
-      <span class="eyebrow">{t('HR System', lang)}</span>
-      <h2 class="h2">{t('Core Features', lang)}</h2>
-      <div class="grid g3" style="margin-top:36px">
-        {d.hrHighlights.map((h) => (
-          <div class="card-line">
-            <h3 class="h3">{t(h.title, lang)}</h3>
+      <div class="head"><div><p class="label"><b>01</b>{t('Enterprise Digitalization', lang)}</p><h2 class="h2">{t(d.strengthsTitle, lang)}</h2></div></div>
+      <div class="grid g3">
+        {d.strengths.map(([h, ps], i) => (
+          <div class="adv">
+            <img src={img('digitalization', advIcons[i])} alt="" width="80" height="80" loading="lazy" />
+            <h3 class="h3">{t(h, lang)}</h3>
+            <ul>{ps.map((p) => <li>{t(p, lang)}</li>)}</ul>
+          </div>
+        ))}
+        <div class="adv adv-blue" style={`--bgimg:url(${img('digitalization', 'advantages_bg6')})`}>
+          <img src={img('digitalization', advIcons[5])} alt="" width="80" height="80" loading="lazy" />
+          <h3 class="h3">{t(d.advisorTitle, lang)}</h3>
+          <p>{t(d.advisorText, lang)}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HR HIGHLIGHTS -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="head"><div><p class="label"><b>02</b>{t('HR System', lang)}</p><h2 class="h2">{t('Core Features', lang)}</h2></div><a href={href(lang, '/products/hr-system')} class="btn btn-2">{t('HR System', lang)}</a></div>
+      {d.hrHighlights.map((h, i) => (
+        <div class:list={['row', { flip: i % 2 === 1 }]}>
+          <div>
+            <span class="num">0{i + 1}</span>
+            <h3 class="h2 rh">{t(h.title, lang)}</h3>
             <div class="tags">{h.tags.map((x) => <span class="tag">{t(x, lang)}</span>)}</div>
-            <p class="muted small">{t(h.text, lang)}</p>
+            <p class="muted">{t(h.text, lang)}</p>
+          </div>
+          <div class="shot"><img src={hrPics[i]} alt="" width="1200" height="840" loading="lazy" /></div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- PRODUCT LINE -->
+  <section class="sec white core" style={`--bgimg:url(${img('digitalization', 'core_bg')})`}>
+    <div class="wrap">
+      <div class="head"><div><p class="label"><b>03</b>{t('Products and Services', lang)}</p><h2 class="h2">{t('All Your Need, All In Lark', lang)}</h2></div></div>
+      <div class="grid g3">
+        {products.map((p, i) => (
+          <a href={href(lang, `/products/${p.slug}`)} class="card pl">
+            <span class="num">0{i + 1}</span>
+            <div><h3 class="h4">{t(p.title, lang)}</h3><span class="arrow small">{t('Learn more', lang)}</span></div>
+            <img src={productCover[p.slug]} alt="" width="1200" height="840" loading="lazy" class="pl-pic" />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="head"><div><p class="label"><b>04</b>{t('Team Profile', lang)}</p><h2 class="h2">{t(d.teamTitle, lang)}</h2></div></div>
+      <div class="grid g3">
+        {d.team.map(([h, p], i) => (
+          <div class="team">
+            <div class="photo"><img src={img('digitalization', `team-img${i + 1}`)} alt="" width="400" height="320" loading="lazy" /></div>
+            <h3 class="h4">{t(h, lang)}</h3>
+            <p class="muted small">{t(p, lang)}</p>
           </div>
         ))}
       </div>
-      <div class="prod-links">
-        {products.map((p) => <a href={href(lang, `/products/${p.slug}`)} class="chip"><img src={p.icon} alt="" width="16" height="16" />{t(p.title, lang)}</a>)}
+    </div>
+  </section>
+
+  <!-- CASES -->
+  <section class="sec white cases-sec" style={`--bgimg:url(${img('digitalization', 'case_bg')})`}>
+    <div class="wrap">
+      <div class="head"><div><p class="label"><b>05</b>{t(d.casesTitle, lang)}</p><h2 class="h2">{t(d.casesSub, lang)}</h2></div></div>
+      <img src={img('home', 'partner1_1')} alt="vivo, OPPO, realme, iQOO, Xiaotiancai, imoo, Shanghai Electric, Shokz, Insta360…" width="2400" height="1026" loading="lazy" class="partners-img" />
+      <div class="case-photos">
+        {casePhotos.map(([src, alt]) => <div class="photo"><img src={src} alt={alt} width="1496" height="992" loading="lazy" /></div>)}
+      </div>
+      <div class="cases" tabindex="0" aria-label={t(d.casesTitle, lang)}>
+        {cases.map((src) => <img src={src} alt="" width="768" height="764" loading="lazy" />)}
       </div>
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap">
-      <span class="eyebrow">{t(d.teamTitle, lang)}</span>
-      <h2 class="h2">{t(d.casesSub, lang)}</h2>
-      <div class="grid g3" style="margin-top:36px">
-        {d.team.map(([h, p]) => <div class="card"><h3 class="h3">{t(h, lang)}</h3><p class="muted small">{t(p, lang)}</p></div>)}
-      </div>
-    </div>
-  </section>
-
-  <section class="band-tight">
-    <div class="wrap">
-      <p class="eyebrow" style="display:block;text-align:center">{t(d.casesTitle, lang)}</p>
-      <img src="/images/partner-logos.png" alt="" width="2532" height="1072" loading="lazy" style="width:min(980px,100%);margin:0 auto" />
+  <section class="contact-band" style={`--bgimg:url(${img('digitalization', 'contact-bg')})`}>
+    <div class="wrap cb">
+      <h2 class="h3">{t('Your Dedicated Software Advisor', lang)}</h2>
+      <a href="#contact" class="btn">{t('Contact us', lang)}</a>
     </div>
   </section>
 </Layout>
 
 <style>
-  .page-hero .display { max-width: 16ch; margin-inline: auto; }
-  .pic { border-radius: 28px; overflow: hidden; aspect-ratio: 16 / 7; }
-  .pic img { width: 100%; height: 100%; object-fit: cover; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
-  .tags .tag { white-space: normal; height: auto; min-height: 26px; }
-  .card p { margin: 10px 0 0; }
-  .prod-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
-  .prod-links .chip img { width: 16px; height: 16px; }
-  .prod-links .chip:hover { color: var(--accent); }
-  @media (max-width: 720px) { .pic { aspect-ratio: 4 / 3; border-radius: 20px; } }
+  .dhero { background: linear-gradient(90deg, var(--bg) 35%, #f7f7f5cc 60%, transparent), var(--bgimg) right top / auto 100% no-repeat; }
+  .dhero .display { max-width: 14ch; }
+  .adv { border-radius: var(--radius); padding: 28px; background: linear-gradient(160deg, var(--sky), #f7f9ff 70%); box-shadow: inset 0 0 0 1px #2350f014; min-height: 340px; display: flex; flex-direction: column; gap: 14px; }
+  .adv img { width: 88px; height: 88px; margin: -8px 0 4px -8px; }
+  .adv ul { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 15px; display: grid; gap: 8px; }
+  .adv p { margin: 0; font-size: 15px; }
+  .adv-blue { background: linear-gradient(#2350f0e6, #2350f0e6), var(--bgimg) center / cover no-repeat; color: #fff; }
+  .adv-blue img { background: #ffffff; border-radius: 18px; padding: 6px; }
+  .rh { font-size: clamp(26px, 2.8vw, 38px); margin-top: 12px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0; }
+  .core { background: var(--bgimg) center / cover no-repeat, var(--paper); }
+  .pl { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; align-items: start; overflow: hidden; padding-bottom: 0; }
+  .pl-ic { width: 44px; height: 44px; border-radius: 12px; background: var(--sky); display: grid; place-items: center; }
+  .pl-ic img { width: 22px; height: 22px; }
+  .pl .arrow { margin-top: 6px; }
+  .pl-pic { grid-column: 1 / -1; border-radius: 10px 10px 0 0; margin-top: 10px; box-shadow: var(--shadow); aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+  .team .photo { aspect-ratio: 4 / 3; margin-bottom: 18px; }
+  .team p { margin: 8px 0 0; }
+  .cases-sec { background: var(--bgimg) center / cover no-repeat, var(--paper); }
+  .case-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .case-photos .photo { aspect-ratio: 3 / 2; }
+  .cases { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 1fr); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
+  .cases img { scroll-snap-align: start; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--line); background: #fff; }
+  .partners-img { width: min(980px, 100%); margin: 0 auto 40px; }
+  .contact-band { background: var(--bgimg) center / cover no-repeat, var(--sky); }
+  .cb { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding-block: 36px; }
+  @media (max-width: 760px) {
+    .dhero { background: var(--bg); }
+    .case-photos { grid-template-columns: minmax(0, 1fr); }
+    .adv { min-height: 0; }
+  }
 </style>

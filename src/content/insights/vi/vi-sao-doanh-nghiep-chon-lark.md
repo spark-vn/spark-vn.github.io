@@ -3,7 +3,7 @@ title: Vì sao doanh nghiệp đang tăng trưởng ở Đông Nam Á chuyển s
 description: Một nền tảng tất cả trong một giúp đội ngũ đa quốc gia bớt rối công cụ, và Spark triển khai như thế nào.
 date: 2026-12-01
 lang: vi
-cover: /images/lark-visual.png
+cover: /images/site/news/news-technology-export.webp
 sample: true
 ---
 

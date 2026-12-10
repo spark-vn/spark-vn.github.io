@@ -3,7 +3,7 @@ title: 为什么东南亚成长型企业纷纷转向 Lark
 description: 一体化办公平台如何帮助跨国团队减少工具割裂，以及 Spark 的落地方式。
 date: 2026-12-01
 lang: zh
-cover: /images/lark-visual.png
+cover: /images/site/news/news-article.webp
 sample: true
 ---
 

@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { t, href, stripLang, langs, langLabel, htmlLang, type Lang } from '../i18n';
-import { products, contact } from '../data/content';
+import { products, contact, img } from '../data/content';
 
 interface Props {
   lang: Lang; title?: string; description?: string;
@@ -51,7 +51,7 @@ const year = new Date().getFullYear();
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href={`https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap${lang === 'zh' ? '&family=Noto+Sans+SC:wght@400;500' : ''}`} rel="stylesheet" />
+    <link href={`https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&display=swap${lang === 'zh' ? '&family=Noto+Sans+SC:wght@400;500' : ''}`} rel="stylesheet" />
   </head>
   <body>
     <header class="hdr">
@@ -104,15 +104,15 @@ const year = new Date().getFullYear();
       <div class="wrap">
         <div class="ftr-cta">
           <div>
-            <span class="eyebrow">{t('Contact Us', lang)}</span>
+            <p class="label">{t('Contact Us', lang)}</p>
             <h2 class="h2">{t('Get in touch', lang)}</h2>
             <p class="lead">{t('Tell us about your team and we will design the right Lark rollout for you.', lang)}</p>
           </div>
           <dl class="ftr-contact">
-            <div><dt>{t('Phone', lang)}</dt><dd><a href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a></dd></div>
-            <div><dt>{t('Email', lang)}</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
-            <div><dt>{t('WeChat', lang)}</dt><dd>{contact.wechat}</dd></div>
-            <div><dt>{t('Address', lang)}</dt><dd>{contact.address}</dd></div>
+            <div><img src={img('home', 'map-icon_01')} alt="" width="20" height="20" /><dt>{t('Phone', lang)}</dt><dd><a href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a></dd></div>
+            <div><img src={img('home', 'map-icon_02')} alt="" width="20" height="20" /><dt>{t('Email', lang)}</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
+            <div><img src={img('home', 'map-icon_03')} alt="" width="20" height="20" /><dt>{t('WeChat', lang)}</dt><dd>{contact.wechat}</dd></div>
+            <div><img src={img('home', 'map-icon_04')} alt="" width="20" height="20" /><dt>{t('Address', lang)}</dt><dd>{contact.address}</dd></div>
           </dl>
           <div class="qrs">
             {contact.qr.map((q) => (
@@ -124,10 +124,10 @@ const year = new Date().getFullYear();
         <div class="ftr-links">
           <div class="ftr-brand">
             <img src="/images/spark-logo.png" alt="Spark" width="92" height="36" />
-            <p class="small muted">{tagline}</p>
+            <p class="small">{tagline}</p>
           </div>
           <div>
-            <b>{t('business capability', lang)}</b>
+            <b>{t('Business capability', lang)}</b>
             <a href={href(lang, '/lark')}>{t('Lark', lang)}</a>
             <a href={href(lang, '/digitalization')}>{t('Enterprise Digitalization', lang)}</a>
           </div>
@@ -146,11 +146,14 @@ const year = new Date().getFullYear();
             <a href={href(lang, '/insights')}>{t('Insights', lang)}</a>
           </div>
         </div>
-        <p class="ftr-copy small muted">© {year} Spark Technology Company Limited. {t('All rights reserved.', lang)}</p>
+        <p class="ftr-copy small">© {year} Spark Technology Company Limited. {t('All rights reserved.', lang)}</p>
       </div>
     </footer>
 
     <script>
+      const hdr = document.querySelector('.hdr');
+      const onScroll = () => hdr?.classList.toggle('scrolled', scrollY > 8);
+      addEventListener('scroll', onScroll, { passive: true }); onScroll();
       // close open <details> menus on outside click / Escape
       const menus = () => document.querySelectorAll('details.lang[open], details.mnav[open]');
       document.addEventListener('click', (e) => { for (const d of menus()) if (!d.contains(e.target as Node)) d.removeAttribute('open'); });
@@ -161,55 +164,65 @@ const year = new Date().getFullYear();
 </html>
 
 <style>
-  .hdr { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
-  .hdr-in { display: flex; align-items: center; gap: 24px; height: 68px; }
+  .hdr { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: saturate(1.5) blur(16px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+  .hdr.scrolled { border-bottom-color: var(--line); }
+  .hdr-in { display: flex; align-items: center; gap: 28px; height: 70px; }
   .logo img { height: 30px; width: auto; }
-  .nav { display: flex; align-items: center; gap: 4px; margin-right: auto; }
-  .nav-a { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 999px; font-size: 14px; color: var(--muted); white-space: nowrap; }
-  .nav-a:hover, .nav-a.on { color: var(--ink); background: var(--surface); }
+  .nav { display: flex; align-items: center; gap: 2px; margin-right: auto; }
+  .nav-a { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 12px; border-radius: 10px; font-size: 14.5px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+  .nav-a:hover { background: #0c0e140a; }
+  .nav-a.on { color: var(--accent); }
   .dd { position: relative; }
-  .dd-panel { position: absolute; top: calc(100% + 8px); left: -12px; width: 520px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 10px; background: var(--bg); border-radius: 18px; box-shadow: 0 0 0 1px var(--line), 0 24px 48px -20px rgb(0 0 0 / .25); opacity: 0; visibility: hidden; transform: translateY(-4px); transition: .18s; }
+  .dd-panel { position: absolute; top: calc(100% + 10px); left: -16px; width: 560px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 10px; background: var(--paper); border-radius: 18px; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -24px rgb(12 14 20 / .3); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: .18s; }
   .dd:hover .dd-panel, .dd:focus-within .dd-panel { opacity: 1; visibility: visible; transform: none; }
-  .dd-panel::before { content: ''; position: absolute; inset: -10px 0 auto; height: 10px; }
-  .dd-item { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 12px; font-size: 14px; }
+  .dd-panel::before { content: ''; position: absolute; inset: -12px 0 auto; height: 12px; }
+  .dd-item { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 12px; font-size: 14.5px; }
   .dd-item b { font-weight: 500; }
-  .dd-item:hover { background: var(--surface); }
+  .dd-item:hover { background: var(--sky); }
+  .dd-item .icon-tile { width: 36px; height: 36px; border-radius: 10px; background: var(--sky); display: grid; place-items: center; flex: none; }
+  .dd-item .icon-tile img { width: 22px; height: 22px; object-fit: contain; }
   .hdr-r { display: flex; align-items: center; gap: 8px; margin-left: auto; }
   details > summary { list-style: none; cursor: pointer; }
   details > summary::-webkit-details-marker { display: none; }
   .lang { position: relative; }
-  .lang summary { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 999px; font-size: 13px; color: var(--muted); }
-  .lang summary:hover, .lang[open] summary { background: var(--surface); color: var(--ink); }
-  .lang-panel { position: absolute; right: 0; top: calc(100% + 8px); min-width: 160px; padding: 6px; background: var(--bg); border-radius: 14px; box-shadow: 0 0 0 1px var(--line), 0 24px 48px -20px rgb(0 0 0 / .25); display: grid; }
-  .lang-panel a { padding: 9px 12px; border-radius: 9px; font-size: 14px; }
-  .lang-panel a:hover { background: var(--surface); }
-  .lang-panel a.on { color: var(--accent); }
+  .lang summary { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 12px; border-radius: 10px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+  .lang summary:hover, .lang[open] summary { background: #0c0e140a; }
+  .lang-panel { position: absolute; right: 0; top: calc(100% + 8px); min-width: 170px; padding: 6px; background: var(--paper); border-radius: 14px; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -24px rgb(12 14 20 / .3); display: grid; }
+  .lang-panel a { padding: 10px 12px; border-radius: 9px; font-size: 14.5px; }
+  .lang-panel a:hover { background: var(--sky); }
+  .lang-panel a.on { color: var(--accent); font-weight: 500; }
   .mnav { display: none; }
-  .mnav summary { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 999px; }
-  .mnav-panel { position: fixed; inset: 68px 0 auto; background: var(--bg); padding: 12px max(5vw, 16px) 24px; display: grid; border-bottom: 1px solid var(--line); box-shadow: 0 24px 48px -24px rgb(0 0 0 / .25); }
-  .mnav-panel a:not(.btn) { padding: 14px 4px; border-bottom: 1px solid var(--line); font-size: 16px; }
-  @media (max-width: 1080px) { .nav { display: none; } .mnav { display: block; } }
+  .mnav summary { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; }
+  .mnav-panel { position: fixed; inset: 70px 0 auto; max-height: calc(100dvh - 70px); overflow: auto; background: var(--paper); padding: 8px max(4.5vw, 18px) 24px; display: grid; border-bottom: 1px solid var(--line); box-shadow: 0 30px 60px -30px rgb(12 14 20 / .3); }
+  .mnav-panel a:not(.btn) { padding: 15px 2px; border-bottom: 1px solid var(--line); font-size: 17px; font-weight: 500; }
+  @media (max-width: 1100px) { .nav { display: none; } .mnav { display: block; } }
   @media (max-width: 560px) { .hide-sm { display: none; } .lang summary span { display: none; } }
 
-  .ftr { background: var(--surface); border-top: 1px solid var(--line); margin-top: 0; padding-block: clamp(56px, 8vw, 96px) 32px; }
-  .ftr-cta { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: clamp(24px, 4vw, 56px); align-items: start; padding-bottom: 56px; border-bottom: 1px solid var(--line); }
-  .ftr-contact { margin: 0; display: grid; gap: 14px; }
-  .ftr-contact dt { font-size: 13px; color: var(--muted); }
+  .ftr { background: var(--night); color: #eef0f7; padding-block: clamp(64px, 8vw, 104px) 32px; }
+  .ftr .label { color: #9aa1bd; }
+  .ftr .label::after { background: #ffffff22; }
+  .ftr .lead { color: #9aa1bd; }
+  .ftr-cta { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) auto; gap: clamp(28px, 4vw, 64px); align-items: start; padding-bottom: 56px; border-bottom: 1px solid #ffffff1a; }
+  .ftr-contact { margin: 0; display: grid; gap: 18px; }
+  .ftr-contact div { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 12px; }
+  .ftr-contact img { grid-row: span 2; width: 36px; height: 36px; padding: 8px; border-radius: 10px; background: #fff; object-fit: contain; }
+  .ftr-contact dt { font-size: 13px; color: #9aa1bd; }
   .ftr-contact dd { margin: 2px 0 0; font-size: 15px; overflow-wrap: anywhere; }
-  .ftr-contact a:hover { color: var(--accent); }
+  .ftr-contact a:hover { color: #9db1ff; }
   .qrs { display: flex; gap: 12px; }
-  .qrs figure { margin: 0; background: var(--bg); border-radius: 16px; padding: 10px; text-align: center; box-shadow: inset 0 0 0 1px var(--line); }
-  .qrs img { width: 96px; height: 96px; border-radius: 6px; }
-  .qrs figcaption { display: grid; font-size: 12px; margin-top: 6px; line-height: 1.35; color: var(--muted); max-width: 96px; overflow-wrap: anywhere; }
-  .qrs figcaption b { color: var(--ink); font-weight: 500; }
+  .qrs figure { margin: 0; background: #fff; color: var(--ink); border-radius: 16px; padding: 10px; text-align: center; }
+  .qrs img { width: 100px; height: 100px; border-radius: 6px; }
+  .qrs figcaption { display: grid; font-size: 12px; margin-top: 6px; line-height: 1.35; color: var(--muted); max-width: 100px; overflow-wrap: anywhere; }
+  .qrs figcaption b { color: var(--ink); font-weight: 600; }
   .ftr-links { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr)); gap: 24px; padding-top: 48px; }
-  .ftr-links > div { display: grid; align-content: start; gap: 10px; font-size: 14px; }
-  .ftr-links b { font-weight: 500; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
-  .ftr-links a { color: var(--ink); }
-  .ftr-links a:hover { color: var(--accent); }
-  .ftr-brand img { height: 28px; width: auto; }
-  .ftr-copy { margin: 48px 0 0; }
-  @media (max-width: 960px) {
+  .ftr-links > div { display: grid; align-content: start; gap: 10px; font-size: 14.5px; }
+  .ftr-links b { font-weight: 500; font-size: 13px; color: #9aa1bd; margin-bottom: 4px; }
+  .ftr-links a { color: #dfe3f0; }
+  .ftr-links a:hover { color: #fff; }
+  .ftr-brand img { height: 28px; width: auto; filter: brightness(0) invert(1); }
+  .ftr-brand p { color: #9aa1bd; }
+  .ftr-copy { margin: 48px 0 0; color: #6f7694; }
+  @media (max-width: 1000px) {
     .ftr-cta { grid-template-columns: minmax(0, 1fr); }
     .ftr-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ftr-brand { grid-column: 1 / -1; }

@@ -1,78 +1,101 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { t, langPaths, type Lang } from '../../i18n';
-import { company as c } from '../../data/content';
+import { company as c, img } from '../../data/content';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
+const memberPics = ['chenjiaming', 'xurunwei', 'NguyenThu'];
+const awardPics = ['v-star-img', 'xtc-img', 'vivo-img'];
 ---
 <Layout lang={lang} title={t('Company Profile', lang)} description={t(c.about, lang)}>
-  <section class="page-hero wrap">
-    <span class="eyebrow">{t(c.title, lang)}</span>
-    <h1 class="display">{t(c.name, lang).replace(/\s*[（(][^)）]*[)）]\s*$/, '')}</h1>
-    <p class="lead">{t(c.about, lang)}</p>
-  </section>
-
-  <section class="wrap">
-    <div class="grid g3">
-      {c.pillars.map(([h, p]) => <div class="card"><h2 class="h3">{t(h, lang)}</h2><p class="muted small">{t(p, lang)}</p></div>)}
-    </div>
-    <div class="regions">
-      <span class="eyebrow" style="margin:0">{t('Service footprint', lang)}</span>
-      {c.regions.map((r) => <span class="chip">{t(r, lang)}</span>)}
-    </div>
-  </section>
-
-  <section class="band">
+  <section class="phero chero" style={`--bgimg:url(${img('company', 'company-img')})`}>
     <div class="wrap">
-      <span class="eyebrow">{t(c.visionTitle, lang)}</span>
-      <div class="grid g2">
-        {[c.mission, c.vision].map(([h, p]) => <div class="card-line mv"><span class="tag">{t(h, lang)}</span><p class="h2">{t(p, lang)}</p></div>)}
+      <p class="label">{t(c.title, lang)}</p>
+      <h1 class="h1">{t(c.name, lang).replace(/\s*[（(][^)）]*[)）]\s*$/, '')}</h1>
+      <p class="lead">{t(c.about, lang)}</p>
+    </div>
+  </section>
+
+  <!-- PILLARS + FOOTPRINT -->
+  <section class="sec white">
+    <div class="wrap">
+      <div class="grid g3">
+        {c.pillars.map(([h, p], i) => (
+          <div class="pillar"><span class="num">0{i + 1}</span><h2 class="h3">{t(h, lang)}</h2><p class="muted small">{t(p, lang)}</p></div>
+        ))}
+      </div>
+      <div class="region">
+        <img src={img('company', 'region-pc-img')} alt="" width="1080" height="752" loading="lazy" />
+        <div>
+          <p class="label">{t('Service footprint', lang)}</p>
+          <ul class="countries">{c.regions.map((r) => <li>{t(r, lang)}</li>)}</ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="band surface">
+  <!-- MISSION / VISION -->
+  <section class="sec">
     <div class="wrap">
-      <span class="eyebrow">{t(c.valuesTitle, lang)}</span>
+      <p class="label"><b>01</b>{t(c.visionTitle, lang)}</p>
+      <div class="photo mission"><img src={img('company', 'mission-img')} alt="" width="1200" height="220" loading="lazy" /></div>
+      <div class="grid g2 mv">
+        {[c.mission, c.vision].map(([h, p]) => <div><span class="tag">{t(h, lang)}</span><p class="h2">{t(p, lang)}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="sec white">
+    <div class="wrap">
+      <div class="head"><div><p class="label"><b>02</b>{t(c.valuesTitle, lang)}</p><h2 class="h2">{t(c.valuesTitle, lang)}</h2></div></div>
       <div class="grid g3">
-        {c.values.map(([h, ps]) => (
-          <div class="card-line"><h3 class="h3">{t(h, lang)}</h3><ul class="vals">{ps.map((p) => <li>{t(p, lang)}</li>)}</ul></div>
+        {c.values.map(([h, ps], i) => (
+          <div class="val">
+            <div class="photo"><img src={img('company', `companyValues${i + 1}`)} alt="" width="1200" height="800" loading="lazy" /></div>
+            <h3 class="h3">{t(h, lang)}</h3>
+            <ul>{ps.map((p) => <li>{t(p, lang)}</li>)}</ul>
+          </div>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap split">
+  <!-- FOUNDER -->
+  <section class="sec">
+    <div class="wrap founder">
+      <div class="photo"><img src={img('company', 'creator')} alt={c.founder.name} width="810" height="912" loading="lazy" /></div>
       <div>
-        <span class="eyebrow">{t(c.founderTitle, lang)}</span>
+        <p class="label"><b>03</b>{t(c.founderTitle, lang)}</p>
         <h2 class="h2">{c.founder.name}</h2>
-        <p class="muted">{t(c.founder.role, lang)}</p>
+        <p class="role">{t(c.founder.role, lang)}</p>
+        <p class="bio">{t(c.founder.bio, lang)}</p>
       </div>
-      <p class="bio">{t(c.founder.bio, lang)}</p>
     </div>
   </section>
 
-  <section class="band surface">
-    <div class="wrap split">
-      <div class="sticky-col">
-        <span class="eyebrow">{t(c.teamTitle, lang)}</span>
+  <!-- TEAM -->
+  <section class="sec white" style={`background:url(${img('company', 'custom-case-bgc')}) center / cover no-repeat, var(--paper)`}>
+    <div class="wrap row team-row">
+      <div>
+        <p class="label"><b>04</b>{t(c.teamTitle, lang)}</p>
         <h2 class="h2">{t(c.teamSub, lang)}</h2>
       </div>
-      <ol class="numlist">
-        {c.team.map(([h, p], i) => <li><span class="n">{i + 1}</span><div><h3 class="h3">{t(h, lang)}</h3><p>{t(p, lang)}</p></div></li>)}
+      <ol class="lines">
+        {c.team.map(([h, p], i) => <li class="tl"><span class="num">0{i + 1}</span><div><h3 class="h4">{t(h, lang)}</h3><p>{t(p, lang)}</p></div></li>)}
       </ol>
     </div>
   </section>
 
-  <section class="band">
+  <!-- MEMBERS -->
+  <section class="sec">
     <div class="wrap">
-      <span class="eyebrow">{t(c.membersTitle, lang)}</span>
+      <div class="head"><div><p class="label"><b>05</b>{t(c.membersTitle, lang)}</p><h2 class="h2">{t(c.membersTitle, lang)}</h2></div></div>
       <div class="grid g3">
-        {c.members.map(([n, r, p]) => (
-          <div class="card-line member">
-            <span class="avatar" aria-hidden="true">{n.split(' ').map((w) => w[0]).join('')}</span>
+        {c.members.map(([n, r, p], i) => (
+          <div class="member">
+            <div class="photo"><img src={img('company', memberPics[i])} alt={n} width="376" height="464" loading="lazy" /></div>
             <h3 class="h3">{n}</h3><p class="accent small">{r}</p><p class="muted small">{t(p, lang)}</p>
           </div>
         ))}
@@ -80,30 +103,54 @@ const { lang } = Astro.props as { lang: Lang };
     </div>
   </section>
 
-  <section class="band surface">
+  <!-- AWARDS -->
+  <section class="sec dark awards-sec" style={`--bgimg:url(${img('company', 'awards-bgc')})`}>
     <div class="wrap">
-      <span class="eyebrow">{t(c.awardsTitle, lang)}</span>
-      <ol class="awards">
-        {c.awards.map(([y, a]) => <li><span class="y">{y}</span><span>{t(a, lang)}</span></li>)}
-      </ol>
+      <div class="head"><div><p class="label"><b>06</b>{t(c.awardsTitle, lang)}</p><h2 class="h2">{t(c.awardsTitle, lang)}</h2></div></div>
+      <div class="grid g3">
+        {c.awards.map(([y, a], i) => (
+          <figure class="award">
+            <div class="photo"><img src={img('company', awardPics[i])} alt="" width="600" height="760" loading="lazy" /></div>
+            <figcaption><span class="y">{y}</span>{t(a, lang)}</figcaption>
+          </figure>
+        ))}
+      </div>
     </div>
   </section>
 </Layout>
 
 <style>
-  .page-hero .display { max-width: 22ch; margin-inline: auto; font-size: clamp(32px, 4.6vw, 54px); }
-  .card p { margin: 12px 0 0; }
-  .regions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 28px; }
-  .mv { display: grid; gap: 20px; align-content: start; }
-  .mv .tag { justify-self: start; }
-  .mv .h2 { font-size: clamp(24px, 2.6vw, 32px); }
-  .vals { margin: 12px 0 0; padding-left: 18px; color: var(--muted); font-size: 15px; display: grid; gap: 6px; }
-  .bio { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.6; margin: 0; }
-  .avatar { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 15px; margin-bottom: 18px; }
+  .chero { background: linear-gradient(var(--bg) 55%, transparent), var(--bgimg) center bottom / 100% auto no-repeat, var(--bg); padding-bottom: clamp(64px, 9vw, 140px); }
+  .chero .h1 { max-width: 20ch; }
+  .pillar { padding-top: 22px; border-top: 2px solid var(--ink); }
+  .pillar .h3 { margin: 10px 0 12px; }
+  .pillar p { margin: 0; }
+  .region { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: center; margin-top: clamp(48px, 7vw, 96px); border-radius: 24px; background: var(--night); color: #fff; overflow: hidden; padding-right: clamp(24px, 4vw, 56px); }
+  .region .label { color: #9aa1bd; }
+  .region .label::after { background: #ffffff22; }
+  .countries { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .countries li { padding: 6px 12px; border-radius: 999px; background: #ffffff12; box-shadow: inset 0 0 0 1px #ffffff22; font-size: 14px; }
+  .mission { aspect-ratio: 1200 / 220; margin-bottom: 40px; }
+  .mv > div { display: grid; gap: 18px; justify-items: start; padding-top: 22px; border-top: 1px solid var(--line); }
+  .mv .h2 { font-size: clamp(24px, 2.8vw, 36px); }
+  .val .photo { aspect-ratio: 3 / 2; margin-bottom: 20px; }
+  .val ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 15px; display: grid; gap: 6px; }
+  .founder { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 6vw, 96px); align-items: center; }
+  .founder .photo { aspect-ratio: 810 / 912; }
+  .role { color: var(--accent); margin: 10px 0 24px; font-weight: 500; }
+  .bio { font-size: clamp(17px, 1.5vw, 19px); line-height: 1.65; color: var(--ink-2); margin: 0; }
+  .team-row { align-items: start; }
+  .tl { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px; }
+  .member .photo { aspect-ratio: 376 / 400; margin-bottom: 18px; }
   .member p { margin: 6px 0 0; }
-  .awards { list-style: none; margin: 0; padding: 0; }
-  .awards li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 22px 0; border-top: 1px solid var(--line); font-size: clamp(17px, 1.8vw, 22px); letter-spacing: -0.01em; }
-  .awards li:last-child { border-bottom: 1px solid var(--line); }
-  .awards .y { color: var(--accent); font-variant-numeric: tabular-nums; }
-  @media (max-width: 520px) { .awards li { grid-template-columns: 64px minmax(0, 1fr); } }
+  .awards-sec { background: linear-gradient(#070b1fd9, #070b1fd9), var(--bgimg) center / cover no-repeat, var(--night); }
+  .award { margin: 0; }
+  .award .photo { aspect-ratio: 600 / 700; background: #fff; }
+  .award figcaption { margin-top: 16px; font-size: 17px; display: grid; gap: 4px; }
+  .award .y { font: 600 15px var(--font-d); color: #9db1ff; }
+  @media (max-width: 760px) {
+    .region, .founder { grid-template-columns: minmax(0, 1fr); }
+    .region { padding: 0 0 24px; }
+    .region > div { padding: 0 20px; }
+  }
 </style>

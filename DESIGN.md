@@ -1,28 +1,28 @@
 # Design spec — Spark website
 
-Style reference: **beside.com** (only the style is borrowed: layout rhythm, type, spacing. No logo, text or images from Beside are used).
-Content: everything comes from the old site **sparktech.top** (17 pages + its own EN/VI/ZH translation table).
+Style references (found on Mobbin, style only — no logo, text or image from them is used): **Mercury**, **Ramp**, **Dovetail**.
+Content and every image come from the old site **sparktech.top** (pages, its EN/VI/ZH translation table, product screenshots, photos, icons).
 
 ## Look
 | Element | Value |
 |---|---|
-| Background | White `#ffffff`, light grey bands `#f5f5f3` |
-| Text | Near-black `#1e1d1c`, secondary grey `#6b6966` |
-| Accent | Spark blue `#2350f0` (from the Spark logo), used sparingly for links and highlights |
-| Dark band | Navy `#0d1024` (Lark section on the home page) |
-| Font | Inter (400 headings with tight tracking −0.035em, 500 body); Noto Sans SC for Chinese |
-| Title sizes | Display 38–68px, section 28–44px, card 19px, body 16–18px |
-| Shape | Pill buttons and tabs (radius 999px), 22px-radius cards, thin `#e7e5e2` borders |
-| Motion | Only the hero's floating chips (off when the system asks for reduced motion) |
+| Background | Warm paper `#f7f7f5`, white cards and bands `#ffffff` |
+| Text | Ink `#0c0e14`, secondary grey |
+| Accent | Spark blue `#2350f0` (from the Spark logo) |
+| Dark bands | Night navy `#070b1f` (Lark, security, awards, footer) |
+| Font | Headlines Inter Tight 600, tight tracking; body Inter; Noto Sans SC for Chinese |
+| Section labels | Numbered "01 — Label" with a thin line |
+| Screenshots | Framed on a soft blue gradient (`.shot`) |
+| Shape | Pill buttons, 20–24px-radius cards, hairline borders |
 
-## Layout patterns (taken from the reference)
-- Centred hero: small chip above, large light headline, grey subline, dark pill button + ghost button, then one big visual.
-- Small grey label above each section heading ("eyebrow").
-- Split sections: heading on the left (sticky), numbered list with dividers on the right.
-- Calm card grids: grey cards or white cards with a hairline border.
-- Footer: contact block + QR codes, then link columns.
+## Layout patterns
+- Centred hero → stage of real product screenshots → stats row → customer logo marquee.
+- Alternating image/text rows (`.row`, `.row.flip`) for features.
+- Card grids with real screenshots or photos on top, numbers instead of generic icons.
+- Dark bands for Lark / security / awards; dark footer with contact rows and QR cards.
+- Images whose text is in Chinese (Lark structure diagrams, case cards) only show on `/zh`; EN/VI get the English versions.
 
 ## Breakpoints
-- ≤1080px: main menu collapses into the ☰ button.
-- ≤960px: 3–4 column grids become 2 columns.
-- ≤720px: everything stacks into one column.
+- ≤1100px: main menu collapses into ☰.
+- ≤1000px: 3–4 column grids become 2.
+- ≤760px: one column; checked at 375px with no sideways scroll.

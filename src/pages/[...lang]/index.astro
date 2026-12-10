@@ -1,162 +1,193 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { t, href, langPaths, type Lang } from '../../i18n';
-import { home, products, homeProducts } from '../../data/content';
+import { home, lark, products, homeProducts, productCover, img } from '../../data/content';
 import jobs from '../../data/jobs.json';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const featured = homeProducts.map((s) => products.find((p) => p.slug === s)!);
-// floating Lark/Spark module chips over the hero visual (position in % of the stage)
-const chips = [
-  ['Messages', 'left:5%;top:12%'], ['Video Meetings', 'right:6%;top:10%'], ['Approval', 'left:8%;bottom:22%'],
-  ['Lark Base Form', 'right:7%;bottom:30%'], ['HR System', 'left:24%;top:30%'], ['ERP System', 'right:22%;top:36%'],
-];
 const stats = [
   ['100,000+', 'Enterprises worldwide'],
   ['125+', 'Countries & regions'],
   ['50+', 'Dedicated services'],
   ['13', 'Service footprint'],
 ];
+const logoStrips = [1, 2, 3, 4].map((n) => img('lark', `caseStudy-icon_0${n}`));
+const larkApps = lark.features.map(([h], i) => [h, img('lark', `feature_icon_0${i + 1}`)]);
 ---
 <Layout lang={lang}>
-  <section class="hero wrap">
-    <span class="chip"><img src="/images/icon-lark.png" alt="" width="16" height="16" />{t('Official Lark Partner in Southeast Asia', lang)}</span>
-    <h1 class="display">{t(home.heroTitle, lang)}</h1>
-    <p class="lead">{t(home.heroSub, lang)}</p>
-    <div class="cta">
-      <a href="#contact" class="btn">{t('Contact us', lang)}</a>
-      <a href={href(lang, '/lark')} class="btn btn-ghost">{t('Lark', lang)} →</a>
-    </div>
-
-    <div class="stage">
-      <img src="/images/enterprise-digitalization.png" alt="" width="1120" height="816" class="stage-img" fetchpriority="high" />
-      {chips.map(([label, pos], i) => (
-        <span class="chip float" style={`${pos};animation-delay:${i * -1.3}s`}>
-          <i class="dot"></i>{t(label, lang)}
-        </span>
-      ))}
-      <div class="stage-card">
-        <img src="/images/spark-logo.png" alt="Spark" width="92" height="36" />
-        <span class="small muted">× Lark</span>
+  <!-- HERO -->
+  <section class="hero" style={`--bgimg:url(${img('home', 'back')})`}>
+    <div class="wrap hero-in">
+      <a href={href(lang, '/lark')} class="pill"><img src="/images/icon-lark.png" alt="" />{t('Official Lark Partner in Southeast Asia', lang)}<span class="go" aria-hidden="true">→</span></a>
+      <h1 class="display">{t(home.heroTitle, lang)}</h1>
+      <p class="lead">{t(home.heroSub, lang)}</p>
+      <div class="cta-row">
+        <a href="#contact" class="btn">{t('Contact us', lang)}</a>
+        <a href={href(lang, '/products')} class="btn btn-2">{t('Products and Services', lang)}</a>
       </div>
     </div>
 
-    <dl class="stats">
-      {stats.map(([n, l]) => <div><dt>{n}</dt><dd>{t(l, lang)}</dd></div>)}
-    </dl>
-  </section>
-
-  <section class="band-tight">
     <div class="wrap">
-      <p class="eyebrow center">{t('Our Partners', lang)}</p>
-      <img src="/images/partner-logos.png" alt="vivo, OPPO, realme, iQOO, BBK, Shanghai Electric, Xiaotiancai, imoo, Botanee, Shokz, Insta360, Grand Home…" width="2532" height="1072" loading="lazy" class="logos" />
+      <div class="stage" style={`background-image:url(${img('home', 'index_product_bg')})`}>
+        <img src={img('products', 'erp_2')} alt={t('ERP System', lang)} width="1200" height="840" class="s-main" fetchpriority="high" />
+        <img src={img('lark', 'Lark-img_07')} alt="Lark" width="1520" height="1280" class="s-left" loading="lazy" />
+        <img src={img('products', 'job_5')} alt={t('Senke Employment', lang)} width="1200" height="840" class="s-right" loading="lazy" />
+      </div>
+      <dl class="stats">
+        {stats.map(([n, l]) => <div><dt>{n}</dt><dd>{t(l, lang)}</dd></div>)}
+      </dl>
     </div>
   </section>
 
-  <section class="band">
+  <!-- CUSTOMER LOGOS -->
+  <section class="sec-sm logos-sec">
+    <p class="wrap logos-cap">{t(lark.trusted, lang)}</p>
+    <div class="marquee" aria-label="vivo, Xiaomi, Anker, 7-Eleven, POP MART, ATL…">
+      <div class="track">
+        {[...logoStrips, ...logoStrips].map((src, i) => <img src={src} alt="" width="392" height="120" loading="lazy" aria-hidden={i >= 4 ? 'true' : undefined} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 BUSINESS -->
+  <section class="sec white">
     <div class="wrap">
-      <span class="eyebrow">{t('business capability', lang)}</span>
-      <div class="grid g2">
-        {home.business.map((b) => (
-          <a href={href(lang, b.path)} class="card biz">
-            <span class="icon-tile"><img src={b.icon} alt="" /></span>
-            <h2 class="h2" style="font-size:clamp(26px,3vw,36px);margin-top:28px">{t(b.title, lang)}</h2>
-            <p class="muted">{t(b.text, lang)}</p>
-            <span class="more">{t('Learn more', lang)} →</span>
+      <p class="label"><b>01</b>{t('Business capability', lang)}</p>
+      <div class="grid g2 biz">
+        {home.business.map((b, i) => (
+          <a href={href(lang, b.path)} class="biz-card">
+            <div class="biz-txt">
+              <h2 class="h2">{t(b.title, lang)}</h2>
+              <p class="muted">{t(b.text, lang)}</p>
+              <span class="arrow">{t('Learn more', lang)}</span>
+            </div>
+            <div class="shot biz-pic">
+              <img src={i === 0 ? img('lark', 'Lark-img_05') : img('products', 'bi_2')} alt="" width="1520" height="1280" loading="lazy" />
+            </div>
           </a>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="band surface">
-    <div class="wrap split">
-      <div class="sticky-col">
-        <span class="eyebrow">{t(home.servicesTitle, lang)}</span>
+  <!-- 02 SERVICES -->
+  <section class="sec">
+    <div class="wrap row">
+      <div>
+        <p class="label"><b>02</b>{t(home.servicesTitle, lang)}</p>
         <h2 class="h2">{t(home.servicesSub, lang)}</h2>
-        <a href="#contact" class="btn" style="margin-top:28px">{t('Talk to us', lang)}</a>
+        <ol class="lines svc">
+          {home.services.map(([h, p], i) => <li><span class="num">0{i + 1}</span><div><h3 class="h4">{t(h, lang)}</h3><p>{t(p, lang)}</p></div></li>)}
+          <li><span class="num">03</span><div><h3 class="h4">{t(home.larkTitle, lang)}</h3><p>{t(home.larkText, lang)}</p></div></li>
+        </ol>
       </div>
-      <ol class="numlist">
-        {home.services.map(([h, p], i) => <li><span class="n">{i + 1}</span><div><h3 class="h3">{t(h, lang)}</h3><p>{t(p, lang)}</p></div></li>)}
-        <li><span class="n">3</span><div><h3 class="h3">{t(home.larkTitle, lang)}</h3><p>{t(home.larkText, lang)}</p></div></li>
-      </ol>
+      <div class="svc-pics">
+        <div class="photo p1"><img src={img('company', 'companyValues1')} alt="" width="1600" height="1067" loading="lazy" /></div>
+        <div class="photo p2"><img src={img('digitalization', 'team-img2')} alt="" width="361" height="323" loading="lazy" /></div>
+        <div class="photo p3"><img src={img('digitalization', 'team-img5')} alt="" width="361" height="323" loading="lazy" /></div>
+      </div>
     </div>
   </section>
 
-  <section class="band">
+  <!-- 03 CORE FEATURES -->
+  <section class="sec white">
     <div class="wrap">
       <div class="head">
         <div>
-          <span class="eyebrow">{t(home.featuresTitle, lang)}</span>
+          <p class="label"><b>03</b>{t(home.featuresTitle, lang)}</p>
           <h2 class="h2">{t(home.featuresSub, lang)}</h2>
         </div>
-        <a href={href(lang, '/products')} class="btn btn-ghost">{t('All products', lang)} →</a>
+        <a href={href(lang, '/products')} class="btn btn-2">{t('All products', lang)}</a>
       </div>
       <div class="grid g3">
         {featured.map((p) => (
-          <a href={href(lang, `/products/${p.slug}`)} class="card-line prod">
-            <span class="icon-tile"><img src={p.icon} alt="" /></span>
-            <h3 class="h3">{t(p.title, lang)}</h3>
-            <p class="muted small">{t(p.short, lang)}</p>
-            <span class="more">{t('Learn more', lang)} →</span>
+          <a href={href(lang, `/products/${p.slug}`)} class="prod">
+            <div class="shot prod-pic"><img src={productCover[p.slug]} alt="" width="1200" height="840" loading="lazy" /></div>
+            <div class="prod-txt">
+              <h3 class="h3">{t(p.title, lang)}</h3>
+              <p class="muted small">{t(p.short, lang)}</p>
+              <span class="arrow">{t('Learn more', lang)}</span>
+            </div>
           </a>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="band lark-band">
-    <div class="wrap lark-in">
-      <div>
-        <span class="eyebrow">{t('Lark', lang)}</span>
-        <h2 class="h2">{t(home.larkSlogan, lang)}</h2>
-        <p class="lead">{t(home.larkText, lang)}</p>
-        <a href={href(lang, '/lark')} class="btn" style="margin-top:28px">{t('Learn more', lang)} →</a>
+  <!-- 04 LARK -->
+  <section class="sec dark lark-sec">
+    <div class="wrap">
+      <div class="row">
+        <div>
+          <p class="label"><b>04</b>Lark</p>
+          <h2 class="h2">{t(home.larkSlogan, lang)}</h2>
+          <p class="lead">{t(home.larkText, lang)}</p>
+          <div class="cta-row">
+            <a href={href(lang, '/lark')} class="btn">{t('Learn more', lang)}</a>
+            <a href="#contact" class="btn btn-2">{t('Talk to us', lang)}</a>
+          </div>
+        </div>
+        <div class="lark-pic"><img src={img('lark', 'Lark-img_06')} alt="" width="1520" height="1280" loading="lazy" /></div>
       </div>
-      <img src="/images/lark-visual.png" alt="" width="560" height="408" loading="lazy" />
+      <ul class="apps">
+        {larkApps.map(([h, src]) => <li><img src={src} alt="" width="48" height="48" loading="lazy" /><span>{t(h, lang)}</span></li>)}
+      </ul>
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap split">
+  <!-- 05 JOIN US -->
+  <section class="sec">
+    <div class="wrap row join-row">
       <div>
-        <span class="eyebrow">{t(home.joinTitle, lang)}</span>
+        <p class="label"><b>05</b>{t(home.joinTitle, lang)}</p>
         <h2 class="h2">{t(home.joinSub, lang)}</h2>
+        <div class="photo join-pic"><img src={img('digitalization', 'team-img1')} alt="" width="459" height="239" loading="lazy" /></div>
       </div>
       <div class="grid">
         {jobs.map((j) => (
-          <details class="card-line job">
+          <details class="card job">
             <summary class="job-h">
-              <h3 class="h3">{j.title}</h3>
-              <span class="small muted">{j[lang][0]?.items[0]}</span>
-              <span class="btn btn-sm btn-ghost">{t('View positions', lang)}</span>
+              <div>
+                <h3 class="h3">{j.title}</h3>
+                <p class="small muted">{j[lang][0]?.items[0]}</p>
+              </div>
+              <span class="plus" aria-hidden="true"></span>
             </summary>
             {j[lang].map((s) => (
-              <div class="job-s"><b>{s.title}</b><ol class="job-p">{s.items.map((p) => <li>{p}</li>)}</ol></div>
+              <div class="job-s"><b>{s.title}</b><ol>{s.items.map((p) => <li>{p}</li>)}</ol></div>
             ))}
-            <a href="#contact" class="btn btn-sm" style="margin-top:18px">{t('Apply now', lang)}</a>
+            <a href="#contact" class="btn btn-sm" style="margin-top:20px">{t('Apply now', lang)}</a>
           </details>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="band surface">
+  <!-- 06 TEAM UP -->
+  <section class="sec white teamup" style={`--bgimg:url(${img('home', 'join_bgc')})`}>
     <div class="wrap">
       <div class="head">
         <div>
-          <span class="eyebrow">{t('Partners', lang)}</span>
+          <p class="label"><b>06</b>{t('Partners', lang)}</p>
           <h2 class="h2">{t(home.teamUpTitle, lang)}</h2>
           <p class="lead">{t(home.teamUpSub, lang)}</p>
         </div>
       </div>
       <div class="grid g3">
-        {home.teamUp.map(([h, p]) => <div class="card-line"><h3 class="h3">{t(h, lang)}</h3><p class="muted small">{t(p, lang)}</p></div>)}
-        <a href={href(lang, '/partners')} class="card-line join">
+        {home.teamUp.map(([h, p], i) => (
+          <div class="card tu">
+            <img src={img('home', `join-icon_0${i + 1}`)} alt="" width="66" height="66" loading="lazy" />
+            <h3 class="h3">{t(h, lang)}</h3>
+            <p class="muted small">{t(p, lang)}</p>
+          </div>
+        ))}
+        <a href={href(lang, '/partners')} class="card tu tu-blue">
+          <img src="/images/icon-lark.png" alt="" width="66" height="66" loading="lazy" />
           <h3 class="h3">{t(home.joinLarkTitle, lang)}</h3>
           <p class="small">{t(home.joinLarkText, lang)}</p>
-          <span class="more">{t('Learn more', lang)} →</span>
+          <span class="arrow">{t('Learn more', lang)}</span>
         </a>
       </div>
     </div>
@@ -164,55 +195,102 @@ const stats = [
 </Layout>
 
 <style>
-  .hero { text-align: center; padding-top: clamp(48px, 8vw, 104px); display: flex; flex-direction: column; align-items: center; }
-  .hero .display { margin-top: 26px; max-width: 16ch; }
-  .hero .lead { margin-inline: auto; }
-  .chip img { width: 16px; height: 16px; }
-  .cta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 32px; }
-  .stage { position: relative; width: 100%; margin-top: clamp(40px, 6vw, 72px); border-radius: 28px; overflow: hidden; aspect-ratio: 16 / 8; background: #0b1230; }
-  .stage-img { width: 100%; height: 100%; object-fit: cover; opacity: .92; }
-  .stage .float { position: absolute; animation: float 6s ease-in-out infinite; }
-  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-  .stage-card { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 16px; background: #fff; box-shadow: 0 20px 40px -18px rgb(0 0 0 / .5); }
-  .stage-card img { height: 24px; width: auto; }
-  .stage-card .muted { color: #6b6966; }
-  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; margin: 40px 0 0; text-align: left; }
-  .stats div { padding: 4px 20px; border-left: 1px solid var(--line); }
-  .stats dt { font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -0.03em; font-weight: 400; white-space: nowrap; }
-  .stats dd { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
-  .center { display: block; text-align: center; }
-  .logos { width: min(980px, 100%); margin: 8px auto 0; }
-  .biz { display: flex; flex-direction: column; }
-  .biz p { margin: 14px 0 24px; }
-  .more { margin-top: auto; font-size: 14px; color: var(--accent); }
-  .head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
-  .prod { display: flex; flex-direction: column; gap: 12px; }
-  .prod .h3 { margin-top: 12px; }
-  .prod p { margin: 0 0 8px; }
-  .lark-band { background: #0d1024; color: #f2f1ee; }
-  .lark-band .eyebrow, .lark-band .lead { color: #a7acc4; }
-  .lark-band .btn { background: #fff; color: #111; }
-  .lark-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
-  .lark-in img { border-radius: 24px; width: 100%; }
-  .job summary { list-style: none; cursor: pointer; }
+  /* hero */
+  .hero { padding-top: clamp(48px, 7vw, 96px); background: linear-gradient(var(--bg) 0, #f7f7f5d9 30%, var(--bg) 62%), var(--bgimg) center top / 100% auto no-repeat; }
+  .hero-in { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .hero .pill { padding-right: 14px; }
+  .hero .pill .go { color: var(--accent); }
+  .hero .display { margin-top: 28px; max-width: 15ch; }
+  .hero .lead { margin-inline: auto; text-align: center; }
+  .hero .cta-row { justify-content: center; }
+  .stage { position: relative; margin-top: clamp(44px, 6vw, 80px); border-radius: 28px; background-size: cover; background-position: center; aspect-ratio: 16 / 8.2; overflow: hidden; box-shadow: inset 0 0 0 1px #2350f014; }
+  .stage img { position: absolute; border-radius: 14px; box-shadow: 0 2px 4px rgb(12 14 20 / .06), 0 40px 80px -30px rgb(20 40 120 / .45); }
+  .s-main { width: 62%; left: 19%; top: 12%; }
+  .s-left { width: 27%; left: 4%; top: 30%; }
+  .s-right { width: 30%; right: 4%; top: 40%; }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-bottom: 1px solid var(--line); }
+  .stats div { padding: 28px 24px 28px 0; }
+  .stats div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+  .stats dt { font: 600 clamp(30px, 3.6vw, 46px)/1 var(--font-d); letter-spacing: -0.04em; white-space: nowrap; }
+  .stats dd { margin: 8px 0 0; color: var(--muted); font-size: 14.5px; }
+
+  /* logos */
+  .logos-cap { text-align: center; color: var(--muted); font-size: 14.5px; margin-bottom: 28px; }
+  .marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .track { display: flex; gap: 28px; width: max-content; animation: slide 40s linear infinite; }
+  .track img { height: 64px; width: auto; }
+  .marquee:hover .track { animation-play-state: paused; }
+  @keyframes slide { to { transform: translateX(calc(-50% - 14px)); } }
+
+  /* business */
+  .biz-card { display: flex; flex-direction: column; border-radius: 24px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; transition: box-shadow .2s; }
+  .biz-card:hover { box-shadow: inset 0 0 0 1px var(--line-2), var(--shadow); }
+  .biz-txt { padding: clamp(24px, 3vw, 40px); display: grid; gap: 14px; justify-items: start; }
+  .biz-txt p { margin: 0; }
+  .biz-pic { margin-top: auto; border-radius: 0; aspect-ratio: 16 / 10; padding: 28px 28px 0; align-items: end; }
+  .biz-pic img { border-radius: 12px 12px 0 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+  /* services */
+  .svc { margin-top: 36px; }
+  .svc li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px; }
+  .svc-pics { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; gap: 14px; }
+  .svc-pics .p1 { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+  .svc-pics .p2, .svc-pics .p3 { aspect-ratio: 1 / 1; }
+
+  /* products */
+  .prod { display: flex; flex-direction: column; border-radius: var(--radius); background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; transition: box-shadow .2s, transform .2s; }
+  .prod:hover { box-shadow: inset 0 0 0 1px var(--line-2), var(--shadow); transform: translateY(-2px); }
+  .prod-pic { aspect-ratio: 16 / 11; border-radius: 0; padding: 22px 22px 0; align-items: end; }
+  .prod-pic img { border-radius: 10px 10px 0 0; }
+  .prod-txt { padding: 22px 24px 26px; display: grid; gap: 10px; flex: 1; align-content: start; }
+  .prod-txt p { margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .prod-txt .arrow { margin-top: 4px; }
+
+  /* lark */
+  .lark-sec { background: radial-gradient(80% 60% at 85% 20%, #1c2f9a55, transparent 70%), var(--night); }
+  .lark-pic img { border-radius: 20px; width: 100%; }
+  .apps { list-style: none; margin: clamp(48px, 6vw, 80px) 0 0; padding: 28px 0 0; border-top: 1px solid #ffffff1a; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 12px; }
+  .apps li { display: grid; justify-items: center; gap: 10px; text-align: center; font-size: 13px; color: #c3c8dc; }
+  .apps img { width: 48px; height: 48px; border-radius: 12px; }
+
+  /* join */
+  .join-row { align-items: start; }
+  .join-pic { margin-top: 32px; aspect-ratio: 16 / 9; }
+  .job summary { list-style: none; cursor: pointer; display: flex; gap: 16px; align-items: start; }
   .job summary::-webkit-details-marker { display: none; }
-  .job-h { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: center; }
-  .job-h .h3 { grid-column: 1; }
-  .job-h .small { grid-column: 1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .job-h .btn { grid-column: 2; grid-row: 1 / span 2; }
-  .job[open] .job-h .small { display: none; }
-  .job-s { margin-top: 18px; }
-  .job-s b { font-weight: 500; font-size: 15px; }
-  .job-p { margin: 8px 0 0; padding-left: 20px; color: var(--muted); font-size: 15px; display: grid; gap: 6px; }
-  .join { background: var(--accent); color: #fff; box-shadow: none; display: flex; flex-direction: column; gap: 10px; }
-  .join .more { color: #fff; }
-  .join:hover { box-shadow: none; filter: brightness(1.08); }
-  .grid .card-line h3 + p { margin: 10px 0 0; }
-  @media (max-width: 720px) {
-    .stage { aspect-ratio: 4 / 5; border-radius: 20px; }
-    .stage .float:nth-of-type(n+5) { display: none; }
-    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
-    .lark-in { grid-template-columns: minmax(0, 1fr); }
+  .job-h > div { flex: 1; }
+  .job-h p { margin: 8px 0 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .job[open] .job-h p { display: none; }
+  .plus { flex: none; width: 34px; height: 34px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--line-2); position: relative; transition: transform .2s; }
+  .plus::before, .plus::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.6px; background: var(--ink); transform: translate(-50%, -50%); }
+  .plus::after { transform: translate(-50%, -50%) rotate(90deg); }
+  .job[open] .plus { transform: rotate(45deg); }
+  .job-s { margin-top: 20px; }
+  .job-s b { font-weight: 600; font-size: 15px; }
+  .job-s ol { margin: 8px 0 0; padding-left: 20px; color: var(--muted); font-size: 15px; display: grid; gap: 6px; }
+
+  /* team up */
+  .teamup { background: var(--bgimg) center / cover no-repeat, var(--paper); }
+  .tu { display: grid; gap: 12px; align-content: start; }
+  .tu img { width: 56px; height: 56px; margin-bottom: 12px; }
+  .tu p { margin: 0; }
+  .tu-blue { background: var(--accent); color: #fff; box-shadow: none; }
+  .tu-blue img { border-radius: 14px; background: #fff; padding: 8px; }
+  .tu-blue .arrow { color: #fff; }
+  a.tu-blue:hover { box-shadow: var(--shadow); }
+
+  @media (max-width: 1000px) {
+    .apps { grid-template-columns: repeat(5, minmax(0, 1fr)); row-gap: 24px; }
+  }
+  @media (max-width: 760px) {
+    .stage { aspect-ratio: 4 / 4.2; border-radius: 20px; }
+    .s-main { width: 88%; left: 6%; top: 8%; }
+    .s-left { width: 46%; left: 5%; top: 52%; }
+    .s-right { width: 48%; right: 5%; top: 60%; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stats div:nth-child(3) { padding-left: 0; border-left: 0; }
+    .stats div:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .track img { height: 48px; }
+    .apps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 </style>

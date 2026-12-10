@@ -176,7 +176,7 @@ export const home = {
   larkTitle: 'Lark - Next-Generation Enterprise Collaboration Platform',
   larkText:
     'Lark is a global office system under TikTok Group. It integrates a full array of capabilities including instant messaging, audio & video conferences, calendars, workflow approvals, task management, online documents, data management, project management, business management, lightweight code application building, cloud Drive and an app center into one platform.',
-  larkSlogan: 'ALL THE APPS YOU NEED,IN ONE LARK',
+  larkSlogan: 'All the apps you need, in one Lark',
   featuresTitle: 'Core Features',
   featuresSub: 'All Your Need, All In Lark',
   joinTitle: 'Join Us',
@@ -374,4 +374,24 @@ export const partners = {
     ['Market Exposure', 'Expand local markets leveraging Lark’s network.'],
     ['Grow', 'Grow with Lark, create lasting value and enduring success.'],
   ],
+};
+
+// ── Images from the original site (downloaded + converted to WebP by scripts/optimize-images.mjs) ──
+export const img = (group: string, name: string) => `/images/site/${group}/${name}.webp`;
+
+/** Folder key and number of feature screenshots for each product on the original site. */
+const shotKeys: Record<string, [string, number]> = {
+  'terminal-management': ['terminal', 5], 'hr-system': ['hr', 5], 'erp-system': ['erp', 4], 'bi-system': ['bi', 3],
+  'data-low-code': ['code', 5], 'instant-messaging': ['im', 6], 'fixed-assets': ['asset', 5], 'evaluation-system': ['evaluation', 3], 'senke-employment': ['job', 6],
+};
+export function productImages(slug: string) {
+  const [k, n] = shotKeys[slug];
+  const order = slug === 'hr-system' ? [5, 2, 3, 4, 1] : Array.from({ length: n }, (_, i) => i + 1); // HR: match pictures to features
+  return { banner: img('products', `${k}_banner`), shots: order.map((i) => img('products', `${k}_${i}`)) };
+}
+/** Best screenshot to represent each product on cards. */
+export const productCover: Record<string, string> = {
+  'terminal-management': img('products', 'terminal_1'), 'hr-system': img('products', 'hr_4'), 'erp-system': img('products', 'erp_2'),
+  'bi-system': img('products', 'bi_2'), 'data-low-code': img('products', 'code_1'), 'instant-messaging': img('products', 'im_2'),
+  'fixed-assets': img('products', 'asset_1'), 'evaluation-system': img('products', 'evaluation_1'), 'senke-employment': img('products', 'job_5'),
 };

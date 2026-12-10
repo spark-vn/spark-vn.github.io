@@ -10,10 +10,11 @@ const fmt = new Intl.DateTimeFormat(htmlLang[lang], { year: 'numeric', month: 'l
 const slugOf = (id: string) => id.split('/').pop();
 ---
 <Layout lang={lang} title={t('Insights', lang)} description={t('News, product updates and customer stories from Spark.', lang)}>
-  <section class="page-hero wrap">
-    <span class="eyebrow">{t('Insights', lang)}</span>
+  <section class="phero wrap">
+    <span class="label">Spark</span>
     <h1 class="display">{t('Insights', lang)}</h1>
     <p class="lead">{t('News, product updates and customer stories from Spark.', lang)}</p>
+    <div class="phero-media"><img src="/images/site/news/banner.webp" alt="" width="1600" height="273" /></div>
   </section>
   <section class="wrap" style="padding-bottom:clamp(56px,8vw,112px)">
     {posts.length === 0 && <p class="muted" style="text-align:center">{t('No articles in this language yet.', lang)}</p>}
@@ -35,7 +36,7 @@ const slugOf = (id: string) => id.split('/').pop();
 
 <style>
   .post { display: grid; gap: 10px; align-content: start; }
-  .cover { aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden; background: var(--surface); }
+  .cover { aspect-ratio: 16 / 10; border-radius: var(--radius); overflow: hidden; background: var(--surface); }
   .cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
   .post:hover .cover img { transform: scale(1.03); }
   .post:hover .h3 { color: var(--accent); }

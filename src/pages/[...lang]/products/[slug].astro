@@ -1,7 +1,7 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import { t, href, langs, defaultLang, type Lang } from '../../../i18n';
-import { products } from '../../../data/content';
+import { products, productImages, productCover, img } from '../../../data/content';
 
 export function getStaticPaths() {
   return langs.flatMap((lang) =>
@@ -10,34 +10,57 @@ export function getStaticPaths() {
 }
 const { lang, slug } = Astro.props as { lang: Lang; slug: string };
 const p = products.find((x) => x.slug === slug)!;
-const others = products.filter((x) => x.slug !== slug);
+const pics = productImages(slug);
+const extra = pics.shots.slice(p.features.length); // screenshots left over after one per feature
+const others = products.filter((x) => x.slug !== slug).slice(0, 3);
+// full-width background art that sits behind some sections on the original product pages
+const bgArt: Record<string, string> = {
+  'terminal-management': img('products', 'icon_product_terminal_after_ales_bg'),
+  'hr-system': img('products', 'icon_product_hr_des_3_bg'),
+  'fixed-assets': img('products', 'icon_product_asset_des_5_bg'),
+};
 ---
 <Layout lang={lang} title={t(p.title, lang)} description={t(p.short, lang)}>
-  <section class="page-hero wrap">
-    <a href={href(lang, '/products')} class="eyebrow back">← {t('Products and Services', lang)}</a>
-    <div class="icon-tile big"><img src={p.icon} alt="" /></div>
-    <h1 class="display">{t(p.title, lang)}</h1>
-    <p class="lead">{t(p.intro, lang)}</p>
-    <div class="cta"><a href="#contact" class="btn">{t('Talk to us', lang)}</a></div>
+  <section class="phero">
+    <div class="wrap">
+      <a href={href(lang, '/products')} class="label back">← {t('Products and Services', lang)}</a>
+      <h1 class="display">{t(p.title, lang)}</h1>
+      <p class="lead">{t(p.intro, lang)}</p>
+      <div class="cta-row"><a href="#contact" class="btn">{t('Talk to us', lang)}</a></div>
+    </div>
+    <div class="wrap"><div class="phero-media banner"><img src={pics.banner} alt="" width="2400" height="500" fetchpriority="high" /></div></div>
   </section>
 
-  <section class="band surface">
-    <div class="wrap split">
-      <div class="sticky-col">
-        <span class="eyebrow">{t('Key features', lang)}</span>
-        <h2 class="h2">{t(p.title, lang)}</h2>
-      </div>
-      <ol class="numlist">
-        {p.features.map(([h, d], i) => <li><span class="n">{i + 1}</span><div><h3 class="h3">{t(h, lang)}</h3><p>{t(d, lang)}</p></div></li>)}
-      </ol>
+  <section class="sec white feats" style={bgArt[slug] ? `--bgimg:url(${bgArt[slug]})` : undefined}>
+    <div class="wrap">
+      <p class="label">{t('Key features', lang)}</p>
+      {p.features.map(([h, d], i) => (
+        <div class:list={['row', { flip: i % 2 === 1 }]}>
+          <div>
+            <span class="num">0{i + 1}</span>
+            <h2 class="h2 fh">{t(h, lang)}</h2>
+            <p class="muted">{t(d, lang)}</p>
+          </div>
+          <div class="shot"><img src={pics.shots[i] ?? productCover[slug]} alt="" width="1200" height="840" loading={i ? 'lazy' : 'eager'} /></div>
+        </div>
+      ))}
+      {extra.length > 0 && (
+        <div class="extra">{extra.map((src) => <div class="shot"><img src={src} alt="" width="1200" height="840" loading="lazy" /></div>)}</div>
+      )}
     </div>
   </section>
 
-  <section class="band">
+  <section class="sec">
     <div class="wrap">
-      <span class="eyebrow">{t('Other products', lang)}</span>
-      <div class="others">
-        {others.map((o) => <a href={href(lang, `/products/${o.slug}`)} class="chip"><img src={o.icon} alt="" width="16" height="16" />{t(o.title, lang)}</a>)}
+      <div class="head"><div><p class="label">{t('Other products', lang)}</p></div><a href={href(lang, '/products')} class="btn btn-2">{t('All products', lang)}</a></div>
+      <div class="grid g3">
+        {others.map((o) => (
+          <a href={href(lang, `/products/${o.slug}`)} class="card op">
+            <img src={productCover[o.slug]} alt="" width="1200" height="840" loading="lazy" />
+            <h3 class="h3">{t(o.title, lang)}</h3>
+            <span class="arrow">{t('Learn more', lang)}</span>
+          </a>
+        ))}
       </div>
     </div>
   </section>
@@ -45,11 +68,18 @@ const others = products.filter((x) => x.slug !== slug);
 
 <style>
   .back:hover { color: var(--ink); }
-  .icon-tile.big { width: 64px; height: 64px; border-radius: 18px; margin: 8px auto 24px; }
-  .icon-tile.big img { width: 36px; height: 36px; }
-  .page-hero .display { max-width: 16ch; margin-inline: auto; }
-  .cta { margin-top: 28px; display: flex; justify-content: center; }
-  .others { display: flex; flex-wrap: wrap; gap: 8px; }
-  .others .chip img { width: 16px; height: 16px; }
-  .others .chip:hover { color: var(--accent); }
+  .back::after { display: none; }
+  .phero .display { max-width: 16ch; }
+  .banner { background: var(--sky); }
+  .banner img { width: 100%; aspect-ratio: 24 / 5; object-fit: cover; }
+  .feats { background: var(--bgimg, none) center / cover no-repeat, var(--paper); }
+  .fh { font-size: clamp(24px, 2.6vw, 36px); margin: 12px 0 16px; }
+  .extra { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: clamp(48px, 7vw, 96px); }
+  .extra .shot { aspect-ratio: 16 / 10; }
+  .op { display: grid; gap: 14px; }
+  .op img { border-radius: 12px; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; background: var(--sky); }
+  @media (max-width: 760px) {
+    .banner img { aspect-ratio: 16 / 7; }
+    .extra { grid-template-columns: minmax(0, 1fr); }
+  }
 </style>

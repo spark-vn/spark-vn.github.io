@@ -97,3 +97,8 @@ Từ đó, mỗi lần `git push` thì site tự build và cập nhật.
 - **Form liên hệ:** hiện site chưa có form gửi đi, chỉ hiện số điện thoại, email, WeChat, địa chỉ và mã QR. Muốn có form, có thể nối với Lark Base form hoặc Formspree.
 - **Phần không chuyển sang:** trên site cũ còn 2 trang ẩn, không có trong menu: "飞书业务" (đại lý Feishu Vân Nam của 彩创) và "社交平台" (一见星球). 2 trang này thuộc công ty khác trong tập đoàn nên không chuyển sang. Mục tin tức cũ có 3 bài tiếng Trung, trong đó 1 bài đăng lại từ 国际商报. Các bài này chưa chuyển sang; nếu muốn đăng thì thêm theo mục 4.
 - **Chế độ màu:** site đang cố định giao diện sáng. Muốn bật giao diện tối thì sửa `color-scheme: light` thành `light dark` trong `src/styles/global.css` (bảng màu tối đã có sẵn).
+
+## 7. Hình ảnh và bản dịch
+- Ảnh gốc tải từ sparktech.top nằm ở `../_spark-src/site-originals/<nhóm>/`. Chạy `node scripts/optimize-images.mjs` để chuyển sang WebP vào `public/images/site/<nhóm>/` (≈69MB → ≈4.8MB). Trong code dùng `img('nhóm','tên')` (src/data/content.ts).
+- Bản dịch: `t()` tra theo thứ tự `src/i18n/fixes.ts` (các câu đã sửa tay) → `ui.ts` → `dict.json` (bảng dịch của web cũ). Muốn sửa một câu dịch, thêm vào `fixes.ts`, khóa là câu tiếng Anh.
+- Rà soát toàn bộ câu dịch: `I18N_DUMP=1 npm run build` sẽ ghi `i18n-review.json` (EN/VI/ZH + nguồn của từng câu).

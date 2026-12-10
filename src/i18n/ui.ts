@@ -54,7 +54,7 @@ export const ui: Record<string, { vi?: string; zh?: string }> = {
   'india': { vi: 'Ấn Độ', zh: '印度' },
   'indonesia': { vi: 'Indonesia', zh: '印度尼西亚' },
   'colombia': { vi: 'Colombia', zh: '哥伦比亚' },
-  'all the apps you need,in one lark': { vi: 'Mọi ứng dụng bạn cần, trong một Lark', zh: '你需要的所有应用，尽在 Lark' },
+  'all the apps you need, in one lark': { vi: 'Mọi ứng dụng bạn cần, trong một Lark', zh: '你需要的所有应用，尽在 Lark' },
   'globally exceed over 100,000 the preferred choice of enterprises': { vi: 'Hơn 100.000 doanh nghiệp toàn cầu tin chọn', zh: '全球超过 100,000 家企业的首选' },
   'join our partner ecosystem': { vi: 'Tham gia hệ sinh thái đối tác', zh: '加入我们的合作伙伴生态' },
   'view positions': { vi: 'Xem vị trí', zh: '查看职位' },
