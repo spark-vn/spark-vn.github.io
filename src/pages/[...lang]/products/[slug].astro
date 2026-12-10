@@ -1,7 +1,7 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import { t, href, langs, defaultLang, type Lang } from '../../../i18n';
-import { products, productImages, productCover, img, limg } from '../../../data/content';
+import { products, productImages, productCover, cover, img, afterSales as aft } from '../../../data/content';
 
 export function getStaticPaths() {
   return langs.flatMap((lang) =>
@@ -15,7 +15,6 @@ const extra = pics.shots.slice(p.features.length); // screenshots left over afte
 const others = products.filter((x) => x.slug !== slug).slice(0, 3);
 // full-width background art that sits behind some sections on the original product pages
 const bgArt: Record<string, string> = {
-  'terminal-management': limg('products', 'icon_product_terminal_after_ales_bg', lang),
   'hr-system': img('products', 'icon_product_hr_des_3_bg'),
   'fixed-assets': img('products', 'icon_product_asset_des_5_bg'),
 };
@@ -41,7 +40,7 @@ const bgArt: Record<string, string> = {
             <h2 class="h2 fh">{t(h, lang)}</h2>
             <p class="muted">{t(d, lang)}</p>
           </div>
-          <div class="shot"><img src={pics.shots[i] ?? productCover[slug]} alt="" width="1200" height="840" loading={i ? 'lazy' : 'eager'} /></div>
+          <div class="shot"><img src={pics.shots[i] ?? cover(slug, lang)} alt="" width="1200" height="840" loading={i ? 'lazy' : 'eager'} /></div>
         </div>
       ))}
       {extra.length > 0 && (
@@ -50,13 +49,35 @@ const bgArt: Record<string, string> = {
     </div>
   </section>
 
+  {slug === 'terminal-management' && (
+    <section class="sec aft">
+      <div class="wrap">
+        <p class="label">vivo</p>
+        <h2 class="h2">{aft.title[lang]}</h2>
+        <dl class="aft-stats">{aft.stats.map(([n, l]) => <div><dt>{l[lang]}</dt><dd>{n}</dd></div>)}</dl>
+        <div class="aft-grid">
+          <div>
+            <p class="aft-k">{aft.supportedLabel[lang]}</p>
+            <ul class="chips">{aft.supported[lang].map((r) => <li>{r}</li>)}</ul>
+            <p class="aft-k">{aft.expandingLabel[lang]}</p>
+            <ul class="chips out">{aft.expanding[lang].map((r) => <li>{r}</li>)}</ul>
+          </div>
+          <div>
+            <p class="aft-k">{aft.servicesLabel[lang]}</p>
+            {aft.services.map((x) => <p class="aft-p">{x[lang]}</p>)}
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
   <section class="sec">
     <div class="wrap">
       <div class="head"><div><p class="label">{t('Other products', lang)}</p></div><a href={href(lang, '/products')} class="btn btn-2">{t('All products', lang)}</a></div>
       <div class="grid g3">
         {others.map((o) => (
           <a href={href(lang, `/products/${o.slug}`)} class="card op">
-            <img src={productCover[o.slug]} alt="" width="1200" height="840" loading="lazy" />
+            <img src={cover(o.slug, lang)} alt="" width="1200" height="840" loading="lazy" />
             <h3 class="h3">{t(o.title, lang)}</h3>
             <span class="arrow">{t('Learn more', lang)}</span>
           </a>
@@ -74,6 +95,20 @@ const bgArt: Record<string, string> = {
   .banner img { width: 100%; aspect-ratio: 24 / 5; object-fit: cover; }
   .feats { background: var(--bgimg, none) center / cover no-repeat, var(--paper); }
   .fh { font-size: clamp(24px, 2.6vw, 36px); margin: 12px 0 16px; }
+  .feats .row .shot img { object-fit: contain; }
+  .aft { background: linear-gradient(180deg, #eef2ff, #f7f8ff); }
+  .aft-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 36px 0 40px; border-block: 1px solid var(--line); }
+  .aft-stats div { padding: 22px 24px 22px 0; }
+  .aft-stats div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+  .aft-stats dt { font-size: 13.5px; color: var(--muted); }
+  .aft-stats dd { margin: 6px 0 0; font: 600 clamp(32px, 4vw, 52px)/1 var(--font-d); letter-spacing: -.02em; }
+  .aft-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); }
+  .aft-k { margin: 0 0 12px; font-size: 13px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .chips { list-style: none; margin: 0 0 28px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips li { padding: 7px 14px; border-radius: 10px; background: var(--accent); color: #fff; font-size: 14px; font-weight: 500; }
+  .chips.out li { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+  .aft-p { margin: 0 0 16px; color: var(--ink-2); line-height: 1.65; }
+  @media (max-width: 800px) { .aft-grid { grid-template-columns: minmax(0, 1fr); } .aft-stats { grid-template-columns: minmax(0, 1fr); } .aft-stats div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); } }
   .extra { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: clamp(48px, 7vw, 96px); }
   .extra .shot { aspect-ratio: 16 / 10; }
   .op { display: grid; gap: 14px; }

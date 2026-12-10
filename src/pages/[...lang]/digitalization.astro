@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { t, href, langPaths, type Lang } from '../../i18n';
-import { digitalization as d, products, productCover, img, limg, caseCard } from '../../data/content';
+import { digitalization as d, products, productCover, cover, img, limg, caseCard } from '../../data/content';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
@@ -73,7 +73,7 @@ const casePhotos = [
           <a href={href(lang, `/products/${p.slug}`)} class="card pl">
             <span class="num">0{i + 1}</span>
             <div><h3 class="h4">{t(p.title, lang)}</h3><span class="arrow small">{t('Learn more', lang)}</span></div>
-            <img src={productCover[p.slug]} alt="" width="1200" height="840" loading="lazy" class="pl-pic" />
+            <img src={cover(p.slug, lang)} alt="" width="1200" height="840" loading="lazy" class="pl-pic" />
           </a>
         ))}
       </div>

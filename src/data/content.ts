@@ -10,6 +10,7 @@ export const contact = {
   legalEn: 'SPARK TECHNOLOGY COMPANY LIMITED',
   taxCode: '0318871464',
   tiktok: 'https://www.tiktok.com/@sparktech.larkpartner',
+  linkedin: 'https://www.linkedin.com/company/sparktech-lark-platinum-partner/posts/?feedView=all',
   site: 'https://sparktech.top',
   qr: [
     { img: '/images/qr-weng-jia-jun.png', label: 'Weng Jia Jun', via: 'Lark' },
@@ -156,7 +157,7 @@ export const products = [
 export const homeProducts = ['terminal-management', 'erp-system', 'hr-system', 'fixed-assets', 'evaluation-system', 'senke-employment'];
 
 export const home = {
-  heroTitle: 'Intelligent Empowerment · Renew Everything',
+  heroTitle: 'Intelligent Empowerment · Renew Everything', // the dot is dropped when shown (see index.astro)
   heroSub: 'Digital and intelligent technologies help enterprises explore new business areas',
   business: [
     {
@@ -382,6 +383,37 @@ export const partners = {
 };
 
 // ── Images from the original site (downloaded + converted to WebP by scripts/optimize-images.mjs) ──
+/** Terminal management: the original site's after-sales panel (a picture with text), rebuilt as text. */
+export const afterSales = {
+  title: { en: 'After-sales operations support', vi: 'Tình hình hỗ trợ vận hành sau bán hàng', zh: '售后运维支持情况' },
+  stats: [
+    ['10,000+', { en: 'Sales staff served', vi: 'Nhân viên bán hàng đã phục vụ', zh: '已服务销售' }],
+    ['16,000+', { en: 'Stores served', vi: 'Cửa hàng đã phục vụ', zh: '已服务门店' }],
+    ['15', { en: 'Countries & regions served', vi: 'Quốc gia & khu vực đã phục vụ', zh: '已服务国家和地区' }],
+  ] as [string, Record<string, string>][],
+  supportedLabel: { en: 'Supported regions', vi: 'Khu vực đã hỗ trợ', zh: '已支持区域' },
+  supported: {
+    en: ['Hunan', 'Hubei', 'Guangxi', 'Shandong', 'Dalian', 'Jilin', 'Liaoning', 'Gansu', 'Shaanxi', 'Shanxi', 'Malaysia', 'India', 'Indonesia', 'Kenya', 'Philippines'],
+    vi: ['Hồ Nam', 'Hồ Bắc', 'Quảng Tây', 'Sơn Đông', 'Đại Liên', 'Cát Lâm', 'Liêu Ninh', 'Cam Túc', 'Thiểm Tây', 'Sơn Tây', 'Malaysia', 'Ấn Độ', 'Indonesia', 'Kenya', 'Philippines'],
+    zh: ['湖南', '湖北', '广西', '山东', '大连', '吉林', '辽宁', '甘肃', '陕西', '山西', '马来西亚', '印度', '印尼', '肯尼亚', '菲律宾'],
+  } as Record<string, string[]>,
+  expandingLabel: { en: 'Expanding to', vi: 'Khu vực đang mở rộng', zh: '推广中区域' },
+  expanding: {
+    en: ['Zhejiang', 'Thailand', 'Cambodia', 'Bangladesh', 'Mexico'],
+    vi: ['Chiết Giang', 'Thái Lan', 'Campuchia', 'Bangladesh', 'Mexico'],
+    zh: ['浙江', '泰国', '柬埔寨', '孟加拉', '墨西哥'],
+  } as Record<string, string[]>,
+  servicesLabel: { en: 'What we delivered', vi: 'Dịch vụ đã cung cấp', zh: '提供支持' },
+  services: [
+    { en: 'A payroll automation solution for vivo’s global agents, with multi-language support in 15 countries and regions (Simplified Chinese, English, Indian English, Thai, Indonesian, Spanish, Khmer, Russian, Arabic and more).',
+      vi: 'Giải pháp tự động hóa tính lương cho các đại lý toàn cầu của vivo, hỗ trợ đa ngôn ngữ tại 15 quốc gia và khu vực (tiếng Trung giản thể, tiếng Anh, tiếng Anh Ấn Độ, tiếng Thái, tiếng Indonesia, tiếng Tây Ban Nha, tiếng Khmer, tiếng Nga, tiếng Ả Rập…).',
+      zh: '为vivo全球代理提供薪酬自动化解决方案，支持15个国家和地区的多语言（简体中文、英语、印式英语、泰语、印尼语、西班牙语、柬埔寨语、俄语、阿拉伯语等）。' },
+    { en: 'Hunan Junmei Group uses the target & commission module: after 2 months of fitting it covers every target and commission scenario with 100% calculation accuracy, cuts the calculation cycle by 50% and removes a manual error of about 0.3%.',
+      vi: 'Tập đoàn Quân Mỹ (Hồ Nam) dùng mô-đun tính chỉ tiêu và hoa hồng: sau 2 tháng triển khai đã bao phủ mọi nghiệp vụ chỉ tiêu, hoa hồng với độ chính xác 100%, rút ngắn 50% chu kỳ tính toán và loại bỏ sai số thủ công khoảng 0,3%.',
+      zh: '湖南君美集团使用目标提成计算模块，经过2个月适配，覆盖目标、提成全部业务场景，计算准确率达100%，计算周期缩短50%，并规避了约0.3%的人工计算误差。' },
+  ],
+};
+
 /** Lark page: Spark's six support services (text of the original site's structure-img_01–06 cards). */
 export const larkSupport: [string, string, string?][] = [
   ['Enterprise efficiency advisor', 'Identify organizational issues', 'Design efficiency improvement plans'],
@@ -399,22 +431,22 @@ export const img = (group: string, name: string) => `/images/site/${group}/${nam
  * the default file is Chinese, a `_vn` copy sits in images/site/vn/. `both` = the `_vn` copy is in English
  * (Lark product shots), so English pages use it too; otherwise only Vietnamese pages do.
  */
-const localized: Record<string, { vn: string; both?: boolean }> = {
+const localized: Record<string, { vn: string; en?: string; both?: boolean }> = {
   // the original site's `_vn` copies of these three are only 380px wide (blurry), so EN/VI use sharp official Lark screenshots instead
   'lark/Lark-img_05': { vn: 'lark-official/all-in-one', both: true },
   'lark/Lark-img_06': { vn: 'lark-official/why-chat', both: true },
   'lark/Lark-img_07': { vn: 'lark-official/why-devices', both: true },
   'lark/lark-describe-bg': { vn: 'vn/lark-describe-bg_vn', both: true },
   'lark/system-bgc': { vn: 'vn/system-bgc_vn', both: true },
-  'products/hr_3': { vn: 'vn/icon_product_hr_des_3_vn' },
-  'products/hr_5': { vn: 'vn/icon_product_hr_des_5_vn' },
-  'products/asset_5': { vn: 'vn/icon_product_asset_des_5_vn' },
-  'products/icon_product_terminal_after_ales_bg': { vn: 'vn/icon_product_terminal_after_ales_bg_vn' },
+  // product diagrams: Chinese original on /zh, our own English and Vietnamese renders elsewhere (scripts/image-i18n.mjs)
+  ...Object.fromEntries(['terminal_1', 'terminal_4', 'terminal_5', 'hr_3', 'hr_5', 'asset_5', 'code_1', 'evaluation_1', 'evaluation_2']
+    .map((n) => [`products/${n}`, { vn: `i18n/${n}_vi`, en: `i18n/${n}_en` }])),
 };
-/** The picture in the page's language: Chinese → original file, Vietnamese → `_vn`, English → the English copy when there is one. */
+/** The picture in the page's language: Chinese → original file, Vietnamese → `vn`, English → `en` (or `vn` when that one is English). */
 export function limg(group: string, name: string, lang: string) {
   const l = localized[`${group}/${name}`];
-  if (l && (lang === 'vi' || (lang === 'en' && l.both))) { const [g, n] = l.vn.split('/'); return img(g, n); }
+  const pick = !l ? undefined : lang === 'vi' ? l.vn : lang === 'en' ? (l.en ?? (l.both ? l.vn : undefined)) : undefined;
+  if (pick) { const [g, n] = pick.split('/'); return img(g, n); }
   return img(group, name);
 }
 /** True when the picture is a full product screenshot (show whole, not cropped). */
@@ -439,3 +471,5 @@ export const productCover: Record<string, string> = {
   'bi-system': img('products', 'bi_2'), 'data-low-code': img('products', 'code_1'), 'instant-messaging': img('products', 'im_2'),
   'fixed-assets': img('products', 'asset_1'), 'evaluation-system': img('products', 'evaluation_1'), 'senke-employment': img('products', 'job_5'),
 };
+/** Product card picture in the page's language. */
+export const cover = (slug: string, lang: string) => { const u = productCover[slug]; const n = u.split('/').pop()!.replace('.webp', ''); return limg('products', n, lang); };

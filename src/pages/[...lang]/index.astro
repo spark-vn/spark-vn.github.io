@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { t, href, langPaths, type Lang } from '../../i18n';
-import { home, lark, products, homeProducts, productCover, img, limg } from '../../data/content';
+import { home, lark, products, homeProducts, productCover, cover, img, limg } from '../../data/content';
 import jobs from '../../data/jobs.json';
 
 export const getStaticPaths = langPaths;
@@ -21,7 +21,7 @@ const larkApps = lark.features.map(([h], i) => [h, img('lark', `feature_icon_0${
   <section class="hero" style={`--bgimg:url(${img('home', 'back')})`}>
     <div class="wrap hero-in">
       <a href={href(lang, '/lark')} class="pill plat-pill"><img src="/images/site/lark-official/lark-logo.webp" alt="Lark" width="250" height="73" class="pl-logo" /><b class="pl-tier">Platinum Partner</b><span class="pl-where">{t('Vietnam & Southeast Asia', lang)}</span><span class="go" aria-hidden="true">→</span></a>
-      <h1 class="display">{t(home.heroTitle, lang)}</h1>
+      <h1 class="display">{t(home.heroTitle, lang).split(/\s*·\s*/).map((part, i) => <>{i > 0 && <br />}{part}</>)}</h1>
       <p class="lead">{t(home.heroSub, lang)}</p>
       <div class="cta-row">
         <a href="#contact" class="btn">{t('Contact us', lang)}</a>
@@ -104,7 +104,7 @@ const larkApps = lark.features.map(([h], i) => [h, img('lark', `feature_icon_0${
       <div class="grid g3">
         {featured.map((p) => (
           <a href={href(lang, `/products/${p.slug}`)} class="prod">
-            <div class="shot prod-pic"><img src={productCover[p.slug]} alt="" width="1200" height="840" loading="lazy" /></div>
+            <div class="shot prod-pic"><img src={cover(p.slug, lang)} alt="" width="1200" height="840" loading="lazy" /></div>
             <div class="prod-txt">
               <h3 class="h3">{t(p.title, lang)}</h3>
               <p class="muted small">{t(p.short, lang)}</p>
@@ -294,8 +294,9 @@ const larkApps = lark.features.map(([h], i) => [h, img('lark', `feature_icon_0${
     .track img { height: 48px; }
     .apps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
-  .plat-pill { height: 38px; padding: 0 14px 0 12px; gap: 10px; }
-  .plat-pill .pl-logo { width: auto; height: 20px; border-radius: 0; }
+  .plat-pill { height: 40px; padding: 0 16px 0 14px; gap: 10px; align-items: center; line-height: 1; }
+  .plat-pill > * { display: block; line-height: 1; }
+  .plat-pill .pl-logo { width: auto; height: 20px; border-radius: 0; margin-top: -1px; }
   .pl-tier { font-weight: 600; background: linear-gradient(90deg, #5b6478, #a3acbf 45%, #5b6478); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: .01em; }
   .pl-where { color: var(--muted); padding-left: 10px; border-left: 1px solid var(--line); }
   @media (max-width: 560px) { .pl-where { display: none; } }
