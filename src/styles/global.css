@@ -79,8 +79,13 @@ a:hover .arrow::after, .arrow:hover::after { transform: translateX(3px); }
 
 /* surfaces */
 .card { background: var(--paper); border-radius: var(--radius); box-shadow: inset 0 0 0 1px var(--line); padding: clamp(22px, 2.4vw, 32px); }
-a.card { transition: box-shadow .2s, transform .2s; }
-a.card:hover { box-shadow: inset 0 0 0 1px var(--line-2), var(--shadow); transform: translateY(-2px); }
+/* shared hover for card-like surfaces: subtle lift + blue hairline */
+.card, .eco-c, .member, .net-card, .pill-c, .sol-grid a, .sup, .val, .duo-c, .c-tile, .caps li, .apps li { transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease; }
+html .card:hover, html .eco-c:hover, html .member:hover, html .net-card:hover, html .pill-c:hover, html .sol-grid a:hover, html .sup:hover, html .val:hover, html .duo-c:hover, html .caps li:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px rgb(35 80 240 / .22), 0 18px 36px -26px rgb(35 80 240 / .45); }
+html .c-tile:hover, html .apps li:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgb(35 80 240 / .25), 0 10px 22px -16px rgb(35 80 240 / .45); }
+.card .shot img, .card .why-pic img { transition: transform .5s ease; }
+html .card:hover .shot img { transform: scale(1.025); }
+@media (prefers-reduced-motion: reduce) { .card, .eco-c, .member, .net-card, .pill-c, .sol-grid a, .sup, .val, .duo-c, .c-tile, .caps li, .apps li { transition: none; } }
 
 /* screenshot frame on soft blue (Mercury-style) */
 .shot { position: relative; border-radius: var(--radius); background: linear-gradient(160deg, var(--sky) 0%, #f5f7ff 60%, #e9eeff 100%); overflow: hidden; display: grid; place-items: center; padding: clamp(18px, 3vw, 40px); }

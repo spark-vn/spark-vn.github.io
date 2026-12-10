@@ -389,7 +389,7 @@ export const partnerPage: {
   networkTitle: L; networkSub: L; securityTitle: L; securitySub: L; brought: L;
 } = {
   kicker: { en: 'Lark Platinum Partner', vi: 'Đối tác Platinum của Lark', zh: 'Lark 白金合作伙伴' },
-  title: { en: 'Lark, brought to you by Spark', vi: 'Lark, triển khai cùng Spark', zh: 'Spark 为您带来 Lark' },
+  title: { en: 'From license to daily use, one partner for Lark', vi: 'Từ bản quyền đến vận hành, một đối tác lo trọn', zh: '从授权到落地，一个伙伴全程负责' },
   sub: {
     en: 'Spark is an official Lark Platinum Partner. We help your company buy, roll out and get the most from Lark - the all-in-one workspace for chat, meetings, docs, Base and AI.',
     vi: 'Spark là Đối tác Platinum chính thức của Lark. Chúng tôi đồng hành cùng doanh nghiệp từ mua bản quyền, triển khai đến khai thác tối đa Lark - không gian làm việc tất cả trong một cho nhắn tin, họp, tài liệu, Base và AI.',
