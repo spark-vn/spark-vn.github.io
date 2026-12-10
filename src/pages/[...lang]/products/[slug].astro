@@ -43,9 +43,6 @@ const bgArt: Record<string, string> = {
           <div class="shot"><img src={pics.shots[i] ?? cover(slug, lang)} alt="" width="1200" height="840" loading={i ? 'lazy' : 'eager'} /></div>
         </div>
       ))}
-      {extra.length > 0 && (
-        <div class="extra">{extra.map((src) => <div class="shot"><img src={src} alt="" width="1200" height="840" loading="lazy" /></div>)}</div>
-      )}
     </div>
   </section>
 
@@ -90,7 +87,7 @@ const bgArt: Record<string, string> = {
 <style>
   .back:hover { color: var(--ink); }
   .back::after { display: none; }
-  .phero .display { max-width: 16ch; }
+  .phero .display { max-width: 22ch; }
   .banner { background: var(--sky); }
   .banner img { width: 100%; aspect-ratio: 24 / 5; object-fit: cover; }
   .feats { background: var(--bgimg, none) center / cover no-repeat, var(--paper); }

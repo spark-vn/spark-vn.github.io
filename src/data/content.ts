@@ -440,6 +440,14 @@ export const svcIcons: Record<string, string> = {
   target: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
 };
 
+/** Home hero: headline + ecosystem diagram labels. */
+export const homeHero = {
+  title: { en: 'Run your whole company on Lark — rolled out by Spark', vi: 'Vận hành cả doanh nghiệp trên Lark, triển khai bởi Spark', zh: '用 Lark 运营整个企业，由 Spark 落地实施' },
+  left: { en: 'Lark apps', vi: 'Ứng dụng Lark', zh: 'Lark 应用' },
+  right: { en: 'Spark solutions', vi: 'Giải pháp Spark', zh: 'Spark 解决方案' },
+  hub: { en: 'One workspace', vi: 'Một nền tảng duy nhất', zh: '一站式协作平台' },
+};
+
 /** Home: closing call to action. */
 export const homeCta = {
   title: { en: 'Ready to bring your team onto Lark?', vi: 'Sẵn sàng đưa đội ngũ của bạn lên Lark?', zh: '准备好让团队用上 Lark 了吗？' },

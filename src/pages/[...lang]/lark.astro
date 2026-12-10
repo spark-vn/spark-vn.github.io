@@ -1,6 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { t, langPaths, type Lang } from '../../i18n';
+import { t, href, langPaths, type Lang } from '../../i18n';
 import { lark, larkSupport, img, limg } from '../../data/content';
 
 export const getStaticPaths = langPaths;
@@ -18,12 +18,14 @@ const inAction: [string, string, string][] = [
 ---
 <Layout lang={lang} title="Lark" description={t(lark.sub, lang)}>
   <section class="phero lhero">
-    <div class="wrap">
-      <img src="/images/site/lark-official/lark-logo.webp" alt="Lark" width="250" height="73" class="lark-logo" />
-      <h1 class="display">{t(lark.title, lang)}</h1>
-      <p class="lead">{t(lark.sub, lang)}</p>
-      <div class="cta-row"><a href="#contact" class="btn">{t('Contact us', lang)}</a></div>
-      <div class="phero-media"><img src={limg('lark', 'lark-describe-bg', lang)} alt="" width="1600" height="516" fetchpriority="high" /></div>
+    <div class="wrap lh-in">
+      <div>
+        <img src="/images/site/lark-official/lark-logo.webp" alt="Lark" width="250" height="73" class="lark-logo" />
+        <h1 class="display">{t(lark.title, lang)}</h1>
+        <p class="lead">{t(lark.sub, lang)}</p>
+        <div class="cta-row"><a href="#contact" class="btn">{t('Contact us', lang)}</a><a href={href(lang, '/partners')} class="btn btn-2">Spark × Lark</a></div>
+      </div>
+      <img src="/images/site/lark-official/all-in-one.webp" alt="Lark" width="1340" height="936" fetchpriority="high" class="lh-pic" />
     </div>
   </section>
 
@@ -174,7 +176,10 @@ const inAction: [string, string, string][] = [
 </Layout>
 
 <style>
-  .lhero { padding-bottom: 0; }
+  .lhero { background: radial-gradient(50% 70% at 80% 40%, #dfe8ff, transparent 70%), var(--bg); }
+  .lh-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .lh-pic { width: 100%; max-width: 560px; height: auto; justify-self: end; }
+  @media (max-width: 900px) { .lh-in { grid-template-columns: minmax(0, 1fr); } }
   .lark-logo { height: 36px; width: auto; margin-bottom: 26px; }
   .lhero .display { max-width: 16ch; }
   .intro { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: end; }
@@ -182,7 +187,7 @@ const inAction: [string, string, string][] = [
   .stat { display: grid; gap: 6px; padding-left: 24px; border-left: 2px solid var(--accent); }
   .stat b { font: 600 clamp(44px, 5vw, 64px)/1 var(--font-d); letter-spacing: -0.04em; color: var(--accent); }
   .stat span { color: var(--muted); font-size: 15px; }
-  .why-pic { aspect-ratio: 1 / 1; padding: 0; }
+  .why-pic { aspect-ratio: 4 / 3; max-width: 520px; justify-self: center; padding: 0; }
   .why-pic img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; box-shadow: none; }
   .why-pic.fit { padding: 18px; }
   .why-pic.fit img { object-fit: contain; border-radius: 10px; }
@@ -222,8 +227,8 @@ const inAction: [string, string, string][] = [
   .bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .act { display: flex; flex-direction: column; background: var(--paper); }
   .act.wide { grid-column: span 2; }
-  .act-pic { aspect-ratio: 1340 / 936; padding: 0; margin-bottom: 22px; }
-  .act.wide .act-pic { aspect-ratio: 16 / 9; }
+  .act-pic { aspect-ratio: 16 / 10; max-height: 300px; padding: 0; margin-bottom: 18px; }
+  .act.wide .act-pic { aspect-ratio: 21 / 9; }
   .act-pic img { width: 100%; height: 100%; object-fit: cover; object-position: left top; border-radius: 0; box-shadow: none; }
   .act p { margin: 8px 0 0; }
   .lib { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; align-items: center; background: var(--night); color: #fff; border-radius: 28px; padding: clamp(28px, 5vw, 64px); overflow: hidden; }
