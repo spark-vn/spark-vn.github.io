@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { t, href, langPaths, type Lang } from '../../i18n';
-import { home, lark, products, homeProducts, productCover, img } from '../../data/content';
+import { home, lark, products, homeProducts, productCover, img, limg } from '../../data/content';
 import jobs from '../../data/jobs.json';
 
 export const getStaticPaths = langPaths;
@@ -32,7 +32,7 @@ const larkApps = lark.features.map(([h], i) => [h, img('lark', `feature_icon_0${
     <div class="wrap">
       <div class="stage" style={`background-image:url(${img('home', 'index_product_bg')})`}>
         <img src={img('products', 'erp_2')} alt={t('ERP System', lang)} width="1200" height="840" class="s-main" fetchpriority="high" />
-        <img src={img('lark', 'Lark-img_07')} alt="Lark" width="1520" height="1280" class="s-left" loading="lazy" />
+        <img src={limg('lark', 'Lark-img_07', lang)} alt="Lark" width="1520" height="1280" class="s-left" loading="lazy" />
         <img src={img('products', 'job_5')} alt={t('Senke Employment', lang)} width="1200" height="840" class="s-right" loading="lazy" />
       </div>
       <dl class="stats">
@@ -64,7 +64,7 @@ const larkApps = lark.features.map(([h], i) => [h, img('lark', `feature_icon_0${
               <span class="arrow">{t('Learn more', lang)}</span>
             </div>
             <div class="shot biz-pic">
-              <img src={i === 0 ? img('lark', 'Lark-img_05') : img('products', 'bi_2')} alt="" width="1520" height="1280" loading="lazy" />
+              <img src={i === 0 ? limg('lark', 'Lark-img_05', lang) : img('products', 'bi_2')} alt="" width="1520" height="1280" loading="lazy" />
             </div>
           </a>
         ))}
@@ -129,7 +129,7 @@ const larkApps = lark.features.map(([h], i) => [h, img('lark', `feature_icon_0${
             <a href="#contact" class="btn btn-2">{t('Talk to us', lang)}</a>
           </div>
         </div>
-        <div class="lark-pic"><img src={img('lark', 'Lark-img_06')} alt="" width="1520" height="1280" loading="lazy" /></div>
+        <div class="lark-pic"><img src={limg('lark', 'Lark-img_06', lang)} alt="" width="1520" height="1280" loading="lazy" /></div>
       </div>
       <ul class="apps">
         {larkApps.map(([h, src]) => <li><img src={src} alt="" width="48" height="48" loading="lazy" /><span>{t(h, lang)}</span></li>)}

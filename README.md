@@ -102,3 +102,5 @@ Từ đó, mỗi lần `git push` thì site tự build và cập nhật.
 - Ảnh gốc tải từ sparktech.top nằm ở `../_spark-src/site-originals/<nhóm>/`. Chạy `node scripts/optimize-images.mjs` để chuyển sang WebP vào `public/images/site/<nhóm>/` (≈69MB → ≈4.8MB). Trong code dùng `img('nhóm','tên')` (src/data/content.ts).
 - Bản dịch: `t()` tra theo thứ tự `src/i18n/fixes.ts` (các câu đã sửa tay) → `ui.ts` → `dict.json` (bảng dịch của web cũ). Muốn sửa một câu dịch, thêm vào `fixes.ts`, khóa là câu tiếng Anh.
 - Rà soát toàn bộ câu dịch: `I18N_DUMP=1 npm run build` sẽ ghi `i18n-review.json` (EN/VI/ZH + nguồn của từng câu).
+- Ảnh theo ngôn ngữ: web gốc có bản `_vn` cho một số ảnh có chữ (ảnh Lark, sơ đồ dịch vụ, thẻ case, sơ đồ HR/tài sản), lưu ở `public/images/site/vn/`. Trong code dùng `limg('nhóm','tên', lang)` và `caseCard(n, lang)` để tự chọn đúng bản cho EN/VI/ZH.
+- Ảnh chính thức của Lark (lấy từ larksuite.com) ở `public/images/site/lark-official/`.

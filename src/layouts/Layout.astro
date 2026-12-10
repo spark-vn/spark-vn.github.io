@@ -18,14 +18,21 @@ const path = stripLang(Astro.url.pathname);
 const site = Astro.site ?? new URL('https://sparktech.top');
 const canonical = new URL(href(lang, path), site).toString();
 
+/** Top bar uses short labels so every language fits one line at the same height; the mobile menu shows the full names. */
+const short: Record<Lang, string[]> = {
+  en: ['Lark', 'Digitalization', 'Products', 'Company', 'Partners', 'Insights'],
+  vi: ['Lark', 'Chuyển đổi số', 'Sản phẩm', 'Về Spark', 'Đối tác', 'Tin tức'],
+  zh: ['Lark', '企业数字化', '产品', '公司介绍', '合作伙伴', '资讯'],
+};
 const nav = [
-  { label: t('Lark', lang), path: '/lark' },
-  { label: t('Enterprise Digitalization', lang), path: '/digitalization' },
-  { label: t('Products', lang), path: '/products', menu: true },
-  { label: t('Company Profile', lang), path: '/company' },
-  { label: t('Our Partners', lang), path: '/partners' },
-  { label: t('Insights', lang), path: '/insights' },
-];
+  { full: 'Lark', path: '/lark' },
+  { full: 'Enterprise Digitalization', path: '/digitalization' },
+  { full: 'Products', path: '/products', menu: true },
+  { full: 'Company Profile', path: '/company' },
+  { full: 'Our Partners', path: '/partners' },
+  { full: 'Insights', path: '/insights' },
+].map((n, i) => ({ ...n, label: short[lang][i], full: t(n.full, lang) }));
+const langCode: Record<Lang, string> = { en: 'EN', vi: 'VI', zh: '中文' };
 const isActive = (p: string) => path === p || path.startsWith(p + '/');
 const switchHref = (l: Lang) => (singleLang && l !== lang ? href(l, singleLang) : href(l, path));
 const alternates = singleLang ? [lang] : langs;
@@ -80,7 +87,7 @@ const year = new Date().getFullYear();
           <details class="lang">
             <summary aria-label={t('Language', lang)}>
               <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-              <span>{langLabel[lang]}</span>
+              <span class="lang-code">{langCode[lang]}</span>
             </summary>
             <div class="lang-panel">
               {langs.map((l) => <a href={switchHref(l)} hreflang={htmlLang[l]} class:list={{ on: l === lang }}>{langLabel[l]}</a>)}
@@ -90,7 +97,7 @@ const year = new Date().getFullYear();
           <details class="mnav">
             <summary aria-label={t('Menu', lang)}><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
             <div class="mnav-panel">
-              {nav.map((n) => <a href={href(lang, n.path)}>{n.label}</a>)}
+              {nav.map((n) => <a href={href(lang, n.path)}>{n.full}</a>)}
               <a href="#contact" class="btn" style="margin-top:12px;justify-content:center">{t('Contact us', lang)}</a>
             </div>
           </details>
@@ -123,7 +130,11 @@ const year = new Date().getFullYear();
 
         <div class="ftr-links">
           <div class="ftr-brand">
-            <img src="/images/spark-logo.png" alt="Spark" width="92" height="36" />
+            <div class="ftr-logos">
+              <img src="/images/spark-logo.png" alt="Spark" width="92" height="36" />
+              <span aria-hidden="true">×</span>
+              <img src="/images/site/lark-official/lark-partner-white.webp" alt="Lark Partner" width="346" height="102" class="lp" />
+            </div>
             <p class="small">{tagline}</p>
           </div>
           <div>
@@ -166,9 +177,10 @@ const year = new Date().getFullYear();
 <style>
   .hdr { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: saturate(1.5) blur(16px); border-bottom: 1px solid transparent; transition: border-color .2s; }
   .hdr.scrolled { border-bottom-color: var(--line); }
-  .hdr-in { display: flex; align-items: center; gap: 28px; height: 70px; }
+  .hdr-in { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; height: 70px; }
+  .logo { justify-self: start; }
   .logo img { height: 30px; width: auto; }
-  .nav { display: flex; align-items: center; gap: 2px; margin-right: auto; }
+  .nav { display: flex; align-items: center; justify-content: center; gap: 2px; }
   .nav-a { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 12px; border-radius: 10px; font-size: 14.5px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
   .nav-a:hover { background: #0c0e140a; }
   .nav-a.on { color: var(--accent); }
@@ -181,7 +193,9 @@ const year = new Date().getFullYear();
   .dd-item:hover { background: var(--sky); }
   .dd-item .icon-tile { width: 36px; height: 36px; border-radius: 10px; background: var(--sky); display: grid; place-items: center; flex: none; }
   .dd-item .icon-tile img { width: 22px; height: 22px; object-fit: contain; }
-  .hdr-r { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  .hdr-r { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 8px; }
+  .lang-code { display: inline-block; min-width: 2.4em; text-align: left; }
+  .hdr-r > .btn { min-width: 108px; justify-content: center; white-space: nowrap; }
   details > summary { list-style: none; cursor: pointer; }
   details > summary::-webkit-details-marker { display: none; }
   .lang { position: relative; }
@@ -220,6 +234,8 @@ const year = new Date().getFullYear();
   .ftr-links a { color: #dfe3f0; }
   .ftr-links a:hover { color: #fff; }
   .ftr-brand img { height: 28px; width: auto; filter: brightness(0) invert(1); }
+  .ftr-logos { display: flex; align-items: center; gap: 12px; color: #6f7794; }
+  .ftr-brand .lp { height: 30px; filter: none; }
   .ftr-brand p { color: #9aa1bd; }
   .ftr-copy { margin: 48px 0 0; color: #6f7694; }
   @media (max-width: 1000px) {

@@ -1,6 +1,24 @@
 // Strings added for the new site (not in the original site's translation table).
 // Keys are the English text in lower case. ⚠ Vietnamese/Chinese here were written for the new site — please review.
 export const ui: Record<string, { vi?: string; zh?: string }> = {
+  // Lark page: official Lark product screenshots + Spark Library (added 2026-12-10)
+  'lark in action': { vi: 'Lark trong thực tế', zh: 'Lark 实际应用' },
+  'one workspace for chat, meetings, data and ai': { vi: 'Một không gian làm việc cho nhắn tin, họp, dữ liệu và AI', zh: '聊天、会议、数据与 AI，尽在一个工作空间' },
+  'ai teammate': { vi: 'Trợ lý AI (AI Teammate)', zh: 'AI 助手（AI Teammate）' },
+  'your daily brief, drafts and follow-ups, prepared by lark ai from your own chats, docs and data.': { vi: 'Bản tóm tắt mỗi ngày, bản nháp và việc cần theo dõi do Lark AI chuẩn bị từ chính tin nhắn, tài liệu và dữ liệu của bạn.', zh: 'Lark AI 根据你的聊天、文档和数据，为你准备每日简报、草稿和待跟进事项。' },
+  'meetings with ai notes': { vi: 'Họp trực tuyến với biên bản AI', zh: '视频会议与 AI 纪要' },
+  'live subtitles and translation during the call, then a summary and next steps sent to everyone.': { vi: 'Phụ đề và dịch trực tiếp trong cuộc họp, sau đó tự động gửi tóm tắt và các bước tiếp theo cho mọi người.', zh: '会中实时字幕与翻译，会后自动将纪要和后续事项发送给所有参会人。' },
+  'lark base dashboards': { vi: 'Dashboard trên Lark Base', zh: '多维表格仪表盘' },
+  'turn business data into live dashboards that managers can open on any device.': { vi: 'Biến dữ liệu kinh doanh thành dashboard cập nhật tức thời, quản lý mở được trên mọi thiết bị.', zh: '将业务数据变成实时仪表盘，管理者在任何设备上都能查看。' },
+  'workflow automation': { vi: 'Tự động hóa quy trình', zh: '工作流自动化' },
+  'when a record changes, lark notifies the right people, updates data and writes summaries for you.': { vi: 'Khi một bản ghi thay đổi, Lark tự báo cho đúng người, cập nhật dữ liệu và viết tóm tắt thay bạn.', zh: '记录一有变化，Lark 就会通知相关人员、更新数据并为你撰写摘要。' },
+  'from field forms to reports': { vi: 'Từ biểu mẫu hiện trường đến báo cáo', zh: '从现场表单到报表' },
+  'staff fill in forms on their phones; the numbers flow straight into dashboards.': { vi: 'Nhân viên điền biểu mẫu trên điện thoại, số liệu chảy thẳng vào dashboard.', zh: '员工在手机上填写表单，数据直接汇入仪表盘。' },
+  'ai agents for operations': { vi: 'AI Agent cho vận hành', zh: '运营 AI 智能体' },
+  'agents watch daily operations and flag what needs attention before it becomes a problem.': { vi: 'AI Agent theo dõi vận hành hằng ngày và cảnh báo những điểm cần chú ý trước khi thành vấn đề.', zh: '智能体持续关注日常运营，在问题发生前提示需要关注的事项。' },
+  'spark library: lark guides for businesses in vietnam': { vi: 'Spark Library: Thư viện tài liệu Lark cho doanh nghiệp Việt Nam', zh: 'Spark Library：面向越南企业的 Lark 资料库' },
+  'from first steps to lark base and ai, guides written in vietnamese by spark and updated with each release. plus spark academy, our free training series.': { vi: 'Từ hướng dẫn nhập môn đến Lark Base và AI, tài liệu tiếng Việt do Spark biên soạn và cập nhật theo từng phiên bản. Kèm Spark Academy, chuỗi đào tạo miễn phí của Spark.', zh: '从入门到多维表格与 AI，由 Spark 编写的越南语指南，随版本持续更新。另有 Spark Academy 免费培训系列。' },
+  'open the library': { vi: 'Mở thư viện', zh: '打开资料库' },
   'products': { vi: 'Sản phẩm', zh: '产品' },
   'company': { vi: 'Công ty', zh: '公司' },
   'partners': { vi: 'Đối tác', zh: '合作伙伴' },

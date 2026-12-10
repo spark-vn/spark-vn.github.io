@@ -1,14 +1,14 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { t, href, langPaths, type Lang } from '../../i18n';
-import { digitalization as d, products, productCover, img } from '../../data/content';
+import { digitalization as d, products, productCover, img, limg, caseCard } from '../../data/content';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const advIcons = ['advantages_icon', 'advantages_icon1', 'advantages_icon2', 'advantages_icon3', 'advantages_icon4', 'advantages_icon5'];
-const hrPics = [img('products', 'hr_5'), img('products', 'hr_3'), img('products', 'job_3')];
+const hrPics = [limg('products', 'hr_5', lang), limg('products', 'hr_3', lang), img('products', 'job_3')];
 // customer case cards from the original site: English artwork for en/vi, Chinese artwork for zh
-const cases = [1, 2, 3, 4, 5, 6, 7].map((n) => img('digitalization', `custom_0${n}_${lang === 'zh' ? 'zh' : 'en'}`));
+const cases = [1, 2, 3, 4, 5, 6, 7].map((n) => caseCard(n, lang));
 const casePhotos = [
   [img('news', 'case-philippines'), 'vivo Philippines'],
   [img('news', 'case-vivo-factory'), 'vivo'],

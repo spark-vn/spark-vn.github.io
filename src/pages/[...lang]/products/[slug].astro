@@ -1,7 +1,7 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import { t, href, langs, defaultLang, type Lang } from '../../../i18n';
-import { products, productImages, productCover, img } from '../../../data/content';
+import { products, productImages, productCover, img, limg } from '../../../data/content';
 
 export function getStaticPaths() {
   return langs.flatMap((lang) =>
@@ -10,12 +10,12 @@ export function getStaticPaths() {
 }
 const { lang, slug } = Astro.props as { lang: Lang; slug: string };
 const p = products.find((x) => x.slug === slug)!;
-const pics = productImages(slug);
+const pics = productImages(slug, lang);
 const extra = pics.shots.slice(p.features.length); // screenshots left over after one per feature
 const others = products.filter((x) => x.slug !== slug).slice(0, 3);
 // full-width background art that sits behind some sections on the original product pages
 const bgArt: Record<string, string> = {
-  'terminal-management': img('products', 'icon_product_terminal_after_ales_bg'),
+  'terminal-management': limg('products', 'icon_product_terminal_after_ales_bg', lang),
   'hr-system': img('products', 'icon_product_hr_des_3_bg'),
   'fixed-assets': img('products', 'icon_product_asset_des_5_bg'),
 };

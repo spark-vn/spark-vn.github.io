@@ -1,11 +1,20 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { t, langPaths, type Lang } from '../../i18n';
-import { lark, img } from '../../data/content';
+import { lark, img, limg } from '../../data/content';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const whyPics = ['Lark-img_05', 'Lark-img_06', 'Lark-img_07'];
+/** Product screenshots from larksuite.com (official Lark marketing images). */
+const inAction: [string, string, string][] = [
+  ['ai-teammate', 'AI Teammate', 'Your daily brief, drafts and follow-ups, prepared by Lark AI from your own chats, docs and data.'],
+  ['meetings-ai-notes', 'Meetings with AI notes', 'Live subtitles and translation during the call, then a summary and next steps sent to everyone.'],
+  ['base-dashboard', 'Lark Base dashboards', 'Turn business data into live dashboards that managers can open on any device.'],
+  ['base-automation', 'Workflow automation', 'When a record changes, Lark notifies the right people, updates data and writes summaries for you.'],
+  ['base-form-dashboard', 'From field forms to reports', 'Staff fill in forms on their phones; the numbers flow straight into dashboards.'],
+  ['ops-agent', 'AI agents for operations', 'Agents watch daily operations and flag what needs attention before it becomes a problem.'],
+];
 ---
 <Layout lang={lang} title="Lark" description={t(lark.sub, lang)}>
   <section class="phero lhero">
@@ -14,7 +23,7 @@ const whyPics = ['Lark-img_05', 'Lark-img_06', 'Lark-img_07'];
       <h1 class="display">{t(lark.title, lang)}</h1>
       <p class="lead">{t(lark.sub, lang)}</p>
       <div class="cta-row"><a href="#contact" class="btn">{t('Contact us', lang)}</a></div>
-      <div class="phero-media"><img src={img('lark', 'lark-describe-bg')} alt="" width="1600" height="516" fetchpriority="high" /></div>
+      <div class="phero-media"><img src={limg('lark', 'lark-describe-bg', lang)} alt="" width="1600" height="516" fetchpriority="high" /></div>
     </div>
   </section>
 
@@ -30,7 +39,7 @@ const whyPics = ['Lark-img_05', 'Lark-img_06', 'Lark-img_07'];
     <div class="wrap grid g3">
       {lark.why.map(([h, p], i) => (
         <div class="why">
-          <div class="shot why-pic"><img src={img('lark', whyPics[i])} alt="" width="1520" height="1280" loading="lazy" /></div>
+          <div class="shot why-pic"><img src={limg('lark', whyPics[i], lang)} alt="" width="1520" height="1280" loading="lazy" /></div>
           <h2 class="h3 cap">{t(h, lang)}</h2>
           <p class="muted small">{t(p, lang)}</p>
         </div>
@@ -61,12 +70,28 @@ const whyPics = ['Lark-img_05', 'Lark-img_06', 'Lark-img_07'];
     </div>
   </section>
 
+  <!-- LARK IN ACTION: official product screenshots -->
+  <section class="sec white">
+    <div class="wrap">
+      <div class="head"><div><p class="label"><b>02</b>{t('Lark in action', lang)}</p><h2 class="h2">{t('One workspace for chat, meetings, data and AI', lang)}</h2></div></div>
+      <div class="bento">
+        {inAction.map(([pic, h, p], i) => (
+          <article class:list={['card', 'act', { wide: i === 0 || i === 3 || i === 5 }]}>
+            <div class="shot act-pic"><img src={img('lark-official', pic)} alt={t(h, lang)} width="1340" height="936" loading="lazy" /></div>
+            <h3 class="h3">{t(h, lang)}</h3>
+            <p class="muted small">{t(p, lang)}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- SECURITY -->
   <section class="sec dark sec-safe" style={`--bgimg:url(${img('lark', 'safety-bgc')})`}>
     <div class="wrap">
       <div class="head">
         <div>
-          <p class="label"><b>02</b>{t(lark.secureTitle, lang)}</p>
+          <p class="label"><b>03</b>{t(lark.secureTitle, lang)}</p>
           <h2 class="h2">{t(lark.secureText, lang)}</h2>
         </div>
       </div>
@@ -81,7 +106,7 @@ const whyPics = ['Lark-img_05', 'Lark-img_06', 'Lark-img_07'];
   <!-- TRUSTED -->
   <section class="sec white">
     <div class="wrap">
-      <div class="head"><div><p class="label"><b>03</b>{t('Customers', lang)}</p><h2 class="h2">{t(lark.trusted, lang)}</h2></div></div>
+      <div class="head"><div><p class="label"><b>04</b>{t('Customers', lang)}</p><h2 class="h2">{t(lark.trusted, lang)}</h2></div></div>
       <img src={img('lark', 'global-img')} alt="vivo, Xiaomi, Anker, Atome, 7-Eleven, POP MART…" width="2400" height="544" loading="lazy" class="global" />
     </div>
   </section>
@@ -89,7 +114,7 @@ const whyPics = ['Lark-img_05', 'Lark-img_06', 'Lark-img_07'];
   <!-- STORIES -->
   <section class="sec">
     <div class="wrap">
-      <div class="head"><div><p class="label"><b>04</b>{t('Customer Cases', lang)}</p><h2 class="h2">{t(lark.storiesTitle, lang)}</h2></div></div>
+      <div class="head"><div><p class="label"><b>05</b>{t('Customer Cases', lang)}</p><h2 class="h2">{t(lark.storiesTitle, lang)}</h2></div></div>
       <div class="stories">
         {lark.stories.map((s, i) => (
           <article class="card story">
@@ -107,7 +132,7 @@ const whyPics = ['Lark-img_05', 'Lark-img_06', 'Lark-img_07'];
   <!-- SERVICES / PHASES -->
   <section class="sec white phases-sec" style={`--bgimg:url(${img('lark', 'empowerment-bgc')})`}>
     <div class="wrap">
-      <div class="head"><div><p class="label"><b>05</b>{t('Dedicated services', lang)}</p><h2 class="h2">{t(lark.servicesTitle, lang)}</h2></div></div>
+      <div class="head"><div><p class="label"><b>06</b>{t('Dedicated services', lang)}</p><h2 class="h2">{t(lark.servicesTitle, lang)}</h2></div></div>
       <div class="grid g3">
         {lark.phases.map(([h, a, b], i) => (
           <div class="card phase">
@@ -118,13 +143,27 @@ const whyPics = ['Lark-img_05', 'Lark-img_06', 'Lark-img_07'];
           </div>
         ))}
       </div>
-      {/* these six cards have Chinese text baked into the image, so they are shown on the Chinese page only */}
-      {lang === 'zh' && (
+      {/* text baked into these six cards: Chinese and Vietnamese versions exist, no English one */}
+      {lang !== 'en' && (
         <div class="support">
-          {[1, 2, 3, 4, 5, 6].map((n) => <img src={img('lark', `structure-img_0${n}`)} alt="" width="1128" height={n < 3 ? 1664 : 784} loading="lazy" class={n < 3 ? 'tall' : ''} />)}
+          {[1, 2, 3, 4, 5, 6].map((n) => <img src={limg('lark', `structure-img_0${n}`, lang)} alt="" width="1128" height={n < 3 ? 1664 : 784} loading="lazy" class={n < 3 ? 'tall' : ''} />)}
         </div>
       )}
-      <img src={img('lark', 'system-bgc')} alt="" width="2400" height="750" loading="lazy" class="sys" />
+      <img src={limg('lark', 'system-bgc', lang)} alt="" width="2400" height="750" loading="lazy" class="sys" />
+    </div>
+  </section>
+  <!-- SPARK LIBRARY -->
+  <section class="sec-sm">
+    <div class="wrap">
+      <div class="lib">
+        <div>
+          <img src={img('lark-official', 'lark-partner-white')} alt="Lark Partner" width="346" height="102" class="lib-badge" />
+          <h2 class="h2">{t('Spark Library: Lark guides for businesses in Vietnam', lang)}</h2>
+          <p class="lib-p">{t('From first steps to Lark Base and AI, guides written in Vietnamese by Spark and updated with each release. Plus Spark Academy, our free training series.', lang)}</p>
+          <a href="https://spark-vn.github.io/spark-lib/" class="btn btn-2" target="_blank" rel="noopener">{t('Open the library', lang)}<span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <img src={img('lark-official', 'ecosystem')} alt="" width="1422" height="1392" loading="lazy" class="lib-art" />
+      </div>
     </div>
   </section>
 </Layout>
@@ -168,9 +207,24 @@ const whyPics = ['Lark-img_05', 'Lark-img_06', 'Lark-img_07'];
   .support img { width: 100%; border-radius: 16px; background: var(--sky); }
   .support .tall { grid-row: span 2; height: 100%; object-fit: cover; }
   .sys { width: 100%; margin-top: 16px; border-radius: 20px; }
+  .bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .act { display: flex; flex-direction: column; background: var(--paper); }
+  .act.wide { grid-column: span 2; }
+  .act-pic { aspect-ratio: 1340 / 936; padding: 0; margin-bottom: 22px; }
+  .act.wide .act-pic { aspect-ratio: 16 / 9; }
+  .act-pic img { width: 100%; height: 100%; object-fit: cover; object-position: left top; border-radius: 0; box-shadow: none; }
+  .act p { margin: 8px 0 0; }
+  .lib { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; align-items: center; background: var(--night); color: #fff; border-radius: 28px; padding: clamp(28px, 5vw, 64px); overflow: hidden; }
+  .lib-badge { height: 40px; width: auto; margin-bottom: 26px; }
+  .lib-p { color: #c9cfe3; margin: 16px 0 28px; max-width: 52ch; }
+  .lib .btn-2 { background: #fff; color: var(--ink); }
+  .lib-art { width: 100%; max-width: 380px; justify-self: center; border-radius: 50%; }
+  @media (max-width: 1000px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } .act.wide { grid-column: span 2; } }
   @media (max-width: 1000px) { .certs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 760px) {
-    .intro, .stories { grid-template-columns: minmax(0, 1fr); }
+    .intro, .stories, .lib, .bento { grid-template-columns: minmax(0, 1fr); }
+    .act.wide { grid-column: auto; }
+    .lib-art { max-width: 240px; }
     .certs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .support { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }

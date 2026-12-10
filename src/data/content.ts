@@ -379,15 +379,42 @@ export const partners = {
 // ── Images from the original site (downloaded + converted to WebP by scripts/optimize-images.mjs) ──
 export const img = (group: string, name: string) => `/images/site/${group}/${name}.webp`;
 
+/**
+ * Pictures with text baked in exist in several languages on the original site (see its JS bundle):
+ * the default file is Chinese, a `_vn` copy sits in images/site/vn/. `both` = the `_vn` copy is in English
+ * (Lark product shots), so English pages use it too; otherwise only Vietnamese pages do.
+ */
+const localized: Record<string, { vn: string; both?: boolean }> = {
+  'lark/Lark-img_05': { vn: 'Lark-img_05_vn', both: true },
+  'lark/Lark-img_06': { vn: 'Lark-img_06_vn', both: true },
+  'lark/Lark-img_07': { vn: 'Lark-img_07_vn', both: true },
+  'lark/lark-describe-bg': { vn: 'lark-describe-bg_vn', both: true },
+  'lark/system-bgc': { vn: 'system-bgc_vn', both: true },
+  ...Object.fromEntries([1, 2, 3, 4, 5, 6].map((n) => [`lark/structure-img_0${n}`, { vn: `structure-img_0${n}_vn` }])),
+  'products/hr_3': { vn: 'icon_product_hr_des_3_vn' },
+  'products/hr_5': { vn: 'icon_product_hr_des_5_vn' },
+  'products/asset_5': { vn: 'icon_product_asset_des_5_vn' },
+  'products/icon_product_terminal_after_ales_bg': { vn: 'icon_product_terminal_after_ales_bg_vn' },
+};
+/** The picture in the page's language: Chinese → original file, Vietnamese → `_vn`, English → `_vn` when it is English. */
+export function limg(group: string, name: string, lang: string) {
+  const l = localized[`${group}/${name}`];
+  if (l && (lang === 'vi' || (lang === 'en' && l.both))) return img('vn', l.vn);
+  return img(group, name);
+}
+/** Customer case cards: one file per language. */
+export const caseCard = (n: number, lang: string) =>
+  lang === 'vi' ? img('vn', `custom_0${n}_vn`) : img('digitalization', `custom_0${n}_${lang === 'zh' ? 'zh' : 'en'}`);
+
 /** Folder key and number of feature screenshots for each product on the original site. */
 const shotKeys: Record<string, [string, number]> = {
   'terminal-management': ['terminal', 5], 'hr-system': ['hr', 5], 'erp-system': ['erp', 4], 'bi-system': ['bi', 3],
   'data-low-code': ['code', 5], 'instant-messaging': ['im', 6], 'fixed-assets': ['asset', 5], 'evaluation-system': ['evaluation', 3], 'senke-employment': ['job', 6],
 };
-export function productImages(slug: string) {
+export function productImages(slug: string, lang = 'en') {
   const [k, n] = shotKeys[slug];
   const order = slug === 'hr-system' ? [5, 2, 3, 4, 1] : Array.from({ length: n }, (_, i) => i + 1); // HR: match pictures to features
-  return { banner: img('products', `${k}_banner`), shots: order.map((i) => img('products', `${k}_${i}`)) };
+  return { banner: img('products', `${k}_banner`), shots: order.map((i) => limg('products', `${k}_${i}`, lang)) };
 }
 /** Best screenshot to represent each product on cards. */
 export const productCover: Record<string, string> = {
