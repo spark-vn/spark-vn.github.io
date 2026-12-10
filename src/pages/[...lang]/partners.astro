@@ -39,7 +39,7 @@ const benIcons = ['revenue', 'smile', 'globe', 'growth'];
           <a href={href(lang, '/lark')} class="btn btn-2">{t('Learn more', lang)}</a>
         </div>
       </div>
-      <div class="ph-pic"><img src={off('why-devices')} alt="Lark" width="1467" height="579" fetchpriority="high" /></div>
+      <div class="ph-pic"><img src={off('lark-desktop-mobile')} alt="Lark Messenger on desktop and mobile" width="1932" height="1075" fetchpriority="high" /></div>
     </div>
   </section>
 
@@ -106,7 +106,7 @@ const benIcons = ['revenue', 'smile', 'globe', 'growth'];
       <div class="svc">
         {pp.services.map(([k, h, d], i) => (
           <div class="svc-c">
-            <span class={`gi g${i}`}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[k]} /></span>
+            <span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[k]} /></span>
             <h3 class="h3">{L(h)}</h3>
             <p>{L(d)}</p>
           </div>
@@ -135,7 +135,7 @@ const benIcons = ['revenue', 'smile', 'globe', 'growth'];
       <div class="grid g2">
         {p.benefits.map(([h, d], i) => (
           <div class="card ben">
-            <span class={`gi g${i + 2}`}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[benIcons[i]]} /></span>
+            <span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[benIcons[i]]} /></span>
             <h3 class="h3">{t(h, lang)}</h3>
             <p class="muted small">{t(d, lang)}</p>
           </div>
@@ -167,7 +167,8 @@ const benIcons = ['revenue', 'smile', 'globe', 'growth'];
   .checks { list-style: none; padding: 0; margin: 22px 0 28px; display: grid; gap: 10px; }
   .checks li { display: flex; align-items: center; gap: 10px; font-size: 16px; color: var(--ink-2); }
   .checks svg { width: 20px; height: 20px; flex: none; fill: var(--sky); stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .ph-pic img { width: 100%; height: auto; filter: drop-shadow(0 30px 50px rgb(30 60 160 / .18)); }
+  .ph-pic { padding: 10px; border-radius: 24px; background: linear-gradient(135deg, #e9efff, #f6efff 60%, #ffeee6); box-shadow: 0 40px 80px -50px rgb(30 60 160 / .5); }
+  .ph-pic img { display: block; width: 100%; height: auto; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
 
   .suite { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
   .wheel { width: min(100%, 360px); height: auto; margin-top: 28px; }

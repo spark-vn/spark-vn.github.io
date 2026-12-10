@@ -82,7 +82,7 @@ const team: { exp: T; tags: T[] }[] = [
       <div class="grid g3">
         {c.pillars.map(([h, p], i) => (
           <div class="pill-c">
-            <span class={`gi g${i}`}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={svcIcons[pillarIcons[i]]} /></span>
+            <span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={svcIcons[pillarIcons[i]]} /></span>
             <h2 class="h3">{t(h, lang)}</h2>
             <p>{t(p, lang)}</p>
           </div>
@@ -120,7 +120,7 @@ const team: { exp: T; tags: T[] }[] = [
       <div class="vals">
         {c.values.map(([h, ps], i) => (
           <div class="val">
-            <span class={`gi g${i}`}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={svcIcons[valueIcons[i]]} /></span>
+            <span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={svcIcons[valueIcons[i]]} /></span>
             <div><h3 class="h4">{t(h, lang)}</h3><p>{ps.slice(0, 2).map((p) => t(p, lang)).join(' · ')}</p></div>
           </div>
         ))}

@@ -36,7 +36,7 @@ const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${Strin
     </div>
     <div class="wrap">
       <div class="stage">
-        <a href={href(lang, '/lark') + '#dola'} class="dola-chip">
+        <a href={href(lang, '/insights/' + ({ vi: 'dola-work-la-gi', en: 'what-is-dola-work', zh: 'shen-me-shi-dola-work' } as Record<string, string>)[lang])} class="dola-chip">
           <img src={off('dola-mascot')} alt="" width="512" height="512" />
           <span><b>Dola Work</b><small>{L(homeHero.dola)}</small></span>
           <i aria-hidden="true">→</i>
@@ -58,7 +58,7 @@ const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${Strin
       <div class="svc">
         {pp.services.map(([k, h, d], i) => (
           <div class="svc-c">
-            <span class={`gi g${i}`}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={svcIcons[k]} /></span>
+            <span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={svcIcons[k]} /></span>
             <h3 class="h3">{L(h)}</h3>
             <p>{L(d)}</p>
           </div>
@@ -156,14 +156,15 @@ const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${Strin
   .stage { position: relative; margin-top: clamp(28px, 4vw, 44px); padding: clamp(8px, 1.2vw, 14px); border-radius: 26px; background: linear-gradient(135deg, #e9efff, #f6efff 60%, #ffeee6); box-shadow: 0 40px 80px -50px rgb(30 60 160 / .5); }
   .stage video { display: block; width: 100%; height: auto; border-radius: 18px; background: #f4f6fb; }
 
-  .dola-chip { position: absolute; z-index: 2; top: clamp(-26px, -2vw, -14px); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 16px 32px -18px rgb(60 40 140 / .45); white-space: nowrap; transition: box-shadow .2s; }
+  .dola-chip { position: absolute; z-index: 2; top: 24%; left: 50.5%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px; border-radius: 999px; background: rgb(255 255 255 / .96); backdrop-filter: blur(8px); box-shadow: 0 0 0 1px rgb(139 92 246 / .35), 0 18px 40px -16px rgb(60 40 140 / .5); white-space: nowrap; transition: box-shadow .2s, transform .2s; animation: dolaIn .6s .4s both; }
+  @keyframes dolaIn { from { opacity: 0; transform: translate(-50%, calc(-50% + 10px)); } }
   .dola-chip:hover { box-shadow: 0 0 0 1px #8b5cf6, 0 16px 32px -18px rgb(60 40 140 / .45); }
   .dola-chip img { width: 40px; height: 40px; border-radius: 50%; }
   .dola-chip span { display: grid; line-height: 1.25; }
   .dola-chip b { font: 600 14px var(--font-d); }
   .dola-chip small { font-size: 12.5px; color: var(--muted); }
   .dola-chip i { font-style: normal; color: #6b3fd6; }
-  @media (max-width: 600px) { .dola-chip small { display: none; } }
+  @media (max-width: 600px) { .dola-chip small { display: none; } .dola-chip { padding: 4px 12px 4px 4px; gap: 6px; } .dola-chip img { width: 28px; height: 28px; } .dola-chip b { font-size: 12.5px; } }
 
   .sol-h { display: grid; gap: 2px; }
   .sol-h b { font: 600 20px/1.2 var(--font-d); }
@@ -173,7 +174,8 @@ const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${Strin
 
   /* how lark helps */
   .center-head { text-align: center; margin-bottom: clamp(28px, 4vw, 44px); }
-  .center-head .h2 { margin-inline: auto; max-width: 24ch; }
+  .center-head .h2 { margin-inline: auto; max-width: none; }
+  @media (min-width: 900px) { .center-head .h2 { white-space: nowrap; } }
   .cases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
   .case { display: flex; flex-direction: column; border-radius: 20px; background: linear-gradient(180deg, #eef3ff, #fbfcff 55%); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; transition: box-shadow .2s, transform .2s; }
   .case:hover { box-shadow: inset 0 0 0 1px #2f5bff44, var(--shadow); transform: translateY(-2px); }

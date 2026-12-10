@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { t, href, langPaths, type Lang } from '../../i18n';
-import { lark, larkSupport, dola, img, limg } from '../../data/content';
+import { lark, larkSupport, img, limg } from '../../data/content';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
@@ -15,6 +15,8 @@ const showcase: [string, { en: string; vi: string; zh: string }, { en: string; v
   ['okr', { en: 'OKR', vi: 'OKR', zh: 'OKR' }, { en: 'Goals and OKRs aligned across the team', vi: 'Mục tiêu và OKR liên kết xuyên suốt đội ngũ', zh: '团队目标与 OKR 对齐' }],
   ['wiki', { en: 'Wiki', vi: 'Wiki', zh: '知识库' }, { en: 'One company wiki for knowledge that stays', vi: 'Wiki doanh nghiệp lưu giữ tri thức lâu dài', zh: '统一的企业知识库' }],
 ];
+const safeStat = { en: 'international certifications and independent security audits', vi: 'chứng nhận quốc tế và đánh giá bảo mật độc lập', zh: '项国际认证与独立安全审计' };
+const certCodes = ['ISO 27001', 'ISO/IEC 27018', 'ISO/IEC 27701', 'ISO/IEC 27017', 'ISO 14001', 'ISO 22301', 'ISO/IEC 20000', 'ISO 9001', 'CSA STAR', 'ISO 45001', 'SOC 1 · 2 · 3', 'DJCP Level 3', 'Trusted Cloud', 'ITSS SaaS', 'CAICT Zhuji'];
 const whyPics = ['Lark-img_05', 'Lark-img_06', 'Lark-img_07'];
 /** Product screenshots from larksuite.com (official Lark marketing images). */
 const inAction: [string, string, string][] = [
@@ -37,16 +39,23 @@ const inAction: [string, string, string][] = [
       </div>
       <div class="show" data-show>
         <div class="show-tabs" role="tablist">
-          {showcase.map(([k, label], i) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-i={i}><span>{L(label)}</span><i></i></button>)}
+          <span class="show-ind" aria-hidden="true"></span>
+          {showcase.map(([k, label], i) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-i={i}>{L(label)}</button>)}
         </div>
-        <div class="show-stage">
-          {showcase.map(([k, label, cap], i) => (
-            <figure class:list={['show-f', { on: i === 0 }]}>
-              <img src={`/images/site/lark-official/tw-${k}.webp`} alt={L(cap)} width="1920" height="1080" fetchpriority={i === 0 ? 'high' : undefined} loading={i === 0 ? undefined : 'lazy'} />
-              <figcaption>{L(cap)}</figcaption>
-            </figure>
-          ))}
+        <div class="show-frame">
+          <div class="show-bar" aria-hidden="true"><i></i><i></i><i></i><span><img src="/images/site/lark-official/lark-logo.webp" alt="" width="250" height="73" /></span></div>
+          <div class="show-stage">
+            {showcase.map(([k, label, cap], i) => (
+              <figure class:list={['show-f', { on: i === 0 }]}>
+                <img src={`/images/site/lark-official/tw-${k}.webp`} alt={L(cap)} width="1920" height="1080" fetchpriority={i === 0 ? 'high' : undefined} loading={i === 0 ? undefined : 'lazy'} />
+              </figure>
+            ))}
+          </div>
+          <span class="show-prog" aria-hidden="true"></span>
         </div>
+        <p class="show-cap" aria-live="polite">
+          {showcase.map(([k, label, cap], i) => <span class:list={[{ on: i === 0 }]}>{L(cap)}</span>)}
+        </p>
       </div>
     </div>
   </section>
@@ -110,39 +119,18 @@ const inAction: [string, string, string][] = [
     </div>
   </section>
 
-  <!-- DOLA WORK -->
-  <section class="sec dola-sec" id="dola">
-    <div class="wrap">
-      <div class="dola-top">
-        <img src="/images/site/lark-official/dola-mascot.webp" alt="Dola" width="512" height="512" class="dola-mascot" loading="lazy" />
-        <span class="dola-tag">{L(dola.kicker)}</span>
-        <h2 class="h2">{L(dola.title)}</h2>
-        <p class="lead">{L(dola.sub)}</p>
-      </div>
-      <ol class="dola-steps">
-        {dola.steps.map(([h, d], i) => <li><span class="n">{i + 1}</span><div><h3 class="h4">{L(h)}</h3><p>{L(d)}</p></div></li>)}
-      </ol>
-      <div class="dola-grid">
-        <img src="/images/site/lark-official/lark-ai-hub.webp" alt="" width="820" height="660" loading="lazy" class="dola-hub" />
-        <ul class="dola-pts">
-          {dola.points.map(([h, d]) => <li><h3 class="h4">{L(h)}</h3><p>{L(d)}</p></li>)}
-        </ul>
-      </div>
-    </div>
-  </section>
 
   <!-- SECURITY -->
-  <section class="sec dark sec-safe" style={`--bgimg:url(${img('lark', 'safety-bgc')})`}>
-    <div class="wrap">
-      <div class="head">
-        <div>
-          <p class="label"><b>03</b>{t(lark.secureTitle, lang)}</p>
-          <h2 class="h2">{t(lark.secureText, lang)}</h2>
-        </div>
+  <section class="sec sec-safe">
+    <div class="wrap safe-in">
+      <div class="safe-l">
+        <p class="label"><b>03</b>{t(lark.secureTitle, lang)}</p>
+        <h2 class="h2">{t(lark.secureText, lang)}</h2>
+        <div class="safe-stat"><b>{lark.certs.length}</b><span>{L(safeStat)}</span></div>
       </div>
       <ul class="certs">
         {lark.certs.map((c, i) => (
-          <li><img src={img('lark', `safety-icon_${String(i + 1).padStart(2, '0')}`)} alt="" width="320" height="160" loading="lazy" /><span>{t(c, lang)}</span></li>
+          <li title={t(c, lang)}><img src={img('lark', `safety-icon_${String(i + 1).padStart(2, '0')}`)} alt={t(c, lang)} width="320" height="160" loading="lazy" /><span>{certCodes[i]}</span></li>
         ))}
       </ul>
     </div>
@@ -221,36 +209,64 @@ const inAction: [string, string, string][] = [
   document.querySelectorAll<HTMLElement>('[data-show]').forEach((root) => {
     const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role=tab]')];
     const figs = [...root.querySelectorAll<HTMLElement>('.show-f')];
+    const caps = [...root.querySelectorAll<HTMLElement>('.show-cap span')];
+    const ind = root.querySelector<HTMLElement>('.show-ind')!;
+    const prog = root.querySelector<HTMLElement>('.show-prog')!;
+    const bar = root.querySelector<HTMLElement>('.show-tabs')!;
     let cur = 0, timer = 0;
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const place = () => {
+      const t = tabs[cur];
+      ind.style.width = t.offsetWidth + 'px';
+      ind.style.transform = `translateX(${t.offsetLeft}px)`;
+    };
     const go = (i: number) => {
       cur = (i + figs.length) % figs.length;
       figs.forEach((f, j) => f.classList.toggle('on', j === cur));
+      caps.forEach((c, j) => c.classList.toggle('on', j === cur));
       tabs.forEach((t, j) => t.setAttribute('aria-selected', String(j === cur)));
+      place();
+      const t = tabs[cur];
+      if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: t.offsetLeft - (bar.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
+      prog.classList.remove('run'); void prog.offsetWidth; if (!still) prog.classList.add('run');
       clearTimeout(timer);
-      if (!still) timer = window.setTimeout(() => go(cur + 1), 4500);
+      if (!still) timer = window.setTimeout(() => go(cur + 1), 5000);
     };
     tabs.forEach((t, j) => t.addEventListener('click', () => go(j)));
+    new ResizeObserver(place).observe(bar);
+    document.fonts?.ready.then(place);
+    ind.style.transition = 'none';
     go(0);
+    requestAnimationFrame(() => requestAnimationFrame(() => { ind.style.transition = ''; }));
   });
 </script>
 
 <style>
   .lhero { background: radial-gradient(50% 70% at 80% 40%, #dfe8ff, transparent 70%), var(--bg); }
   .lh-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
-  .show { width: 100%; max-width: 680px; justify-self: end; }
-  .show-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-  .show-tabs button { position: relative; overflow: hidden; padding: 7px 14px; border: 0; border-radius: 999px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); font: 500 13.5px var(--font-b, inherit); color: var(--muted); cursor: pointer; }
-  .show-tabs button[aria-selected='true'] { color: var(--accent); box-shadow: inset 0 0 0 1px #2350f055; background: #eef3ff; }
-  .show-tabs i { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--accent); }
-  .show-tabs button[aria-selected='true'] i { animation: showbar 4.5s linear forwards; }
-  @keyframes showbar { to { width: 100%; } }
-  .show-stage { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #eef2fb; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -36px rgb(30 60 160 / .4); }
-  .show-f { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .6s ease; }
-  .show-f.on { opacity: 1; }
-  .show-f img { width: 100%; height: 100%; object-fit: cover; }
-  .show-f figcaption { position: absolute; left: 12px; bottom: 12px; padding: 6px 12px; border-radius: 10px; background: rgb(255 255 255 / .92); font-size: 13px; color: var(--ink); box-shadow: 0 4px 14px -6px rgb(0 0 0 / .25); }
-  @media (prefers-reduced-motion: reduce) { .show-tabs i { display: none; } .show-f { transition: none; } }
+  .show { width: 100%; max-width: 680px; justify-self: end; display: grid; gap: 14px; }
+  .show-tabs { position: relative; display: flex; gap: 2px; width: 100%; padding: 4px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 10px 24px -18px rgb(30 60 160 / .35); overflow-x: auto; scrollbar-width: none; }
+  .show-tabs::-webkit-scrollbar { display: none; }
+  .show-tabs button { position: relative; z-index: 1; flex: 1 0 auto; padding: 8px 12px; border: 0; border-radius: 999px; background: none; font: 500 13.5px var(--font-b, inherit); color: var(--muted); cursor: pointer; transition: color .3s; }
+  .show-tabs button:hover { color: var(--ink); }
+  .show-tabs button[aria-selected='true'] { color: #fff; }
+  .show-ind { position: absolute; z-index: 0; left: 0; top: 4px; bottom: 4px; width: 0; border-radius: 999px; background: var(--ink); transition: transform .45s cubic-bezier(.3, .7, .2, 1), width .45s cubic-bezier(.3, .7, .2, 1); }
+  .show-frame { position: relative; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 40px 70px -40px rgb(30 60 160 / .45); }
+  .show-bar { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; background: #f6f7fb; border-bottom: 1px solid var(--line); }
+  .show-bar i { width: 9px; height: 9px; border-radius: 50%; background: #dcdfe8; }
+  .show-bar span { margin-left: auto; margin-right: auto; padding: 3px 14px; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px var(--line); display: flex; transform: translateX(-20px); }
+  .show-bar img { height: 12px; width: auto; }
+  .show-stage { position: relative; aspect-ratio: 16 / 9; background: #eef2fb; }
+  .show-f { position: absolute; inset: 0; margin: 0; opacity: 0; transform: scale(1.035); transition: opacity .7s ease, transform 1.2s cubic-bezier(.2, .7, .2, 1); }
+  .show-f.on { opacity: 1; transform: none; }
+  .show-f img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+  .show-prog { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+  .show-prog.run { animation: showbar 5s linear forwards; }
+  @keyframes showbar { to { transform: scaleX(1); } }
+  .show-cap { display: grid; margin: 0; text-align: center; font-size: 14.5px; color: var(--ink-2); min-height: 1.5em; }
+  .show-cap span { grid-area: 1 / 1; opacity: 0; transform: translateY(6px); transition: opacity .5s, transform .5s; }
+  .show-cap span.on { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .show-f, .show-cap span, .show-ind { transition: none; } .show-prog { display: none; } }
   @media (max-width: 900px) { .lh-in { grid-template-columns: minmax(0, 1fr); } }
   .lark-logo { height: 36px; width: auto; margin-bottom: 26px; }
   .lhero .display { max-width: 16ch; }
@@ -272,11 +288,16 @@ const inAction: [string, string, string][] = [
   .feat img { width: 48px; height: 48px; border-radius: 12px; margin-bottom: 20px; }
   .feat .s { margin: 10px 0 8px; font-size: 15px; color: var(--ink-2); }
   .feat p:last-child { margin: 0; }
-  .sec-safe { background: linear-gradient(#070b1fcc, #070b1f 60%), var(--bgimg) center top / cover no-repeat, var(--night); }
-  .certs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-  .certs li { background: #fff; color: var(--ink); border-radius: 16px; padding: 14px; display: grid; gap: 10px; align-content: start; font-size: 12.5px; line-height: 1.4; }
-  .certs img { width: 100%; aspect-ratio: 2 / 1; object-fit: contain; }
-  .certs span { color: var(--muted); }
+  .safe-in { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .safe-l .h2 { margin: 10px 0 0; font-size: clamp(24px, 2.3vw, 30px); line-height: 1.3; }
+  .safe-stat { display: flex; align-items: baseline; gap: 12px; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .safe-stat b { font: 600 clamp(44px, 5vw, 60px)/1 var(--font-d); letter-spacing: -.03em; color: var(--accent); }
+  .safe-stat span { color: var(--muted); font-size: 15px; max-width: 22ch; }
+  .certs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .certs li { display: grid; justify-items: center; gap: 6px; padding: 14px 10px 12px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px var(--line); transition: box-shadow .2s, transform .2s; }
+  .certs li:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px #2350f055, 0 14px 28px -18px rgb(30 60 160 / .45); }
+  .certs img { width: 100%; max-width: 132px; aspect-ratio: 2 / 1; object-fit: contain; }
+  .certs span { font-size: 12px; font-weight: 500; color: var(--muted); text-align: center; white-space: nowrap; }
   .global { width: 100%; border-radius: 16px; }
   .stories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .story { background: url(/images/site/lark/caseStudy-li-bgc.webp) right -60px top -60px / 220px auto no-repeat, var(--paper); }
@@ -309,31 +330,13 @@ const inAction: [string, string, string][] = [
   .lib .btn-2 { background: #fff; color: var(--ink); }
   .lib-art { width: 100%; max-width: 380px; justify-self: center; border-radius: 50%; }
   @media (max-width: 1000px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } .act.wide { grid-column: span 2; } }
-  @media (max-width: 1000px) { .certs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 1000px) { .safe-in { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 760px) {
     .intro, .stories, .lib, .bento { grid-template-columns: minmax(0, 1fr); }
     .act.wide { grid-column: auto; }
     .lib-art { max-width: 240px; }
-    .certs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .certs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .support { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .sup-1, .sup-2 { grid-row: auto; }
   }
-  .dola-sec { background: radial-gradient(50% 40% at 50% 0%, #efe6ff, transparent 70%), var(--bg); }
-  .dola-top { display: grid; justify-items: center; text-align: center; gap: 12px; max-width: 760px; margin: 0 auto; }
-  .dola-mascot { width: 120px; height: 120px; }
-  .dola-tag { padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #6b3fd6; background: #efe6ff; }
-  .dola-top .h2 { margin: 4px 0 0; }
-  .dola-top .lead { margin: 0; }
-  .dola-steps { list-style: none; margin: clamp(32px, 4vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  .dola-steps li { display: flex; gap: 14px; padding: 22px; border-radius: 18px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
-  .dola-steps .n { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 600 14px var(--font-d); color: #fff; background: linear-gradient(135deg, #8b5cf6, #5b7cff); }
-  .dola-steps .h4 { margin: 3px 0 6px; }
-  .dola-steps p { margin: 0; color: var(--muted); font-size: 14.5px; }
-  .dola-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; margin-top: clamp(28px, 4vw, 44px); }
-  .dola-hub { width: 100%; max-width: 480px; height: auto; justify-self: center; border-radius: 22px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
-  .dola-pts { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-  .dola-pts li { padding: 18px 20px; border-radius: 16px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); border-left: 3px solid #8b5cf6; }
-  .dola-pts .h4 { margin: 0 0 4px; }
-  .dola-pts p { margin: 0; color: var(--muted); font-size: 14.5px; }
-  @media (max-width: 860px) { .dola-steps, .dola-grid { grid-template-columns: minmax(0, 1fr); } }
 </style>

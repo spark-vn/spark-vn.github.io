@@ -338,7 +338,7 @@ export const company = {
   ] as [string, string[]][],
   founderTitle: 'Founder',
   founder: {
-    name: 'Shuo Min',
+    name: 'Min Shuo',
     role: 'General Manager & CEO',
     bio: 'Mr. Min Shuo, Founder of Spark Technology, has 15 years of experience in the internet industry. He previously worked at renowned internet companies including Tencent, Sina and iQIYI, and has led multiple end-to-end business development projects from scratch. During his tenure at Tencent, he spearheaded projects such as brand upgrading and offline file transfer, which helped QQ achieve a milestone of 100 million concurrent online users.',
   },

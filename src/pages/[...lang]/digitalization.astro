@@ -17,6 +17,8 @@ type T = { en: string; vi: string; zh: string };
 type Stat = [T, string, T?];
 const up = { en: 'Significantly reduced', vi: 'Giảm mạnh', zh: '显著降低' };
 const pd = { en: 'person-days / month', vi: 'ngày công / tháng', zh: '人天 / 月' };
+const clients: [string, string][] = [['bbk', 'BBK'], ['vivo', 'vivo'], ['oppo', 'OPPO'], ['realme', 'realme'], ['iqoo', 'iQOO'], ['shanghai-electric', 'Shanghai Electric'], ['xiaotiancai', 'Xiaotiancai'], ['imoo', 'imoo'], ['yundi', 'Yundi'], ['dakoutea', 'Dakoutea'], ['botanee', 'Botanee'], ['shangshan', 'Shangshan He Cha'], ['rechic', 'Rechic'], ['elite-dental', 'Elite Dental'], ['grand-home', 'Grand Home'], ['shokz', 'Shokz'], ['insta360', 'Insta360']];
+const clientRows = [clients.slice(0, 9), clients.slice(9)];
 const caseList: { logo?: string; name: T; h: T; d: T; stats: Stat[] }[] = [
   { logo: 'vivo', name: { en: 'Global HQ', vi: 'Trụ sở toàn cầu', zh: '全球总部' },
     h: { en: 'Automated payroll for vivo’s global agent network', vi: 'Tự động hóa tính lương cho hệ thống đại lý toàn cầu của vivo', zh: '为 vivo 全球代理体系实现薪资自动计算' },
@@ -133,11 +135,27 @@ const caseList: { logo?: string; name: T; h: T; d: T; stats: Stat[] }[] = [
   <section class="sec white cases-sec" style={`--bgimg:url(${img('digitalization', 'case_bg')})`}>
     <div class="wrap">
       <div class="head"><div><p class="label"><b>05</b>{t(d.casesTitle, lang)}</p><h2 class="h2">{t(d.casesSub, lang)}</h2></div></div>
-      <img src={img('home', 'partner1_1')} alt="vivo, OPPO, realme, iQOO, Xiaotiancai, imoo, Shanghai Electric, Shokz, Insta360…" width="2400" height="1026" loading="lazy" class="partners-img" />
+      <div class="clients" aria-label={clients.map((c) => c[1]).join(', ')}>
+        {clientRows.map((row, r) => (
+          <div class:list={['c-row', { rev: r === 1 }]}>
+            <div class="c-track">
+              {[0, 1].map((g) => (
+                <div class="c-grp" aria-hidden="true">
+                  {[...row, ...row].map(([k, n]) => <span class="c-tile"><img src={`/images/site/clients/${k}.webp`} alt={g ? '' : n} loading="lazy" /></span>)}
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
       <div class="case-photos">
         {casePhotos.map(([src, alt]) => <div class="photo"><img src={src} alt={alt} width="1496" height="992" loading="lazy" /></div>)}
       </div>
-      <div class="cases">
+      <div class="cases-nav">
+        <button type="button" class="cn-btn" data-dir="-1" aria-label="Previous">←</button>
+        <button type="button" class="cn-btn" data-dir="1" aria-label="Next">→</button>
+      </div>
+      <div class="cases" data-cases>
         {caseList.map((c) => (
           <article class="case">
             <div class="case-brand">
@@ -165,6 +183,22 @@ const caseList: { logo?: string; name: T; h: T; d: T; stats: Stat[] }[] = [
   </section>
 </Layout>
 
+<script>
+  document.querySelectorAll<HTMLElement>('[data-cases]').forEach((list) => {
+    const btns = [...document.querySelectorAll<HTMLButtonElement>('.cn-btn')];
+    const sync = () => {
+      btns[0].disabled = list.scrollLeft <= 4;
+      btns[1].disabled = list.scrollLeft + list.clientWidth >= list.scrollWidth - 4;
+    };
+    btns.forEach((b) => b.addEventListener('click', () => {
+      const card = list.querySelector<HTMLElement>('.case')!;
+      list.scrollBy({ left: Number(b.dataset.dir) * (card.offsetWidth + 16), behavior: 'smooth' });
+    }));
+    list.addEventListener('scroll', sync, { passive: true });
+    sync();
+  });
+</script>
+
 <style>
   .dhero { background: linear-gradient(90deg, var(--bg) 35%, #f7f7f5cc 60%, transparent), var(--bgimg) right top / auto 100% no-repeat; }
   .dhero .display { max-width: 14ch; }
@@ -191,17 +225,31 @@ const caseList: { logo?: string; name: T; h: T; d: T; stats: Stat[] }[] = [
   .cases-sec { background: var(--bgimg) center / cover no-repeat, var(--paper); }
   .case-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
   .case-photos .photo { aspect-ratio: 3 / 2; }
-  .cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .case:first-child, .case:last-child { grid-column: span 2; }
-  @media (max-width: 1000px) { .cases { grid-template-columns: repeat(2, minmax(0, 1fr)); } .case:first-child, .case:last-child { grid-column: auto; } .case:last-child { grid-column: span 2; } }
-  @media (max-width: 640px) { .cases { grid-template-columns: minmax(0, 1fr); } .case:last-child { grid-column: auto; } }
-  .case { display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 20px; background: #fff; box-shadow: inset 0 0 0 1px var(--line), 0 20px 40px -32px rgb(30 60 160 / .35); }
+  .cases { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 32px) / 3); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px 2px 24px; margin: -4px -2px 0; }
+  .cases::-webkit-scrollbar { display: none; }
+  .case { scroll-snap-align: start; }
+  .cases-nav { display: flex; justify-content: flex-end; gap: 8px; margin: 28px 0 14px; }
+  .cn-btn { width: 40px; height: 40px; border: 0; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1px var(--line); font-size: 16px; color: var(--ink); cursor: pointer; transition: background .2s, color .2s; }
+  .cn-btn:hover { background: var(--ink); color: #fff; }
+  .cn-btn:disabled { opacity: .35; cursor: default; background: #fff; color: var(--ink); }
+  .clients { display: grid; gap: 12px; margin: 0 0 40px; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .c-row { overflow: hidden; }
+  .c-track { display: flex; width: max-content; animation: cslide 60s linear infinite; }
+  .c-row.rev .c-track { animation-direction: reverse; }
+  .c-grp { display: flex; gap: 12px; padding-right: 12px; flex: none; }
+  .c-tile { flex: none; width: 168px; height: 76px; display: grid; place-items: center; padding: 12px 18px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+  .c-tile img { max-width: 100%; max-height: 44px; width: auto; height: auto; object-fit: contain; }
+  @keyframes cslide { to { transform: translate3d(-50%, 0, 0); } }
+  @media (prefers-reduced-motion: reduce) { .c-track { animation: none; } }
+  @media (max-width: 1000px) { .cases { grid-auto-columns: calc((100% - 16px) / 2); } }
+  @media (max-width: 640px) { .cases { grid-auto-columns: 86%; } .c-tile { width: 132px; height: 64px; } .c-tile img { max-height: 36px; } }
+  .case { display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: 20px; background: #fff; box-shadow: inset 0 0 0 1px var(--line), 0 20px 40px -32px rgb(30 60 160 / .35); }
   .case-brand { display: flex; align-items: center; gap: 10px; min-height: 30px; margin-bottom: 6px; font: 600 15px var(--font-d); color: var(--ink); }
   .case-logo { height: 24px; width: auto; }
   .case-logo.vivo { height: 18px; }
   .case-logo + span { padding-left: 10px; border-left: 1px solid var(--line); color: var(--muted); font-weight: 500; }
   .case .h4 { margin: 0; line-height: 1.35; }
-  .case-d { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.6; }
+  .case-d { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
   .case-stats { margin: auto 0 0; padding-top: 14px; display: grid; gap: 8px; }
   .case-stats div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 12px; background: var(--bg); }
   .case-stats dt { font-size: 13.5px; color: var(--muted); }
@@ -209,7 +257,6 @@ const caseList: { logo?: string; name: T; h: T; d: T; stats: Stat[] }[] = [
   .case-stats b { font: 600 18px var(--font-d); color: var(--ink); font-variant-numeric: tabular-nums; }
   .case-stats b.up { color: #f07a12; } .case-stats b.down { color: var(--accent); }
   .case-stats small { font-size: 11.5px; color: var(--muted); }
-  .partners-img { width: min(980px, 100%); margin: 0 auto 40px; }
   .contact-band { background: var(--bgimg) center / cover no-repeat, var(--sky); }
   .cb { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding-block: 36px; }
   @media (max-width: 760px) {
