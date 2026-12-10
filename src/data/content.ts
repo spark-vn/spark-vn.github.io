@@ -1,5 +1,5 @@
 // All page content, in English, taken from the original site (sparktech.top).
-// Vietnamese and Chinese come from the original site's translation table via t() — see src/i18n.
+// Vietnamese and Chinese come from the original site's translation table via t() - see src/i18n.
 
 export const contact = {
   phone: '+84 359791893',
@@ -391,9 +391,9 @@ export const partnerPage: {
   kicker: { en: 'Lark Platinum Partner', vi: 'Đối tác Platinum của Lark', zh: 'Lark 白金合作伙伴' },
   title: { en: 'Lark, brought to you by Spark', vi: 'Lark, triển khai cùng Spark', zh: 'Spark 为您带来 Lark' },
   sub: {
-    en: 'Spark is an official Lark Platinum Partner in Vietnam and Southeast Asia. We help your company buy, roll out and get the most from Lark — the all-in-one workspace for chat, meetings, docs, Base and AI.',
-    vi: 'Spark là Đối tác Platinum chính thức của Lark tại Việt Nam và Đông Nam Á. Chúng tôi đồng hành cùng doanh nghiệp từ mua bản quyền, triển khai đến khai thác tối đa Lark — không gian làm việc tất cả trong một cho nhắn tin, họp, tài liệu, Base và AI.',
-    zh: 'Spark 是 Lark 在越南及东南亚的官方白金合作伙伴，帮助企业完成 Lark 的采购、部署与深度使用——一个集即时沟通、视频会议、云文档、多维表格与 AI 于一体的协作平台。',
+    en: 'Spark is an official Lark Platinum Partner. We help your company buy, roll out and get the most from Lark - the all-in-one workspace for chat, meetings, docs, Base and AI.',
+    vi: 'Spark là Đối tác Platinum chính thức của Lark. Chúng tôi đồng hành cùng doanh nghiệp từ mua bản quyền, triển khai đến khai thác tối đa Lark - không gian làm việc tất cả trong một cho nhắn tin, họp, tài liệu, Base và AI.',
+    zh: 'Spark 是 Lark 官方白金合作伙伴，帮助企业完成 Lark 的采购、部署与深度使用-一个集即时沟通、视频会议、云文档、多维表格与 AI 于一体的协作平台。',
   },
   checks: [
     { en: 'Official Lark licences at partner pricing', vi: 'Bản quyền Lark chính hãng với giá đối tác', zh: '官方授权 Lark 许可，享合作伙伴价格' },
@@ -426,20 +426,21 @@ export const partnerPage: {
 
 /** Line icons (SVG inner markup, 24×24) for Spark's services. */
 export const svcIcons: Record<string, string> = {
-  licence: '<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3M14 9l2 2"/>',
-  rollout: '<path d="M5 15c-1.5 1.5-2 4-2 6 2 0 4.5-.5 6-2"/><path d="M9 15l-3-3c1.5-4 5-9 13-9 0 8-5 11.5-9 13z"/><circle cx="15" cy="9" r="1.6"/>',
+  // one stroke set, 24px grid, 1.75 stroke: each glyph names the thing it sits next to
+  licence: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 14.5l2 2 4-4"/>',
+  rollout: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v3.5a2 2 0 0 0 2 2H14"/><path d="M11.5 13l2.5 2.5-2.5 2.5"/>',
+  training: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/><path d="M7 12l3-3 2 2 4-4"/>',
+  solutions: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 3v7M14 6.5h7"/>',
   revenue: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
-  smile: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1.8 2 5.2 2 7 0M9 9.5h.01M15 9.5h.01"/>',
-  growth: '<path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 14c0-3-2.5-5.5-7-5.5 0 4 2.5 5.5 7 5.5z"/>',
+  smile: '<path d="M7 10v10H4a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1z"/><path d="M7 10l4-7a2 2 0 0 1 2.9 2.2L13 9h5.6a2 2 0 0 1 2 2.4l-1.4 7A2 2 0 0 1 17.2 20H7"/>',
+  growth: '<path d="M4 20h16"/><rect x="5" y="12" width="3" height="5" rx=".5"/><rect x="10.5" y="8" width="3" height="9" rx=".5"/><rect x="16" y="4" width="3" height="13" rx=".5"/>',
   briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"/>',
-  handshake: '<path d="M8 11l3-3 2 1 3-3 5 5-6 6-2-2"/><path d="M3 10l4-4 3 2M3 10l6 6 2-2M11 18l2-2"/>',
-  training: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
-  solutions: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17.5 14v7M14 17.5h7"/>',
+  handshake: '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
   focus: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/>',
-  partner: '<path d="M8 12l3 3 5-6"/><path d="M12 3l2.4 1.8 3-.2.9 2.9 2.4 1.8-1 2.8 1 2.8-2.4 1.8-.9 2.9-3-.2L12 21l-2.4-1.8-3 .2-.9-2.9L3.3 14.7l1-2.8-1-2.8 2.4-1.8.9-2.9 3 .2z"/>',
+  partner: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M16 11l2 2 4-4"/>',
   shield: '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
-  people: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.6c2.4.3 4 2 4.5 4.9"/>',
+  people: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5"/><path d="M16 4.5a3 3 0 0 1 0 6M18 14.8c1.6.7 2.7 2.4 3 5.2"/>',
   bulb: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
   book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M19 19v2H6"/>',
   target: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
@@ -447,7 +448,12 @@ export const svcIcons: Record<string, string> = {
 
 /** Home hero: headline + ecosystem diagram labels. */
 export const homeHero = {
-  title: { en: 'Lark and digital solutions for your business, with Spark', vi: 'Lark và giải pháp chuyển đổi số cho doanh nghiệp, cùng Spark', zh: 'Lark 与企业数字化解决方案，尽在 Spark' },
+  title: { en: 'Spark puts Lark to work in your business', vi: 'Spark đưa Lark vào vận hành thực tế của doanh nghiệp', zh: 'Spark 让 Lark 真正用进企业日常运营' },
+  lead: { en: 'Licensing advice, setup, data migration, training and custom Lark Base apps: the Spark team stays with you until Lark runs smoothly every day.', vi: 'Tư vấn bản quyền, thiết lập, chuyển đổi dữ liệu, đào tạo và xây dựng ứng dụng Lark Base: đội ngũ Spark đồng hành đến khi Lark chạy trơn tru mỗi ngày trong doanh nghiệp.', zh: '从授权咨询、配置、数据迁移、培训到多维表格定制应用，Spark 团队全程陪伴，直到 Lark 在企业日常稳定运行。' },
+  pill: { en: 'Consulting · Rollout · Training', vi: 'Tư vấn · Triển khai · Đào tạo', zh: '咨询 · 实施 · 培训' },
+  dola: { en: 'AI agent in Lark: set the goal, get the finished work', vi: 'AI agent trong Lark: đặt mục tiêu, nhận thành phẩm', zh: 'Lark 内置 AI 智能体：设定目标，交付成果' },
+  solTitle: { en: 'Industry management systems', vi: 'Hệ thống quản trị chuyên ngành', zh: '行业管理系统' },
+  solBy: { en: "by L·Chuang Group, Spark's parent company", vi: 'phát triển bởi Tập đoàn L·Chuang, công ty mẹ của Spark', zh: '由 Spark 母公司亮创集团研发' },
   larkSub: { en: 'The all-in-one collaboration suite. Spark is an official Platinum Partner.', vi: 'Bộ công cụ cộng tác tất cả trong một. Spark là Đối tác Platinum chính thức.', zh: '一站式协作套件，Spark 为官方白金合作伙伴。' },
   sparkTitle: { en: 'L·Chuang Group solutions', vi: 'Giải pháp L·Chuang', zh: '亮创集团解决方案' },
   sparkSub: { en: "Management systems developed by L·Chuang Group (亮创集团), Spark's parent company.", vi: 'Các hệ thống quản trị do Tập đoàn L·Chuang (亮创集团), công ty mẹ của Spark, phát triển.', zh: '由 Spark 母公司亮创集团研发的企业管理系统。' },
@@ -459,7 +465,7 @@ export const homeHero = {
 export const homeLark = {
   rating: { en: '4.9 · 2,300+ reviews of Lark on the App Store', vi: '4.9 · Hơn 2.300 đánh giá về Lark trên App Store', zh: '4.9 · App Store 上 2,300+ 条 Lark 评价' },
   title: { en: 'How Lark helps every team work better', vi: 'Lark giúp mọi đội ngũ làm việc hiệu quả hơn', zh: 'Lark 如何助力每个团队高效协作' },
-  sub: { en: 'AI built into chat, docs, meetings and workflows — in one app.', vi: 'AI có sẵn trong nhắn tin, tài liệu, họp và quy trình — trên cùng một ứng dụng.', zh: 'AI 内置于消息、文档、会议与流程，一个应用全搞定。' },
+  sub: { en: 'AI built into chat, docs, meetings and workflows - in one app.', vi: 'AI có sẵn trong nhắn tin, tài liệu, họp và quy trình - trên cùng một ứng dụng.', zh: 'AI 内置于消息、文档、会议与流程，一个应用全搞定。' },
   cases: [
     { vi: 'vi-usecase-global-collab', alt: 'why-chat',
       h: { en: 'Global collaboration', vi: 'Cộng tác toàn cầu', zh: '全球协作' },
@@ -484,18 +490,18 @@ export const homeLark = {
   duoTitle: { en: 'Lark, plus solutions for your industry', vi: 'Lark và các giải pháp chuyên sâu theo ngành', zh: 'Lark 与行业解决方案' },
 };
 
-/** Dola Work — Lark's AI agent (insight from Spark's Dola Hands-on workshop, HCMC). */
+/** Dola Work - Lark's AI agent (insight from Spark's Dola Hands-on workshop, HCMC). */
 export const dola = {
   kicker: { en: 'New · Dola Work', vi: 'Mới · Dola Work', zh: '全新 · Dola Work' },
   title: { en: 'Dola: set the goal, get the finished work', vi: 'Dola: bạn đặt mục tiêu, Dola làm ra thành phẩm', zh: 'Dola：你定目标，Dola 交付成果' },
-  sub: { en: 'Beyond AI Teammate, Lark now includes Dola Work — an AI agent built into Lark that plans the steps, pulls context from your chats, docs and Base, uses the right tools and delivers a ready-to-use result.', vi: 'Bên cạnh AI Teammate, Lark nay có Dola Work — AI agent nằm ngay trong Lark: tự lập kế hoạch, lấy bối cảnh từ tin nhắn, tài liệu, Base và dùng đúng công cụ để trả về kết quả dùng được ngay.', zh: '在 AI Teammate 之外，Lark 现已推出 Dola Work——内置于 Lark 的 AI 智能体：自动规划步骤，从消息、文档和多维表格获取上下文，调用合适的工具，直接交付可用成果。' },
+  sub: { en: 'Beyond AI Teammate, Lark now includes Dola Work - an AI agent built into Lark that plans the steps, pulls context from your chats, docs and Base, uses the right tools and delivers a ready-to-use result.', vi: 'Bên cạnh AI Teammate, Lark nay có Dola Work - AI agent nằm ngay trong Lark: tự lập kế hoạch, lấy bối cảnh từ tin nhắn, tài liệu, Base và dùng đúng công cụ để trả về kết quả dùng được ngay.', zh: '在 AI Teammate 之外，Lark 现已推出 Dola Work-内置于 Lark 的 AI 智能体：自动规划步骤，从消息、文档和多维表格获取上下文，调用合适的工具，直接交付可用成果。' },
   steps: [
     [{ en: 'Set the goal', vi: 'Đặt mục tiêu', zh: '设定目标' }, { en: '“Prepare the Q4 review for leadership.”', vi: '“Chuẩn bị buổi review quý 4 với ban lãnh đạo.”', zh: '“为管理层准备第四季度复盘。”' }],
     [{ en: 'Dola does the rest', vi: 'Dola làm phần còn lại', zh: 'Dola 完成其余工作' }, { en: 'Plans the steps, gathers context from Lark, uses the tools.', vi: 'Lên kế hoạch, lấy bối cảnh từ Lark, dùng công cụ phù hợp.', zh: '规划步骤、从 Lark 获取上下文、调用工具。' }],
     [{ en: 'Done', vi: 'Hoàn thành', zh: '完成' }, { en: 'A deck ready to present, saved to Drive.', vi: 'Bản trình bày sẵn sàng, lưu vào Drive của bạn.', zh: '可直接演示的文稿，已保存至云盘。' }],
   ] as [{ en: string; vi: string; zh: string }, { en: string; vi: string; zh: string }][],
   points: [
-    [{ en: 'Delivers, not just suggests', vi: 'Làm ra thành phẩm', zh: '交付成果，而非建议' }, { en: 'Reports, decks, sheets and dashboards — not drafts to fix.', vi: 'Báo cáo, slide, bảng tính, dashboard — không phải bản nháp phải sửa lại.', zh: '报告、演示文稿、表格和仪表盘，而非待修改的草稿。' }],
+    [{ en: 'Delivers, not just suggests', vi: 'Làm ra thành phẩm', zh: '交付成果，而非建议' }, { en: 'Reports, decks, sheets and dashboards - not drafts to fix.', vi: 'Báo cáo, slide, bảng tính, dashboard - không phải bản nháp phải sửa lại.', zh: '报告、演示文稿、表格和仪表盘，而非待修改的草稿。' }],
     [{ en: 'Knows your business', vi: 'Hiểu doanh nghiệp của bạn', zh: '懂你的业务' }, { en: 'Works from your Docs, Wiki, Base and meeting notes.', vi: 'Làm việc dựa trên Docs, Wiki, Base và biên bản họp của chính công ty.', zh: '基于企业自己的文档、知识库、多维表格和会议纪要。' }],
     [{ en: 'Safe and governed', vi: 'An toàn, quản trị được', zh: '安全可管控' }, { en: 'Only sees what you can access; admins control it in the console.', vi: 'Chỉ thấy những gì bạn có quyền xem; quản trị viên kiểm soát trong Admin console.', zh: '仅可访问你有权限的内容，管理员可在后台统一管控。' }],
   ] as [{ en: string; vi: string; zh: string }, { en: string; vi: string; zh: string }][],
@@ -504,7 +510,7 @@ export const dola = {
 /** Home: closing call to action. */
 export const homeCta = {
   title: { en: 'Ready to bring your team onto Lark?', vi: 'Sẵn sàng đưa đội ngũ của bạn lên Lark?', zh: '准备好让团队用上 Lark 了吗？' },
-  sub: { en: 'Talk to Spark — we plan the rollout with you, from licences to training.', vi: 'Trao đổi với Spark — chúng tôi cùng bạn lên kế hoạch triển khai, từ bản quyền đến đào tạo.', zh: '联系 Spark，从许可采购到培训，我们与您一起规划部署。' },
+  sub: { en: 'Talk to Spark - we plan the rollout with you, from licences to training.', vi: 'Trao đổi với Spark - chúng tôi cùng bạn lên kế hoạch triển khai, từ bản quyền đến đào tạo.', zh: '联系 Spark，从许可采购到培训，我们与您一起规划部署。' },
 };
 
 /** Company page: headline and key facts (Spark's own figures from the original site). */

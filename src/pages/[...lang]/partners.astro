@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { t, href, langPaths, type Lang } from '../../i18n';
-import { partners as p, partnerPage as pp, home, lark, svcIcons, contact, img } from '../../data/content';
+import { partners as p, partnerPage as pp, home, lark, svcIcons, homeHero, img } from '../../data/content';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
@@ -9,10 +9,12 @@ const L = (x: { en: string; vi: string; zh: string }) => x[lang];
 const off = (n: string) => `/images/site/lark-official/${n}.webp`;
 const apps = lark.features.map(([h, d], i) => ({ h, d, icon: img('lark', `feature_icon_0${i + 1}`) }));
 const icons = svcIcons;
-const network = [['Vietnam', 'SPARK TECHNOLOGY COMPANY LIMITED', contact.legalVi, 'vi'], ...p.list] as [string, string, string, string][];
-const netCopy = {
-  title: { en: "L·Chuang Group's partner network in the region", vi: 'Mạng lưới đối tác của L·Chuang trong khu vực', zh: '亮创集团区域合作伙伴网络' },
-  sub: { en: 'Alongside Spark in Vietnam, L·Chuang Group works with partners in Hong Kong, Singapore and Dubai.', vi: 'Cùng với Spark tại Việt Nam, Tập đoàn L·Chuang có các đối tác tại Hồng Kông, Singapore và Dubai.', zh: '除越南的 Spark 外，亮创集团在香港、新加坡和迪拜均有合作伙伴。' },
+const eco = {
+  title: { en: "Spark's partner ecosystem", vi: 'Hệ sinh thái đối tác của Spark', zh: 'Spark 合作伙伴生态' },
+  sub: { en: 'Spark is the team you work with. Behind us: the Lark platform, our parent group\'s industry systems and a regional partner network.', vi: 'Spark là đội ngũ trực tiếp làm việc với bạn. Phía sau là nền tảng Lark, hệ thống chuyên ngành của công ty mẹ và mạng lưới đối tác khu vực.', zh: 'Spark 是直接服务你的团队，背后有 Lark 平台、母公司的行业系统以及区域合作伙伴网络。' },
+  lark: [{ en: 'Technology partner · Platinum Partner', vi: 'Đối tác công nghệ · Platinum Partner', zh: '技术合作伙伴 · 白金合作伙伴' }, { en: 'Spark resells Lark licences and delivers rollout, training and support as a certified partner.', vi: 'Spark cung cấp bản quyền Lark và trực tiếp triển khai, đào tạo, hỗ trợ với tư cách đối tác được Lark chứng nhận.', zh: 'Spark 作为认证合作伙伴提供 Lark 授权，并负责实施、培训与支持。' }],
+  lc: [{ en: 'Parent company', vi: 'Công ty mẹ', zh: '母公司' }, { en: 'L·Chuang Group develops the industry management systems (HR, ERP, BI…) that Spark implements.', vi: 'Tập đoàn L·Chuang phát triển các hệ thống quản trị chuyên ngành (nhân sự, ERP, BI…) do Spark triển khai.', zh: '亮创集团研发人事、ERP、BI 等行业管理系统，由 Spark 负责落地。' }],
+  net: [{ en: 'Regional partner network', vi: 'Mạng lưới đối tác khu vực', zh: '区域合作伙伴网络' }, { en: 'Sister partners in Hong Kong, Singapore and Dubai serve clients with operations across markets.', vi: 'Các đối tác cùng hệ thống tại Hồng Kông, Singapore và Dubai, phục vụ khách hàng hoạt động đa thị trường.', zh: '香港、新加坡、迪拜的兄弟伙伴，服务跨市场运营的客户。' }],
 };
 const benIcons = ['revenue', 'smile', 'globe', 'growth'];
 ---
@@ -41,19 +43,39 @@ const benIcons = ['revenue', 'smile', 'globe', 'growth'];
     </div>
   </section>
 
-  <!-- REGIONAL NETWORK (L·Chuang partners, scrolling) -->
-  <section class="net">
-    <div class="wrap net-head">
-      <img src="/images/brand/liangchuang-logo_blue.png" alt="L·Chuang 亮创集团" width="368" height="84" class="net-lc" />
-      <div><h2 class="h3">{L(netCopy.title)}</h2><p class="muted">{L(netCopy.sub)}</p></div>
+  <!-- SPARK'S PARTNER ECOSYSTEM -->
+  <section class="eco">
+    <div class="wrap">
+      <div class="eco-head"><h2 class="h3">{L(eco.title)}</h2><p class="muted">{L(eco.sub)}</p></div>
+      <div class="eco-grid">
+        <article class="eco-c">
+          <div class="eco-logo"><img src={off('lark-logo')} alt="Lark" width="250" height="73" style="height:26px" /></div>
+          <span class="eco-rel">{L(eco.lark[0])}</span>
+          <p>{L(eco.lark[1])}</p>
+        </article>
+        <article class="eco-c">
+          <div class="eco-logo"><img src="/images/brand/liangchuang-logo_blue.png" alt="L·Chuang 亮创集团" width="368" height="84" style="height:28px" /></div>
+          <span class="eco-rel">{L(eco.lc[0])}</span>
+          <p>{L(eco.lc[1])}</p>
+        </article>
+        <article class="eco-c">
+          <div class="eco-logo eco-flags">{p.list.map(([, , , cc]) => <img src={`/images/flags/${cc}.svg`} alt="" width="28" height="19" class="flag" />)}</div>
+          <span class="eco-rel">{L(eco.net[0])}</span>
+          <p>{L(eco.net[1])}</p>
+        </article>
+      </div>
     </div>
-    <div class="net-marquee">
+    <div class="net-marquee" aria-label={L(eco.net[0])}>
       <div class="net-track">
-        {[...network, ...network].map(([region, name, local, cc], i) => (
-          <div class:list={['net-card', { me: cc === 'vi' }]} aria-hidden={i >= network.length ? 'true' : undefined}>
-            <span class="where"><img src={`/images/flags/${cc}.svg`} alt="" width="28" height="19" class="flag" />{t(region, lang)}</span>
-            <b>{name}</b>
-            {local && <span class="muted small">{local}</span>}
+        {[0, 1].map((g) => (
+          <div class="net-grp" aria-hidden={g ? 'true' : undefined}>
+            {[...p.list, ...p.list].map(([region, name, local, cc]) => (
+              <div class="net-card">
+                <span class="where"><img src={`/images/flags/${cc}.svg`} alt="" width="28" height="19" class="flag" />{t(region, lang)}</span>
+                <b>{name}</b>
+                {local && <span class="muted small">{local}</span>}
+              </div>
+            ))}
           </div>
         ))}
       </div>
@@ -127,7 +149,7 @@ const benIcons = ['revenue', 'smile', 'globe', 'growth'];
     <div class="wrap">
       <div class="by">
         <img src={off('lark-app-icon')} alt="Lark" width="512" height="512" class="by-icon" />
-        <div><h2 class="h3">{L(pp.brought)}</h2><p>{L(pp.kicker)} · {t('Vietnam & Southeast Asia', lang)}</p></div>
+        <div><h2 class="h3">{L(pp.brought)}</h2><p>{L(pp.kicker)} · {L(homeHero.pill)}</p></div>
         <a href="#contact" class="btn">{t('Contact us', lang)}</a>
       </div>
     </div>
@@ -193,18 +215,26 @@ const benIcons = ['revenue', 'smile', 'globe', 'growth'];
     .by { grid-template-columns: minmax(0, 1fr); text-align: left; }
     .cobrand { flex-wrap: wrap; }
   }
-  .net { padding-block: 28px 36px; background: var(--paper); border-block: 1px solid var(--line); }
-  .net-head { display: flex; align-items: center; gap: 20px; margin-bottom: 20px; }
-  .net-lc { height: 34px; width: auto; flex: none; padding-right: 20px; border-right: 1px solid var(--line); }
-  .net-head .h3 { margin: 0 0 4px; }
-  .net-head p { margin: 0; font-size: 14.5px; }
   .net-marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-  .net-track { display: flex; gap: 14px; width: max-content; animation: netslide 32s linear infinite; padding: 4px 0; }
-  .net-marquee:hover .net-track { animation-play-state: paused; }
-  @keyframes netslide { to { transform: translateX(calc(-50% - 7px)); } }
+  .net-marquee { margin-top: 20px; }
+  .net-track { display: flex; width: max-content; animation: netslide 50s linear infinite; will-change: transform; padding: 4px 0; }
+  .net-grp { display: flex; gap: 14px; padding-right: 14px; flex: none; }
+  @keyframes netslide { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+  .eco { padding-block: clamp(40px, 5vw, 64px) clamp(32px, 4vw, 48px); background: var(--paper); border-block: 1px solid var(--line); }
+  .eco-head { max-width: 720px; margin-bottom: 22px; }
+  .eco-head .h3 { margin: 0 0 6px; }
+  .eco-head p { margin: 0; }
+  .eco-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .eco-c { display: grid; align-content: start; gap: 10px; padding: 22px; border-radius: 18px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
+  .eco-logo { height: 32px; display: flex; align-items: center; gap: 8px; }
+  .eco-logo img { width: auto; }
+  .eco-flags .flag { height: 19px; border-radius: 3px; box-shadow: 0 0 0 1px var(--line); }
+  .eco-rel { justify-self: start; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--accent); background: #eef3ff; }
+  .eco-c p { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--muted); }
+  @media (max-width: 860px) { .eco-grid { grid-template-columns: minmax(0, 1fr); } }
   .net-card { width: 340px; display: grid; gap: 8px; align-content: start; padding: 18px 20px; border-radius: 16px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
   .net-card b { font: 600 16px/1.3 var(--font-d); }
-  .net-card.me { background: linear-gradient(135deg, #eef3ff, #fff); box-shadow: inset 0 0 0 1px #2f5bff44; }
+  .net-card.me-x { background: linear-gradient(135deg, #eef3ff, #fff); box-shadow: inset 0 0 0 1px #2f5bff44; }
   @media (prefers-reduced-motion: reduce) { .net-track { animation: none; } }
-  @media (max-width: 600px) { .net-head { flex-direction: column; align-items: flex-start; } .net-lc { border: 0; padding: 0; } .net-card { width: 280px; } }
+  @media (max-width: 600px) { .net-card { width: 280px; } }
 </style>

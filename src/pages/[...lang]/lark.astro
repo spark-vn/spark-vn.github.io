@@ -6,6 +6,15 @@ import { lark, larkSupport, dola, img, limg } from '../../data/content';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const L = (x: { en: string; vi: string; zh: string }) => x[lang];
+// official Lark product UI (larksuite.com blog "Team workspaces"), cycled in the hero
+const showcase: [string, { en: string; vi: string; zh: string }, { en: string; vi: string; zh: string }][] = [
+  ['chat', { en: 'Chat', vi: 'Nhắn tin', zh: '消息' }, { en: 'Group chats with threads, docs and auto-translation', vi: 'Nhóm chat có luồng trả lời, tài liệu đính kèm và tự động dịch', zh: '群聊支持话题回复、文档与自动翻译' }],
+  ['docs', { en: 'Docs', vi: 'Tài liệu', zh: '文档' }, { en: 'Docs, Sheets and Slides edited together in real time', vi: 'Docs, Sheets, Slides cùng soạn thảo theo thời gian thực', zh: '文档、表格、幻灯片实时协同编辑' }],
+  ['meetings', { en: 'Meetings', vi: 'Họp', zh: '会议' }, { en: 'Magic Share: everyone edits the shared doc during the call', vi: 'Magic Share: cả phòng họp cùng xem và sửa tài liệu', zh: '妙享：会中共同查看与编辑文档' }],
+  ['approval', { en: 'Approval', vi: 'Phê duyệt', zh: '审批' }, { en: 'Approval requests sent and tracked right in chat', vi: 'Gửi và theo dõi phê duyệt ngay trong cuộc trò chuyện', zh: '在聊天中发起并跟踪审批' }],
+  ['okr', { en: 'OKR', vi: 'OKR', zh: 'OKR' }, { en: 'Goals and OKRs aligned across the team', vi: 'Mục tiêu và OKR liên kết xuyên suốt đội ngũ', zh: '团队目标与 OKR 对齐' }],
+  ['wiki', { en: 'Wiki', vi: 'Wiki', zh: '知识库' }, { en: 'One company wiki for knowledge that stays', vi: 'Wiki doanh nghiệp lưu giữ tri thức lâu dài', zh: '统一的企业知识库' }],
+];
 const whyPics = ['Lark-img_05', 'Lark-img_06', 'Lark-img_07'];
 /** Product screenshots from larksuite.com (official Lark marketing images). */
 const inAction: [string, string, string][] = [
@@ -26,7 +35,19 @@ const inAction: [string, string, string][] = [
         <p class="lead">{t(lark.sub, lang)}</p>
         <div class="cta-row"><a href="#contact" class="btn">{t('Contact us', lang)}</a><a href={href(lang, '/partners')} class="btn btn-2">Spark × Lark</a></div>
       </div>
-      <img src="/images/site/lark-official/lark-desktop-mobile.webp" alt="Lark Messenger trên máy tính và điện thoại" width="1932" height="1075" fetchpriority="high" class="lh-pic" />
+      <div class="show" data-show>
+        <div class="show-tabs" role="tablist">
+          {showcase.map(([k, label], i) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-i={i}><span>{L(label)}</span><i></i></button>)}
+        </div>
+        <div class="show-stage">
+          {showcase.map(([k, label, cap], i) => (
+            <figure class:list={['show-f', { on: i === 0 }]}>
+              <img src={`/images/site/lark-official/tw-${k}.webp`} alt={L(cap)} width="1920" height="1080" fetchpriority={i === 0 ? 'high' : undefined} loading={i === 0 ? undefined : 'lazy'} />
+              <figcaption>{L(cap)}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 
@@ -90,7 +111,7 @@ const inAction: [string, string, string][] = [
   </section>
 
   <!-- DOLA WORK -->
-  <section class="sec dola-sec">
+  <section class="sec dola-sec" id="dola">
     <div class="wrap">
       <div class="dola-top">
         <img src="/images/site/lark-official/dola-mascot.webp" alt="Dola" width="512" height="512" class="dola-mascot" loading="lazy" />
@@ -196,10 +217,40 @@ const inAction: [string, string, string][] = [
   </section>
 </Layout>
 
+<script>
+  document.querySelectorAll<HTMLElement>('[data-show]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const figs = [...root.querySelectorAll<HTMLElement>('.show-f')];
+    let cur = 0, timer = 0;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const go = (i: number) => {
+      cur = (i + figs.length) % figs.length;
+      figs.forEach((f, j) => f.classList.toggle('on', j === cur));
+      tabs.forEach((t, j) => t.setAttribute('aria-selected', String(j === cur)));
+      clearTimeout(timer);
+      if (!still) timer = window.setTimeout(() => go(cur + 1), 4500);
+    };
+    tabs.forEach((t, j) => t.addEventListener('click', () => go(j)));
+    go(0);
+  });
+</script>
+
 <style>
   .lhero { background: radial-gradient(50% 70% at 80% 40%, #dfe8ff, transparent 70%), var(--bg); }
   .lh-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
-  .lh-pic { width: 100%; max-width: 640px; height: auto; justify-self: end; border-radius: 18px; filter: drop-shadow(0 30px 50px rgb(30 60 160 / .18)); }
+  .show { width: 100%; max-width: 680px; justify-self: end; }
+  .show-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .show-tabs button { position: relative; overflow: hidden; padding: 7px 14px; border: 0; border-radius: 999px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); font: 500 13.5px var(--font-b, inherit); color: var(--muted); cursor: pointer; }
+  .show-tabs button[aria-selected='true'] { color: var(--accent); box-shadow: inset 0 0 0 1px #2350f055; background: #eef3ff; }
+  .show-tabs i { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--accent); }
+  .show-tabs button[aria-selected='true'] i { animation: showbar 4.5s linear forwards; }
+  @keyframes showbar { to { width: 100%; } }
+  .show-stage { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #eef2fb; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -36px rgb(30 60 160 / .4); }
+  .show-f { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .6s ease; }
+  .show-f.on { opacity: 1; }
+  .show-f img { width: 100%; height: 100%; object-fit: cover; }
+  .show-f figcaption { position: absolute; left: 12px; bottom: 12px; padding: 6px 12px; border-radius: 10px; background: rgb(255 255 255 / .92); font-size: 13px; color: var(--ink); box-shadow: 0 4px 14px -6px rgb(0 0 0 / .25); }
+  @media (prefers-reduced-motion: reduce) { .show-tabs i { display: none; } .show-f { transition: none; } }
   @media (max-width: 900px) { .lh-in { grid-template-columns: minmax(0, 1fr); } }
   .lark-logo { height: 36px; width: auto; margin-bottom: 26px; }
   .lhero .display { max-width: 16ch; }

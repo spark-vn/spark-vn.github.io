@@ -1,5 +1,5 @@
 // Strings added for the new site (not in the original site's translation table).
-// Keys are the English text in lower case. ⚠ Vietnamese/Chinese here were written for the new site — please review.
+// Keys are the English text in lower case. ⚠ Vietnamese/Chinese here were written for the new site - please review.
 export const ui: Record<string, { vi?: string; zh?: string }> = {
   'security': { vi: 'Bảo mật', zh: '安全' },
   'back to top': { vi: 'Lên đầu trang', zh: '返回顶部' },
@@ -54,6 +54,7 @@ export const ui: Record<string, { vi?: string; zh?: string }> = {
   'email': { vi: 'Email', zh: '邮箱' },
   'wechat': { vi: 'WeChat', zh: '微信' },
   'address': { vi: 'Địa chỉ', zh: '地址' },
+  'lark platinum partner for consulting, rollout and training': { vi: 'Đối tác Platinum của Lark: tư vấn, triển khai, đào tạo', zh: 'Lark 白金合作伙伴：咨询、实施与培训' },
   'official lark partner in southeast asia': { vi: 'Đối tác chính thức của Lark tại Đông Nam Á', zh: 'Lark 东南亚官方合作伙伴' },
   'scan to connect': { vi: 'Quét mã để kết nối', zh: '扫码联系' },
   'back to insights': { vi: 'Quay lại Bài viết', zh: '返回资讯' },

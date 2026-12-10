@@ -11,28 +11,102 @@ export async function getStaticPaths() {
   }));
 }
 const { post, lang } = Astro.props as { post: any; lang: Lang };
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 const fmt = new Intl.DateTimeFormat(htmlLang[lang], { year: 'numeric', month: 'long', day: 'numeric' });
+// reading time: ~220 words/min for Latin text, ~400 characters/min for Chinese
+const body: string = post.body ?? '';
+const mins = Math.max(1, Math.round(lang === 'zh' ? body.replace(/\s/g, '').length / 400 : body.split(/\s+/).length / 220));
+const ui = {
+  read: { en: `${mins} min read`, vi: `${mins} phút đọc`, zh: `阅读约 ${mins} 分钟` },
+  toc: { en: 'In this article', vi: 'Nội dung bài viết', zh: '本文目录' },
+  ctaT: { en: 'Ready to put Lark to work?', vi: 'Sẵn sàng đưa Lark vào vận hành?', zh: '准备好让 Lark 用起来了吗？' },
+  ctaS: { en: 'Spark advises, rolls out and trains your team on Lark, then stays with you after go-live.', vi: 'Spark tư vấn, triển khai và đào tạo đội ngũ của bạn trên Lark, rồi tiếp tục đồng hành sau khi đi vào vận hành.', zh: 'Spark 为你的团队提供 Lark 咨询、实施与培训，并在上线后持续陪伴。' },
+  more: { en: 'About Lark', vi: 'Tìm hiểu Lark', zh: '了解 Lark' },
+};
+const L = (x: { en: string; vi: string; zh: string }) => x[lang];
+const toc = headings.filter((h: any) => h.depth === 2);
 ---
 <Layout lang={lang} title={post.data.title} description={post.data.description} singleLang="/insights">
-  <article class="wrap art">
-    <a href={href(lang, '/insights')} class="label back">← {t('Back to Insights', lang)}</a>
-    <p class="small muted">
-      <time datetime={post.data.date.toISOString()}>{fmt.format(post.data.date)}</time>
-      {post.data.sample && <span class="tag" style="margin-left:8px">{t('Sample', lang)}</span>}
-    </p>
-    <h1 class="display">{post.data.title}</h1>
-    <p class="lead">{post.data.description}</p>
-    {post.data.cover && <img src={post.data.cover} alt="" class="cover" />}
-    <div class="prose"><Content /></div>
+  <article class="art">
+    <header class="wrap art-h">
+      <a href={href(lang, '/insights')} class="back">← {t('Back to Insights', lang)}</a>
+      <div class="meta-top">
+        {post.data.category && <span class="cat">{post.data.category}</span>}
+        {post.data.sample && <span class="tag">{t('Sample', lang)}</span>}
+      </div>
+      <h1 class="art-title">{post.data.title}</h1>
+      <p class="excerpt">{post.data.description}</p>
+      <div class="byline">
+        <span class="avatar"><img src="/images/spark-logo.png" alt="" width="92" height="36" /></span>
+        <span><b>{post.data.author}</b><small><time datetime={post.data.date.toISOString()}>{fmt.format(post.data.date)}</time> · {L(ui.read)}</small></span>
+      </div>
+    </header>
+    {post.data.cover && <div class="wrap cover-w"><img src={post.data.cover} alt="" class="cover" width="1600" height="900" fetchpriority="high" /></div>}
+    <div class="wrap art-body">
+      {toc.length > 2 && (
+        <nav class="toc" aria-label={L(ui.toc)}>
+          <p>{L(ui.toc)}</p>
+          <ol>{toc.map((h: any) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+        </nav>
+      )}
+      <div class="prose"><Content /></div>
+    </div>
+    <aside class="wrap">
+      <div class="art-cta">
+        <div><h2 class="h3">{L(ui.ctaT)}</h2><p>{L(ui.ctaS)}</p></div>
+        <div class="cta-row"><a href="#contact" class="btn">{t('Contact us', lang)}</a><a href={href(lang, '/lark')} class="btn btn-2">{L(ui.more)}</a></div>
+      </div>
+    </aside>
   </article>
 </Layout>
 
 <style>
-  .art { padding-block: clamp(48px, 7vw, 96px); max-width: 760px; }
-  .art .display { font-size: clamp(32px, 4.6vw, 52px); margin-top: 10px; }
+  .art { padding-block: clamp(40px, 6vw, 80px) clamp(56px, 7vw, 96px); }
+  .art-h { max-width: 860px; }
+  .back { font-size: 14px; color: var(--muted); }
   .back:hover { color: var(--ink); }
-  .cover { width: 100%; border-radius: 22px; margin: 36px 0 12px; aspect-ratio: 16 / 9; object-fit: cover; }
-  .prose :global(blockquote) { margin: 24px 0; padding: 14px 18px; border-radius: 14px; background: var(--surface); color: var(--muted); }
+  .meta-top { display: flex; gap: 8px; margin: 22px 0 14px; }
+  .cat { padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--accent); background: #eef3ff; }
+  .art-title { margin: 0; font: 600 clamp(30px, 4vw, 46px)/1.15 var(--font-d); letter-spacing: -.025em; max-width: 24ch; text-wrap: balance; }
+  .excerpt { margin: 16px 0 0; font-size: clamp(17px, 1.6vw, 19px); line-height: 1.6; color: var(--muted); max-width: 62ch; }
+  .byline { display: flex; align-items: center; gap: 12px; margin-top: 24px; }
+  .avatar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+  .avatar img { width: 30px; height: auto; }
+  .byline span:last-child { display: grid; line-height: 1.35; }
+  .byline b { font-weight: 600; font-size: 15px; }
+  .byline small { font-size: 13.5px; color: var(--muted); }
+  .cover-w { max-width: 1100px; margin-top: clamp(28px, 4vw, 44px); }
+  .cover { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 22px; box-shadow: 0 0 0 1px var(--line); }
+  .art-body { max-width: 1100px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); margin-top: clamp(32px, 4vw, 52px); }
+  .art-body:not(:has(.toc)) { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
+  .toc { position: sticky; top: 96px; align-self: start; font-size: 14px; }
+  .toc p { margin: 0 0 10px; font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .toc ol { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 1px solid var(--line); display: grid; gap: 10px; }
+  .toc a { color: var(--ink-2); line-height: 1.4; }
+  .toc a:hover { color: var(--accent); }
+  .prose { max-width: 720px; font-size: 17px; }
+  .prose :global(h2) { scroll-margin-top: 96px; font-size: clamp(22px, 2.4vw, 28px); }
+  .prose :global(ul) { list-style: disc; padding-left: 1.3em; margin: 14px 0; display: grid; gap: 6px; }
+  .prose :global(ul li::marker) { color: var(--accent); }
+  .prose :global(img) { width: 100%; height: auto; border-radius: 16px; box-shadow: 0 0 0 1px var(--line); background: #fff; }
+  .prose :global(figure) { margin: 28px 0; }
+  .prose :global(figcaption) { margin-top: 10px; font-size: 13.5px; color: var(--muted); text-align: center; }
+  .prose :global(blockquote) { margin: 24px 0; padding: 14px 18px; border-left: 3px solid var(--accent); border-radius: 0 14px 14px 0; background: var(--paper); color: var(--ink-2); }
   .prose :global(blockquote p) { margin: 0; }
+  .prose :global(table) { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 15px; }
+  .prose :global(th), .prose :global(td) { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .prose :global(th) { font-weight: 600; background: var(--paper); }
+  .prose :global(.cards) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 22px 0; }
+  .prose :global(.cards > div) { padding: 18px; border-radius: 16px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+  .prose :global(.cards b) { display: block; font-family: var(--font-d); font-size: 16px; margin-bottom: 4px; color: var(--ink); }
+  .prose :global(.cards span) { font-size: 15px; line-height: 1.55; color: var(--muted); }
+  .prose :global(.steps) { counter-reset: s; list-style: none; padding: 0; display: grid; gap: 10px; }
+  .prose :global(.steps li) { counter-increment: s; position: relative; padding: 14px 16px 14px 56px; border-radius: 14px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+  .prose :global(.steps li::before) { content: counter(s); position: absolute; left: 16px; top: 14px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 600 13px var(--font-d); color: var(--accent); background: #eef3ff; }
+  .art-cta { max-width: 1100px; margin: clamp(48px, 6vw, 72px) auto 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: clamp(24px, 3vw, 36px); border-radius: 22px; background: var(--night); color: #fff; }
+  .art-cta .h3 { margin: 0 0 6px; color: #fff; }
+  .art-cta p { margin: 0; color: #c3c9dd; max-width: 56ch; }
+  .art-cta .btn-2 { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px #ffffff55; }
+  @media (max-width: 900px) { .art-body { grid-template-columns: minmax(0, 1fr); } .toc { position: static; } }
+  @media (max-width: 600px) { .prose :global(.cards) { grid-template-columns: minmax(0, 1fr); } .prose :global(table) { display: block; overflow-x: auto; } }
 </style>

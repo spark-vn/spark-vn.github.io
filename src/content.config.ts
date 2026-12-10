@@ -12,6 +12,8 @@ const insights = defineCollection({
     lang: z.enum(['en', 'vi', 'zh']),
     cover: z.string().optional(),
     sample: z.boolean().default(false),
+    author: z.string().default('Spark'),
+    category: z.string().optional(),
   }),
 });
 

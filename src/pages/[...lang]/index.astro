@@ -16,9 +16,9 @@ const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${Strin
   <!-- HERO (layout after larksuite.com) -->
   <section class="hero">
     <div class="wrap hero-in">
-      <a href={href(lang, '/partners')} class="pill plat-pill"><img src={off('lark-logo')} alt="Lark" width="250" height="73" class="pl-logo" /><b class="pl-tier">Platinum Partner</b><span class="pl-where">{t('Vietnam & Southeast Asia', lang)}</span><span class="go" aria-hidden="true">→</span></a>
+      <a href={href(lang, '/partners')} class="pill plat-pill"><img src={off('lark-logo')} alt="Lark" width="250" height="73" class="pl-logo" /><b class="pl-tier">Platinum Partner</b><span class="pl-where">{L(homeHero.pill)}</span><span class="go" aria-hidden="true">→</span></a>
       <h1 class="hero-h">{L(homeHero.title)}</h1>
-      <p class="lead">{L(hl.sub)}</p>
+      <p class="lead">{L(homeHero.lead)}</p>
       <div class="cta-row">
         <a href="#contact" class="btn">{t('Contact us', lang)}</a>
         <a href={href(lang, '/lark')} class="btn btn-2">{t('Learn more', lang)}</a>
@@ -27,11 +27,20 @@ const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${Strin
     </div>
     <div class="marquee" aria-label="vivo, Xiaomi, Anker, 7-Eleven, POP MART…">
       <div class="track">
-        {[...logoStrips, ...logoStrips].map((src, i) => <img src={src} alt="" width="392" height="120" aria-hidden={i >= 4 ? 'true' : undefined} />)}
+        {[0, 1].map((g) => (
+          <div class="grp" aria-hidden={g ? 'true' : undefined}>
+            {[...logoStrips, ...logoStrips, ...logoStrips, ...logoStrips].map((src) => <img src={src} alt="" width="392" height="120" />)}
+          </div>
+        ))}
       </div>
     </div>
     <div class="wrap">
       <div class="stage">
+        <a href={href(lang, '/lark') + '#dola'} class="dola-chip">
+          <img src={off('dola-mascot')} alt="" width="512" height="512" />
+          <span><b>Dola Work</b><small>{L(homeHero.dola)}</small></span>
+          <i aria-hidden="true">→</i>
+        </a>
         <video autoplay muted loop playsinline preload="metadata" poster={off('hero-workspace-poster')} width="1008" height="521" aria-label="Lark workspace">
           <source src="/images/site/lark-official/hero-workspace.mp4" type="video/mp4" />
         </video>
@@ -39,8 +48,27 @@ const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${Strin
     </div>
   </section>
 
-  <!-- HOW LARK HELPS -->
+  <!-- SPARK SERVICES -->
   <section class="sec white">
+    <div class="wrap">
+      <div class="head">
+        <div><p class="label">Spark</p><h2 class="h2">{L(pp.servicesTitle)}</h2></div>
+        <a href={href(lang, '/partners')} class="btn btn-2">{t('Learn more', lang)}</a>
+      </div>
+      <div class="svc">
+        {pp.services.map(([k, h, d], i) => (
+          <div class="svc-c">
+            <span class={`gi g${i}`}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={svcIcons[k]} /></span>
+            <h3 class="h3">{L(h)}</h3>
+            <p>{L(d)}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW LARK HELPS -->
+  <section class="sec">
     <div class="wrap">
       <div class="center-head">
         <h2 class="h2">{L(hl.title)}</h2>
@@ -61,7 +89,7 @@ const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${Strin
   </section>
 
   <!-- LARK APPS | L·CHUANG SOLUTIONS -->
-  <section class="sec">
+  <section class="sec white">
     <div class="wrap">
       <div class="center-head"><h2 class="h2">{L(hl.duoTitle)}</h2></div>
       <div class="duo">
@@ -74,12 +102,12 @@ const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${Strin
           <ul class="app-grid">
             {larkApps.map(([h, src]) => <li><img src={src} alt="" width="40" height="40" loading="lazy" /><span>{t(h, lang).replace(/^Lark /, '')}</span></li>)}
           </ul>
+          <p class="duo-dola"><img src={off('dola-mascot')} alt="" width="512" height="512" /><span><b>Dola Work</b> · {L(homeHero.dola)}</span></p>
           <span class="arrow">{L(homeHero.larkMore)}</span>
         </a>
         <div class="duo-c">
           <div class="duo-h">
-            <img src="/images/brand/liangchuang-logo_blue.png" alt="L·Chuang 亮创集团" width="368" height="84" class="dl-lc" />
-            <b>{L(homeHero.sparkTitle)}</b>
+            <div class="sol-h"><b>{L(homeHero.solTitle)}</b><small>{L(homeHero.solBy)}</small></div>
           </div>
           <p class="duo-s">{L(homeHero.sparkSub)}</p>
           <ul class="sol-grid">
@@ -87,25 +115,6 @@ const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${Strin
           </ul>
           <a href={href(lang, '/products')} class="arrow">{L(homeHero.sparkMore)}</a>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SPARK SERVICES -->
-  <section class="sec white">
-    <div class="wrap">
-      <div class="head">
-        <div><p class="label">Spark</p><h2 class="h2">{L(pp.servicesTitle)}</h2></div>
-        <a href={href(lang, '/partners')} class="btn btn-2">{t('Learn more', lang)}</a>
-      </div>
-      <div class="svc">
-        {pp.services.map(([k, h, d], i) => (
-          <div class="svc-c">
-            <span class={`gi g${i}`}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={svcIcons[k]} /></span>
-            <h3 class="h3">{L(h)}</h3>
-            <p>{L(d)}</p>
-          </div>
-        ))}
       </div>
     </div>
   </section>
@@ -140,11 +149,27 @@ const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${Strin
   .rating { margin: 16px 0 0; font-size: 13.5px; color: var(--muted); display: inline-flex; align-items: center; gap: 8px; }
   .stars { color: #f5a524; letter-spacing: 1px; }
   .marquee { margin-top: 28px; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }
-  .track { display: flex; gap: 28px; width: max-content; animation: slide 40s linear infinite; }
-  .track img { height: 48px; width: auto; }
-  @keyframes slide { to { transform: translateX(calc(-50% - 14px)); } }
-  .stage { margin-top: clamp(28px, 4vw, 44px); padding: clamp(8px, 1.2vw, 14px); border-radius: 26px; background: linear-gradient(135deg, #e9efff, #f6efff 60%, #ffeee6); box-shadow: 0 40px 80px -50px rgb(30 60 160 / .5); }
+  .track { display: flex; width: max-content; animation: slide 70s linear infinite; will-change: transform; }
+  .grp { display: flex; gap: 28px; padding-right: 28px; flex: none; }
+  .grp img { height: 48px; width: auto; flex: none; }
+  @keyframes slide { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+  .stage { position: relative; margin-top: clamp(28px, 4vw, 44px); padding: clamp(8px, 1.2vw, 14px); border-radius: 26px; background: linear-gradient(135deg, #e9efff, #f6efff 60%, #ffeee6); box-shadow: 0 40px 80px -50px rgb(30 60 160 / .5); }
   .stage video { display: block; width: 100%; height: auto; border-radius: 18px; background: #f4f6fb; }
+
+  .dola-chip { position: absolute; z-index: 2; top: clamp(-26px, -2vw, -14px); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 16px 32px -18px rgb(60 40 140 / .45); white-space: nowrap; transition: box-shadow .2s; }
+  .dola-chip:hover { box-shadow: 0 0 0 1px #8b5cf6, 0 16px 32px -18px rgb(60 40 140 / .45); }
+  .dola-chip img { width: 40px; height: 40px; border-radius: 50%; }
+  .dola-chip span { display: grid; line-height: 1.25; }
+  .dola-chip b { font: 600 14px var(--font-d); }
+  .dola-chip small { font-size: 12.5px; color: var(--muted); }
+  .dola-chip i { font-style: normal; color: #6b3fd6; }
+  @media (max-width: 600px) { .dola-chip small { display: none; } }
+
+  .sol-h { display: grid; gap: 2px; }
+  .sol-h b { font: 600 20px/1.2 var(--font-d); }
+  .sol-h small { font-size: 13px; color: var(--muted); }
+  .duo-dola { display: flex; align-items: center; gap: 10px; margin: 16px 0 0; padding: 10px 12px; border-radius: 14px; background: #f5f0ff; font-size: 14px; color: var(--ink-2); }
+  .duo-dola img { width: 32px; height: 32px; border-radius: 50%; }
 
   /* how lark helps */
   .center-head { text-align: center; margin-bottom: clamp(28px, 4vw, 44px); }
@@ -227,7 +252,8 @@ const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${Strin
     .app-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (max-width: 560px) {
-    .pl-where { display: none; }
+    .plat-pill .pl-where { display: none; }
+    .plat-pill { max-width: 100%; gap: 8px; padding: 0 12px; }
     .cases, .svc { grid-template-columns: minmax(0, 1fr); }
     .kpis { padding: 20px; gap: 16px; }
     .kpi { padding-left: 14px; }

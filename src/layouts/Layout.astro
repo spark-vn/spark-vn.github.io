@@ -11,7 +11,7 @@ interface Props {
 const { lang, title, description, singleLang } = Astro.props;
 
 const brand = 'Spark';
-const tagline = t('Official Lark Partner in Southeast Asia', lang);
+const tagline = t('Lark Platinum Partner for consulting, rollout and training', lang);
 const pageTitle = `${brand} | ${title ?? tagline}`;
 const desc = description ?? t('Lark implementation and one-stop enterprise digital transformation solutions: HR, ERP, BI, terminal management and more.', lang);
 const path = stripLang(Astro.url.pathname);
@@ -26,7 +26,7 @@ const short: Record<Lang, string[]> = {
   zh: ['业务能力', '产品与服务', '公司介绍', '合作伙伴', '资讯'],
 };
 const business = [
-  { title: 'Lark', sub: 'Official Lark Partner in Southeast Asia', path: '/lark', icon: '/images/icon-lark.png' },
+  { title: 'Lark', sub: 'Lark Platinum Partner for consulting, rollout and training', path: '/lark', icon: '/images/icon-lark.png' },
   { title: 'Enterprise Digitalization', sub: 'One-stop digital transformation solutions', path: '/digitalization', icon: img('digitalization', 'advantages_icon') },
 ];
 const nav = [
