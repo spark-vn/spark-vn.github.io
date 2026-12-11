@@ -1,0 +1,64 @@
+---
+/** Spark's Lark rollout, 5 steps. Used on /lark and /pricing. No durations: they depend on each project. */
+interface Props { lang: 'en' | 'vi' | 'zh'; label?: string }
+const { lang, label } = Astro.props;
+type T = { en: string; vi: string; zh: string };
+const L = (o: T) => o[lang] ?? o.en;
+
+const title: T = { en: 'How Spark rolls out Lark', vi: 'Quy trình triển khai Lark cùng Spark', zh: 'Spark 的 Lark 实施流程' };
+const sub: T = { en: 'Five steps from the first conversation to a team that works in Lark every day.', vi: 'Năm bước từ buổi trao đổi đầu tiên đến khi cả đội ngũ làm việc trên Lark mỗi ngày.', zh: '从第一次沟通到团队每天在 Lark 上工作，共五步。' };
+const steps: [T, T, T][] = [
+  [
+    { en: 'Discovery & advice', vi: 'Khảo sát & tư vấn', zh: '调研与咨询' },
+    { en: 'We learn how your company runs, how many people will use Lark and which tools you use today.', vi: 'Tìm hiểu mô hình vận hành, số người dùng và các công cụ doanh nghiệp đang dùng.', zh: '了解企业运营方式、用户数量及现有工具。' },
+    { en: 'Recommended plan and scope', vi: 'Đề xuất gói và phạm vi triển khai', zh: '套餐建议与实施范围' },
+  ],
+  [
+    { en: 'Solution design', vi: 'Thiết kế giải pháp', zh: '方案设计' },
+    { en: 'Org structure, permissions, approval flows and Base apps mapped to your processes.', vi: 'Thiết kế cơ cấu tổ chức, phân quyền, luồng phê duyệt và ứng dụng Base theo quy trình thực tế.', zh: '按实际流程设计组织架构、权限、审批流与 Base 应用。' },
+    { en: 'Solution design and quote', vi: 'Bản thiết kế và báo giá', zh: '方案与报价' },
+  ],
+  [
+    { en: 'Setup & migration', vi: 'Thiết lập & chuyển dữ liệu', zh: '配置与迁移' },
+    { en: 'Accounts, settings, data moved from spreadsheets and current tools, Base apps and automations built.', vi: 'Mở tài khoản, cấu hình, chuyển dữ liệu từ Excel và công cụ cũ, xây ứng dụng Base và tự động hóa.', zh: '开通账号、完成配置、从表格和旧工具迁移数据，搭建 Base 应用与自动化。' },
+    { en: 'A ready-to-use workspace', vi: 'Hệ thống sẵn sàng sử dụng', zh: '可直接使用的工作台' },
+  ],
+  [
+    { en: 'Training & go-live', vi: 'Đào tạo & đưa vào vận hành', zh: '培训与上线' },
+    { en: 'Role-based training for admins, managers and staff, with guides your team can keep.', vi: 'Đào tạo theo vai trò cho quản trị viên, quản lý và nhân viên, kèm tài liệu hướng dẫn.', zh: '按角色培训管理员、管理者与员工，并提供操作指南。' },
+    { en: 'Your team works in Lark', vi: 'Đội ngũ dùng Lark hằng ngày', zh: '团队日常使用 Lark' },
+  ],
+  [
+    { en: 'Support & improvement', vi: 'Đồng hành & tối ưu', zh: '持续支持与优化' },
+    { en: 'Technical support, new Lark features explained, and more processes moved onto Lark over time.', vi: 'Hỗ trợ kỹ thuật, cập nhật tính năng mới và mở rộng thêm quy trình lên Lark.', zh: '技术支持、新功能讲解，并逐步将更多流程迁移到 Lark。' },
+    { en: 'Ongoing partnership', vi: 'Đồng hành lâu dài', zh: '长期合作' },
+  ],
+];
+---
+<div class="ps">
+  <div class="head"><div>{label && <p class="label" set:html={label} />}<h2 class="h2">{L(title)}</h2><p class="lead">{L(sub)}</p></div></div>
+  <ol class="ps-list">
+    {steps.map(([h, d, out], i) => (
+      <li class={`ps-${i}`}>
+        <span class="ps-n">{i + 1}</span>
+        <h3 class="h4">{L(h)}</h3>
+        <p class="small muted">{L(d)}</p>
+        <p class="ps-out"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.4l3.2 3.1L15 6.8" /></svg>{L(out)}</p>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .ps-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; position: relative; }
+  .ps-list::before { content: ""; position: absolute; top: 44px; left: 8%; right: 8%; height: 2px; background: linear-gradient(90deg, #7fdccc, #9db8ff, #b7a8ff); z-index: 0; }
+  .ps-list li { position: relative; z-index: 1; display: flex; flex-direction: column; background: #fff; border-radius: var(--radius); box-shadow: inset 0 0 0 1px #e3e8f3; padding: 22px 20px 20px; }
+  .ps-0 { --c: #0f9f8f; --t: #e4f8f4; } .ps-1 { --c: #2b8fd6; --t: #e3f2fc; } .ps-2 { --c: #2f63f0; --t: #e8f0ff; } .ps-3 { --c: #5a5cf0; --t: #ebebff; } .ps-4 { --c: #6a4ff0; --t: #efebff; }
+  .ps-n { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font: 600 17px var(--font-d); color: var(--c); background: var(--t); box-shadow: 0 0 0 5px #fff; margin-bottom: 16px; }
+  .ps-list h3 { margin-bottom: 8px; }
+  .ps-list .small { margin: 0 0 14px; flex: 1; }
+  .ps-out { display: flex; gap: 7px; align-items: flex-start; margin: 0; padding-top: 12px; border-top: 1px dashed #dfe5f2; font-size: 13.5px; font-weight: 500; color: var(--ink); }
+  .ps-out svg { flex: none; width: 17px; height: 17px; margin-top: 1px; fill: none; stroke: var(--c); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 1100px) { .ps-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ps-list::before { display: none; } }
+  @media (max-width: 640px) { .ps-list { grid-template-columns: 1fr; } }
+</style>

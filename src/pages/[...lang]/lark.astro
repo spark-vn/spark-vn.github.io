@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ProcessSteps from '../../components/ProcessSteps.astro';
 import { t, href, langPaths, type Lang } from '../../i18n';
 import { lark, larkSupport, img, limg } from '../../data/content';
 
@@ -188,6 +189,10 @@ const inAction: [string, string, string][] = [
         ))}
       </div>
     </div>
+  </section>
+  <!-- ROLLOUT PROCESS -->
+  <section class="sec">
+    <div class="wrap"><ProcessSteps lang={lang} label={`<b>07</b>${({ en: 'Rollout process', vi: 'Quy trình triển khai', zh: '实施流程' } as Record<string, string>)[lang]}`} /></div>
   </section>
   <!-- SPARK LIBRARY -->
   <section class="sec-sm">

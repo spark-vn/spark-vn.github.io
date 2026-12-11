@@ -4,6 +4,8 @@
  * (checked 11/12/2026, USD, excl. tax). Update here if Lark changes its list prices.
  */
 import Layout from '../../layouts/Layout.astro';
+import ProcessSteps from '../../components/ProcessSteps.astro';
+import Faq from '../../components/Faq.astro';
 import { langPaths, type Lang } from '../../i18n';
 
 export const getStaticPaths = langPaths;
@@ -175,7 +177,7 @@ const nm = (n: string | T) => (typeof n === 'string' ? n : L(n));
             </div>
             {p.id === 'starter'
               ? <a class="btn btn-2 pr-cta" href={SIGNUP} target="_blank" rel="noopener">{L(c.tryFree)} ↗</a>
-              : <a class:list={['btn pr-cta', { 'btn-2': !p.hot }]} href="#contact">{L(c.quote)}</a>}
+              : <a class:list={['btn pr-cta', { 'btn-2': !p.hot }]} href="#contact" data-quote={p.name}>{L(c.quote)}</a>}
             <ul class="pr-feats">
               {p.feats.map((f) => <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.4l3.2 3.1L15 6.8" /></svg>{L(f)}</li>)}
             </ul>
@@ -222,6 +224,10 @@ const nm = (n: string | T) => (typeof n === 'string' ? n : L(n));
   </section>
 
   <section class="sec white">
+    <div class="wrap"><ProcessSteps lang={lang} /></div>
+  </section>
+
+  <section class="sec">
     <div class="wrap">
       <div class="head"><div><h2 class="h2">{L(c.whyTitle)}</h2></div></div>
       <div class="grid g3">
@@ -231,9 +237,12 @@ const nm = (n: string | T) => (typeof n === 'string' ? n : L(n));
       </div>
       <div class="pr-final">
         <div><h2 class="h3">{L(c.ctaTitle)}</h2><p class="muted">{L(c.ctaSub)}</p></div>
-        <a class="btn" href="#contact">{L(c.quote)}</a>
+        <a class="btn" href="#contact" data-quote="?">{L(c.quote)}</a>
       </div>
     </div>
+  </section>
+  <section class="sec white">
+    <div class="wrap"><Faq lang={lang} /></div>
   </section>
 </Layout>
 

@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { t, href, stripLang, langs, langLabel, htmlLang, type Lang } from '../i18n';
 import { products, contact, img } from '../data/content';
 import ContactForm from '../components/ContactForm.astro';
+import QuoteWidget from '../components/QuoteWidget.astro';
 
 interface Props {
   lang: Lang; title?: string; description?: string;
@@ -183,6 +184,7 @@ const year = new Date().getFullYear();
       </div>
     </footer>
 
+    <QuoteWidget lang={lang} />
     <a href="#top" class="to-top" aria-label={t('Back to top', lang)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 
     <script>

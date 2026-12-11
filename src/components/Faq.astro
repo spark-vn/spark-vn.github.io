@@ -1,0 +1,77 @@
+---
+/**
+ * FAQ about buying and rolling out Lark through Spark. Answers stick to what is on Lark's plans page
+ * and to the services Spark lists on this site; nothing about durations, discounts or VAT is promised.
+ */
+interface Props { lang: 'en' | 'vi' | 'zh' }
+const { lang } = Astro.props;
+type T = { en: string; vi: string; zh: string };
+const L = (o: T) => o[lang] ?? o.en;
+
+const title: T = { en: 'Frequently asked questions', vi: 'Câu hỏi thường gặp', zh: '常见问题' };
+const qa: [T, T][] = [
+  [
+    { en: 'Can I try Lark before buying?', vi: 'Có thể dùng thử Lark trước khi mua không?', zh: '购买前可以试用 Lark 吗？' },
+    { en: 'Yes. The Starter plan is free for up to 20 users with 100 GB of storage. Spark can also help you set up a trial workspace for your team before you choose a paid plan.', vi: 'Có. Gói Starter miễn phí cho tối đa 20 người dùng với 100 GB lưu trữ. Spark có thể hỗ trợ thiết lập không gian dùng thử cho đội ngũ trước khi doanh nghiệp chọn gói trả phí.', zh: '可以。Starter 套餐免费，最多 20 人、100 GB 存储。Spark 也可协助您的团队搭建试用环境，再决定付费套餐。' },
+  ],
+  [
+    { en: 'What is the difference between monthly and yearly billing?', vi: 'Thanh toán theo tháng và theo năm khác nhau thế nào?', zh: '按月与按年计费有什么区别？' },
+    { en: 'Yearly billing costs about 16.6% less: Basic is $6 instead of $7.2 and Pro is $12 instead of $14.4 per user per month (Lark list prices in USD, excluding tax).', vi: 'Thanh toán theo năm rẻ hơn khoảng 16,6%: gói Basic là $6 thay vì $7.2, gói Pro là $12 thay vì $14.4 mỗi người dùng mỗi tháng (giá niêm yết của Lark bằng USD, chưa gồm thuế).', zh: '按年计费约便宜 16.6%：Basic 每用户每月 $6（按月 $7.2），Pro 为 $12（按月 $14.4）。以上为 Lark 美元标价，不含税。' },
+  ],
+  [
+    { en: 'Which plan should my company choose?', vi: 'Doanh nghiệp nên chọn gói nào?', zh: '企业应该选择哪个套餐？' },
+    { en: 'It depends on headcount and how much you rely on meetings, automation and permissions. Basic suits teams that mainly chat and share documents; Pro adds 500-person meetings, 50,000 automations a month and advanced Base permissions; Enterprise is for larger companies that need SSO and advanced security. Spark recommends a plan after a short discovery call.', vi: 'Tùy số người dùng và mức độ cần họp trực tuyến, tự động hóa và phân quyền. Basic phù hợp đội ngũ chủ yếu nhắn tin và chia sẻ tài liệu; Pro có họp đến 500 người, 50.000 lượt tự động hóa mỗi tháng và phân quyền nâng cao trong Base; Enterprise dành cho doanh nghiệp lớn cần SSO và bảo mật nâng cao. Spark sẽ đề xuất gói sau buổi trao đổi ngắn.', zh: '取决于人数，以及对会议、自动化和权限的需求。Basic 适合以沟通和文档协作为主的团队；Pro 支持 500 人会议、每月 50,000 次自动化及 Base 高级权限；Enterprise 面向需要 SSO 与高级安全的大型企业。Spark 会在简短沟通后给出建议。' },
+  ],
+  [
+    { en: 'Why buy Lark through Spark instead of directly?', vi: 'Vì sao nên mua Lark qua Spark thay vì mua trực tiếp?', zh: '为什么通过 Spark 而不是直接购买？' },
+    { en: 'Spark is a Lark Platinum Partner. Besides the licences, we advise on the right plan, set Lark up, migrate data, build Base apps and train your team, so you are not left to configure everything alone.', vi: 'Spark là đối tác Platinum của Lark. Ngoài bản quyền, Spark tư vấn chọn gói, thiết lập hệ thống, chuyển dữ liệu, xây ứng dụng Base và đào tạo đội ngũ, để doanh nghiệp không phải tự cấu hình mọi thứ.', zh: 'Spark 是 Lark 白金合作伙伴。除授权外，我们还提供选型建议、系统配置、数据迁移、Base 应用搭建与团队培训，企业无需独自摸索配置。' },
+  ],
+  [
+    { en: 'Can you move our data from the tools we use now?', vi: 'Spark có hỗ trợ chuyển dữ liệu từ công cụ đang dùng không?', zh: '能否协助迁移现有工具中的数据？' },
+    { en: 'Yes. Data migration is part of Spark\'s rollout: spreadsheets, documents and records from your current tools are moved into Lark Docs, Drive and Base. The exact scope is agreed in the solution design step.', vi: 'Có. Chuyển dữ liệu là một phần trong quy trình triển khai của Spark: bảng tính, tài liệu và dữ liệu từ công cụ cũ được chuyển vào Lark Docs, Drive và Base. Phạm vi cụ thể được thống nhất ở bước thiết kế giải pháp.', zh: '可以。数据迁移是 Spark 实施流程的一部分：表格、文档及现有工具中的数据会迁移到 Lark 文档、云空间与 Base。具体范围在方案设计阶段确定。' },
+  ],
+  [
+    { en: 'How long does a rollout take?', vi: 'Triển khai Lark mất bao lâu?', zh: '实施需要多长时间？' },
+    { en: 'It depends on the number of users and how many processes you want on Lark. A team that only needs chat, meetings and docs can start quickly; projects with many approval flows and Base apps take longer. Spark gives you a timeline after the discovery step.', vi: 'Tùy số người dùng và số quy trình cần đưa lên Lark. Đội ngũ chỉ cần nhắn tin, họp và tài liệu có thể bắt đầu nhanh; dự án có nhiều luồng phê duyệt và ứng dụng Base sẽ cần thêm thời gian. Spark gửi lộ trình cụ thể sau bước khảo sát.', zh: '取决于用户数量和需要上线的流程。仅需聊天、会议与文档的团队可以很快开始；审批流和 Base 应用较多的项目需要更长时间。Spark 会在调研后提供具体时间表。' },
+  ],
+  [
+    { en: 'Do you train our staff?', vi: 'Spark có đào tạo nhân viên không?', zh: 'Spark 提供员工培训吗？' },
+    { en: 'Yes. Training is done by role, for admins, managers and staff, in Vietnamese, English or Chinese, with guides your team can refer back to.', vi: 'Có. Spark đào tạo theo vai trò cho quản trị viên, quản lý và nhân viên, bằng tiếng Việt, tiếng Anh hoặc tiếng Trung, kèm tài liệu hướng dẫn để đội ngũ tra cứu lại.', zh: '提供。按管理员、管理者与员工分角色培训，可使用越南语、英语或中文，并附操作指南。' },
+  ],
+  [
+    { en: 'How do I get a quote?', vi: 'Làm sao để nhận báo giá?', zh: '如何获取报价？' },
+    { en: 'Use the "Get a quote" button on this page or the form at the bottom. Tell us your team size and the plan you are interested in, and Spark will contact you.', vi: 'Bấm nút "Nhận báo giá" trên trang hoặc điền form ở cuối trang. Cho Spark biết quy mô đội ngũ và gói quan tâm, Spark sẽ liên hệ lại.', zh: '点击页面上的"获取报价"按钮或填写页面底部表单，告诉我们团队规模和感兴趣的套餐，Spark 会与您联系。' },
+  ],
+];
+const ld = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: L(q), acceptedAnswer: { '@type': 'Answer', text: L(a) } })),
+};
+---
+<div class="faq">
+  <h2 class="h2">{L(title)}</h2>
+  <div class="faq-list">
+    {qa.map(([q, a], i) => (
+      <details open={i === 0}>
+        <summary>{L(q)}<span aria-hidden="true"></span></summary>
+        <p>{L(a)}</p>
+      </details>
+    ))}
+  </div>
+</div>
+<script type="application/ld+json" set:html={JSON.stringify(ld)} />
+
+<style>
+  .faq { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); gap: 24px 56px; align-items: start; }
+  .faq-list { display: grid; gap: 10px; }
+  .faq details { background: #fff; border-radius: 16px; box-shadow: inset 0 0 0 1px #e3e8f3; transition: box-shadow .2s, background-color .2s; }
+  .faq details[open] { background: linear-gradient(180deg, #f3f7ff, #fff 70%); box-shadow: inset 0 0 0 1px #c9d7fb; }
+  .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 20px; font: 600 16px/1.4 var(--font-d); }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary span { flex: none; position: relative; width: 26px; height: 26px; border-radius: 50%; background: #e8f0ff; }
+  .faq summary span::before, .faq summary span::after { content: ""; position: absolute; left: 8px; right: 8px; top: 12px; height: 2px; border-radius: 2px; background: #2f63f0; transition: transform .2s; }
+  .faq summary span::after { transform: rotate(90deg); }
+  .faq details[open] summary span::after { transform: rotate(0); }
+  .faq details p { margin: 0; padding: 0 20px 18px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+  @media (max-width: 900px) { .faq { grid-template-columns: 1fr; } }
+</style>

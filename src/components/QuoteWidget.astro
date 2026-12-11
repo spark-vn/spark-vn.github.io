@@ -1,0 +1,162 @@
+---
+/**
+ * Floating "Buy Lark & get a quote" panel, on every page. Posts to the same Lark Base webhook as the
+ * footer form (table "Yêu cầu tư vấn"). Any element with data-quote="<Plan>" opens it with that plan picked.
+ */
+import { contact } from '../data/content';
+interface Props { lang: 'en' | 'vi' | 'zh' }
+const { lang } = Astro.props;
+type T = { en: string; vi: string; zh: string };
+const L = (o: T) => o[lang] ?? o.en;
+const t = {
+  fab: { en: 'Get a Lark quote', vi: 'Mua Lark & nhận báo giá', zh: '购买 Lark · 获取报价' },
+  fabS: { en: 'Quote', vi: 'Báo giá', zh: '报价' },
+  title: { en: 'Buy Lark & get a quote', vi: 'Mua Lark và nhận báo giá', zh: '购买 Lark 并获取报价' },
+  sub: { en: 'Leave a few details. Spark will call you back with a quote.', vi: 'Để lại vài thông tin, Spark sẽ gọi lại kèm báo giá.', zh: '留下简单信息，Spark 将回电并提供报价。' },
+  name: { en: 'Your name', vi: 'Họ và tên', zh: '姓名' },
+  phone: { en: 'Phone', vi: 'Số điện thoại', zh: '电话' },
+  company: { en: 'Company', vi: 'Tên doanh nghiệp', zh: '公司名称' },
+  email: { en: 'Email (optional)', vi: 'Email (không bắt buộc)', zh: '邮箱（选填）' },
+  plan: { en: 'Plan', vi: 'Gói quan tâm', zh: '感兴趣的套餐' },
+  users: { en: 'Number of users', vi: 'Số người dùng', zh: '用户数' },
+  unsure: { en: 'Not sure yet', vi: 'Chưa rõ, cần tư vấn', zh: '尚未确定' },
+  send: { en: 'Get my quote', vi: 'Nhận báo giá', zh: '获取报价' },
+  sending: { en: 'Sending…', vi: 'Đang gửi…', zh: '提交中…' },
+  okH: { en: 'Request received', vi: 'Đã nhận yêu cầu', zh: '已收到您的请求' },
+  okP: { en: 'Spark will contact you soon with a quote.', vi: 'Spark sẽ sớm liên hệ và gửi báo giá cho Anh/Chị.', zh: 'Spark 会尽快与您联系并提供报价。' },
+  req: { en: 'Please fill in name, phone and company.', vi: 'Vui lòng điền họ tên, số điện thoại và tên doanh nghiệp.', zh: '请填写姓名、电话和公司名称。' },
+  err: { en: 'Could not send. Please try again.', vi: 'Chưa gửi được, vui lòng thử lại.', zh: '提交失败，请重试。' },
+  close: { en: 'Close', vi: 'Đóng', zh: '关闭' },
+};
+const plans = ['Starter', 'Basic', 'Pro', 'Enterprise'];
+---
+<div class="qw" data-qw data-hook={contact.webhook} data-req={L(t.req)} data-err={L(t.err)} data-sending={L(t.sending)}>
+  <button type="button" class="qw-fab" aria-expanded="false" aria-controls="qw-panel">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7" /><circle cx="18" cy="16" r="3.2" /></svg>
+    <span class="qw-l">{L(t.fab)}</span><span class="qw-s">{L(t.fabS)}</span>
+  </button>
+
+  <div class="qw-panel" id="qw-panel" role="dialog" aria-modal="false" aria-labelledby="qw-title" hidden>
+    <div class="qw-head">
+      <div><b id="qw-title">{L(t.title)}</b><p>{L(t.sub)}</p></div>
+      <button type="button" class="qw-x" aria-label={L(t.close)}>×</button>
+    </div>
+    <form novalidate>
+      <label><span>{L(t.name)} *</span><input name="name" required autocomplete="name" maxlength="80" /></label>
+      <label><span>{L(t.phone)} *</span><input name="phone" type="tel" required autocomplete="tel" inputmode="tel" pattern="[0-9 +().\-]{8,20}" maxlength="20" /></label>
+      <label class="w"><span>{L(t.company)} *</span><input name="company" required autocomplete="organization" maxlength="120" /></label>
+      <label class="w"><span>{L(t.email)}</span><input name="email" type="email" autocomplete="email" maxlength="120" /></label>
+      <fieldset class="w qw-plans">
+        <legend>{L(t.plan)}</legend>
+        {plans.map((p) => <label class="qw-chip"><input type="radio" name="plan" value={p} />{p}</label>)}
+        <label class="qw-chip"><input type="radio" name="plan" value="?" checked />{L(t.unsure)}</label>
+      </fieldset>
+      <label class="w"><span>{L(t.users)}</span><input name="users" type="number" min="1" max="100000" inputmode="numeric" placeholder="50" /></label>
+      <label class="qw-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+      <p class="qw-msg w" role="alert" hidden></p>
+      <button type="submit" class="qw-send w">{L(t.send)}</button>
+    </form>
+    <div class="qw-ok" hidden>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
+      <b>{L(t.okH)}</b><p>{L(t.okP)}</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const w = document.querySelector<HTMLElement>('[data-qw]');
+  if (w) {
+    const fab = w.querySelector<HTMLButtonElement>('.qw-fab')!;
+    const panel = w.querySelector<HTMLElement>('.qw-panel')!;
+    const f = panel.querySelector('form')!;
+    const ok = panel.querySelector<HTMLElement>('.qw-ok')!;
+    const msg = panel.querySelector<HTMLElement>('.qw-msg')!;
+    const send = panel.querySelector<HTMLButtonElement>('.qw-send')!;
+    let opened = 0;
+    const open = (plan?: string) => {
+      panel.hidden = false; fab.setAttribute('aria-expanded', 'true'); w.classList.add('on'); opened = Date.now();
+      if (plan) { const r = f.querySelector<HTMLInputElement>(`input[name="plan"][value="${plan}"]`); if (r) r.checked = true; }
+      if (!ok.hidden) { ok.hidden = true; f.hidden = false; }
+      setTimeout(() => f.querySelector<HTMLInputElement>('input[name="name"]')?.focus(), 50);
+    };
+    const close = () => { panel.hidden = true; fab.setAttribute('aria-expanded', 'false'); w.classList.remove('on'); };
+    fab.addEventListener('click', () => (panel.hidden ? open() : close()));
+    w.querySelector('.qw-x')!.addEventListener('click', close);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) close(); });
+    document.addEventListener('click', (e) => {
+      const trg = (e.target as Element).closest<HTMLElement>('[data-quote]');
+      if (trg) { e.preventDefault(); open(trg.dataset.quote); }
+    });
+
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.hidden = true;
+      f.querySelectorAll('.bad').forEach((el) => el.classList.remove('bad'));
+      const bad = [...f.querySelectorAll<HTMLInputElement>('input[required], input[name="email"]')].filter((i) => (i.required && !i.value.trim()) || !i.checkValidity());
+      if (bad.length) { bad.forEach((i) => i.closest('label')?.classList.add('bad')); bad[0].focus(); msg.textContent = w.dataset.req!; msg.hidden = false; return; }
+      const d = new FormData(f);
+      const v = (k: string) => String(d.get(k) || '').trim();
+      const done = () => { f.hidden = true; ok.hidden = false; f.reset(); };
+      if (v('website') || Date.now() - opened < 2500) { done(); return; }
+      const plan = v('plan');
+      const note = ['[Báo giá từ website]', `Gói: ${plan === '?' ? 'Chưa rõ' : plan}`, v('users') && `Số người dùng: ${v('users')}`].filter(Boolean).join(' · ');
+      const body = JSON.stringify({
+        company: v('company'), name: v('name'), position: '', phone: v('phone'), email: v('email'),
+        size: v('users'), industry: '', need: 'Đăng ký dùng thử / mua bản quyền // Sign up for a trial / purchase a subscription',
+        source: 'Website', note, page: location.href, lang: document.documentElement.lang,
+      });
+      send.disabled = true; const label = send.textContent; send.textContent = w.dataset.sending!;
+      try {
+        await fetch(w.dataset.hook!, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body });
+        done();
+      } catch { msg.textContent = w.dataset.err!; msg.hidden = false; }
+      finally { send.disabled = false; send.textContent = label; }
+    });
+  }
+</script>
+
+<style>
+  .qw { position: fixed; right: 22px; bottom: 80px; z-index: 45; font-family: var(--font); }
+  .qw-fab { display: inline-flex; align-items: center; gap: 9px; height: 48px; padding: 0 18px 0 14px; border: 0; border-radius: 999px; cursor: pointer; font: 600 14.5px var(--font); color: #fff; background: linear-gradient(100deg, #2350f0, #5b4bff); box-shadow: 0 14px 30px -12px rgb(35 80 240 / .75), inset 0 1px 0 #ffffff40; transition: transform .2s, box-shadow .2s; }
+  .qw-fab:hover { transform: translateY(-2px); box-shadow: 0 18px 34px -12px rgb(35 80 240 / .85); }
+  .qw-fab svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .qw-s { display: none; }
+  .qw.on .qw-fab { background: #0c0e14; }
+  .qw-panel { position: absolute; right: 0; bottom: 60px; width: 360px; max-height: calc(100vh - 170px); overflow: auto; background: #fff; border-radius: 20px; box-shadow: 0 0 0 1px #e3e8f3, 0 30px 60px -20px rgb(12 14 20 / .35); }
+  .qw-panel[hidden] { display: none; }
+  .qw-head { display: flex; justify-content: space-between; gap: 10px; padding: 18px 18px 14px; background: linear-gradient(110deg, #e4f8f4, #e8f0ff 55%, #efebff); border-radius: 20px 20px 0 0; }
+  .qw-head b { font: 600 17px var(--font-d); color: var(--ink); }
+  .qw-head p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .qw-x { flex: none; width: 30px; height: 30px; border: 0; border-radius: 50%; background: #ffffffb3; font-size: 20px; line-height: 1; cursor: pointer; color: var(--ink); }
+  .qw form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px 18px 18px; }
+  .qw form[hidden] { display: none; }
+  .qw .w { grid-column: 1 / -1; }
+  .qw label { display: grid; gap: 4px; font-size: 12px; font-weight: 500; color: #3b4050; }
+  .qw input:not([type="radio"]) { width: 100%; box-sizing: border-box; height: 38px; padding: 0 11px; font: 400 14px var(--font); color: var(--ink); background: #f6f8fc; border: 1px solid #e1e6f0; border-radius: 10px; }
+  .qw input:not([type="radio"]):focus { outline: none; background: #fff; border-color: #3370ff; box-shadow: 0 0 0 3px rgb(51 112 255 / .15); }
+  .qw label.bad input { border-color: #e5484d; background: #fff6f6; }
+  .qw-plans { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .qw-plans legend { font-size: 12px; font-weight: 500; color: #3b4050; margin-bottom: 6px; padding: 0; }
+  .qw-chip { display: inline-flex !important; align-items: center; height: 32px; padding: 0 12px; border-radius: 999px; background: #f3f6fd; box-shadow: inset 0 0 0 1px #dfe5f2; font-size: 13px !important; cursor: pointer; }
+  .qw-chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .qw-chip:has(input:checked) { background: #e8f0ff; color: #2350f0; box-shadow: inset 0 0 0 1.5px #3370ff; }
+  .qw-chip:has(input:focus-visible) { outline: 2px solid #3370ff; outline-offset: 2px; }
+  .qw-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .qw-msg { margin: 0; font-size: 12.5px; color: #d13438; }
+  .qw-send { height: 42px; border: 0; border-radius: 12px; font: 600 14.5px var(--font); color: #fff; background: #3370ff; cursor: pointer; margin-top: 4px; }
+  .qw-send:hover { background: #2350f0; }
+  .qw-send:disabled { opacity: .7; cursor: progress; }
+  .qw-ok { display: grid; justify-items: center; text-align: center; gap: 6px; padding: 28px 22px 30px; }
+  .qw-ok[hidden] { display: none; }
+  .qw-ok span { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: #e9fbef; color: #1a9d4b; }
+  .qw-ok svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .qw-ok b { font: 600 17px var(--font-d); }
+  .qw-ok p { margin: 0; font-size: 13.5px; color: var(--muted); }
+  @media (max-width: 560px) {
+    .qw { right: 14px; bottom: 78px; }
+    .qw-fab { height: 44px; padding: 0 14px 0 12px; }
+    .qw-l { display: none; } .qw-s { display: inline; }
+    .qw-panel { position: fixed; left: 10px; right: 10px; bottom: 132px; width: auto; max-height: calc(100vh - 200px); }
+  }
+  @media print { .qw { display: none; } }
+</style>
