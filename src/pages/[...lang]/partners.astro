@@ -1,6 +1,5 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import VerifiedBadge from '../../components/VerifiedBadge.astro';
 import ServiceCards from '../../components/ServiceCards.astro';
 import { t, href, langPaths, type Lang } from '../../i18n';
 import { partners as p, partnerPage as pp, home, lark, svcIcons, homeHero, img } from '../../data/content';
@@ -40,7 +39,6 @@ const benIcons = ['revenue', 'smile', 'globe', 'growth'];
           <a href="#contact" class="btn">{t('Contact us', lang)}</a>
           <a href={href(lang, '/lark')} class="btn btn-2">{t('Learn more', lang)}</a>
         </div>
-        <div class="p-vb"><VerifiedBadge lang={lang} /></div>
       </div>
       <div class="ph-art"><img src={off('tw-docs')} alt="Lark Docs, Sheets, Mindnotes and Slides working together" width="1920" height="1080" fetchpriority="high" /></div>
     </div>
@@ -152,7 +150,6 @@ const benIcons = ['revenue', 'smile', 'globe', 'growth'];
 </Layout>
 
 <style>
-  .p-vb { margin-top: 18px; }
   .ph { padding-block: clamp(48px, 7vw, 96px) clamp(40px, 6vw, 80px); background: radial-gradient(60% 80% at 85% 30%, #dfe8ff 0%, transparent 70%), var(--bg); }
   .ph-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
   .ph .display { font-size: clamp(32px, 4vw, 52px); margin: 20px 0 16px; }
