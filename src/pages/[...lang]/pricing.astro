@@ -19,12 +19,10 @@ const SIGNUP = 'https://www.larksuite.com/global/register';
 const c = {
   title: { en: 'Lark plans and pricing', vi: 'Bảng giá các gói Lark', zh: 'Lark 套餐与价格' },
   sub: { en: 'Four plans, from free for small teams to Enterprise. Spark helps you pick the right plan, buy the licences and roll Lark out across your company.', vi: 'Bốn gói, từ miễn phí cho nhóm nhỏ đến Enterprise cho doanh nghiệp lớn. Spark tư vấn chọn gói, cung cấp bản quyền và triển khai Lark cho toàn công ty.', zh: '四个套餐，从小团队免费版到大型企业版。Spark 协助选型、提供授权，并在全公司落地 Lark。' },
-  monthly: { en: 'Monthly', vi: 'Theo tháng', zh: '按月' },
-  yearly: { en: 'Yearly', vi: 'Theo năm', zh: '按年' },
-  save: { en: 'Save 16.6%', vi: 'Tiết kiệm 16,6%', zh: '节省 16.6%' },
+  annual: { en: 'Annual subscription', vi: 'Đăng ký theo năm', zh: '按年订阅' },
   unit: { en: '/ user / month', vi: '/ người dùng / tháng', zh: '/ 用户 / 月' },
   billY: { en: 'Billed annually', vi: 'Thanh toán theo năm', zh: '按年计费' },
-  billM: { en: 'Billed monthly', vi: 'Thanh toán theo tháng', zh: '按月计费' },
+  perYear: { en: 'per user per year', vi: 'mỗi người dùng / năm', zh: '每用户每年' },
   free: { en: 'Free forever, no credit card', vi: 'Miễn phí, không cần thẻ', zh: '永久免费，无需信用卡' },
   custom: { en: 'Custom quote', vi: 'Báo giá riêng', zh: '定制报价' },
   customSub: { en: 'Based on headcount and needs', vi: 'Theo số người dùng và nhu cầu', zh: '根据人数与需求' },
@@ -151,14 +149,10 @@ const nm = (n: string | T) => (typeof n === 'string' ? n : L(n));
       </div>
 
       <div class="pr-bar">
-        <div class="pr-tg" role="group" aria-label="Billing">
-          <button type="button" data-bill="m">{L(c.monthly)}</button>
-          <button type="button" data-bill="y" class="on">{L(c.yearly)} <em>{L(c.save)}</em></button>
-        </div>
-        <small class="muted">USD · {L({ en: 'excl. tax', vi: 'chưa gồm thuế', zh: '不含税' })}</small>
+        <span class="pr-annual"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="13" rx="3" /><path d="M3 8h14M7 2.5v3M13 2.5v3" /></svg>{L(c.annual)} · USD · {L({ en: 'excl. tax', vi: 'chưa gồm thuế', zh: '不含税' })}</span>
       </div>
 
-      <div class="pr-grid" data-bill-root data-mode="y">
+      <div class="pr-grid">
         {plans.map((p) => (
           <article class:list={['pr-card', `pc-${p.id}`, { hot: p.hot }]}>
             {p.hot && <span class="pr-pop">{L(c.popular)}</span>}
@@ -171,8 +165,8 @@ const nm = (n: string | T) => (typeof n === 'string' ? n : L(n));
                 <><b><span>$0</span></b><small>{L(c.free)}</small></>
               ) : (
                 <>
-                  <b><span class="y">${p.y}</span><span class="m">${p.m}</span><i>{L(c.unit)}</i></b>
-                  <small><span class="y">{L(c.billY)}</span><span class="m">{L(c.billM)}</span></small>
+                  <b><span>${p.y}</span><i>{L(c.unit)}</i></b>
+                  <small>{L(c.billY)} · ${Number(p.y) * 12} {L(c.perYear)}</small>
                 </>
               )}
             </div>
@@ -249,24 +243,12 @@ const nm = (n: string | T) => (typeof n === 'string' ? n : L(n));
   </section>
 </Layout>
 
-<script>
-  document.querySelectorAll<HTMLButtonElement>('[data-bill]').forEach((b) => {
-    b.addEventListener('click', () => {
-      const root = document.querySelector<HTMLElement>('[data-bill-root]')!;
-      root.dataset.mode = b.dataset.bill!;
-      document.querySelectorAll('[data-bill]').forEach((x) => x.classList.toggle('on', x === b));
-    });
-  });
-</script>
-
 <style>
   .pr-hero { text-align: center; }
   .pr-hero .lead { margin-inline: auto; }
+  .pr-annual { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 500; color: #2350f0; background: #fff; box-shadow: inset 0 0 0 1px #d6e1fb; }
+  .pr-annual svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   .pr-bar { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 28px 0 28px; }
-  .pr-tg { display: inline-flex; padding: 4px; border-radius: 12px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
-  .pr-tg button { border: 0; background: none; font: 500 14px var(--font); color: var(--muted); padding: 8px 16px; border-radius: 9px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
-  .pr-tg button.on { background: var(--ink); color: #fff; }
-  .pr-tg em { font-style: normal; font-size: 11.5px; font-weight: 600; color: #1a9d4b; background: #e9fbef; padding: 2px 7px; border-radius: 6px; }
   .pr-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; text-align: left; }
   .pr-card { position: relative; display: flex; flex-direction: column; background: var(--paper); border-radius: var(--radius); box-shadow: inset 0 0 0 1px var(--line); padding: 26px 22px 24px; }
   .pr-card.hot { box-shadow: inset 0 0 0 2px var(--accent), 0 24px 48px -30px rgb(35 80 240 / .6); }
@@ -277,7 +259,6 @@ const nm = (n: string | T) => (typeof n === 'string' ? n : L(n));
   .pr-price b i { font: 400 13.5px var(--font); color: var(--muted); letter-spacing: 0; }
   .pr-price .pr-custom { font-size: 28px; padding-top: 8px; }
   .pr-price small { display: block; margin-top: 8px; color: var(--muted); font-size: 13px; }
-  [data-mode="y"] .m, [data-mode="m"] .y { display: none; }
   .pr-cta { width: 100%; }
   .pr-feats { list-style: none; padding: 18px 0 0; margin: 20px 0 0; border-top: 1px solid var(--line); display: grid; gap: 10px; font-size: 14px; }
   .pr-feats li { display: flex; gap: 9px; align-items: flex-start; line-height: 1.4; }
@@ -333,8 +314,6 @@ const nm = (n: string | T) => (typeof n === 'string' ? n : L(n));
   .pr-price b span { color: var(--ink); }
   .pr-card .pr-cta.btn-2 { background: #fff; color: #3370ff; box-shadow: inset 0 0 0 1px #9db8ff; }
   .pr-card .pr-cta.btn-2:hover { background: #f3f7ff; box-shadow: inset 0 0 0 1px #3370ff; }
-  .pr-tg { background: #fff; box-shadow: inset 0 0 0 1px #dfe6f5; }
-  .pr-tg button.on { background: #e8f0ff; color: #2350f0; }
   .pr-tbl-wrap { box-shadow: inset 0 0 0 1px #dfe6f5; }
   .pr-tbl thead th { background: #f7f9ff; }
   .pr-tbl .hot, .pr-tbl thead th.hot { background: #f1f5ff; }
@@ -356,9 +335,7 @@ const nm = (n: string | T) => (typeof n === 'string' ? n : L(n));
   .pr-card:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 40%, #dfe6f5), 0 26px 50px -32px color-mix(in srgb, var(--c) 70%, transparent); }
   .pr-card.hot:hover { box-shadow: inset 0 0 0 2px #3370ff, 0 30px 56px -30px rgb(51 112 255 / .7); }
   .pr-cta { transition: background-color .2s, box-shadow .2s, transform .15s, color .2s; }
-  .pr-cta:active, .pr-tg button:active { transform: scale(.98); }
-  .pr-tg button { transition: background-color .2s, color .2s; }
-  .pr-tg button:not(.on):hover { background: #f3f6fd; color: var(--ink); }
+  .pr-cta:active { transform: scale(.98); }
   .pr-tbl tbody tr:not(.grp) { transition: background-color .15s; }
   .pr-tbl tbody tr:not(.grp):hover th, .pr-tbl tbody tr:not(.grp):hover td { background: #f7f9ff; }
   .pr-tbl tbody tr:not(.grp):hover td.hot { background: #eaf0ff; }
