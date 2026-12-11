@@ -1,0 +1,186 @@
+---
+/**
+ * Consultation form. Posts to a Lark Base workflow webhook ("When a webhook is received" -> "Add record"
+ * into table "Yêu cầu tư vấn"). Select values must match the Base options exactly, so `v` stays Vietnamese
+ * while the label shown follows the page language.
+ */
+import { contact } from '../data/content';
+interface Props { lang: 'en' | 'vi' | 'zh' }
+const { lang } = Astro.props;
+type T = { en: string; vi: string; zh: string };
+const L = (o: T) => o[lang] ?? o.en;
+
+const industries: [string, T][] = [
+  ['Bán lẻ', { en: 'Retail', vi: 'Bán lẻ', zh: '零售' }],
+  ['Sản xuất', { en: 'Manufacturing', vi: 'Sản xuất', zh: '制造' }],
+  ['Thương mại', { en: 'Trading', vi: 'Thương mại', zh: '贸易' }],
+  ['F&B', { en: 'F&B', vi: 'F&B', zh: '餐饮' }],
+  ['Công nghệ', { en: 'Technology', vi: 'Công nghệ', zh: '科技' }],
+  ['Logistics', { en: 'Logistics', vi: 'Logistics', zh: '物流' }],
+  ['Xây dựng', { en: 'Construction', vi: 'Xây dựng', zh: '建筑' }],
+  ['Đào tạo', { en: 'Education', vi: 'Đào tạo', zh: '教育培训' }],
+  ['Chăm sóc sức khoẻ', { en: 'Healthcare', vi: 'Chăm sóc sức khoẻ', zh: '医疗健康' }],
+  ['Marketing/Agency', { en: 'Marketing / Agency', vi: 'Marketing / Agency', zh: '营销 / 代理' }],
+  ['Khác', { en: 'Other', vi: 'Khác', zh: '其他' }],
+];
+const needs: [string, T][] = [
+  ['Tìm hiểu tổng quan về Lark /Learn more about Lark', { en: 'Learn more about Lark', vi: 'Tìm hiểu tổng quan về Lark', zh: '了解 Lark' }],
+  ['Tư vấn gói phù hợp/ Get recommendations on the most suitable plan', { en: 'Find the right plan', vi: 'Tư vấn gói phù hợp', zh: '推荐合适的套餐' }],
+  ['Đăng ký dùng thử / mua bản quyền // Sign up for a trial / purchase a subscription', { en: 'Trial or purchase', vi: 'Dùng thử / mua bản quyền', zh: '试用或购买' }],
+  ['Tư vấn triển khai/ Receive implementation consultation', { en: 'Implementation support', vi: 'Tư vấn triển khai', zh: '实施咨询' }],
+  ['Tìm hiểu ứng dụng cho team/ Explore use cases for your team or department', { en: 'Use cases for my team', vi: 'Ứng dụng cho team', zh: '团队应用场景' }],
+  ['Khác', { en: 'Other', vi: 'Khác', zh: '其他' }],
+];
+const sources: [string, T][] = [
+  ['Website', { en: 'Website', vi: 'Website', zh: '官网' }],
+  ['Facebook', { en: 'Facebook', vi: 'Facebook', zh: 'Facebook' }],
+  ['Webinar / Sự kiện', { en: 'Webinar / Event', vi: 'Webinar / Sự kiện', zh: '线上讲座 / 活动' }],
+  ['Nhân viên tư vấn/ Advisor', { en: 'Spark advisor', vi: 'Nhân viên tư vấn', zh: '顾问介绍' }],
+  ['Bạn bè / Đối tác giới thiệu / Friends', { en: 'Friend or partner', vi: 'Bạn bè / đối tác giới thiệu', zh: '朋友 / 伙伴推荐' }],
+  ['Cộng đồng / Group', { en: 'Community / Group', vi: 'Cộng đồng / Group', zh: '社群' }],
+  ['Khác', { en: 'Other', vi: 'Khác', zh: '其他' }],
+];
+const sizes = ['1-20', '21-50', '51-200', '201-500', '500+'];
+
+const t = {
+  title: { en: 'Request a Lark consultation', vi: 'Đăng ký tư vấn Lark', zh: '预约 Lark 咨询' },
+  sub: { en: 'Leave your details and the Spark team will get back to you.', vi: 'Để lại thông tin, đội ngũ Spark sẽ liên hệ lại với Anh/Chị.', zh: '留下您的信息，Spark 团队将与您联系。' },
+  company: { en: 'Company', vi: 'Tên doanh nghiệp', zh: '公司名称' },
+  name: { en: 'Your name', vi: 'Họ và tên', zh: '姓名' },
+  position: { en: 'Position', vi: 'Chức vụ', zh: '职位' },
+  phone: { en: 'Phone', vi: 'Số điện thoại', zh: '电话' },
+  email: { en: 'Work email', vi: 'Email', zh: '邮箱' },
+  size: { en: 'Team size', vi: 'Quy mô nhân sự', zh: '团队规模' },
+  industry: { en: 'Industry', vi: 'Lĩnh vực', zh: '行业' },
+  need: { en: 'What do you need?', vi: 'Nhu cầu hiện tại', zh: '当前需求' },
+  source: { en: 'How did you hear about Lark?', vi: 'Biết đến Lark qua', zh: '了解 Lark 的渠道' },
+  note: { en: 'Anything else? (current challenges, number of users, goals)', vi: 'Ghi chú thêm (bài toán đang gặp, số người dùng dự kiến, mục tiêu)', zh: '补充说明（当前问题、预计用户数、目标）' },
+  pick: { en: 'Select', vi: 'Chọn', zh: '请选择' },
+  people: { en: 'people', vi: 'người', zh: '人' },
+  send: { en: 'Send request', vi: 'Gửi đăng ký', zh: '提交' },
+  sending: { en: 'Sending…', vi: 'Đang gửi…', zh: '提交中…' },
+  okH: { en: 'Thank you!', vi: 'Cảm ơn Anh/Chị!', zh: '感谢您的提交！' },
+  okP: { en: 'We have received your request. The Spark team will contact you soon.', vi: 'Spark đã nhận được thông tin. Đội ngũ tư vấn sẽ liên hệ với Anh/Chị sớm.', zh: '我们已收到您的信息，Spark 团队会尽快与您联系。' },
+  again: { en: 'Send another request', vi: 'Gửi thêm yêu cầu', zh: '再次提交' },
+  err: { en: 'Could not send. Please try again or call us directly.', vi: 'Chưa gửi được. Vui lòng thử lại hoặc gọi trực tiếp cho Spark.', zh: '提交失败，请重试或直接致电。' },
+  req: { en: 'Please fill in the required fields.', vi: 'Vui lòng điền các ô bắt buộc.', zh: '请填写必填项。' },
+  privacy: { en: 'Your details are only used to contact you about Lark.', vi: 'Thông tin chỉ dùng để Spark liên hệ tư vấn về Lark.', zh: '您的信息仅用于 Lark 咨询联系。' },
+};
+---
+<form class="cf" data-cf data-hook={contact.webhook} data-err={L(t.err)} data-req={L(t.req)} data-sending={L(t.sending)} novalidate>
+  <div class="cf-head">
+    <h3>{L(t.title)}</h3>
+    <p>{L(t.sub)}</p>
+  </div>
+
+  <div class="cf-grid">
+    <label class="cf-f"><span>{L(t.company)} <i>*</i></span><input name="company" required autocomplete="organization" maxlength="120" /></label>
+    <label class="cf-f"><span>{L(t.name)} <i>*</i></span><input name="name" required autocomplete="name" maxlength="80" /></label>
+    <label class="cf-f"><span>{L(t.position)} <i>*</i></span><input name="position" required autocomplete="organization-title" maxlength="80" /></label>
+    <label class="cf-f"><span>{L(t.phone)} <i>*</i></span><input name="phone" type="tel" required autocomplete="tel" inputmode="tel" pattern="[0-9 +().\-]{8,20}" maxlength="20" /></label>
+    <label class="cf-f cf-w"><span>{L(t.email)} <i>*</i></span><input name="email" type="email" required autocomplete="email" maxlength="120" /></label>
+    <label class="cf-f"><span>{L(t.size)}</span>
+      <select name="size"><option value="">{L(t.pick)}</option>{sizes.map((s) => <option value={s}>{s} {L(t.people)}</option>)}</select>
+    </label>
+    <label class="cf-f"><span>{L(t.industry)}</span>
+      <select name="industry"><option value="">{L(t.pick)}</option>{industries.map(([v, l]) => <option value={v}>{L(l)}</option>)}</select>
+    </label>
+    <label class="cf-f"><span>{L(t.need)}</span>
+      <select name="need"><option value="">{L(t.pick)}</option>{needs.map(([v, l]) => <option value={v}>{L(l)}</option>)}</select>
+    </label>
+    <label class="cf-f"><span>{L(t.source)}</span>
+      <select name="source">{sources.map(([v, l], i) => <option value={v} selected={i === 0}>{L(l)}</option>)}</select>
+    </label>
+    <label class="cf-f cf-w"><span>{L(t.note)}</span><textarea name="note" rows="3" maxlength="1500"></textarea></label>
+    <label class="cf-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+  </div>
+
+  <p class="cf-msg" role="alert" hidden></p>
+  <div class="cf-foot">
+    <button type="submit" class="cf-btn">{L(t.send)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+    <small>{L(t.privacy)}</small>
+  </div>
+
+  <div class="cf-ok" hidden>
+    <span class="cf-tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
+    <h3>{L(t.okH)}</h3>
+    <p>{L(t.okP)}</p>
+    <button type="button" class="cf-again">{L(t.again)}</button>
+  </div>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-cf]').forEach((f) => {
+    const started = Date.now();
+    const msg = f.querySelector<HTMLElement>('.cf-msg')!;
+    const ok = f.querySelector<HTMLElement>('.cf-ok')!;
+    const btn = f.querySelector<HTMLButtonElement>('.cf-btn')!;
+    const label = btn.innerHTML;
+    const show = (t: string) => { msg.textContent = t; msg.hidden = false; };
+
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.hidden = true;
+      f.querySelectorAll('.bad').forEach((el) => el.classList.remove('bad'));
+      const bad = [...f.querySelectorAll<HTMLInputElement>('input[required]')].filter((i) => !i.value.trim() || !i.checkValidity());
+      if (bad.length) { bad.forEach((i) => i.closest('.cf-f')?.classList.add('bad')); bad[0].focus(); show(f.dataset.req!); return; }
+
+      const d = new FormData(f);
+      // Bots: honeypot filled or submitted faster than a person could type.
+      if (String(d.get('website') || '') || Date.now() - started < 3000) { f.classList.add('sent'); ok.hidden = false; return; }
+
+      const v = (k: string) => String(d.get(k) || '').trim();
+      const body = JSON.stringify({
+        company: v('company'), name: v('name'), position: v('position'), phone: v('phone'), email: v('email'),
+        size: v('size'), industry: v('industry'), need: v('need'), source: v('source') || 'Website', note: v('note'),
+        page: location.href, lang: document.documentElement.lang,
+      });
+      btn.disabled = true; btn.textContent = f.dataset.sending!;
+      try {
+        // text/plain + no-cors: a "simple" request the browser may send cross-origin; Lark parses the JSON body.
+        await fetch(f.dataset.hook!, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body });
+        f.classList.add('sent'); ok.hidden = false; f.reset();
+      } catch {
+        show(f.dataset.err!);
+      } finally {
+        btn.disabled = false; btn.innerHTML = label;
+      }
+    });
+    f.querySelector('.cf-again')!.addEventListener('click', () => { f.classList.remove('sent'); ok.hidden = true; });
+  });
+</script>
+
+<style>
+  .cf { position: relative; background: #fff; color: var(--ink); border-radius: 22px; padding: 26px 26px 22px; box-shadow: 0 0 0 1px #ffffff26, 0 30px 60px -30px #000c; }
+  .cf-head h3 { margin: 0; font: 600 21px/1.25 var(--font-d); letter-spacing: -.01em; }
+  .cf-head p { margin: 6px 0 18px; color: var(--muted); font-size: 14px; }
+  .cf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+  .cf-f { display: grid; gap: 6px; font-size: 13px; color: #3b4050; font-weight: 500; }
+  .cf-f i { color: var(--accent); font-style: normal; }
+  .cf-w { grid-column: 1 / -1; }
+  .cf input, .cf select, .cf textarea { width: 100%; box-sizing: border-box; font: 400 14.5px/1.4 var(--font); color: var(--ink); background: #f6f7fb; border: 1px solid #e3e6ef; border-radius: 12px; padding: 11px 13px; transition: border-color .2s, background-color .2s, box-shadow .2s; }
+  .cf select { appearance: none; padding-right: 34px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23646a78' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 11px center; background-size: 16px; cursor: pointer; }
+  .cf textarea { resize: vertical; min-height: 84px; }
+  .cf input:hover, .cf select:hover, .cf textarea:hover { border-color: #cdd3e3; }
+  .cf input:focus, .cf select:focus, .cf textarea:focus { outline: none; background-color: #fff; border-color: var(--accent); box-shadow: 0 0 0 4px rgb(35 80 240 / .12); }
+  .cf-f.bad input { border-color: #e5484d; background-color: #fff6f6; }
+  .cf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .cf-msg { margin: 12px 0 0; font-size: 13px; color: #d13438; }
+  .cf-foot { display: flex; align-items: center; gap: 14px; margin-top: 18px; flex-wrap: wrap; }
+  .cf-foot small { color: var(--muted); font-size: 12px; flex: 1; min-width: 180px; }
+  .cf-btn { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 12px; padding: 12px 20px; font: 600 15px var(--font); color: #fff; background: var(--accent); cursor: pointer; box-shadow: 0 10px 24px -12px rgb(35 80 240 / .8); transition: transform .2s, box-shadow .2s, background-color .2s; }
+  .cf-btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+  .cf-btn:hover { background: #1b43d6; transform: translateY(-1px); box-shadow: 0 14px 28px -12px rgb(35 80 240 / .9); }
+  .cf-btn:hover svg { transform: translateX(3px); }
+  .cf-btn:disabled { opacity: .7; cursor: progress; transform: none; }
+  .cf.sent > :not(.cf-ok) { visibility: hidden; }
+  .cf-ok { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; gap: 8px; padding: 30px; }
+  .cf-ok[hidden] { display: none; }
+  .cf-tick { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: #e9fbef; color: #1a9d4b; margin-bottom: 6px; }
+  .cf-tick svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .cf-ok h3 { margin: 0; font: 600 22px var(--font-d); }
+  .cf-ok p { margin: 0; color: var(--muted); max-width: 340px; font-size: 14.5px; }
+  .cf-again { margin-top: 10px; border: 1px solid #dfe3ee; background: #fff; border-radius: 10px; padding: 9px 16px; font: 500 14px var(--font); color: var(--ink); cursor: pointer; }
+  .cf-again:hover { border-color: var(--accent); color: var(--accent); }
+  @media (max-width: 560px) { .cf { padding: 20px 18px 18px; } .cf-grid { grid-template-columns: 1fr; } }
+</style>

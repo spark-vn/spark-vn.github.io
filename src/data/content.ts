@@ -13,6 +13,8 @@ export const contact = {
   linkedin: 'https://www.linkedin.com/company/sparktech-lark-platinum-partner/posts/?feedView=all',
   site: 'https://sparktech.top',
   form: 'https://y0z8ee0s0xq.feishu.cn/share/base/form/shrcnEXTYQjgQoMVqieukEACXKc',
+  // Lark Base workflow "Webhook": adds a row to table "Yêu cầu tư vấn" (Spark Lark客户跟进看板).
+  webhook: 'https://y0z8ee0s0xq.feishu.cn/base/workflow/webhook/event/RBq5aNG2NwrZY3ht0D0cw4Ton6c',
   qr: [
     { img: '/images/qr-weng-jia-jun.png', label: 'Weng Jia Jun', via: 'Lark' },
     { img: '/images/qr-tina.png', label: 'Tina', via: 'Lark' },

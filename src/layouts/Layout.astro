@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { t, href, stripLang, langs, langLabel, htmlLang, type Lang } from '../i18n';
 import { products, contact, img } from '../data/content';
+import ContactForm from '../components/ContactForm.astro';
 
 interface Props {
   lang: Lang; title?: string; description?: string;
@@ -147,13 +148,7 @@ const year = new Date().getFullYear();
             ))}
           </div>
           </div>
-          <div class="ftr-form">
-            <div class="ff-head">
-              <b>{L({ en: 'Request a Lark consultation', vi: 'Đăng ký tư vấn Lark', zh: '预约 Lark 咨询' })}</b>
-              <a href={contact.form} target="_blank" rel="noopener">{L({ en: 'Open in new tab', vi: 'Mở trong tab mới', zh: '新窗口打开' })} ↗</a>
-            </div>
-            <iframe src={contact.form} title={L({ en: 'Lark consultation form', vi: 'Form đăng ký tư vấn Lark', zh: 'Lark 咨询表单' })} loading="lazy"></iframe>
-          </div>
+          <ContactForm lang={lang} />
         </div>
 
         <div class="ftr-links">
@@ -251,10 +246,6 @@ const year = new Date().getFullYear();
   .ci { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(145deg, #2f5bff33, #2f5bff14); box-shadow: inset 0 0 0 1px #6f8cff40; flex: none; }
   .ci svg { width: 17px; height: 17px; fill: none; stroke: #a9bbff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .qrs { display: flex; gap: 10px; margin-top: 28px; }
-  .ftr-form { background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 0 0 1px #ffffff26, 0 30px 60px -30px #000c; }
-  .ff-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 18px; border-bottom: 1px solid #e8eaf2; color: var(--ink); font-size: 14px; }
-  .ff-head a { color: var(--brand, #2350f0); font-size: 13px; white-space: nowrap; }
-  .ftr-form iframe { display: block; width: 100%; height: 620px; border: 0; background: #f5f6fa; }
   .qrs figure { margin: 0; background: #fff; color: var(--ink); border-radius: 14px; padding: 8px; text-align: center; }
   .qrs img { width: 84px; height: 84px; border-radius: 6px; }
   .qrs figcaption { display: grid; font-size: 11.5px; margin-top: 4px; line-height: 1.3; color: var(--muted); max-width: 84px; overflow-wrap: anywhere; }
