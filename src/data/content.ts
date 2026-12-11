@@ -2,15 +2,20 @@
 // Vietnamese and Chinese come from the original site's translation table via t() - see src/i18n.
 
 export const contact = {
-  phone: '+84 359791893',
-  email: 'wengjiajun@sparklark.group',
+  phone: '0908 958 993',
+  phoneIntl: '+84908958993',
+  email: 'anniebui@sparklark.group',
+  hours: { en: 'Mon-Fri, 8:00-17:00', vi: 'Thứ 2 - Thứ 6, 8:00-17:00', zh: '周一至周五 8:00-17:00' },
+  founded: '2025',
   wechat: '13987177342',
   address: 'Tầng 1, Số 140 Đường B2, Phường An Khánh, Thành phố Hồ Chí Minh, Việt Nam',
   legalVi: 'CÔNG TY TNHH CÔNG NGHỆ SPARK',
   legalEn: 'SPARK TECHNOLOGY COMPANY LIMITED',
   taxCode: '0318871464',
   tiktok: 'https://www.tiktok.com/@sparktech.larkpartner',
-  linkedin: 'https://www.linkedin.com/company/sparktech-lark-platinum-partner/posts/?feedView=all',
+  linkedin: 'https://www.linkedin.com/company/sparktech-lark-platinum-partner/',
+  facebook: 'https://www.facebook.com/sparktechnology.vn',
+  maps: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('140 Đường B2, Phường An Khánh, Thành phố Hồ Chí Minh, Việt Nam'),
   site: 'https://sparktech.top',
   form: 'https://y0z8ee0s0xq.feishu.cn/share/base/form/shrcnEXTYQjgQoMVqieukEACXKc',
   // Lark Base workflow "Webhook": adds a row to table "Yêu cầu tư vấn" (Spark Lark客户跟进看板).
