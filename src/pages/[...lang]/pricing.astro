@@ -153,9 +153,9 @@ const nm = (n: string | T) => (typeof n === 'string' ? n : L(n));
 
       <div class="pr-grid" data-bill-root data-mode="y">
         {plans.map((p) => (
-          <article class:list={['pr-card', { hot: p.hot }]}>
+          <article class:list={['pr-card', `pc-${p.id}`, { hot: p.hot }]}>
             {p.hot && <span class="pr-pop">{L(c.popular)}</span>}
-            <h2 class="h3">{p.name}</h2>
+            <div class="pr-top"><span class="pr-dot" aria-hidden="true"></span><h2 class="h3">{p.name}</h2></div>
             <p class="pr-desc">{L(p.desc)}</p>
             <div class="pr-price">
               {p.m === undefined ? (
@@ -210,8 +210,8 @@ const nm = (n: string | T) => (typeof n === 'string' ? n : L(n));
     <div class="wrap">
       <div class="head"><div><h2 class="h2">{L(c.addTitle)}</h2><p class="lead">{L(c.addSub)}</p></div></div>
       <div class="grid g4 pr-add">
-        {addons.map((a) => (
-          <div class="card">
+        {addons.map((a, i) => (
+          <div class={`card pr-ad ad${i}`}>
             <h3 class="h4">{nm(a.name)}</h3>
             <p class="pr-add-p"><b>{a.price}</b> <span>{L(a.per)}</span></p>
             <p class="small muted">{L(a.d)}</p>
@@ -226,7 +226,7 @@ const nm = (n: string | T) => (typeof n === 'string' ? n : L(n));
       <div class="head"><div><h2 class="h2">{L(c.whyTitle)}</h2></div></div>
       <div class="grid g3">
         {why.map(([h, d], i) => (
-          <div class="card pr-why"><span class="pr-n">0{i + 1}</span><h3 class="h4">{L(h)}</h3><p class="small muted">{L(d)}</p></div>
+          <div class="card pr-why"><span class={`pr-n n${i}`}>0{i + 1}</span><h3 class="h4">{L(h)}</h3><p class="small muted">{L(d)}</p></div>
         ))}
       </div>
       <div class="pr-final">
@@ -296,6 +296,49 @@ const nm = (n: string | T) => (typeof n === 'string' ? n : L(n));
   .pr-why .h4 { margin-bottom: 6px; }
   .pr-final { margin-top: 28px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding: 28px 32px; border-radius: var(--radius); background: var(--night); color: #fff; }
   .pr-final .muted { color: #9aa1bd; margin: 6px 0 0; }
+
+  /* colour layer */
+  .pr-hero { position: relative; overflow: hidden; background:
+      radial-gradient(60% 55% at 18% 0%, rgb(0 214 185 / .16), transparent 70%),
+      radial-gradient(55% 60% at 85% 5%, rgb(123 97 255 / .18), transparent 70%),
+      radial-gradient(70% 60% at 50% 100%, rgb(51 112 255 / .14), transparent 75%),
+      linear-gradient(180deg, #f3f6ff 0%, var(--bg) 100%); }
+  .pr-hero .h1 { background: linear-gradient(100deg, var(--ink) 30%, #2350f0 70%, #7b61ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .pr-card { --c: #3370ff; --t: #eef3ff; overflow: visible; }
+  .pc-starter { --c: #00a896; --t: #e3faf6; }
+  .pc-basic { --c: #3370ff; --t: #eaf1ff; }
+  .pc-pro { --c: #5b8cff; --t: #ffffff14; }
+  .pc-enterprise { --c: #7b61ff; --t: #f1edff; }
+  .pr-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; border-radius: var(--radius) var(--radius) 0 0; background: var(--c); }
+  .pr-top { display: flex; align-items: center; gap: 10px; }
+  .pr-dot { width: 26px; height: 26px; border-radius: 8px; background: var(--t); box-shadow: inset 0 0 0 6px var(--t), inset 0 0 0 30px var(--c); }
+  .pr-feats svg { stroke: var(--c); }
+  .pr-card:not(.hot) .pr-cta.btn-2:hover { box-shadow: inset 0 0 0 1px var(--c); color: var(--c); }
+  .pr-card.hot { color: #eef0f7; background: radial-gradient(120% 70% at 100% 0%, rgb(123 97 255 / .45), transparent 60%), radial-gradient(90% 60% at 0% 100%, rgb(0 214 185 / .22), transparent 60%), linear-gradient(160deg, #0d1640, #070b1f); box-shadow: 0 30px 60px -28px rgb(35 80 240 / .75); }
+  .pr-card.hot::before { background: linear-gradient(90deg, #00d6b9, #3370ff, #7b61ff); }
+  .pr-card.hot .pr-desc, .pr-card.hot .pr-price small, .pr-card.hot .pr-price b i { color: #a9b0cc; }
+  .pr-card.hot .pr-feats { border-color: #ffffff1f; }
+  .pr-card.hot .pr-feats svg { stroke: #6ee7d2; }
+  .pr-pop { background: linear-gradient(90deg, #00b8a3, #3370ff); box-shadow: 0 6px 16px -6px rgb(51 112 255 / .7); }
+  .pr-price b span { color: var(--c); }
+  .pr-card.hot .pr-price b span { color: #fff; }
+  .pc-starter .pr-price b span { color: var(--ink); }
+  .pr-tg button.on { background: linear-gradient(90deg, #2350f0, #5b4bff); }
+  .pr-all li { background: #fff; }
+  .pr-all li:nth-child(4n+1) { box-shadow: inset 0 0 0 1px #bfe9e2; background: #f2fcfa; }
+  .pr-all li:nth-child(4n+2) { box-shadow: inset 0 0 0 1px #cddaff; background: #f3f6ff; }
+  .pr-all li:nth-child(4n+3) { box-shadow: inset 0 0 0 1px #dcd3ff; background: #f7f4ff; }
+  .pr-tbl thead th:nth-child(2) { box-shadow: inset 0 3px 0 #00a896; }
+  .pr-tbl thead th:nth-child(3) { box-shadow: inset 0 3px 0 #3370ff; }
+  .pr-tbl thead th:nth-child(4) { box-shadow: inset 0 3px 0 #2350f0; }
+  .pr-tbl thead th:nth-child(5) { box-shadow: inset 0 3px 0 #7b61ff; }
+  .pr-tbl .grp th { background: linear-gradient(90deg, #eef3ff, #f6f4ff); color: #1d3fc4; }
+  .pr-ad { position: relative; overflow: hidden; }
+  .pr-ad::after { content: ""; position: absolute; right: -40px; top: -40px; width: 120px; height: 120px; border-radius: 50%; background: var(--g); opacity: .14; }
+  .ad0 { --g: #00b8a3; } .ad1 { --g: #3370ff; } .ad2 { --g: #7b61ff; } .ad3 { --g: #f5a524; }
+  .pr-ad .pr-add-p b { color: var(--g); }
+  .pr-n.n0 { color: #00897a; background: #e3faf6; } .pr-n.n1 { color: #2350f0; background: #eaf1ff; } .pr-n.n2 { color: #6a4ff0; background: #f1edff; }
+  .pr-final { background: radial-gradient(70% 120% at 100% 0%, rgb(123 97 255 / .45), transparent 60%), radial-gradient(60% 120% at 0% 100%, rgb(0 214 185 / .25), transparent 60%), linear-gradient(120deg, #0d1640, #070b1f); }
   @media (max-width: 1100px) { .pr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 26px; } .pr-add { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 640px) { .pr-grid, .pr-add { grid-template-columns: 1fr; } .pr-desc, .pr-price { min-height: 0; } .pr-final { padding: 22px; } }
 </style>
