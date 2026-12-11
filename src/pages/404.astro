@@ -1,11 +1,15 @@
 ---
 import Layout from '../layouts/Layout.astro';
 ---
-<Layout lang="en" title="Page not found" singleLang="/" noindex>
+<Layout lang="vi" title="Không tìm thấy trang" singleLang="/" noindex>
   <section class="phero wrap" style="min-height:50vh">
     <span class="label">404</span>
-    <h1 class="display">Page not found</h1>
-    <p class="lead">Không tìm thấy trang · 页面未找到</p>
-    <div style="margin-top:28px;display:flex;justify-content:center"><a href="/" class="btn">Back to home</a></div>
+    <h1 class="display">Không tìm thấy trang</h1>
+    <p class="lead">Page not found · 页面未找到</p>
+    <div style="margin-top:28px;display:flex;justify-content:center"><a href="/" class="btn">Về trang chủ</a></div>
   </section>
+  <script is:inline>
+    // Vietnamese moved from /vi/... to the root: send old links to the new address.
+    if (/^\/vi(\/|$)/.test(location.pathname)) location.replace(location.pathname.replace(/^\/vi/, '') || '/');
+  </script>
 </Layout>

@@ -2,9 +2,11 @@ import dict from './dict.json';
 import { ui } from './ui';
 import { fixes } from './fixes';
 
-export const langs = ['en', 'vi', 'zh'] as const;
+/** Order shown in the language menu: Vietnamese, Chinese, English. */
+export const langs = ['vi', 'zh', 'en'] as const;
 export type Lang = (typeof langs)[number];
-export const defaultLang: Lang = 'en';
+/** Vietnamese is the default: served at / with no prefix; English at /en, Chinese at /zh. */
+export const defaultLang: Lang = 'vi';
 
 export const langLabel: Record<Lang, string> = { en: 'English', vi: 'Tiếng Việt', zh: '中文' };
 export const htmlLang: Record<Lang, string> = { en: 'en', vi: 'vi', zh: 'zh-CN' };
@@ -55,7 +57,7 @@ export function t(en: string, lang: Lang): string {
   return en;
 }
 
-/** Build a path for a language: en has no prefix, others get /vi or /zh. */
+/** Build a path for a language: vi has no prefix, others get /en or /zh. */
 export function href(lang: Lang, path = '/'): string {
   const p = path.startsWith('/') ? path : '/' + path;
   if (lang === defaultLang) return p;
@@ -64,7 +66,7 @@ export function href(lang: Lang, path = '/'): string {
 
 /** Strip the language prefix from a pathname. */
 export function stripLang(pathname: string): string {
-  const m = pathname.match(/^\/(vi|zh)(\/.*|$)/);
+  const m = pathname.match(/^\/(en|zh)(\/.*|$)/);
   return m ? m[2] || '/' : pathname;
 }
 

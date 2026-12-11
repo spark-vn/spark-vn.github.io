@@ -15,14 +15,14 @@ Key facts:
 - Facebook: https://www.facebook.com/sparktechnology.vn
 
 ## Main pages
-- [Home](https://sparklarkgroup.com/vi/): what Spark does with Lark (Vietnamese; English at /, Chinese at /zh/)
-- [Lark](https://sparklarkgroup.com/vi/lark/): what Lark is, its apps, security and Spark's rollout process
-- [Lark pricing](https://sparklarkgroup.com/vi/pricing/): Lark plans (Starter, Basic, Pro, Enterprise), list prices, plan comparison and FAQ
-- [Spark x Lark partnership](https://sparklarkgroup.com/vi/partners/): Spark's services as a Lark Platinum Partner
-- [About Spark](https://sparklarkgroup.com/vi/company/): company profile, values, team and careers
-- [Enterprise digitalization](https://sparklarkgroup.com/vi/digitalization/): HR, ERP, BI and other solutions
-- [Products](https://sparklarkgroup.com/vi/products/): product list
-- [Insights](https://sparklarkgroup.com/vi/insights/): articles about Lark and Dola Work
+- [Home](https://sparklarkgroup.com/): what Spark does with Lark (Vietnamese; English at /en/, Chinese at /zh/)
+- [Lark](https://sparklarkgroup.com/lark/): what Lark is, its apps, security and Spark's rollout process
+- [Lark pricing](https://sparklarkgroup.com/pricing/): Lark plans (Starter, Basic, Pro, Enterprise), list prices, plan comparison and FAQ
+- [Spark x Lark partnership](https://sparklarkgroup.com/partners/): Spark's services as a Lark Platinum Partner
+- [About Spark](https://sparklarkgroup.com/company/): company profile, values, team and careers
+- [Enterprise digitalization](https://sparklarkgroup.com/digitalization/): HR, ERP, BI and other solutions
+- [Products](https://sparklarkgroup.com/products/): product list
+- [Insights](https://sparklarkgroup.com/insights/): articles about Lark and Dola Work
 
 ## Services
 - Lark licensing: choose the right plan and buy official licences through Spark

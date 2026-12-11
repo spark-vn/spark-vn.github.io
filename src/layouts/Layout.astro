@@ -65,7 +65,7 @@ const switchHref = (l: Lang) => (altPaths?.[l] && l !== lang ? href(l, altPaths[
 const altList: { l: Lang; p: string }[] = altPaths
   ? langs.filter((l) => l === lang || altPaths[l]).map((l) => ({ l, p: l === lang ? path : altPaths[l]! }))
   : (singleLang ? [lang] : langs).map((l) => ({ l, p: path }));
-const xDefault = altList.find((a) => a.l === 'en');
+const xDefault = altList.find((a) => a.l === 'vi');
 const year = new Date().getFullYear();
 /** Company facts for search engines and AI answers (schema.org). Only confirmed facts go here. */
 const orgLd = {
@@ -90,7 +90,7 @@ const orgLd = {
   sameAs: [contact.linkedin, contact.facebook, contact.tiktok],
   contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', telephone: contact.phoneIntl, email: contact.email }],
 };
-const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Spark Lark', alternateName: ['Spark', 'SparkLark', 'Spark Technology'], url: new URL('/', site).toString(), inLanguage: ['en', 'vi', 'zh-CN'], publisher: { '@id': orgLd['@id'] } };
+const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Spark Lark', alternateName: ['Spark', 'SparkLark', 'Spark Technology'], url: new URL('/', site).toString(), inLanguage: ['vi', 'zh-CN', 'en'], publisher: { '@id': orgLd['@id'] } };
 ---
 <!doctype html>
 <html lang={htmlLang[lang]}>
@@ -102,7 +102,7 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Sp
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
     {!noindex && altList.length > 1 && altList.map(({ l, p }) => <link rel="alternate" hreflang={htmlLang[l]} href={abs(l, p)} />)}
-    {!noindex && altList.length > 1 && xDefault && <link rel="alternate" hreflang="x-default" href={abs('en', xDefault.p)} />}
+    {!noindex && altList.length > 1 && xDefault && <link rel="alternate" hreflang="x-default" href={abs('vi', xDefault.p)} />}
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Spark Lark" />
     <meta property="og:title" content={pageTitle} />
