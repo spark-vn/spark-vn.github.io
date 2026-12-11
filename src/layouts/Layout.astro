@@ -163,19 +163,23 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Sp
             <h2 class="h3 ftr-h">{t('Get in touch', lang)}</h2>
             <p class="ftr-lead">{t('Tell us about your team and we will design the right Lark rollout for you.', lang)}</p>
             <ul class="ftr-contact">
-                            <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><a href={`tel:${contact.phoneIntl}`}>{contact.phone}</a></li>
-              <li hidden></li>
-              <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg></span><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
-              <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>{contact.hours[lang]}</span></li>
-              <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg></span><span>WeChat · {contact.wechat}</span></li>
-            <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V16M8 7.6v.01M11.5 16v-3.2c0-1.4 1-2.3 2.2-2.3s2 .9 2 2.3V16M11.5 10.5V16"/></svg></span><a href={contact.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
-            <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 8h-2a2 2 0 0 0-2 2v11M8 13h6"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg></span><a href={contact.facebook} target="_blank" rel="noopener">Facebook</a></li>
+              <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><div><small>{L({ en: 'Hotline', vi: 'Hotline', zh: '电话' })}</small><a href={`tel:${contact.phoneIntl}`}>{contact.phone}</a></div></li>
+              <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg></span><div><small>Email</small><a href={`mailto:${contact.email}`}>{contact.email}</a></div></li>
+              <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><small>{L({ en: 'Office hours', vi: 'Giờ làm việc', zh: '工作时间' })}</small><span>{contact.hours[lang]}</span></div></li>
+              <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg></span><div><small>WeChat</small><span>{contact.wechat}</span></div></li>
             </ul>
-          <div class="qrs">
-            {contact.qr.map((q) => (
-              <figure><img src={q.img} alt={`QR ${q.label}`} width="96" height="96" loading="lazy" /><figcaption><b>{q.via}</b><span>{q.label}</span></figcaption></figure>
-            ))}
-          </div>
+            <div class="ftr-social">
+              <a href={contact.linkedin} target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V16M8 7.6v.01M11.5 16v-3.2c0-1.4 1-2.3 2.2-2.3s2 .9 2 2.3V16M11.5 10.5V16"/></svg></span>LinkedIn</a>
+              <a href={contact.facebook} target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M15 8h-2a2 2 0 0 0-2 2v11M8 13h6"/></svg></span>Facebook</a>
+            </div>
+            <div class="qr-box">
+              <p class="qr-t">{L({ en: 'Scan to chat with us on Lark', vi: 'Quét mã để kết nối qua Lark', zh: '扫码添加飞书/Lark 联系人' })}</p>
+              <div class="qrs">
+                {contact.qr.map((q) => (
+                  <figure><img src={q.img} alt={`QR Lark ${q.label}`} width="96" height="96" loading="lazy" /><figcaption>{q.label}</figcaption></figure>
+                ))}
+              </div>
+            </div>
           </div>
           <ContactForm lang={lang} />
         </div>
@@ -271,16 +275,26 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Sp
   .ftr-cta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 48px; align-items: center; padding-bottom: 36px; border-bottom: 1px solid #ffffff1a; }
   .ftr-h { margin: 0; color: #fff; }
   .ftr-lead { margin: 8px 0 20px; color: #9aa1bd; max-width: 560px; }
-  .ftr-contact { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; font-size: 15px; }
-  .ftr-contact li { display: flex; align-items: center; gap: 10px; }
+  .ftr-contact { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; font-size: 15px; }
+  .ftr-contact li { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .ftr-contact li > div { display: grid; min-width: 0; line-height: 1.35; }
+  .ftr-contact small { font-size: 12px; color: #8088a6; letter-spacing: .02em; }
+  .ftr-contact a, .ftr-contact span:not(.ci) { color: #fff; overflow-wrap: anywhere; }
   .ftr-contact a:hover { color: #9db1ff; }
-  .ci { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(145deg, #2f5bff33, #2f5bff14); box-shadow: inset 0 0 0 1px #6f8cff40; flex: none; }
+  .ci { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: linear-gradient(145deg, #2f5bff33, #2f5bff14); box-shadow: inset 0 0 0 1px #6f8cff40; flex: none; }
   .ci svg { width: 17px; height: 17px; fill: none; stroke: #a9bbff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .qrs { display: flex; gap: 10px; margin-top: 28px; }
-  .qrs figure { margin: 0; background: #fff; color: var(--ink); border-radius: 14px; padding: 8px; text-align: center; }
-  .qrs img { width: 84px; height: 84px; border-radius: 6px; }
-  .qrs figcaption { display: grid; font-size: 11.5px; margin-top: 4px; line-height: 1.3; color: var(--muted); max-width: 84px; overflow-wrap: anywhere; }
-  .qrs figcaption b { color: var(--ink); font-weight: 600; }
+  .ftr-social { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .ftr-social a { display: inline-flex; align-items: center; gap: 8px; padding: 4px 14px 4px 4px; border-radius: 999px; font-size: 14px; color: #dfe4f5; background: #ffffff0d; box-shadow: inset 0 0 0 1px #ffffff1f; transition: background-color .2s, color .2s; }
+  .ftr-social a:hover { background: #2f5bff33; color: #fff; }
+  .ftr-social .ci { width: 28px; height: 28px; border-radius: 999px; }
+  .ftr-social .ci svg { width: 14px; height: 14px; }
+  .qr-box { margin-top: 24px; padding: 16px; border-radius: 18px; background: #ffffff08; box-shadow: inset 0 0 0 1px #ffffff17; max-width: 420px; }
+  .qr-t { margin: 0 0 12px; font-size: 13px; color: #9aa1bd; }
+  .qrs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .qrs figure { margin: 0; background: #fff; color: var(--ink); border-radius: 14px; padding: 8px 8px 6px; text-align: center; transition: transform .25s; }
+  .qrs figure:hover { transform: translateY(-3px); }
+  .qrs img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 6px; }
+  .qrs figcaption { font-size: 12px; font-weight: 600; margin-top: 4px; line-height: 1.3; color: var(--ink); overflow-wrap: anywhere; }
   .ftr-links { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr) minmax(0, 1.3fr); gap: 32px; padding-top: 36px; }
   .ftr-links > div { display: grid; align-content: start; gap: 9px; font-size: 14px; }
   .ftr-links b { font-weight: 500; font-size: 12px; color: #9aa1bd; margin-bottom: 2px; letter-spacing: .06em; text-transform: uppercase; }
@@ -294,8 +308,8 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Sp
   .ftr-legal { margin: 0; font: 600 15px/1.35 var(--font-d); letter-spacing: .02em; color: #fff; }
   .ftr-legal-2 { margin: 2px 0 10px; font-size: 12.5px; color: #9aa1bd; letter-spacing: .02em; }
   .ftr-reg { margin: 0; font-size: 13.5px; line-height: 1.6; color: #b4bad0; }
-  .ftr-map { color: inherit; text-decoration: none; }
-  .ftr-map:hover { color: #fff; text-decoration: underline; }
+  .ftr-reg a.ftr-map { display: inline; padding: 0; color: inherit; font: inherit; text-decoration: none; }
+  .ftr-reg a.ftr-map:hover { color: #fff; text-decoration: underline; }
   .plat-tag { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #1b1f2e; background: linear-gradient(90deg, #e9edf5, #b9c2d4 50%, #e9edf5); }
   .ftr-copy { margin: 32px 0 0; padding-top: 20px; border-top: 1px solid #ffffff1a; color: #6f7694; font-size: 13px; }
   @media (max-width: 1000px) {
@@ -304,7 +318,7 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Sp
     .ftr-brand { grid-column: 1 / -1; }
   }
   @media (max-width: 560px) { .ftr-links { grid-template-columns: minmax(0, 1fr); } .ftr-prod > div { grid-template-columns: 1fr; } }
-  @media (max-width: 420px) { .qrs { gap: 8px; } .qrs img { width: 76px; height: 76px; } .qrs figcaption { max-width: 76px; } }
+  @media (max-width: 520px) { .ftr-contact { grid-template-columns: minmax(0, 1fr); } .qr-box { max-width: none; } }
 
   .to-top { position: fixed; right: 22px; bottom: 22px; z-index: 40; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--accent); color: #fff; box-shadow: 0 12px 30px -10px rgb(37 84 255 / .6); opacity: 0; visibility: hidden; transform: translateY(10px); transition: .2s; }
   .to-top.show { opacity: 1; visibility: visible; transform: none; }

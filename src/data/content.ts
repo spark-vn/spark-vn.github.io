@@ -6,7 +6,7 @@ export const contact = {
   phoneIntl: '+84908958993',
   email: 'anniebui@sparklark.group',
   hours: { en: 'Mon-Fri, 8:00-17:00', vi: 'Thứ 2 - Thứ 6, 8:00-17:00', zh: '周一至周五 8:00-17:00' },
-  founded: '2025',
+  founded: '2024',
   wechat: '13987177342',
   address: 'Tầng 1, Số 140 Đường B2, Phường An Khánh, Thành phố Hồ Chí Minh, Việt Nam',
   legalVi: 'CÔNG TY TNHH CÔNG NGHỆ SPARK',
@@ -21,6 +21,7 @@ export const contact = {
   // Lark Base workflow "Webhook": adds a row to table "Yêu cầu tư vấn" (Spark Lark客户跟进看板).
   webhook: 'https://y0z8ee0s0xq.feishu.cn/base/workflow/webhook/event/RBq5aNG2NwrZY3ht0D0cw4Ton6c',
   qr: [
+    { img: '/images/qr-annie.png', label: 'Annie', via: 'Lark' },
     { img: '/images/qr-weng-jia-jun.png', label: 'Weng Jia Jun', via: 'Lark' },
     { img: '/images/qr-tina.png', label: 'Tina', via: 'Lark' },
   ],
