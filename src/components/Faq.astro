@@ -67,6 +67,9 @@ const ld = {
   .faq details { background: #fff; border-radius: 16px; box-shadow: inset 0 0 0 1px #e3e8f3; transition: box-shadow .2s, background-color .2s; }
   .faq details[open] { background: linear-gradient(180deg, #f3f7ff, #fff 70%); box-shadow: inset 0 0 0 1px #c9d7fb; }
   .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 20px; font: 600 16px/1.4 var(--font-d); }
+  .faq summary:hover { color: #2350f0; }
+  .faq details:not([open]):hover { box-shadow: inset 0 0 0 1px #c9d7fb; }
+  .faq summary:hover span { background: #dbe6ff; }
   .faq summary::-webkit-details-marker { display: none; }
   .faq summary span { flex: none; position: relative; width: 26px; height: 26px; border-radius: 50%; background: #e8f0ff; }
   .faq summary span::before, .faq summary span::after { content: ""; position: absolute; left: 8px; right: 8px; top: 12px; height: 2px; border-radius: 2px; background: #2f63f0; transition: transform .2s; }

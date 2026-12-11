@@ -82,6 +82,10 @@ const plans = ['Starter', 'Basic', 'Pro', 'Enterprise'];
     };
     const close = () => { panel.hidden = true; fab.setAttribute('aria-expanded', 'false'); w.classList.remove('on'); };
     fab.addEventListener('click', () => (panel.hidden ? open() : close()));
+    // Step aside while the footer form is on screen: one form at a time.
+    const foot = document.querySelector('#contact');
+    const sync = () => { if (foot) w.classList.toggle('away', panel.hidden && foot.getBoundingClientRect().top < innerHeight * 0.75); };
+    addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
     w.querySelector('.qw-x')!.addEventListener('click', close);
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) close(); });
     document.addEventListener('click', (e) => {
@@ -122,6 +126,8 @@ const plans = ['Starter', 'Basic', 'Pro', 'Enterprise'];
   .qw-fab:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px #b9cbf5, 0 16px 32px -16px rgb(51 112 255 / .45); }
   .qw-fab svg { width: 19px; height: 19px; fill: none; stroke: #3370ff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .qw-s { display: none; }
+  .qw { transition: opacity .25s, transform .25s; }
+  .qw.away { opacity: 0; transform: translateY(12px); pointer-events: none; }
   .qw.on .qw-fab { box-shadow: inset 0 0 0 1.5px #9db8ff, 0 12px 28px -16px rgb(51 112 255 / .45); }
   .qw-panel { position: absolute; right: 0; bottom: 58px; width: 360px; max-height: calc(100vh - 230px); overflow: auto; background: #fff; border-radius: 20px; box-shadow: 0 0 0 1px #e3e8f3, 0 30px 60px -24px rgb(23 35 70 / .35); }
   .qw-panel[hidden] { display: none; }

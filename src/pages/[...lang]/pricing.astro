@@ -348,6 +348,17 @@ const nm = (n: string | T) => (typeof n === 'string' ? n : L(n));
   .pr-n.n0 { color: #0f8f81; background: #e4f8f4; } .pr-n.n1 { color: #2350f0; background: #e8f0ff; } .pr-n.n2 { color: #6a4ff0; background: #efebff; }
   .pr-final { color: var(--ink); background: linear-gradient(110deg, #e4f8f4 0%, #e8f0ff 50%, #efebff 100%); box-shadow: inset 0 0 0 1px #dfe6f5; }
   .pr-final .muted { color: var(--muted); }
+  /* hover & press states */
+  .pr-card { transition: transform .3s cubic-bezier(.2,.7,.3,1), box-shadow .3s; }
+  .pr-card:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 40%, #dfe6f5), 0 26px 50px -32px color-mix(in srgb, var(--c) 70%, transparent); }
+  .pr-card.hot:hover { box-shadow: inset 0 0 0 2px #3370ff, 0 30px 56px -30px rgb(51 112 255 / .7); }
+  .pr-cta { transition: background-color .2s, box-shadow .2s, transform .15s, color .2s; }
+  .pr-cta:active, .pr-tg button:active { transform: scale(.98); }
+  .pr-tg button { transition: background-color .2s, color .2s; }
+  .pr-tg button:not(.on):hover { background: #f3f6fd; color: var(--ink); }
+  .pr-tbl tbody tr:not(.grp) { transition: background-color .15s; }
+  .pr-tbl tbody tr:not(.grp):hover th, .pr-tbl tbody tr:not(.grp):hover td { background: #f7f9ff; }
+  .pr-tbl tbody tr:not(.grp):hover td.hot { background: #eaf0ff; }
   @media (max-width: 1100px) { .pr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 26px; } .pr-add { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 640px) { .pr-all b::before, .pr-all b::after { width: 40px; } .pr-all b { white-space: nowrap; } .pr-grid, .pr-add { grid-template-columns: 1fr; } .pr-desc, .pr-price { min-height: 0; } .pr-final { padding: 22px; } }
 </style>

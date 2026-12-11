@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ServiceCards from '../../components/ServiceCards.astro';
 import { t, href, langPaths, type Lang } from '../../i18n';
 import { partners as p, partnerPage as pp, home, lark, svcIcons, homeHero, img } from '../../data/content';
 
@@ -103,15 +104,7 @@ const benIcons = ['revenue', 'smile', 'globe', 'growth'];
   <section class="sec">
     <div class="wrap">
       <div class="head"><div><p class="label"><b>02</b>Spark</p><h2 class="h2">{L(pp.servicesTitle)}</h2></div></div>
-      <div class="svc">
-        {pp.services.map(([k, h, d], i) => (
-          <div class="svc-c">
-            <span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[k]} /></span>
-            <h3 class="h3">{L(h)}</h3>
-            <p>{L(d)}</p>
-          </div>
-        ))}
-      </div>
+      <ServiceCards lang={lang} />
     </div>
   </section>
 

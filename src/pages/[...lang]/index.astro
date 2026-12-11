@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ServiceCards from '../../components/ServiceCards.astro';
 import { t, href, langPaths, type Lang } from '../../i18n';
 import { lark, products, partnerPage as pp, homeCta, homeHero, homeLark as hl, svcIcons, img } from '../../data/content';
 
@@ -50,15 +51,7 @@ const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${Strin
         <div><p class="label">Spark</p><h2 class="h2">{L(pp.servicesTitle)}</h2></div>
         <a href={href(lang, '/partners')} class="btn btn-2">{t('Learn more', lang)}</a>
       </div>
-      <div class="svc">
-        {pp.services.map(([k, h, d], i) => (
-          <div class="svc-c">
-            <span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={svcIcons[k]} /></span>
-            <h3 class="h3">{L(h)}</h3>
-            <p>{L(d)}</p>
-          </div>
-        ))}
-      </div>
+      <ServiceCards lang={lang} />
     </div>
   </section>
 

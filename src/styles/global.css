@@ -153,3 +153,23 @@ html .card:hover .shot img { transform: scale(1.025); }
 /* icon tile: one stroke set on a quiet tint, same size and colour everywhere */
 .gi { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; flex: none; background: #eef3ff; color: var(--accent); box-shadow: inset 0 0 0 1px #2f5bff1f; }
 .gi svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+/* pastel rotation for icon chips inside card grids */
+.grid > :nth-child(4n+1) .gi, .vals > :nth-child(4n+1) .gi { background: #e4f8f4; color: #0f9f8f; box-shadow: inset 0 0 0 1px #0f9f8f1f; }
+.grid > :nth-child(4n+2) .gi, .vals > :nth-child(4n+2) .gi { background: #e8f0ff; color: #2f63f0; box-shadow: inset 0 0 0 1px #2f63f01f; }
+.grid > :nth-child(4n+3) .gi, .vals > :nth-child(4n+3) .gi { background: #ececff; color: #5a5cf0; box-shadow: inset 0 0 0 1px #5a5cf01f; }
+.grid > :nth-child(4n+4) .gi, .vals > :nth-child(4n+4) .gi { background: #f3ecff; color: #8a4fd8; box-shadow: inset 0 0 0 1px #8a4fd81f; }
+.gi { transition: transform .3s ease; }
+.card:hover .gi, .eco-c:hover .gi, .val:hover .gi { transform: rotate(-6deg) scale(1.06); }
+
+/* certification badges */
+.certs img { transition: transform .25s ease, box-shadow .25s ease; }
+.certs img:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px rgb(35 80 240 / .25), 0 12px 24px -16px rgb(35 80 240 / .45); }
+
+/* pressed state for buttons */
+.btn:active, .btn-2:active { transform: translateY(1px) scale(.99); }
+.caps > li:nth-child(4n+1) .num { background: #e4f8f4; color: #0f9f8f; }
+.caps > li:nth-child(4n+2) .num { background: #e8f0ff; color: #2f63f0; }
+.caps > li:nth-child(4n+3) .num { background: #ececff; color: #5a5cf0; }
+.caps > li:nth-child(4n+4) .num { background: #f3ecff; color: #8a4fd8; }
+.val:hover, .caps-sec .caps li:hover { background: #fff; }
