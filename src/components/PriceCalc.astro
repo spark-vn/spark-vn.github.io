@@ -1,0 +1,177 @@
+---
+/** Lark cost estimator: users x plan x billing, from Lark's official list prices (USD per user per month). */
+import type { Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+type T = { en: string; vi: string; zh: string };
+const L = (x: T) => x[lang];
+// Same figures as the plan cards on /pricing (larksuite.com/en_us/plans).
+const plans = [
+  { id: 'Starter', y: 0, m: 0, max: 20 },
+  { id: 'Basic', y: 6, m: 7.2, max: 500 },
+  { id: 'Pro', y: 12, m: 14.4, max: 500 },
+];
+const c = {
+  label: { en: 'Cost estimator', vi: 'Công cụ ước tính', zh: '费用估算' },
+  title: { en: 'How much would Lark cost your team?', vi: 'Đội ngũ của bạn dùng Lark hết bao nhiêu?', zh: '你的团队使用 Lark 需要多少费用？' },
+  sub: { en: 'Pick your team size and plan to see the list price. Spark then sends an exact quote, with invoice.', vi: 'Chọn số người và gói để xem chi phí theo giá niêm yết. Sau đó Spark gửi báo giá chính xác cho doanh nghiệp.', zh: '选择人数与套餐查看标价费用，Spark 随后为企业提供准确报价。' },
+  users: { en: 'Number of users', vi: 'Số người dùng', zh: '用户数' },
+  plan: { en: 'Plan', vi: 'Gói', zh: '套餐' },
+  bill: { en: 'Billing', vi: 'Thanh toán', zh: '计费方式' },
+  yearly: { en: 'Yearly', vi: 'Theo năm', zh: '按年' },
+  monthly: { en: 'Monthly', vi: 'Theo tháng', zh: '按月' },
+  perMonth: { en: 'per month', vi: 'mỗi tháng', zh: '每月' },
+  perYear: { en: 'per year', vi: 'mỗi năm', zh: '每年' },
+  save: { en: 'Yearly billing saves', vi: 'Thanh toán theo năm tiết kiệm', zh: '按年付费可节省' },
+  compare: { en: 'Yearly cost by plan', vi: 'Chi phí một năm theo từng gói', zh: '各套餐年度费用' },
+  overStarter: { en: 'Starter is limited to 20 users', vi: 'Gói Starter chỉ tối đa 20 người', zh: 'Starter 最多 20 人' },
+  over500: { en: 'Over 500 users: Enterprise plan, price on quote', vi: 'Trên 500 người: dùng gói Enterprise, giá theo báo giá', zh: '超过 500 人：适用 Enterprise，按需报价' },
+  free: { en: 'Free', vi: 'Miễn phí', zh: '免费' },
+  cta: { en: 'Get a quote for', vi: 'Nhận báo giá cho', zh: '获取报价：' },
+  people: { en: 'users', vi: 'người', zh: '人' },
+  note: { en: 'Lark list prices in USD, excluding tax. Your final price depends on the plan, term and add-ons.', vi: 'Giá niêm yết của Lark bằng USD, chưa gồm thuế. Giá cuối cùng tùy gói, thời hạn và gói mở rộng.', zh: 'Lark 官方标价（美元，不含税），最终价格取决于套餐、期限与扩展包。' },
+};
+---
+<section class="sec pc-sec" id="estimate">
+  <div class="wrap">
+    <div class="pc" data-pc data-users-label={L(c.people)}>
+      <div class="pc-in">
+        <p class="label">{L(c.label)}</p>
+        <h2 class="h2">{L(c.title)}</h2>
+        <p class="pc-sub">{L(c.sub)}</p>
+
+        <div class="pc-f">
+          <label for="pc-u">{L(c.users)}</label>
+          <div class="pc-u">
+            <input id="pc-u-r" type="range" min="1" max="600" value="50" aria-label={L(c.users)} />
+            <input id="pc-u" type="number" min="1" max="100000" value="50" inputmode="numeric" />
+          </div>
+        </div>
+        <div class="pc-f">
+          <span>{L(c.plan)}</span>
+          <div class="pc-seg" role="radiogroup" aria-label={L(c.plan)}>
+            {plans.map((p) => <button type="button" role="radio" data-plan={p.id} aria-checked={p.id === 'Pro' ? 'true' : 'false'}>{p.id}</button>)}
+          </div>
+        </div>
+        <div class="pc-f">
+          <span>{L(c.bill)}</span>
+          <div class="pc-seg" role="radiogroup" aria-label={L(c.bill)}>
+            <button type="button" role="radio" data-cyc="y" aria-checked="true">{L(c.yearly)}</button>
+            <button type="button" role="radio" data-cyc="m" aria-checked="false">{L(c.monthly)}</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pc-out" aria-live="polite">
+        <p class="pc-big"><b data-o="month">$600</b><span>{L(c.perMonth)}</span></p>
+        <p class="pc-yr"><b data-o="year">$7,200</b> {L(c.perYear)}</p>
+        <p class="pc-save" data-o="save">{L(c.save)} <b></b></p>
+        <p class="pc-warn" data-o="warn" hidden></p>
+
+        <p class="pc-ct">{L(c.compare)}</p>
+        <ul class="pc-bars">
+          {plans.map((p) => <li data-bar={p.id}><span class="n">{p.id}</span><span class="t"><i></i></span><span class="v"></span></li>)}
+          <li class="ent"><span class="n">Enterprise</span><span class="v">{L({ en: 'On quote', vi: 'Theo báo giá', zh: '按需报价' })}</span></li>
+        </ul>
+
+        <a href="#contact" class="btn pc-cta" data-quote="Pro" data-users="50">{L(c.cta)} <span data-o="ctaN">50</span> {L(c.people)}</a>
+        <p class="pc-note">{L(c.note)}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ plans, freeLabel: L(c.free), overStarter: L(c.overStarter), over500: L(c.over500) }}>
+  const root = document.querySelector('[data-pc]');
+  if (root) {
+    const num = root.querySelector('#pc-u');
+    const rng = root.querySelector('#pc-u-r');
+    const cta = root.querySelector('.pc-cta');
+    const out = (k) => root.querySelector(`[data-o="${k}"]`);
+    let plan = 'Pro', cyc = 'y';
+    const money = (v) => '$' + v.toLocaleString('en-US', { maximumFractionDigits: v % 1 ? 2 : 0, minimumFractionDigits: v % 1 ? 2 : 0 });
+    const users = () => Math.max(1, Math.min(100000, Math.round(+num.value || 1)));
+    const yearOf = (p, n) => (cyc === 'y' ? p.y : p.m) * n * 12;
+
+    function render() {
+      const n = users();
+      const p = plans.find((x) => x.id === plan);
+      const month = (cyc === 'y' ? p.y : p.m) * n;
+      out('month').textContent = p.y === 0 ? freeLabel : money(month);
+      out('year').textContent = p.y === 0 ? '$0' : money(month * 12);
+      const saved = (p.m - p.y) * n * 12;
+      const sv = out('save');
+      sv.hidden = !(cyc === 'm' && saved > 0);
+      sv.querySelector('b').textContent = money(saved) + ' / ' + (document.documentElement.lang === 'vi' ? 'năm' : document.documentElement.lang.startsWith('zh') ? '年' : 'year');
+      const warn = out('warn');
+      const msg = n > 500 ? over500 : n > p.max ? overStarter : '';
+      warn.textContent = msg; warn.hidden = !msg;
+      root.classList.toggle('is-over', !!msg);
+
+      const vals = plans.map((x) => yearOf(x, n));
+      const top = Math.max(...vals, 1);
+      plans.forEach((x, i) => {
+        const li = root.querySelector(`[data-bar="${x.id}"]`);
+        li.classList.toggle('on', x.id === plan);
+        li.classList.toggle('na', n > x.max);
+        li.querySelector('i').style.width = (vals[i] / top) * 100 + '%';
+        li.querySelector('.v').textContent = n > x.max ? '-' : x.y === 0 ? '$0' : money(vals[i]);
+      });
+      out('ctaN').textContent = n.toLocaleString('en-US');
+      cta.dataset.users = String(n);
+      cta.dataset.quote = n > 500 ? 'Enterprise' : plan;
+    }
+    const pick = (attr, val) => root.querySelectorAll(`[data-${attr}]`).forEach((b) => b.setAttribute('aria-checked', String(b.dataset[attr === 'cyc' ? 'cyc' : 'plan'] === val)));
+    root.querySelectorAll('[data-plan]').forEach((b) => b.addEventListener('click', () => { plan = b.dataset.plan; pick('plan', plan); render(); }));
+    root.querySelectorAll('[data-cyc]').forEach((b) => b.addEventListener('click', () => { cyc = b.dataset.cyc; pick('cyc', cyc); render(); }));
+    rng.addEventListener('input', () => { num.value = rng.value; render(); });
+    num.addEventListener('input', () => { rng.value = String(Math.min(600, users())); render(); });
+    render();
+  }
+</script>
+
+<style>
+  .pc-sec { padding-top: 0; }
+  .pc { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); border-radius: 26px; overflow: hidden; background: #fff; box-shadow: inset 0 0 0 1px var(--line), 0 30px 60px -44px rgb(35 80 240 / .45); }
+  .pc-in { padding: clamp(26px, 4vw, 44px); }
+  .pc-in .h2 { margin: 4px 0 10px; }
+  .pc-sub { margin: 0 0 26px; color: var(--muted); max-width: 460px; }
+  .pc-f { display: grid; gap: 10px; margin-top: 20px; }
+  .pc-f > label, .pc-f > span { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+  .pc-u { display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 14px; align-items: center; }
+  .pc-u input[type="range"] { width: 100%; accent-color: #3370ff; height: 22px; cursor: pointer; }
+  .pc-u input[type="number"] { width: 100%; font: 600 18px var(--font-d); text-align: center; padding: 8px 6px; border-radius: 12px; border: 0; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); background: var(--bg); }
+  .pc-u input[type="number"]:focus { outline: 2px solid #3370ff; outline-offset: 1px; }
+  .pc-seg { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px; border-radius: 13px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); width: fit-content; }
+  .pc-seg button { border: 0; background: none; font: 500 14px var(--font); color: var(--muted); padding: 8px 16px; border-radius: 9px; cursor: pointer; transition: background-color .2s, color .2s, box-shadow .2s; }
+  .pc-seg button:hover { color: var(--ink); background: #fff; }
+  .pc-seg button[aria-checked="true"] { background: #fff; color: #2350f0; font-weight: 600; box-shadow: 0 1px 2px rgb(16 24 64 / .08), inset 0 0 0 1px #c9d7fb; }
+  .pc-seg button:active { transform: scale(.97); }
+
+  .pc-out { padding: clamp(26px, 4vw, 44px); background: linear-gradient(160deg, #eef3ff 0%, #f5f0ff 100%); display: flex; flex-direction: column; }
+  .pc-big { margin: 0; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .pc-big b { font: 600 clamp(40px, 5vw, 56px)/1 var(--font-d); letter-spacing: -.03em; color: #16204a; }
+  .pc-big span { color: var(--muted); }
+  .pc-yr { margin: 8px 0 0; color: var(--muted); }
+  .pc-yr b { color: var(--ink); }
+  .pc-save { margin: 10px 0 0; font-size: 13.5px; color: #1a7d43; }
+  .pc-save b { background: #e3f8ea; padding: 2px 8px; border-radius: 6px; }
+  .pc-warn { margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; font-size: 13.5px; color: #8a4b00; background: #fff4e0; box-shadow: inset 0 0 0 1px #ffd9a0; }
+  .is-over .pc-big b { color: #9aa1b8; }
+  .pc-ct { margin: 26px 0 10px; font-size: 12.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #6b7390; }
+  .pc-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .pc-bars li { display: grid; grid-template-columns: 82px minmax(0, 1fr) 82px; align-items: center; gap: 10px; font-size: 13.5px; }
+  .pc-bars .n { font-weight: 600; color: var(--ink); }
+  .pc-bars .t { height: 10px; border-radius: 99px; background: #ffffffb3; box-shadow: inset 0 0 0 1px #dfe5f6; overflow: hidden; }
+  .pc-bars .t i { display: block; height: 100%; border-radius: inherit; background: #b9c8f5; transition: width .4s cubic-bezier(.2,.7,.3,1); }
+  .pc-bars li.on .t i { background: linear-gradient(90deg, #3370ff, #7a5cf0); }
+  .pc-bars li.on .n { color: #2350f0; }
+  .pc-bars .v { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .pc-bars li.on .v { color: var(--ink); font-weight: 600; }
+  .pc-bars li.na { opacity: .45; }
+  .pc-bars li.ent { grid-template-columns: 82px minmax(0, 1fr); }
+  .pc-cta { margin-top: 24px; align-self: flex-start; }
+  .pc-note { margin: 14px 0 0; font-size: 12.5px; color: #6b7390; }
+  @media (max-width: 900px) { .pc { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) { .pc-bars li { grid-template-columns: 64px minmax(0, 1fr) 70px; } }
+</style>

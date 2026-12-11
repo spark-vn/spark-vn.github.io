@@ -1,7 +1,8 @@
 ---
 /**
  * Floating "Buy Lark & get a quote" panel, on every page. Posts to the same Lark Base webhook as the
- * footer form (table "Yêu cầu tư vấn"). Any element with data-quote="<Plan>" opens it with that plan picked.
+ * footer form (table "Yêu cầu tư vấn"). Any element with data-quote="<Plan>" opens it with that plan picked
+ * (and data-users="<n>" fills the number of users).
  */
 import { contact } from '../data/content';
 interface Props { lang: 'en' | 'vi' | 'zh' }
@@ -74,9 +75,10 @@ const plans = ['Starter', 'Basic', 'Pro', 'Enterprise'];
     const msg = panel.querySelector<HTMLElement>('.qw-msg')!;
     const send = panel.querySelector<HTMLButtonElement>('.qw-send')!;
     let opened = 0;
-    const open = (plan?: string) => {
+    const open = (plan?: string, users?: string) => {
       panel.hidden = false; fab.setAttribute('aria-expanded', 'true'); w.classList.add('on'); opened = Date.now();
       if (plan) { const r = f.querySelector<HTMLInputElement>(`input[name="plan"][value="${plan}"]`); if (r) r.checked = true; }
+      if (users) { const u = f.querySelector<HTMLInputElement>('input[name="users"]'); if (u) u.value = users; }
       if (!ok.hidden) { ok.hidden = true; f.hidden = false; }
       setTimeout(() => f.querySelector<HTMLInputElement>('input[name="name"]')?.focus(), 50);
     };
@@ -90,7 +92,7 @@ const plans = ['Starter', 'Basic', 'Pro', 'Enterprise'];
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) close(); });
     document.addEventListener('click', (e) => {
       const trg = (e.target as Element).closest<HTMLElement>('[data-quote]');
-      if (trg) { e.preventDefault(); open(trg.dataset.quote); }
+      if (trg) { e.preventDefault(); open(trg.dataset.quote, trg.dataset.users); }
     });
 
     f.addEventListener('submit', async (e) => {

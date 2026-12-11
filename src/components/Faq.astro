@@ -3,8 +3,14 @@
  * FAQ about buying and rolling out Lark through Spark. Answers stick to what is on Lark's plans page
  * and to the services Spark lists on this site; nothing about durations, discounts or VAT is promised.
  */
-interface Props { lang: 'en' | 'vi' | 'zh' }
-const { lang } = Astro.props;
+interface Props {
+  lang: 'en' | 'vi' | 'zh';
+  /** Show only these questions (indexes into qa), e.g. a short FAQ on the home page. */
+  pick?: number[];
+  /** Link under the list, e.g. to the full FAQ. */
+  more?: { href: string; label: string };
+}
+const { lang, pick, more } = Astro.props;
 type T = { en: string; vi: string; zh: string };
 const L = (o: T) => o[lang] ?? o.en;
 
@@ -43,25 +49,28 @@ const qa: [T, T][] = [
     { en: 'Use the "Get a quote" button on this page or the form at the bottom. Tell us your team size and the plan you are interested in, and Spark will contact you.', vi: 'Bấm nút "Nhận báo giá" trên trang hoặc điền form ở cuối trang. Cho Spark biết quy mô đội ngũ và gói quan tâm, Spark sẽ liên hệ lại.', zh: '点击页面上的"获取报价"按钮或填写页面底部表单，告诉我们团队规模和感兴趣的套餐，Spark 会与您联系。' },
   ],
 ];
+const shown = pick ? pick.map((i) => qa[i]).filter(Boolean) : qa;
 const ld = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
-  mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: L(q), acceptedAnswer: { '@type': 'Answer', text: L(a) } })),
+  mainEntity: shown.map(([q, a]) => ({ '@type': 'Question', name: L(q), acceptedAnswer: { '@type': 'Answer', text: L(a) } })),
 };
 ---
 <div class="faq">
   <h2 class="h2">{L(title)}</h2>
   <div class="faq-list">
-    {qa.map(([q, a], i) => (
+    {shown.map(([q, a], i) => (
       <details open={i === 0}>
         <summary>{L(q)}<span aria-hidden="true"></span></summary>
         <p>{L(a)}</p>
       </details>
     ))}
+    {more && <a class="faq-more arrow" href={more.href}>{more.label}</a>}
   </div>
 </div>
 <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 
 <style>
+  .faq-more { display: inline-flex; margin-top: 8px; justify-self: start; }
   .faq { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); gap: 24px 56px; align-items: start; }
   .faq-list { display: grid; gap: 10px; }
   .faq details { background: #fff; border-radius: 16px; box-shadow: inset 0 0 0 1px #e3e8f3; transition: box-shadow .2s, background-color .2s; }

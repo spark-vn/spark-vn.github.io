@@ -1,6 +1,10 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import VerifiedBadge from '../../components/VerifiedBadge.astro';
 import ServiceCards from '../../components/ServiceCards.astro';
+import ProcessSteps from '../../components/ProcessSteps.astro';
+import LatestPosts from '../../components/LatestPosts.astro';
+import Faq from '../../components/Faq.astro';
 import { t, href, langPaths, type Lang } from '../../i18n';
 import { lark, products, partnerPage as pp, homeCta, homeHero, homeLark as hl, svcIcons, img } from '../../data/content';
 
@@ -24,7 +28,7 @@ const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${Strin
         <a href="#contact" class="btn">{t('Contact us', lang)}</a>
         <a href={href(lang, '/lark')} class="btn btn-2">{t('Learn more', lang)}</a>
       </div>
-      <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span>{L(hl.rating)}</p>
+      <div class="trust"><p class="rating"><span class="stars" aria-hidden="true">★★★★★</span>{L(hl.rating)}</p><VerifiedBadge lang={lang} /></div>
     </div>
     <div class="marquee" aria-label="vivo, Xiaomi, Anker, 7-Eleven, POP MART…">
       <div class="track">
@@ -55,8 +59,13 @@ const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${Strin
     </div>
   </section>
 
-  <!-- HOW LARK HELPS -->
+  <!-- HOW SPARK WORKS -->
   <section class="sec">
+    <div class="wrap"><ProcessSteps lang={lang} label={L({ en: 'How we work', vi: 'Cách Spark triển khai', zh: '合作流程' })} /></div>
+  </section>
+
+  <!-- HOW LARK HELPS -->
+  <section class="sec white">
     <div class="wrap">
       <div class="center-head">
         <h2 class="h2">{L(hl.title)}</h2>
@@ -77,7 +86,7 @@ const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${Strin
   </section>
 
   <!-- LARK APPS | L·CHUANG SOLUTIONS -->
-  <section class="sec white">
+  <section class="sec">
     <div class="wrap">
       <div class="center-head"><h2 class="h2">{L(hl.duoTitle)}</h2></div>
       <div class="duo">
@@ -114,6 +123,16 @@ const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${Strin
     </div>
   </section>
 
+  <!-- LATEST ARTICLES -->
+  <section class="sec white">
+    <div class="wrap"><LatestPosts lang={lang} /></div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec">
+    <div class="wrap"><Faq lang={lang} pick={[3, 4, 5, 2]} more={{ href: href(lang, '/pricing') + '#faq', label: L({ en: 'More questions about Lark plans', vi: 'Xem thêm câu hỏi về gói và bảng giá', zh: '更多套餐与价格问题' }) }} /></div>
+  </section>
+
   <!-- CTA -->
   <section class="sec-sm">
     <div class="wrap">
@@ -133,6 +152,8 @@ const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${Strin
   .hero-h { margin: 22px 0 0; max-width: 22ch; font: 600 clamp(30px, 3.6vw, 48px)/1.12 var(--font-d); letter-spacing: -.03em; text-wrap: balance; }
   .hero .lead { margin: 14px auto 0; text-align: center; font-size: 17px; }
   .hero .cta-row { justify-content: center; margin-top: 24px; }
+  .trust { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 16px; margin-top: 16px; }
+  .trust .rating { margin: 0; }
   .rating { margin: 16px 0 0; font-size: 13.5px; color: var(--muted); display: inline-flex; align-items: center; gap: 8px; }
   .stars { color: #f5a524; letter-spacing: 1px; }
   .marquee { margin-top: 28px; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }

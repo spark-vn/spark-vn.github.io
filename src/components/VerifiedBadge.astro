@@ -1,0 +1,23 @@
+---
+/** Link to Lark's official APAC partner directory, which lists Spark Technology as a Platinum partner in Vietnam. */
+import type { Lang } from '../i18n';
+interface Props { lang: Lang; dark?: boolean }
+const { lang, dark = false } = Astro.props;
+const LARK_DIRECTORY = 'https://www.larksuite.com/en_us/apac-partner-directory';
+const text = { en: 'Verified on Lark’s partner directory', vi: 'Đã xác minh trên danh bạ đối tác của Lark', zh: '已列入 Lark 官方合作伙伴目录' }[lang];
+---
+<a class:list={['vb', { dark }]} href={LARK_DIRECTORY} target="_blank" rel="noopener" title="Lark APAC Partner Directory: Spark Technology · Platinum · Vietnam">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 4.5 5.6v5.6c0 4.6 3.2 8.6 7.5 9.9 4.3-1.3 7.5-5.3 7.5-9.9V5.6z" /><path d="m8.6 12 2.4 2.4 4.4-4.6" /></svg>
+  <span>{text}</span>
+  <i aria-hidden="true">↗</i>
+</a>
+
+<style>
+  .vb { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px 5px 8px; border-radius: 999px; font-size: 13px; font-weight: 500; color: #155e4a; background: #e8f8f2; box-shadow: inset 0 0 0 1px #b9e8d6; transition: background-color .2s, box-shadow .2s, transform .2s; }
+  .vb:hover { background: #d9f3e9; box-shadow: inset 0 0 0 1px #8fd8bd; transform: translateY(-1px); }
+  .vb svg { width: 17px; height: 17px; flex: none; fill: none; stroke: #12a37b; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .vb i { font-style: normal; opacity: .6; font-size: 12px; }
+  .vb.dark { color: #c9f0e2; background: #12a37b1f; box-shadow: inset 0 0 0 1px #12a37b55; }
+  .vb.dark:hover { background: #12a37b33; }
+  .vb.dark svg { stroke: #5fd6ae; }
+</style>

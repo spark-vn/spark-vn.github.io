@@ -1,0 +1,66 @@
+---
+/** Newest real articles in this language (sample posts are skipped). One post shows as a wide feature card. */
+import { getCollection } from 'astro:content';
+import { t, href, htmlLang, type Lang } from '../i18n';
+interface Props { lang: Lang; limit?: number }
+const { lang, limit = 3 } = Astro.props;
+const posts = (await getCollection('insights', (p) => p.data.lang === lang && !p.data.sample))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, limit);
+const fmt = new Intl.DateTimeFormat(htmlLang[lang], { year: 'numeric', month: 'long', day: 'numeric' });
+const slugOf = (id: string) => id.split('/').pop();
+const ui = {
+  label: { en: 'Insights', vi: 'Kiến thức', zh: '资讯' },
+  title: { en: 'Latest from Spark', vi: 'Bài viết mới từ Spark', zh: 'Spark 最新文章' },
+  all: { en: 'All articles', vi: 'Xem tất cả bài viết', zh: '查看全部文章' },
+  read: { en: 'Read article', vi: 'Đọc bài viết', zh: '阅读全文' },
+};
+const L = (x: { en: string; vi: string; zh: string }) => x[lang];
+---
+{posts.length > 0 && (
+  <div class="lp">
+    <div class="head">
+      <div><p class="label">{L(ui.label)}</p><h2 class="h2">{L(ui.title)}</h2></div>
+      <a href={href(lang, '/insights')} class="btn btn-2">{L(ui.all)}</a>
+    </div>
+    <div class:list={['lp-grid', { solo: posts.length === 1 }]}>
+      {posts.map((p) => (
+        <a class="lp-c" href={href(lang, `/insights/${slugOf(p.id)}`)}>
+          {p.data.cover && <div class="lp-img"><img src={p.data.cover} alt="" width="1600" height="900" loading="lazy" /></div>}
+          <div class="lp-txt">
+            <p class="lp-meta">{p.data.category && <span>{p.data.category}</span>}<time datetime={p.data.date.toISOString()}>{fmt.format(p.data.date)}</time></p>
+            <h3 class="h3">{p.data.title}</h3>
+            <p class="lp-d">{p.data.description}</p>
+            <span class="arrow">{L(ui.read)}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+)}
+
+<style>
+  .lp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .lp-c { display: flex; flex-direction: column; overflow: hidden; border-radius: 22px; background: #fff; color: inherit; box-shadow: inset 0 0 0 1px var(--line); transition: transform .3s cubic-bezier(.2,.7,.3,1), box-shadow .3s; }
+  .lp-c:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px #c9d7fb, 0 26px 50px -34px rgb(35 80 240 / .55); }
+  .lp-c:hover .arrow::after { transform: translateX(4px); }
+  .lp-img { aspect-ratio: 16 / 9; overflow: hidden; background: var(--sky); }
+  .lp-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  .lp-c:hover .lp-img img { transform: scale(1.04); }
+  .lp-txt { display: flex; flex-direction: column; gap: 10px; padding: 22px 24px 24px; flex: 1; }
+  .lp-txt .h3 { margin: 0; }
+  .lp-meta { margin: 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .lp-meta span { padding: 3px 10px; border-radius: 999px; background: var(--sky); color: var(--accent); font-weight: 600; font-size: 12px; }
+  .lp-d { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .lp-txt .arrow { margin-top: auto; padding-top: 6px; }
+  .lp-grid.solo { grid-template-columns: 1fr; }
+  .solo .lp-c { flex-direction: row; }
+  .solo .lp-img { flex: 0 0 52%; aspect-ratio: auto; min-height: 320px; }
+  .solo .lp-txt { justify-content: center; padding: clamp(24px, 4vw, 48px); }
+  .solo .h3 { font-size: clamp(22px, 2.4vw, 30px); line-height: 1.25; }
+  @media (max-width: 900px) {
+    .lp-grid { grid-template-columns: 1fr; }
+    .solo .lp-c { flex-direction: column; }
+    .solo .lp-img { flex: none; aspect-ratio: 16 / 9; min-height: 0; }
+  }
+</style>
