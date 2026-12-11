@@ -108,7 +108,7 @@ const caseList: { logo?: string; name: T; h: T; d: T; stats: Stat[] }[] = [
           <a href={href(lang, `/products/${p.slug}`)} class="card pl">
             <span class="num">0{i + 1}</span>
             <div><h3 class="h4">{t(p.title, lang)}</h3><span class="arrow small">{t('Learn more', lang)}</span></div>
-            <img src={cover(p.slug, lang)} alt="" width="1200" height="840" loading="lazy" class="pl-pic" />
+            <img src={cover(p.slug, lang)} alt={t(p.title, lang)} width="1200" height="840" loading="lazy" class="pl-pic" />
           </a>
         ))}
       </div>

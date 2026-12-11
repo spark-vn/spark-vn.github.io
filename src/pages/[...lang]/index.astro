@@ -72,7 +72,7 @@ const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${Strin
       <div class="cases">
         {hl.cases.map((c) => (
           <a href={href(lang, '/lark')} class="case">
-            <div class="case-pic"><img src={off(lang === 'vi' ? c.vi : c.alt)} alt="" width="544" height="552" loading="lazy" /></div>
+            <div class="case-pic"><img src={off(lang === 'vi' ? c.vi : c.alt)} alt={`Lark: ${L(c.h)}`} width="544" height="552" loading="lazy" /></div>
             <div class="case-txt"><h3 class="h4">{L(c.h)}</h3><p>{L(c.d)}</p><span class="arrow">{t('Learn more', lang)}</span></div>
           </a>
         ))}

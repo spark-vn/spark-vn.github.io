@@ -109,8 +109,8 @@ const inAction: [string, string, string][] = [
     <div class="wrap">
       <div class="head"><div><p class="label"><b>02</b>{t('Lark in action', lang)}</p><h2 class="h2">{t('One workspace for chat, meetings, data and AI', lang)}</h2></div></div>
       <div class="bento">
-        {inAction.map(([pic, h, p], i) => (
-          <article class:list={['card', 'act', { wide: i === 0 || i === 3 || i === 5 }]}>
+        {inAction.map(([pic, h, p]) => (
+          <article class="card act">
             <div class="shot act-pic"><img src={img('lark-official', pic)} alt={t(h, lang)} width="1340" height="936" loading="lazy" /></div>
             <h3 class="h3">{t(h, lang)}</h3>
             <p class="muted small">{t(p, lang)}</p>
@@ -202,9 +202,9 @@ const inAction: [string, string, string][] = [
           <img src={img('lark-official', 'lark-partner-white')} alt="Lark Partner" width="346" height="102" class="lib-badge" />
           <h2 class="h2">{t('Spark Library: Lark guides for businesses in Vietnam', lang)}</h2>
           <p class="lib-p">{t('From first steps to Lark Base and AI, guides written in Vietnamese by Spark and updated with each release. Plus Spark Academy, our free training series.', lang)}</p>
-          <a href="https://spark-vn.github.io/spark-lib/" class="btn btn-2" target="_blank" rel="noopener">{t('Open the library', lang)}</a>
+          <a href="https://sparklarkgroup.com/spark-lib/" class="btn btn-2" target="_blank" rel="noopener">{t('Open the library', lang)}</a>
         </div>
-        <img src={img('lark-official', 'ecosystem')} alt="" width="1422" height="1392" loading="lazy" class="lib-art" />
+        <img src={img('lark-official', 'ecosystem')} alt={t('Spark Library: Lark guides for businesses in Vietnam', lang)} width="1422" height="1392" loading="lazy" class="lib-art" />
       </div>
     </div>
   </section>
@@ -328,21 +328,18 @@ const inAction: [string, string, string][] = [
   .bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .act { display: flex; flex-direction: column; background: var(--paper); padding: 16px 16px 22px; }
   .act .h3 { font-size: 18px; padding-inline: 6px; } .act p { padding-inline: 6px; font-size: 14px; }
-  .act.wide { grid-column: span 2; }
-  .act-pic { aspect-ratio: auto; height: 200px; padding: 0; margin-bottom: 16px; border-radius: 14px; }
-  .act.wide .act-pic { height: 200px; }
-  .act-pic img { width: 100%; height: 100%; object-fit: cover; object-position: left top; border-radius: 0; box-shadow: none; }
+  .act-pic { position: relative; height: auto; aspect-ratio: 10 / 7; padding: 0; margin-bottom: 16px; border-radius: 14px; }
+  .act-pic img { position: absolute; inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px); max-height: none; object-fit: contain; object-position: center; border-radius: 0; box-shadow: none; }
   .act p { margin: 8px 0 0; }
   .lib { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; align-items: center; background: var(--night); color: #fff; border-radius: 28px; padding: clamp(28px, 5vw, 64px); overflow: hidden; }
   .lib-badge { height: 40px; width: auto; margin-bottom: 26px; }
   .lib-p { color: #c9cfe3; margin: 16px 0 28px; max-width: 52ch; }
   .lib .btn-2 { background: #fff; color: var(--ink); }
   .lib-art { width: 100%; max-width: 380px; justify-self: center; border-radius: 50%; }
-  @media (max-width: 1000px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } .act.wide { grid-column: span 2; } }
+  @media (max-width: 1000px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 1000px) { .safe-in { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 760px) {
     .intro, .stories, .lib, .bento { grid-template-columns: minmax(0, 1fr); }
-    .act.wide { grid-column: auto; }
     .lib-art { max-width: 240px; }
     .certs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .support { grid-template-columns: repeat(2, minmax(0, 1fr)); }

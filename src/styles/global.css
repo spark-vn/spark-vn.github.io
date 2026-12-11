@@ -162,9 +162,6 @@ html .card:hover .shot img { transform: scale(1.025); }
 .gi { transition: transform .3s ease; }
 .card:hover .gi, .eco-c:hover .gi, .val:hover .gi { transform: rotate(-6deg) scale(1.06); }
 
-/* certification badges */
-.certs img { transition: transform .25s ease, box-shadow .25s ease; }
-.certs img:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px rgb(35 80 240 / .25), 0 12px 24px -16px rgb(35 80 240 / .45); }
 
 /* pressed state for buttons */
 .btn:active, .btn-2:active { transform: translateY(1px) scale(.99); }

@@ -20,7 +20,7 @@ const slugOf = (id: string) => id.split('/').pop();
     <div class="grid g3">
       {posts.map((p) => (
         <a href={href(lang, `/insights/${slugOf(p.id)}`)} class="post">
-          {p.data.cover && <div class="cover"><img src={p.data.cover} alt="" loading="lazy" /></div>}
+          {p.data.cover && <div class="cover"><img src={p.data.cover} alt={p.data.title} loading="lazy" /></div>}
           <div class="meta small muted">
             <time datetime={p.data.date.toISOString()}>{fmt.format(p.data.date)}</time>
             {p.data.sample && <span class="tag">{t('Sample', lang)}</span>}

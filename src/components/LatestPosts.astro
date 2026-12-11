@@ -26,7 +26,7 @@ const L = (x: { en: string; vi: string; zh: string }) => x[lang];
     <div class:list={['lp-grid', { solo: posts.length === 1 }]}>
       {posts.map((p) => (
         <a class="lp-c" href={href(lang, `/insights/${slugOf(p.id)}`)}>
-          {p.data.cover && <div class="lp-img"><img src={p.data.cover} alt="" width="1600" height="900" loading="lazy" /></div>}
+          {p.data.cover && <div class="lp-img"><img src={p.data.cover} alt={p.data.title} width="1600" height="900" loading="lazy" /></div>}
           <div class="lp-txt">
             <p class="lp-meta">{p.data.category && <span>{p.data.category}</span>}<time datetime={p.data.date.toISOString()}>{fmt.format(p.data.date)}</time></p>
             <h3 class="h3">{p.data.title}</h3>

@@ -8,7 +8,7 @@ const L = (x: { en: string; vi: string; zh: string }) => x[lang];
 const go: Record<string, { to: string; ext?: boolean; label: { en: string; vi: string; zh: string } }> = {
   licence: { to: href(lang, '/pricing'), label: { en: 'See plans & pricing', vi: 'Xem bảng giá', zh: '查看价格' } },
   rollout: { to: href(lang, '/lark') + '#process', label: { en: 'Rollout process', vi: 'Xem quy trình', zh: '实施流程' } },
-  training: { to: 'https://spark-vn.github.io/spark-lib/', ext: true, label: { en: 'Open Spark Library', vi: 'Mở Spark Library', zh: '打开 Spark Library' } },
+  training: { to: 'https://sparklarkgroup.com/spark-lib/', ext: true, label: { en: 'Open Spark Library', vi: 'Mở Spark Library', zh: '打开 Spark Library' } },
   solutions: { to: href(lang, '/products'), label: { en: 'See solutions', vi: 'Xem giải pháp', zh: '查看方案' } },
 };
 ---

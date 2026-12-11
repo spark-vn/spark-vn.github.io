@@ -19,7 +19,7 @@ const { lang } = Astro.props as { lang: Lang };
     <div class="grid g3">
       {products.map((p, i) => (
         <a href={href(lang, `/products/${p.slug}`)} class="prod">
-          <div class="shot pic"><img src={cover(p.slug, lang)} alt="" width="1200" height="840" loading={i < 3 ? 'eager' : 'lazy'} /></div>
+          <div class="shot pic"><img src={cover(p.slug, lang)} alt={t(p.title, lang)} width="1200" height="840" loading={i < 3 ? 'eager' : 'lazy'} /></div>
           <div class="txt">
             <span class="num">0{i + 1}</span>
             <h2 class="h3">{t(p.title, lang)}</h2>

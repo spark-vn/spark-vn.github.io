@@ -74,7 +74,7 @@ const bgArt: Record<string, string> = {
       <div class="grid g3">
         {others.map((o) => (
           <a href={href(lang, `/products/${o.slug}`)} class="card op">
-            <img src={cover(o.slug, lang)} alt="" width="1200" height="840" loading="lazy" />
+            <img src={cover(o.slug, lang)} alt={t(o.title, lang)} width="1200" height="840" loading="lazy" />
             <h3 class="h3">{t(o.title, lang)}</h3>
             <span class="arrow">{t('Learn more', lang)}</span>
           </a>
