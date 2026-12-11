@@ -1,0 +1,33 @@
+# Spark
+
+> Spark (SPARK TECHNOLOGY COMPANY LIMITED, Vietnamese: CÔNG TY TNHH CÔNG NGHỆ SPARK) is an official Lark Platinum Partner based in Ho Chi Minh City, Vietnam. Spark helps businesses buy Lark licences, set up and roll out Lark, migrate data, train teams and build custom Lark Base solutions.
+
+Key facts:
+- Founded: 2024
+- Tax code: 0318871464
+- Address: Tầng 1, Số 140 Đường B2, Phường An Khánh, Thành phố Hồ Chí Minh, Việt Nam
+- Hotline: +84 908 958 993
+- Email: anniebui@sparklark.group
+- Office hours: Monday to Friday, 8:00-17:00 (GMT+7)
+- Languages of this website: English, Vietnamese, Chinese
+- LinkedIn: https://www.linkedin.com/company/sparktech-lark-platinum-partner/
+- Facebook: https://www.facebook.com/sparktechnology.vn
+
+## Main pages
+- [Home](https://spark-vn.github.io/vi/): what Spark does with Lark (Vietnamese; English at /, Chinese at /zh/)
+- [Lark](https://spark-vn.github.io/vi/lark/): what Lark is, its apps, security and Spark's rollout process
+- [Lark pricing](https://spark-vn.github.io/vi/pricing/): Lark plans (Starter, Basic, Pro, Enterprise), list prices, plan comparison and FAQ
+- [Spark x Lark partnership](https://spark-vn.github.io/vi/partners/): Spark's services as a Lark Platinum Partner
+- [About Spark](https://spark-vn.github.io/vi/company/): company profile, values, team and careers
+- [Enterprise digitalization](https://spark-vn.github.io/vi/digitalization/): HR, ERP, BI and other solutions
+- [Products](https://spark-vn.github.io/vi/products/): product list
+- [Insights](https://spark-vn.github.io/vi/insights/): articles about Lark and Dola Work
+
+## Services
+- Lark licensing: choose the right plan and buy official licences through Spark
+- Rollout and migration: organisation setup, permissions, workflows, data migration from current tools
+- Training: hands-on training for admins and teams, plus Spark Library guides (https://spark-vn.github.io/spark-lib/)
+- Custom solutions: Lark Base apps, automation and integrations
+
+## Contact
+- Contact form on every page (footer), or the hotline and email above.

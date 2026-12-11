@@ -27,7 +27,7 @@ const bgArt: Record<string, string> = {
       <p class="lead">{t(p.intro, lang)}</p>
       <div class="cta-row"><a href="#contact" class="btn">{t('Talk to us', lang)}</a></div>
     </div>
-    <div class="wrap"><div class="phero-media banner"><img src={pics.banner} alt="" width="2400" height="500" fetchpriority="high" /></div></div>
+    <div class="wrap"><div class="phero-media banner"><img src={pics.banner} alt={t(p.title, lang)} width="2400" height="500" fetchpriority="high" /></div></div>
   </section>
 
   <section class="sec white feats" style={bgArt[slug] ? `--bgimg:url(${bgArt[slug]})` : undefined}>
@@ -40,7 +40,7 @@ const bgArt: Record<string, string> = {
             <h2 class="h2 fh">{t(h, lang)}</h2>
             <p class="muted">{t(d, lang)}</p>
           </div>
-          <div class="shot"><img src={pics.shots[i] ?? cover(slug, lang)} alt="" width="1200" height="840" loading={i ? 'lazy' : 'eager'} /></div>
+          <div class="shot"><img src={pics.shots[i] ?? cover(slug, lang)} alt={t(h, lang)} width="1200" height="840" loading={i ? 'lazy' : 'eager'} /></div>
         </div>
       ))}
     </div>

@@ -73,7 +73,7 @@ const inAction: [string, string, string][] = [
     <div class="wrap grid g3">
       {lark.why.map(([h, p], i) => (
         <div class="why">
-          <div class:list={['shot', 'why-pic', { fit: lang !== 'zh' }]}><img src={limg('lark', whyPics[i], lang)} alt="" width="1520" height="1280" loading="lazy" /></div>
+          <div class:list={['shot', 'why-pic', { fit: lang !== 'zh' }]}><img src={limg('lark', whyPics[i], lang)} alt={t(h, lang)} width="1520" height="1280" loading="lazy" /></div>
           <h2 class="h3 cap">{t(h, lang)}</h2>
           <p class="muted small">{t(p, lang)}</p>
         </div>

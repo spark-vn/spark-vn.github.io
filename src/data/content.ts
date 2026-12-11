@@ -16,7 +16,7 @@ export const contact = {
   linkedin: 'https://www.linkedin.com/company/sparktech-lark-platinum-partner/',
   facebook: 'https://www.facebook.com/sparktechnology.vn',
   maps: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('140 Đường B2, Phường An Khánh, Thành phố Hồ Chí Minh, Việt Nam'),
-  site: 'https://sparktech.top',
+  site: 'https://spark-vn.github.io',
   form: 'https://y0z8ee0s0xq.feishu.cn/share/base/form/shrcnEXTYQjgQoMVqieukEACXKc',
   // Lark Base workflow "Webhook": adds a row to table "Yêu cầu tư vấn" (Spark Lark客户跟进看板).
   webhook: 'https://y0z8ee0s0xq.feishu.cn/base/workflow/webhook/event/RBq5aNG2NwrZY3ht0D0cw4Ton6c',
