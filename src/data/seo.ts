@@ -1,10 +1,10 @@
-// Search titles and descriptions per page (the "Spark | " prefix is added by Layout).
+// Search titles and descriptions per page (the "Spark Lark | " prefix is added by Layout).
 // Keep titles under ~60 characters and descriptions around 120-160, with the words people search for.
 // Only state facts that appear elsewhere on the site.
 type L = { en: string; vi: string; zh: string };
 export const seo: Record<string, { title: L; desc: L }> = {
   '/': {
-    title: { en: 'Spark Lark - Lark Platinum Partner for consulting, rollout and training', vi: 'Spark Lark - Đối tác Platinum của Lark: tư vấn, triển khai, đào tạo', zh: 'Spark Lark：Lark 白金合作伙伴，咨询·部署·培训' },
+    title: { en: 'Lark Platinum Partner: consulting and rollout', vi: 'Đối tác Platinum của Lark: tư vấn, triển khai', zh: 'Lark 白金合作伙伴：咨询·部署·培训' },
     desc: {
       en: 'Spark Lark (Spark Technology) is an official Lark Platinum Partner in Ho Chi Minh City: Lark licences, setup, data migration, training and Lark Base apps.',
       vi: 'Spark Lark (Công ty TNHH Công nghệ Spark) là Đối tác Platinum của Lark tại TP.HCM: bản quyền Lark, triển khai, chuyển đổi dữ liệu, đào tạo, Lark Base.',
@@ -12,7 +12,7 @@ export const seo: Record<string, { title: L; desc: L }> = {
     },
   },
   '/lark': {
-    title: { en: 'What is Lark? The all-in-one workspace for business', vi: 'Lark là gì? Nền tảng làm việc hợp nhất cho doanh nghiệp', zh: 'Lark 是什么？一体化企业协作平台' },
+    title: { en: 'What is Lark? All-in-one workspace for business', vi: 'Lark là gì? Nền tảng làm việc hợp nhất', zh: 'Lark 是什么？一体化企业协作平台' },
     desc: {
       en: 'Lark brings chat, meetings, docs, Base, approvals and AI into one platform. Spark is an official Lark Platinum Partner for licensing, rollout and training.',
       vi: 'Lark gom nhắn tin, họp video, tài liệu, Base, phê duyệt và AI vào một nền tảng. Spark là Đối tác Platinum của Lark: tư vấn bản quyền, triển khai, đào tạo.',
@@ -20,7 +20,7 @@ export const seo: Record<string, { title: L; desc: L }> = {
     },
   },
   '/pricing': {
-    title: { en: 'Lark pricing: Starter, Basic, Pro and Enterprise plans', vi: 'Bảng giá Lark: so sánh gói Starter, Basic, Pro, Enterprise', zh: 'Lark 价格：Starter、Basic、Pro、Enterprise 套餐对比' },
+    title: { en: 'Lark pricing: Starter, Basic, Pro, Enterprise', vi: 'Bảng giá Lark: Starter, Basic, Pro, Enterprise', zh: 'Lark 价格：Starter、Basic、Pro、Enterprise 套餐对比' },
     desc: {
       en: 'Lark list prices per user per month: Starter free, Basic from $6, Pro from $12, Enterprise on quote. Compare plans and buy official Lark licences through Spark.',
       vi: 'Giá Lark niêm yết theo người dùng/tháng: Starter miễn phí, Basic từ $6, Pro từ $12, Enterprise theo báo giá. So sánh các gói và mua bản quyền Lark qua Spark.',
@@ -28,7 +28,7 @@ export const seo: Record<string, { title: L; desc: L }> = {
     },
   },
   '/company': {
-    title: { en: 'About Spark Lark, Lark Platinum Partner in Ho Chi Minh City', vi: 'Về Spark Lark - Đối tác Platinum của Lark tại TP.HCM', zh: '关于 Spark Lark：Lark 白金合作伙伴（胡志明市）' },
+    title: { en: 'About us, Lark Platinum Partner in HCMC', vi: 'Giới thiệu - Đối tác Platinum của Lark tại TP.HCM', zh: '关于我们：Lark 白金合作伙伴（胡志明市）' },
     desc: {
       en: 'Spark Lark (Spark Technology Company Limited), founded in 2024 in Ho Chi Minh City, is a Lark Platinum Partner for Lark consulting, rollout, training and Lark Base solutions.',
       vi: 'Spark Lark (Công ty TNHH Công nghệ Spark), thành lập năm 2024 tại TP.HCM, là Đối tác Platinum của Lark: tư vấn, triển khai, đào tạo Lark và xây dựng giải pháp Lark Base.',
@@ -36,7 +36,7 @@ export const seo: Record<string, { title: L; desc: L }> = {
     },
   },
   '/partners': {
-    title: { en: 'Spark Lark: official Lark Platinum Partner', vi: 'Spark Lark: Đối tác Platinum chính thức của Lark', zh: 'Spark Lark：Lark 官方白金合作伙伴' },
+    title: { en: 'Official Lark Platinum Partner', vi: 'Đối tác Platinum chính thức của Lark', zh: 'Lark 官方白金合作伙伴' },
     desc: {
       en: 'Spark is an official Lark Platinum Partner: official Lark licences at partner pricing, rollout, data migration and hands-on training for your teams.',
       vi: 'Spark là Đối tác Platinum chính thức của Lark: bản quyền Lark chính hãng với giá đối tác, triển khai, chuyển đổi dữ liệu và đào tạo thực hành cho đội ngũ.',
@@ -44,7 +44,7 @@ export const seo: Record<string, { title: L; desc: L }> = {
     },
   },
   '/digitalization': {
-    title: { en: 'Enterprise digital transformation: HR, ERP, BI and more', vi: 'Chuyển đổi số doanh nghiệp: HR, ERP, BI và hơn thế', zh: '企业数字化转型：人力、ERP、BI 等一站式方案' },
+    title: { en: 'Enterprise digital transformation: HR, ERP, BI', vi: 'Chuyển đổi số doanh nghiệp: HR, ERP, BI', zh: '企业数字化转型：人力、ERP、BI 等一站式方案' },
     desc: {
       en: 'One-stop digital transformation for enterprises: HR, ERP, BI, low-code data platform, fixed assets and terminal management, rolled out with Lark by Spark.',
       vi: 'Giải pháp chuyển đổi số trọn gói: nhân sự, ERP, BI, nền tảng dữ liệu low-code, quản lý tài sản và quản lý điểm bán, triển khai cùng Lark bởi Spark.',
@@ -52,7 +52,7 @@ export const seo: Record<string, { title: L; desc: L }> = {
     },
   },
   '/products': {
-    title: { en: 'Products and services for enterprise digitalization', vi: 'Sản phẩm & dịch vụ chuyển đổi số cho doanh nghiệp', zh: '企业数字化产品与服务' },
+    title: { en: 'Products for enterprise digitalization', vi: 'Sản phẩm & dịch vụ chuyển đổi số cho doanh nghiệp', zh: '企业数字化产品与服务' },
     desc: {
       en: 'HR, ERP, BI, instant messaging, fixed assets, terminal management and low-code data products that Spark delivers alongside Lark for growing businesses.',
       vi: 'Các sản phẩm nhân sự, ERP, BI, nhắn tin nội bộ, quản lý tài sản, quản lý điểm bán và dữ liệu low-code mà Spark triển khai cùng Lark cho doanh nghiệp.',

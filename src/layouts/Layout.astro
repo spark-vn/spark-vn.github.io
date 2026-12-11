@@ -23,11 +23,11 @@ interface Props {
 const { lang, title, description, singleLang, altPaths, noindex = false, ld = [], image = '/images/og.png', ogType = 'website' } = Astro.props;
 const L = (o: { en: string; vi: string; zh: string }) => o[lang as 'en' | 'vi' | 'zh'] ?? o.en;
 
-const brand = 'Spark';
+const brand = 'Spark Lark';
 const tagline = t('Lark Platinum Partner for consulting, rollout and training', lang);
 const path = stripLang(Astro.url.pathname).replace(/(.)\/$/, '$1');
 const meta = seo[path];
-const productSuffix = { en: 'Digital transformation solution', vi: 'Giải pháp chuyển đổi số', zh: '数字化解决方案' }[lang];
+const productSuffix = { en: 'Digital solution', vi: 'Giải pháp số', zh: '数字化解决方案' }[lang];
 const shownTitle = meta ? L(meta.title) : path.startsWith('/products/') && title ? `${title} - ${productSuffix}` : title ?? tagline;
 const pageTitle = `${brand} | ${shownTitle}`;
 /** Search snippets show about 160 characters: cut longer text at a word boundary. */
