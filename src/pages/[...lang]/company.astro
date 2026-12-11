@@ -196,7 +196,7 @@ const team: { exp: T; tags: T[] }[] = [
         <ol class="award-list">
           {c.awards.map(([y, a], i) => (
             <li class="award">
-              <img src={img('company', awardPics[i])} alt="" width="600" height="760" loading="lazy" />
+              <img src={img('company', awardPics[i])} alt={t(a, lang)} width="600" height="760" loading="lazy" />
               <div><span class="y">{y}</span><p>{t(a, lang)}</p></div>
             </li>
           ))}

@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { t, href, stripLang, langs, langLabel, htmlLang, type Lang } from '../i18n';
 import { products, contact, img } from '../data/content';
+import { seo } from '../data/seo';
 import ContactForm from '../components/ContactForm.astro';
 import QuoteWidget from '../components/QuoteWidget.astro';
 
@@ -9,17 +10,33 @@ interface Props {
   lang: Lang; title?: string; description?: string;
   /** Page exists only in this language (blog posts, 404): the language menu then points to this path in other languages. */
   singleLang?: string;
+  /** Translations of this page that live at other paths (blog posts): lang -> path without the language prefix. */
+  altPaths?: Partial<Record<Lang, string>>;
+  /** Keep this page out of search results (sample or placeholder content). */
+  noindex?: boolean;
+  /** Extra schema.org objects for this page. */
+  ld?: object[];
+  /** Social share image (site-relative path). */
+  image?: string;
+  ogType?: 'website' | 'article';
 }
-const { lang, title, description, singleLang } = Astro.props;
+const { lang, title, description, singleLang, altPaths, noindex = false, ld = [], image = '/images/og.png', ogType = 'website' } = Astro.props;
 const L = (o: { en: string; vi: string; zh: string }) => o[lang as 'en' | 'vi' | 'zh'] ?? o.en;
 
 const brand = 'Spark';
 const tagline = t('Lark Platinum Partner for consulting, rollout and training', lang);
-const pageTitle = `${brand} | ${title ?? tagline}`;
-const desc = description ?? t('Lark implementation and one-stop enterprise digital transformation solutions: HR, ERP, BI, terminal management and more.', lang);
-const path = stripLang(Astro.url.pathname);
-const site = Astro.site ?? new URL('https://sparktech.top');
-const canonical = new URL(href(lang, path), site).toString();
+const path = stripLang(Astro.url.pathname).replace(/(.)\/$/, '$1');
+const meta = seo[path];
+const productSuffix = { en: 'Digital transformation solution', vi: 'Giải pháp chuyển đổi số', zh: '数字化解决方案' }[lang];
+const shownTitle = meta ? L(meta.title) : path.startsWith('/products/') && title ? `${title} - ${productSuffix}` : title ?? tagline;
+const pageTitle = `${brand} | ${shownTitle}`;
+/** Search snippets show about 160 characters: cut longer text at a word boundary. */
+const clamp = (x: string, n = 160) => (x.length <= n ? x : x.slice(0, x.lastIndexOf(' ', n - 1) > n * 0.6 ? x.lastIndexOf(' ', n - 1) : n - 1).replace(/[,.;:\s]+$/, '') + '…');
+const desc = clamp(meta ? L(meta.desc) : description ?? t('Lark implementation and one-stop enterprise digital transformation solutions: HR, ERP, BI, terminal management and more.', lang));
+const site = Astro.site ?? new URL('https://spark-vn.github.io');
+/** Absolute URL with the trailing slash GitHub Pages serves (avoids a redirect on every canonical/hreflang link). */
+const abs = (l: Lang, p: string) => new URL(href(l, p).replace(/([^/])$/, '$1/'), site).toString();
+const canonical = abs(lang, path);
 
 /** Same structure as the original site: Business capability ▾ / Products and Services ▾ / Company Profile / Our Partners (+ Insights, new here).
  *  Top bar uses short labels so every language fits one line at the same height; the mobile menu shows the full names. */
@@ -44,8 +61,11 @@ const langCode: Record<Lang, string> = { en: 'EN', vi: 'VI', zh: '中文' };
 const isActive = (p: string) => path === p || path.startsWith(p + '/');
 const navOn = (n: { menu?: string; path: string }) => n.menu === 'biz' ? business.some((b) => isActive(b.path)) : isActive(n.path);
 const flag = (l: Lang) => `/images/flags/${l}.svg`;
-const switchHref = (l: Lang) => (singleLang && l !== lang ? href(l, singleLang) : href(l, path));
-const alternates = singleLang ? [lang] : langs;
+const switchHref = (l: Lang) => (altPaths?.[l] && l !== lang ? href(l, altPaths[l]!) : singleLang && l !== lang ? href(l, singleLang) : href(l, path));
+const altList: { l: Lang; p: string }[] = altPaths
+  ? langs.filter((l) => l === lang || altPaths[l]).map((l) => ({ l, p: l === lang ? path : altPaths[l]! }))
+  : (singleLang ? [lang] : langs).map((l) => ({ l, p: path }));
+const xDefault = altList.find((a) => a.l === 'en');
 const year = new Date().getFullYear();
 /** Company facts for search engines and AI answers (schema.org). Only confirmed facts go here. */
 const orgLd = {
@@ -80,17 +100,20 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Sp
     <title>{pageTitle}</title>
     <meta name="description" content={desc} />
     <link rel="canonical" href={canonical} />
-    {alternates.map((l) => <link rel="alternate" hreflang={htmlLang[l]} href={new URL(href(l, path), site).toString()} />)}
-    {!singleLang && <link rel="alternate" hreflang="x-default" href={new URL(href('en', path), site).toString()} />}
-    <meta property="og:type" content="website" />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    {!noindex && altList.length > 1 && altList.map(({ l, p }) => <link rel="alternate" hreflang={htmlLang[l]} href={abs(l, p)} />)}
+    {!noindex && altList.length > 1 && xDefault && <link rel="alternate" hreflang="x-default" href={abs('en', xDefault.p)} />}
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={brand} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL('/images/og.png', site).toString()} />
+    <meta property="og:image" content={new URL(image, site).toString()} />
+    <meta property="og:locale" content={({ en: 'en_US', vi: 'vi_VN', zh: 'zh_CN' } as const)[lang]} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />
     <script type="application/ld+json" set:html={JSON.stringify(siteLd)} />
+    {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

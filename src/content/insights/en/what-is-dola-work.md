@@ -1,7 +1,9 @@
 ---
 title: "What is Dola Work? The AI agent in Lark that delivers finished work, not just advice"
+seoTitle: "What is Dola Work? Lark's AI agent explained"
 description: "Dola Work is an AI agent built into Lark: you set the goal, Dola plans the steps, pulls context from Lark and returns documents, Bases or reports you can use. How it works, real examples and how it is governed."
 date: 2026-12-08
+key: dola-work
 lang: en
 cover: /images/site/news/dola-work.webp
 category: Lark AI

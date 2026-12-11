@@ -7,9 +7,14 @@ const insights = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/insights' }),
   schema: z.object({
     title: z.string(),
+    /** Shorter title for search results (about 60 characters); falls back to title. */
+    seoTitle: z.string().optional(),
     description: z.string(),
     date: z.coerce.date(),
     lang: z.enum(['en', 'vi', 'zh']),
+    /** Same value on every translation of one post, so the language switcher and hreflang can link them. */
+    key: z.string().optional(),
+    updated: z.coerce.date().optional(),
     cover: z.string().optional(),
     sample: z.boolean().default(false),
     author: z.string().default('Spark'),

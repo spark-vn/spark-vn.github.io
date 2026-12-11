@@ -1,7 +1,9 @@
 ---
 title: "什么是 Dola Work？Lark 内置 AI 智能体，交付成果而不只是建议"
+seoTitle: "什么是 Dola Work？Lark 内置 AI 智能体"
 description: "Dola Work 是内置于 Lark 的 AI 智能体：你设定目标，Dola 规划步骤、从 Lark 获取上下文，交付可直接使用的文档、多维表格或报告。使用方式、真实示例与管理机制一文看懂。"
 date: 2026-12-08
+key: dola-work
 lang: zh
 cover: /images/site/news/dola-work.webp
 category: Lark AI

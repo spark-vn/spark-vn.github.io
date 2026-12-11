@@ -2,6 +2,7 @@
 title: Vì sao doanh nghiệp đang tăng trưởng chuyển sang Lark
 description: Một nền tảng tất cả trong một giúp đội ngũ đa quốc gia bớt rối công cụ, và Spark triển khai như thế nào.
 date: 2026-12-01
+key: why-lark
 lang: vi
 cover: /images/site/news/news-technology-export.webp
 sample: true

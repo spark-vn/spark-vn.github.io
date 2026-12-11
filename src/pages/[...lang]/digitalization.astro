@@ -93,7 +93,7 @@ const caseList: { logo?: string; name: T; h: T; d: T; stats: Stat[] }[] = [
             <div class="tags">{h.tags.map((x) => <span class="tag">{t(x, lang)}</span>)}</div>
             <p class="muted">{t(h.text, lang)}</p>
           </div>
-          <div class="shot"><img src={hrPics[i]} alt="" width="1200" height="840" loading="lazy" /></div>
+          <div class="shot"><img src={hrPics[i]} alt={t(h.title, lang)} width="1200" height="840" loading="lazy" /></div>
         </div>
       ))}
     </div>

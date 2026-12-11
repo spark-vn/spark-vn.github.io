@@ -118,7 +118,7 @@ const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${Strin
   <section class="sec-sm">
     <div class="wrap strip">
       <div><h2 class="h3">{L(pp.securityTitle)}</h2><p class="muted">{L(pp.securitySub)}</p></div>
-      <div class="certs">{certs.map((src) => <span><img src={src} alt="" loading="lazy" /></span>)}</div>
+      <div class="certs">{certs.map((src) => <span><img src={src} alt={L({ en: 'Lark security certification', vi: 'Chứng nhận bảo mật của Lark', zh: 'Lark 安全认证' })} loading="lazy" /></span>)}</div>
     </div>
   </section>
 

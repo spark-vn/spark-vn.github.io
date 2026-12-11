@@ -2,6 +2,7 @@
 title: Why growing teams move to Lark
 description: How an all-in-one workspace cuts tool sprawl for multi-country teams, and what a Spark rollout looks like.
 date: 2026-12-01
+key: why-lark
 lang: en
 cover: /images/site/news/news-thailand-event.webp
 sample: true

@@ -112,7 +112,7 @@ const benIcons = ['revenue', 'smile', 'globe', 'growth'];
   <section class="sec white sec-strip">
     <div class="wrap strip">
       <div><p class="label"><b>03</b>{t('Security', lang)}</p><h2 class="h3">{L(pp.securityTitle)}</h2><p class="muted">{L(pp.securitySub)}</p></div>
-      <div class="certs">{[1, 2, 3, 4, 5, 9, 11].map((n) => <img src={img('lark', `safety-icon_${String(n).padStart(2, '0')}`)} alt="" width="320" height="200" loading="lazy" />)}</div>
+      <div class="certs">{[1, 2, 3, 4, 5, 9, 11].map((n) => <img src={img('lark', `safety-icon_${String(n).padStart(2, '0')}`)} alt={L({ en: 'Lark security certification', vi: 'Chứng nhận bảo mật của Lark', zh: 'Lark 安全认证' })} width="320" height="200" loading="lazy" />)}</div>
     </div>
   </section>
 
