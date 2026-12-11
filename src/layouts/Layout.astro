@@ -74,7 +74,7 @@ const orgLd = {
   '@id': new URL('/#organization', site).toString(),
   name: 'Spark',
   legalName: contact.legalEn,
-  alternateName: [contact.legalVi, 'Spark Technology'],
+  alternateName: ['Spark Lark', 'SparkLark', 'Spark Lark Group', 'Spark Technology', contact.legalVi],
   url: new URL('/', site).toString(),
   logo: new URL('/images/spark-logo.png', site).toString(),
   image: new URL('/images/og.png', site).toString(),
@@ -90,7 +90,7 @@ const orgLd = {
   sameAs: [contact.linkedin, contact.facebook, contact.tiktok],
   contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', telephone: contact.phoneIntl, email: contact.email }],
 };
-const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Spark', url: new URL('/', site).toString(), inLanguage: ['en', 'vi', 'zh-CN'], publisher: { '@id': orgLd['@id'] } };
+const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Spark Lark', alternateName: ['Spark', 'SparkLark', 'Spark Technology'], url: new URL('/', site).toString(), inLanguage: ['en', 'vi', 'zh-CN'], publisher: { '@id': orgLd['@id'] } };
 ---
 <!doctype html>
 <html lang={htmlLang[lang]}>
@@ -104,7 +104,7 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Sp
     {!noindex && altList.length > 1 && altList.map(({ l, p }) => <link rel="alternate" hreflang={htmlLang[l]} href={abs(l, p)} />)}
     {!noindex && altList.length > 1 && xDefault && <link rel="alternate" hreflang="x-default" href={abs('en', xDefault.p)} />}
     <meta property="og:type" content={ogType} />
-    <meta property="og:site_name" content={brand} />
+    <meta property="og:site_name" content="Spark Lark" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonical} />
@@ -122,7 +122,7 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Sp
   <body id="top">
     <header class="hdr">
       <div class="wrap hdr-in">
-        <a href={href(lang, '/')} class="logo" aria-label="Spark home"><img src="/images/spark-logo.png" alt="Spark" width="92" height="36" /></a>
+        <a href={href(lang, '/')} class="logo" aria-label="Spark home"><img src="/images/spark-logo.png" alt="Spark Lark" width="92" height="36" /></a>
 
         <nav class="nav" aria-label="Main">
           {nav.map((n) => n.menu ? (
@@ -210,7 +210,7 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Sp
         <div class="ftr-links">
           <div class="ftr-brand">
             <div class="ftr-logos">
-              <img src="/images/spark-logo.png" alt="Spark" width="92" height="36" />
+              <img src="/images/spark-logo.png" alt="Spark Lark" width="92" height="36" />
               <span aria-hidden="true">×</span>
               <img src="/images/site/lark-official/lark-partner-white.webp" alt="Lark Partner" width="346" height="102" class="lp" />
               <span class="plat-tag">Platinum</span>
@@ -234,7 +234,7 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Sp
             <div>{products.map((p) => <a href={href(lang, `/products/${p.slug}`)}>{t(p.title, lang)}</a>)}</div>
           </div>
         </div>
-        <p class="ftr-copy">© {year} {contact.legalEn}</p>
+        <p class="ftr-copy">© {year} Spark Lark · {contact.legalEn}</p>
       </div>
     </footer>
 

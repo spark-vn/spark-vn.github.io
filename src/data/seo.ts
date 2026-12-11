@@ -3,6 +3,14 @@
 // Only state facts that appear elsewhere on the site.
 type L = { en: string; vi: string; zh: string };
 export const seo: Record<string, { title: L; desc: L }> = {
+  '/': {
+    title: { en: 'Spark Lark - Lark Platinum Partner for consulting, rollout and training', vi: 'Spark Lark - Đối tác Platinum của Lark: tư vấn, triển khai, đào tạo', zh: 'Spark Lark：Lark 白金合作伙伴，咨询·部署·培训' },
+    desc: {
+      en: 'Spark Lark (Spark Technology) is an official Lark Platinum Partner in Ho Chi Minh City: Lark licences, setup, data migration, training and Lark Base apps.',
+      vi: 'Spark Lark (Công ty TNHH Công nghệ Spark) là Đối tác Platinum của Lark tại TP.HCM: bản quyền Lark, triển khai, chuyển đổi dữ liệu, đào tạo, Lark Base.',
+      zh: 'Spark Lark（Spark 科技有限公司）是位于胡志明市的 Lark 官方白金合作伙伴：Lark 正版许可、部署、数据迁移、培训及多维表格定制。',
+    },
+  },
   '/lark': {
     title: { en: 'What is Lark? The all-in-one workspace for business', vi: 'Lark là gì? Nền tảng làm việc hợp nhất cho doanh nghiệp', zh: 'Lark 是什么？一体化企业协作平台' },
     desc: {
@@ -20,15 +28,15 @@ export const seo: Record<string, { title: L; desc: L }> = {
     },
   },
   '/company': {
-    title: { en: 'About Spark, Lark Platinum Partner in Ho Chi Minh City', vi: 'Về Spark - Đối tác Platinum của Lark tại TP.HCM', zh: '关于 Spark：Lark 白金合作伙伴（胡志明市）' },
+    title: { en: 'About Spark Lark, Lark Platinum Partner in Ho Chi Minh City', vi: 'Về Spark Lark - Đối tác Platinum của Lark tại TP.HCM', zh: '关于 Spark Lark：Lark 白金合作伙伴（胡志明市）' },
     desc: {
-      en: 'Spark Technology Company Limited, founded in 2024 in Ho Chi Minh City, is a Lark Platinum Partner for Lark consulting, rollout, training and Lark Base solutions.',
-      vi: 'Công ty TNHH Công nghệ Spark, thành lập năm 2024 tại TP.HCM, là Đối tác Platinum của Lark: tư vấn, triển khai, đào tạo Lark và xây dựng giải pháp Lark Base.',
-      zh: 'Spark 科技有限公司 2024 年成立于胡志明市，是 Lark 白金合作伙伴，提供 Lark 咨询、部署、培训及多维表格定制方案。',
+      en: 'Spark Lark (Spark Technology Company Limited), founded in 2024 in Ho Chi Minh City, is a Lark Platinum Partner for Lark consulting, rollout, training and Lark Base solutions.',
+      vi: 'Spark Lark (Công ty TNHH Công nghệ Spark), thành lập năm 2024 tại TP.HCM, là Đối tác Platinum của Lark: tư vấn, triển khai, đào tạo Lark và xây dựng giải pháp Lark Base.',
+      zh: 'Spark Lark（Spark 科技有限公司）2024 年成立于胡志明市，是 Lark 白金合作伙伴，提供 Lark 咨询、部署、培训及多维表格定制方案。',
     },
   },
   '/partners': {
-    title: { en: 'Spark x Lark: official Lark Platinum Partner', vi: 'Spark x Lark: Đối tác Platinum chính thức của Lark', zh: 'Spark x Lark：Lark 官方白金合作伙伴' },
+    title: { en: 'Spark Lark: official Lark Platinum Partner', vi: 'Spark Lark: Đối tác Platinum chính thức của Lark', zh: 'Spark Lark：Lark 官方白金合作伙伴' },
     desc: {
       en: 'Spark is an official Lark Platinum Partner: official Lark licences at partner pricing, rollout, data migration and hands-on training for your teams.',
       vi: 'Spark là Đối tác Platinum chính thức của Lark: bản quyền Lark chính hãng với giá đối tác, triển khai, chuyển đổi dữ liệu và đào tạo thực hành cho đội ngũ.',
