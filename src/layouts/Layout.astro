@@ -9,6 +9,7 @@ interface Props {
   singleLang?: string;
 }
 const { lang, title, description, singleLang } = Astro.props;
+const L = (o: { en: string; vi: string; zh: string }) => o[lang as 'en' | 'vi' | 'zh'] ?? o.en;
 
 const brand = 'Spark';
 const tagline = t('Lark Platinum Partner for consulting, rollout and training', lang);
@@ -140,11 +141,18 @@ const year = new Date().getFullYear();
               <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg></span><span>WeChat · {contact.wechat}</span></li>
             <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V16M8 7.6v.01M11.5 16v-3.2c0-1.4 1-2.3 2.2-2.3s2 .9 2 2.3V16M11.5 10.5V16"/></svg></span><a href={contact.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
             </ul>
-          </div>
           <div class="qrs">
             {contact.qr.map((q) => (
               <figure><img src={q.img} alt={`QR ${q.label}`} width="96" height="96" loading="lazy" /><figcaption><b>{q.via}</b><span>{q.label}</span></figcaption></figure>
             ))}
+          </div>
+          </div>
+          <div class="ftr-form">
+            <div class="ff-head">
+              <b>{L({ en: 'Request a Lark consultation', vi: 'Đăng ký tư vấn Lark', zh: '预约 Lark 咨询' })}</b>
+              <a href={contact.form} target="_blank" rel="noopener">{L({ en: 'Open in new tab', vi: 'Mở trong tab mới', zh: '新窗口打开' })} ↗</a>
+            </div>
+            <iframe src={contact.form} title={L({ en: 'Lark consultation form', vi: 'Form đăng ký tư vấn Lark', zh: 'Lark 咨询表单' })} loading="lazy"></iframe>
           </div>
         </div>
 
@@ -234,15 +242,19 @@ const year = new Date().getFullYear();
   @media (max-width: 560px) { .hide-sm { display: none; } .lang summary span { display: none; } }
 
   .ftr { background: var(--night); color: #eef0f7; padding-block: 56px 28px; }
-  .ftr-cta { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: center; padding-bottom: 36px; border-bottom: 1px solid #ffffff1a; }
+  .ftr-cta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 40px; align-items: start; padding-bottom: 36px; border-bottom: 1px solid #ffffff1a; }
   .ftr-h { margin: 0; color: #fff; }
   .ftr-lead { margin: 8px 0 20px; color: #9aa1bd; max-width: 560px; }
-  .ftr-contact { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 15px; }
+  .ftr-contact { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; font-size: 15px; }
   .ftr-contact li { display: flex; align-items: center; gap: 10px; }
   .ftr-contact a:hover { color: #9db1ff; }
   .ci { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(145deg, #2f5bff33, #2f5bff14); box-shadow: inset 0 0 0 1px #6f8cff40; flex: none; }
   .ci svg { width: 17px; height: 17px; fill: none; stroke: #a9bbff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .qrs { display: flex; gap: 10px; }
+  .qrs { display: flex; gap: 10px; margin-top: 28px; }
+  .ftr-form { background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 0 0 1px #ffffff26, 0 30px 60px -30px #000c; }
+  .ff-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 18px; border-bottom: 1px solid #e8eaf2; color: var(--ink); font-size: 14px; }
+  .ff-head a { color: var(--brand, #2350f0); font-size: 13px; white-space: nowrap; }
+  .ftr-form iframe { display: block; width: 100%; height: 620px; border: 0; background: #f5f6fa; }
   .qrs figure { margin: 0; background: #fff; color: var(--ink); border-radius: 14px; padding: 8px; text-align: center; }
   .qrs img { width: 84px; height: 84px; border-radius: 6px; }
   .qrs figcaption { display: grid; font-size: 11.5px; margin-top: 4px; line-height: 1.3; color: var(--muted); max-width: 84px; overflow-wrap: anywhere; }

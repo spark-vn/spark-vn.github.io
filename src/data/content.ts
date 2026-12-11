@@ -12,10 +12,10 @@ export const contact = {
   tiktok: 'https://www.tiktok.com/@sparktech.larkpartner',
   linkedin: 'https://www.linkedin.com/company/sparktech-lark-platinum-partner/posts/?feedView=all',
   site: 'https://sparktech.top',
+  form: 'https://y0z8ee0s0xq.feishu.cn/share/base/form/shrcnEXTYQjgQoMVqieukEACXKc',
   qr: [
     { img: '/images/qr-weng-jia-jun.png', label: 'Weng Jia Jun', via: 'Lark' },
     { img: '/images/qr-tina.png', label: 'Tina', via: 'Lark' },
-    { img: '/images/qr-tiktok.png', label: 'sparktech.larkpartner', via: 'Tik Tok' },
   ],
 };
 
