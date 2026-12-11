@@ -1,6 +1,5 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import VerifiedBadge from '../../components/VerifiedBadge.astro';
 import ServiceCards from '../../components/ServiceCards.astro';
 import ProcessSteps from '../../components/ProcessSteps.astro';
 import LatestPosts from '../../components/LatestPosts.astro';
@@ -28,7 +27,7 @@ const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${Strin
         <a href="#contact" class="btn">{t('Contact us', lang)}</a>
         <a href={href(lang, '/lark')} class="btn btn-2">{t('Learn more', lang)}</a>
       </div>
-      <div class="trust"><p class="rating"><span class="stars" aria-hidden="true">★★★★★</span>{L(hl.rating)}</p><VerifiedBadge lang={lang} /></div>
+      <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span>{L(hl.rating)}</p>
     </div>
     <div class="marquee" aria-label="vivo, Xiaomi, Anker, 7-Eleven, POP MART…">
       <div class="track">
@@ -152,8 +151,6 @@ const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${Strin
   .hero-h { margin: 22px 0 0; max-width: 22ch; font: 600 clamp(30px, 3.6vw, 48px)/1.12 var(--font-d); letter-spacing: -.03em; text-wrap: balance; }
   .hero .lead { margin: 14px auto 0; text-align: center; font-size: 17px; }
   .hero .cta-row { justify-content: center; margin-top: 24px; }
-  .trust { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 16px; margin-top: 16px; }
-  .trust .rating { margin: 0; }
   .rating { margin: 16px 0 0; font-size: 13.5px; color: var(--muted); display: inline-flex; align-items: center; gap: 8px; }
   .stars { color: #f5a524; letter-spacing: 1px; }
   .marquee { margin-top: 28px; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }
