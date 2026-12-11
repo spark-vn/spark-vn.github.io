@@ -14,19 +14,19 @@ Key facts:
 - Facebook: https://www.facebook.com/sparktechnology.vn
 
 ## Main pages
-- [Home](https://spark-vn.github.io/vi/): what Spark does with Lark (Vietnamese; English at /, Chinese at /zh/)
-- [Lark](https://spark-vn.github.io/vi/lark/): what Lark is, its apps, security and Spark's rollout process
-- [Lark pricing](https://spark-vn.github.io/vi/pricing/): Lark plans (Starter, Basic, Pro, Enterprise), list prices, plan comparison and FAQ
-- [Spark x Lark partnership](https://spark-vn.github.io/vi/partners/): Spark's services as a Lark Platinum Partner
-- [About Spark](https://spark-vn.github.io/vi/company/): company profile, values, team and careers
-- [Enterprise digitalization](https://spark-vn.github.io/vi/digitalization/): HR, ERP, BI and other solutions
-- [Products](https://spark-vn.github.io/vi/products/): product list
-- [Insights](https://spark-vn.github.io/vi/insights/): articles about Lark and Dola Work
+- [Home](https://sparklarkgroup.com/vi/): what Spark does with Lark (Vietnamese; English at /, Chinese at /zh/)
+- [Lark](https://sparklarkgroup.com/vi/lark/): what Lark is, its apps, security and Spark's rollout process
+- [Lark pricing](https://sparklarkgroup.com/vi/pricing/): Lark plans (Starter, Basic, Pro, Enterprise), list prices, plan comparison and FAQ
+- [Spark x Lark partnership](https://sparklarkgroup.com/vi/partners/): Spark's services as a Lark Platinum Partner
+- [About Spark](https://sparklarkgroup.com/vi/company/): company profile, values, team and careers
+- [Enterprise digitalization](https://sparklarkgroup.com/vi/digitalization/): HR, ERP, BI and other solutions
+- [Products](https://sparklarkgroup.com/vi/products/): product list
+- [Insights](https://sparklarkgroup.com/vi/insights/): articles about Lark and Dola Work
 
 ## Services
 - Lark licensing: choose the right plan and buy official licences through Spark
 - Rollout and migration: organisation setup, permissions, workflows, data migration from current tools
-- Training: hands-on training for admins and teams, plus Spark Library guides (https://spark-vn.github.io/spark-lib/)
+- Training: hands-on training for admins and teams, plus Spark Library guides (https://sparklarkgroup.com/spark-lib/)
 - Custom solutions: Lark Base apps, automation and integrations
 
 ## Contact

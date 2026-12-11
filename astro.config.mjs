@@ -13,7 +13,7 @@ const samplePaths = ['en', 'vi', 'zh'].flatMap((l) =>
 
 // Temporary address until a custom domain is set: change `site` then (canonical, hreflang, sitemap, structured data).
 export default defineConfig({
-  site: 'https://spark-vn.github.io',
+  site: 'https://sparklarkgroup.com',
   integrations: [
     sitemap({
       filter: (page) => !samplePaths.some((p) => page.endsWith(p)),

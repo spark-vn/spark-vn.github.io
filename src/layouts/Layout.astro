@@ -33,7 +33,7 @@ const pageTitle = `${brand} | ${shownTitle}`;
 /** Search snippets show about 160 characters: cut longer text at a word boundary. */
 const clamp = (x: string, n = 160) => (x.length <= n ? x : x.slice(0, x.lastIndexOf(' ', n - 1) > n * 0.6 ? x.lastIndexOf(' ', n - 1) : n - 1).replace(/[,.;:\s]+$/, '') + '…');
 const desc = clamp(meta ? L(meta.desc) : description ?? t('Lark implementation and one-stop enterprise digital transformation solutions: HR, ERP, BI, terminal management and more.', lang));
-const site = Astro.site ?? new URL('https://spark-vn.github.io');
+const site = Astro.site ?? new URL('https://sparklarkgroup.com');
 /** Absolute URL with the trailing slash GitHub Pages serves (avoids a redirect on every canonical/hreflang link). */
 const abs = (l: Lang, p: string) => new URL(href(l, p).replace(/([^/])$/, '$1/'), site).toString();
 const canonical = abs(lang, path);
@@ -227,7 +227,7 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Sp
             <a href={href(lang, '/insights')}>{t('Insights', lang)}</a>
             <b class="mt">{t('Business capability', lang)}</b>
             {business.map((b) => <a href={href(lang, b.path)}>{t(b.title, lang)}</a>)}
-            <a href="https://spark-vn.github.io/spark-lib/" target="_blank" rel="noopener">Spark Library ↗</a>
+            <a href="https://sparklarkgroup.com/spark-lib/" target="_blank" rel="noopener">Spark Library ↗</a>
           </div>
           <div class="ftr-prod">
             <b>{t('Products and Services', lang)}</b>

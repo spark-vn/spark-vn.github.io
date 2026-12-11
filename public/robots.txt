@@ -1,4 +1,4 @@
-# Spark - https://spark-vn.github.io
+# Spark - https://sparklarkgroup.com
 # Search engines and AI assistants are welcome to read and cite this site.
 User-agent: *
 Allow: /
@@ -21,4 +21,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://spark-vn.github.io/sitemap-index.xml
+Sitemap: https://sparklarkgroup.com/sitemap-index.xml

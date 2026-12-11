@@ -16,7 +16,7 @@ export async function getStaticPaths() {
   });
 }
 const { post, lang, altPaths } = Astro.props as { post: any; lang: Lang; altPaths: Partial<Record<Lang, string>> };
-const site = Astro.site ?? new URL('https://spark-vn.github.io');
+const site = Astro.site ?? new URL('https://sparklarkgroup.com');
 const url = new URL(Astro.url.pathname.replace(/([^/])$/, '$1/'), site).toString();
 const articleLd = {
   '@context': 'https://schema.org',
