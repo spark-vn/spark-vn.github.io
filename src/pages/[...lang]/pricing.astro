@@ -1,0 +1,301 @@
+---
+/**
+ * Lark plans & pricing. Figures copied from Lark's official page https://www.larksuite.com/en_us/plans
+ * (checked 11/12/2026, USD, excl. tax). Update here if Lark changes its list prices.
+ */
+import Layout from '../../layouts/Layout.astro';
+import { langPaths, type Lang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+type T = { en: string; vi: string; zh: string };
+const L = (x: T) => x[lang];
+const same = (s: string): T => ({ en: s, vi: s, zh: s });
+const SRC = 'https://www.larksuite.com/en_us/plans';
+const SIGNUP = 'https://www.larksuite.com/global/register';
+
+const c = {
+  title: { en: 'Lark plans and pricing', vi: 'Bảng giá các gói Lark', zh: 'Lark 套餐与价格' },
+  sub: { en: 'Four plans, from free for small teams to Enterprise. Spark helps you pick the right plan, buy the licences and roll Lark out across your company.', vi: 'Bốn gói, từ miễn phí cho nhóm nhỏ đến Enterprise cho doanh nghiệp lớn. Spark tư vấn chọn gói, cung cấp bản quyền và triển khai Lark cho toàn công ty.', zh: '四个套餐，从小团队免费版到大型企业版。Spark 协助选型、提供授权，并在全公司落地 Lark。' },
+  monthly: { en: 'Monthly', vi: 'Theo tháng', zh: '按月' },
+  yearly: { en: 'Yearly', vi: 'Theo năm', zh: '按年' },
+  save: { en: 'Save 16.6%', vi: 'Tiết kiệm 16,6%', zh: '节省 16.6%' },
+  unit: { en: '/ user / month', vi: '/ người dùng / tháng', zh: '/ 用户 / 月' },
+  billY: { en: 'Billed annually', vi: 'Thanh toán theo năm', zh: '按年计费' },
+  billM: { en: 'Billed monthly', vi: 'Thanh toán theo tháng', zh: '按月计费' },
+  free: { en: 'Free forever, no credit card', vi: 'Miễn phí, không cần thẻ', zh: '永久免费，无需信用卡' },
+  custom: { en: 'Custom quote', vi: 'Báo giá riêng', zh: '定制报价' },
+  customSub: { en: 'Based on headcount and needs', vi: 'Theo số người dùng và nhu cầu', zh: '根据人数与需求' },
+  popular: { en: 'Most popular', vi: 'Phổ biến nhất', zh: '最受欢迎' },
+  tryFree: { en: 'Start for free', vi: 'Dùng thử miễn phí', zh: '免费试用' },
+  quote: { en: 'Get a quote from Spark', vi: 'Nhận báo giá từ Spark', zh: '获取 Spark 报价' },
+  allIn: { en: 'Included in every plan', vi: 'Có trong mọi gói', zh: '所有套餐均包含' },
+  usd: { en: 'Lark list prices in USD, excluding tax, as published on larksuite.com. Contact Spark for a quote in VND and invoicing.', vi: 'Giá niêm yết của Lark bằng USD, chưa gồm thuế, theo larksuite.com. Liên hệ Spark để nhận báo giá bằng VNĐ và xuất hóa đơn.', zh: 'Lark 官方美元标价，不含税，以 larksuite.com 公布为准。如需越南盾报价与发票，请联系 Spark。' },
+  cmpTitle: { en: 'Compare plans', vi: 'So sánh chi tiết các gói', zh: '套餐对比' },
+  addTitle: { en: 'Add-ons', vi: 'Gói mở rộng', zh: '增值服务' },
+  addSub: { en: 'Extend any paid plan when your team needs more.', vi: 'Mở rộng thêm khi doanh nghiệp cần nhiều hơn.', zh: '按需扩展付费套餐。' },
+  whyTitle: { en: 'Why buy Lark through Spark', vi: 'Vì sao mua Lark qua Spark', zh: '为什么通过 Spark 购买 Lark' },
+  ctaTitle: { en: 'Not sure which plan fits?', vi: 'Chưa biết chọn gói nào?', zh: '不确定选哪个套餐？' },
+  ctaSub: { en: 'Tell us your team size and how you work. Spark will recommend a plan and send you a quote.', vi: 'Cho Spark biết quy mô và cách đội ngũ đang làm việc, chúng tôi sẽ đề xuất gói phù hợp và gửi báo giá.', zh: '告诉我们团队规模与工作方式，Spark 将推荐合适的套餐并提供报价。' },
+  srcNote: { en: 'Source', vi: 'Nguồn', zh: '来源' },
+};
+
+const apps = ['Messenger', 'Email', 'Calendar', 'Approval', 'Base', 'Docs', 'Wiki', 'Meetings', 'OKR', 'AnyCross', 'Lark Developer'];
+
+type Plan = { id: string; name: string; desc: T; m?: string; y?: string; feats: T[]; hot?: boolean };
+const plans: Plan[] = [
+  {
+    id: 'starter', name: 'Starter', m: '0', y: '0',
+    desc: { en: 'For small teams with simple communication needs', vi: 'Cho nhóm nhỏ với nhu cầu liên lạc cơ bản', zh: '适合沟通需求简单的小团队' },
+    feats: [
+      { en: 'Up to 20 users', vi: 'Tối đa 20 người dùng', zh: '最多 20 人' },
+      { en: '100 GB storage', vi: '100 GB lưu trữ', zh: '100 GB 存储' },
+      { en: '1-on-1 video meetings', vi: 'Họp video 1-1', zh: '1 对 1 视频会议' },
+      { en: '18 months message history', vi: 'Lưu tin nhắn 18 tháng', zh: '消息记录保存 18 个月' },
+      { en: '1,000 automations / month', vi: '1.000 lượt tự động hóa / tháng', zh: '每月 1,000 次自动化' },
+      { en: '2,000 rows / table', vi: '2.000 dòng / bảng', zh: '每表 2,000 行' },
+    ],
+  },
+  {
+    id: 'basic', name: 'Basic', m: '7.2', y: '6',
+    desc: { en: 'For growing companies with basic collaboration needs', vi: 'Cho doanh nghiệp đang phát triển, cần cộng tác cơ bản', zh: '适合有基础协作需求的成长型企业' },
+    feats: [
+      { en: 'Up to 500 users', vi: 'Tối đa 500 người dùng', zh: '最多 500 人' },
+      { en: '5 TB storage', vi: '5 TB lưu trữ', zh: '5 TB 存储' },
+      { en: '1-on-1 video meetings', vi: 'Họp video 1-1', zh: '1 对 1 视频会议' },
+      { en: 'Unlimited message history', vi: 'Lưu tin nhắn không giới hạn', zh: '消息记录永久保存' },
+      { en: '1,000 automations / month', vi: '1.000 lượt tự động hóa / tháng', zh: '每月 1,000 次自动化' },
+      { en: '2,000 rows / table', vi: '2.000 dòng / bảng', zh: '每表 2,000 行' },
+    ],
+  },
+  {
+    id: 'pro', name: 'Pro', m: '14.4', y: '12', hot: true,
+    desc: { en: 'For companies with comprehensive collaboration and management needs', vi: 'Cho doanh nghiệp cần cộng tác và quản trị toàn diện', zh: '适合有全面协作与管理需求的企业' },
+    feats: [
+      { en: 'Up to 500 users', vi: 'Tối đa 500 người dùng', zh: '最多 500 人' },
+      { en: '15 TB storage', vi: '15 TB lưu trữ', zh: '15 TB 存储' },
+      { en: '500-participant video meetings', vi: 'Họp video đến 500 người', zh: '500 人视频会议' },
+      { en: '50,000 automations / month', vi: '50.000 lượt tự động hóa / tháng', zh: '每月 50,000 次自动化' },
+      { en: '20,000 rows / table', vi: '20.000 dòng / bảng', zh: '每表 20,000 行' },
+      { en: 'Base advanced permissions', vi: 'Phân quyền nâng cao trong Base', zh: 'Base 高级权限' },
+      { en: 'Security & organizational controls', vi: 'Kiểm soát bảo mật và tổ chức', zh: '安全与组织管控' },
+    ],
+  },
+  {
+    id: 'enterprise', name: 'Enterprise',
+    desc: { en: 'For large companies with advanced security and organizational needs', vi: 'Cho doanh nghiệp lớn cần bảo mật và quản trị tổ chức nâng cao', zh: '适合有高级安全与组织管理需求的大型企业' },
+    feats: [
+      { en: 'Unlimited users', vi: 'Không giới hạn người dùng', zh: '人数不限' },
+      { en: '15 TB + 30 GB per user', vi: '15 TB + 30 GB mỗi người dùng', zh: '15 TB + 每人 30 GB' },
+      { en: '500-participant video meetings', vi: 'Họp video đến 500 người', zh: '500 人视频会议' },
+      { en: '500,000 automations / month', vi: '500.000 lượt tự động hóa / tháng', zh: '每月 500,000 次自动化' },
+      { en: '50,000 rows / table', vi: '50.000 dòng / bảng', zh: '每表 50,000 行' },
+      { en: 'Single sign-on (SSO)', vi: 'Đăng nhập một lần (SSO)', zh: '单点登录 (SSO)' },
+      { en: 'Advanced security & compliance', vi: 'Bảo mật và tuân thủ nâng cao', zh: '高级安全与合规' },
+    ],
+  },
+];
+
+const Y = '✓';
+const rows: { g?: T; k?: T; v?: (T | string)[] }[] = [
+  { g: { en: 'Users & storage', vi: 'Người dùng & lưu trữ', zh: '用户与存储' } },
+  { k: { en: 'Maximum users', vi: 'Số người dùng tối đa', zh: '最大用户数' }, v: ['20', '500', '500', { en: 'Unlimited', vi: 'Không giới hạn', zh: '不限' }] },
+  { k: { en: 'Storage', vi: 'Dung lượng lưu trữ', zh: '存储空间' }, v: ['100 GB', '5 TB', '15 TB', { en: '15 TB + 30 GB / user', vi: '15 TB + 30 GB / người', zh: '15 TB + 每人 30 GB' }] },
+  { k: { en: 'Max upload size per file', vi: 'Dung lượng tối đa mỗi file', zh: '单文件上传上限' }, v: ['250 MB', '250 MB', '50 GB', '100 GB'] },
+  { g: same('Messenger') },
+  { k: { en: 'Message translation', vi: 'Dịch tin nhắn', zh: '消息翻译' }, v: [Y, Y, Y, Y] },
+  { k: { en: 'Chat history', vi: 'Lịch sử tin nhắn', zh: '聊天记录' }, v: [{ en: '18 months', vi: '18 tháng', zh: '18 个月' }, { en: 'Permanent', vi: 'Vĩnh viễn', zh: '永久' }, { en: 'Permanent', vi: 'Vĩnh viễn', zh: '永久' }, { en: 'Permanent', vi: 'Vĩnh viễn', zh: '永久' }] },
+  { k: { en: 'Group chat size', vi: 'Số thành viên mỗi nhóm chat', zh: '群聊人数' }, v: ['20', '500', '500', { en: 'Supergroups 5,000+', vi: 'Siêu nhóm từ 5.000', zh: '5,000+ 超大群' }] },
+  { g: { en: 'Calendar & meetings', vi: 'Lịch & họp trực tuyến', zh: '日历与会议' } },
+  { k: { en: 'Meeting participants', vi: 'Số người mỗi cuộc họp', zh: '会议人数' }, v: [{ en: '1-on-1', vi: '1-1', zh: '1 对 1' }, { en: '1-on-1', vi: '1-1', zh: '1 对 1' }, '500', '500'] },
+  { k: { en: 'Single meeting duration', vi: 'Thời lượng mỗi cuộc họp', zh: '单场会议时长' }, v: [{ en: '24 hours', vi: '24 giờ', zh: '24 小时' }, { en: '24 hours', vi: '24 giờ', zh: '24 小时' }, { en: '24 hours', vi: '24 giờ', zh: '24 小时' }, { en: '24 hours', vi: '24 giờ', zh: '24 小时' }] },
+  { k: { en: 'Webinar', vi: 'Webinar', zh: '网络研讨会' }, v: ['-', '-', '500', '500'] },
+  { g: { en: 'Base & automation', vi: 'Base & tự động hóa', zh: '多维表格与自动化' } },
+  { k: { en: 'Automations / month', vi: 'Lượt tự động hóa / tháng', zh: '每月自动化次数' }, v: ['1,000', '1,000', '50,000', '500,000'] },
+  { k: { en: 'Rows per table', vi: 'Số dòng mỗi bảng', zh: '每表行数' }, v: ['2,000', '2,000', '20,000', '50,000'] },
+  { k: { en: 'Base AI', vi: 'Base AI', zh: 'Base AI' }, v: [{ en: 'Limited trial', vi: 'Dùng thử giới hạn', zh: '有限试用' }, { en: 'Expanded trial', vi: 'Dùng thử mở rộng', zh: '扩展试用' }, { en: 'Expanded trial', vi: 'Dùng thử mở rộng', zh: '扩展试用' }, { en: 'Expanded trial', vi: 'Dùng thử mở rộng', zh: '扩展试用' }] },
+  { k: { en: 'Base advanced permissions', vi: 'Phân quyền nâng cao', zh: '高级权限' }, v: ['-', '-', Y, Y] },
+  { g: { en: 'Security & admin', vi: 'Bảo mật & quản trị', zh: '安全与管理' } },
+  { k: { en: 'Security & organizational controls', vi: 'Kiểm soát bảo mật và tổ chức', zh: '安全与组织管控' }, v: ['-', '-', Y, Y] },
+  { k: { en: 'Frontline solution compatible', vi: 'Hỗ trợ giải pháp cho nhân viên tuyến đầu', zh: '支持一线员工方案' }, v: ['-', '-', Y, Y] },
+  { k: { en: 'Single sign-on (SSO)', vi: 'Đăng nhập một lần (SSO)', zh: '单点登录 (SSO)' }, v: ['-', '-', '-', Y] },
+  { k: { en: 'Advanced security & compliance', vi: 'Bảo mật và tuân thủ nâng cao', zh: '高级安全与合规' }, v: ['-', '-', '-', Y] },
+];
+const cell = (v: T | string) => (typeof v === 'string' ? v : L(v));
+
+const addons = [
+  { name: 'AI Meeting Notes', price: '$1,699', per: { en: '/ 1,800 notes', vi: '/ 1.800 biên bản', zh: '/ 1,800 份纪要' }, d: { en: 'Real-time summaries, auto-generated notes and action items, linked to Docs and Tasks.', vi: 'Tóm tắt theo thời gian thực, tự tạo biên bản và danh sách việc cần làm, liên kết với Docs và Tasks.', zh: '实时总结、自动生成纪要与待办，与文档和任务打通。' } },
+  { name: 'Meegle Premium', price: '$12', per: { en: '/ user / month', vi: '/ người dùng / tháng', zh: '/ 用户 / 月' }, d: { en: 'Project management for complex projects with standardized workflows.', vi: 'Quản lý dự án phức tạp với quy trình chuẩn hóa từ đầu đến cuối.', zh: '面向复杂项目的标准化流程项目管理。' } },
+  { name: { en: 'Base automation expansion', vi: 'Mở rộng tự động hóa Base', zh: 'Base 自动化扩容' }, price: '$599', per: { en: '/ 50k runs', vi: '/ 50.000 lượt', zh: '/ 5 万次' }, d: { en: 'More automation runs for no-code workflows in Base.', vi: 'Thêm lượt chạy cho các quy trình tự động không cần code trong Base.', zh: '为 Base 无代码流程增加自动化运行次数。' } },
+  { name: { en: 'AnyCross workflow expansion', vi: 'Mở rộng quy trình AnyCross', zh: 'AnyCross 流程扩容' }, price: '$1,000', per: { en: '/ 200k runs', vi: '/ 200.000 lượt', zh: '/ 20 万次' }, d: { en: 'More runs for drag-and-drop integrations between your systems.', vi: 'Thêm lượt chạy cho tích hợp kéo-thả giữa các hệ thống của doanh nghiệp.', zh: '为系统间拖拽式集成增加运行次数。' } },
+];
+
+const why = [
+  [{ en: 'Plan advice', vi: 'Tư vấn chọn gói', zh: '选型建议' }, { en: 'We look at your team size and processes and recommend the plan you actually need.', vi: 'Spark xem quy mô và quy trình của đội ngũ để đề xuất gói vừa đủ dùng.', zh: '根据团队规模与流程，推荐真正需要的套餐。' }],
+  [{ en: 'Local invoicing', vi: 'Hóa đơn trong nước', zh: '本地开票' }, { en: 'Quotes and invoices from a Vietnamese company, no international card needed.', vi: 'Báo giá và hóa đơn từ công ty tại Việt Nam, không cần thẻ thanh toán quốc tế.', zh: '由越南本地公司报价与开票，无需国际信用卡。' }],
+  [{ en: 'Rollout & training', vi: 'Triển khai & đào tạo', zh: '实施与培训' }, { en: 'Setup, data migration, Base apps and training so your team uses Lark from day one.', vi: 'Thiết lập, chuyển dữ liệu, xây ứng dụng Base và đào tạo để đội ngũ dùng được ngay.', zh: '配置、数据迁移、Base 应用搭建与培训，让团队即刻上手。' }],
+];
+const nm = (n: string | T) => (typeof n === 'string' ? n : L(n));
+---
+<Layout lang={lang} title={L({ en: 'Pricing', vi: 'Bảng giá', zh: '价格' })} description={L(c.sub)}>
+  <section class="pr-hero sec-sm">
+    <div class="wrap">
+      <h1 class="h1">{L(c.title)}</h1>
+      <p class="lead">{L(c.sub)}</p>
+
+      <div class="pr-bar">
+        <div class="pr-tg" role="group" aria-label="Billing">
+          <button type="button" data-bill="m">{L(c.monthly)}</button>
+          <button type="button" data-bill="y" class="on">{L(c.yearly)} <em>{L(c.save)}</em></button>
+        </div>
+        <small class="muted">USD · {L({ en: 'excl. tax', vi: 'chưa gồm thuế', zh: '不含税' })}</small>
+      </div>
+
+      <div class="pr-grid" data-bill-root data-mode="y">
+        {plans.map((p) => (
+          <article class:list={['pr-card', { hot: p.hot }]}>
+            {p.hot && <span class="pr-pop">{L(c.popular)}</span>}
+            <h2 class="h3">{p.name}</h2>
+            <p class="pr-desc">{L(p.desc)}</p>
+            <div class="pr-price">
+              {p.m === undefined ? (
+                <><b class="pr-custom">{L(c.custom)}</b><small>{L(c.customSub)}</small></>
+              ) : p.m === '0' ? (
+                <><b><span>$0</span></b><small>{L(c.free)}</small></>
+              ) : (
+                <>
+                  <b><span class="y">${p.y}</span><span class="m">${p.m}</span><i>{L(c.unit)}</i></b>
+                  <small><span class="y">{L(c.billY)}</span><span class="m">{L(c.billM)}</span></small>
+                </>
+              )}
+            </div>
+            {p.id === 'starter'
+              ? <a class="btn btn-2 pr-cta" href={SIGNUP} target="_blank" rel="noopener">{L(c.tryFree)} ↗</a>
+              : <a class:list={['btn pr-cta', { 'btn-2': !p.hot }]} href="#contact">{L(c.quote)}</a>}
+            <ul class="pr-feats">
+              {p.feats.map((f) => <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.4l3.2 3.1L15 6.8" /></svg>{L(f)}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+
+      <div class="pr-all">
+        <b>{L(c.allIn)}</b>
+        <ul>{apps.map((a) => <li>{a}</li>)}</ul>
+      </div>
+      <p class="pr-note">{L(c.usd)} <a href={SRC} target="_blank" rel="noopener">{L(c.srcNote)}: larksuite.com/plans ↗</a></p>
+    </div>
+  </section>
+
+  <section class="sec white">
+    <div class="wrap">
+      <h2 class="h2 pr-h">{L(c.cmpTitle)}</h2>
+      <div class="pr-tbl-wrap">
+        <table class="pr-tbl">
+          <thead>
+            <tr><th></th>{plans.map((p) => <th class:list={{ hot: p.hot }}>{p.name}<small>{p.y === undefined ? L(c.custom) : p.y === '0' ? '$0' : `$${p.y} ${L(c.unit)}`}</small></th>)}</tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => r.g
+              ? <tr class="grp"><th colspan="5">{L(r.g)}</th></tr>
+              : <tr><th scope="row">{L(r.k!)}</th>{r.v!.map((v, i) => <td class:list={{ hot: i === 2, yes: v === Y, no: v === '-' }}>{v === Y ? <svg viewBox="0 0 20 20" aria-label="✓"><path d="M5 10.4l3.2 3.1L15 6.8" /></svg> : v === '-' ? <span aria-label="-">-</span> : cell(v)}</td>)}</tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p class="pr-note">{L({ en: 'Yearly prices shown in the header. Full feature list on', vi: 'Giá ở tiêu đề bảng là giá thanh toán theo năm. Danh sách tính năng đầy đủ tại', zh: '表头为按年计费价格。完整功能列表见' })} <a href={SRC} target="_blank" rel="noopener">larksuite.com/plans ↗</a></p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="head"><div><h2 class="h2">{L(c.addTitle)}</h2><p class="lead">{L(c.addSub)}</p></div></div>
+      <div class="grid g4 pr-add">
+        {addons.map((a) => (
+          <div class="card">
+            <h3 class="h4">{nm(a.name)}</h3>
+            <p class="pr-add-p"><b>{a.price}</b> <span>{L(a.per)}</span></p>
+            <p class="small muted">{L(a.d)}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec white">
+    <div class="wrap">
+      <div class="head"><div><h2 class="h2">{L(c.whyTitle)}</h2></div></div>
+      <div class="grid g3">
+        {why.map(([h, d], i) => (
+          <div class="card pr-why"><span class="pr-n">0{i + 1}</span><h3 class="h4">{L(h)}</h3><p class="small muted">{L(d)}</p></div>
+        ))}
+      </div>
+      <div class="pr-final">
+        <div><h2 class="h3">{L(c.ctaTitle)}</h2><p class="muted">{L(c.ctaSub)}</p></div>
+        <a class="btn" href="#contact">{L(c.quote)}</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-bill]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const root = document.querySelector<HTMLElement>('[data-bill-root]')!;
+      root.dataset.mode = b.dataset.bill!;
+      document.querySelectorAll('[data-bill]').forEach((x) => x.classList.toggle('on', x === b));
+    });
+  });
+</script>
+
+<style>
+  .pr-hero { text-align: center; }
+  .pr-hero .lead { margin-inline: auto; }
+  .pr-bar { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 32px 0 28px; }
+  .pr-tg { display: inline-flex; padding: 4px; border-radius: 12px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+  .pr-tg button { border: 0; background: none; font: 500 14px var(--font); color: var(--muted); padding: 8px 16px; border-radius: 9px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+  .pr-tg button.on { background: var(--ink); color: #fff; }
+  .pr-tg em { font-style: normal; font-size: 11.5px; font-weight: 600; color: #1a9d4b; background: #e9fbef; padding: 2px 7px; border-radius: 6px; }
+  .pr-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; text-align: left; }
+  .pr-card { position: relative; display: flex; flex-direction: column; background: var(--paper); border-radius: var(--radius); box-shadow: inset 0 0 0 1px var(--line); padding: 26px 22px 24px; }
+  .pr-card.hot { box-shadow: inset 0 0 0 2px var(--accent), 0 24px 48px -30px rgb(35 80 240 / .6); }
+  .pr-pop { position: absolute; top: -12px; left: 22px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+  .pr-desc { margin: 6px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; min-height: 63px; }
+  .pr-price { margin: 18px 0 18px; min-height: 74px; }
+  .pr-price b { display: flex; align-items: baseline; gap: 6px; font: 600 40px/1 var(--font-d); letter-spacing: -.03em; }
+  .pr-price b i { font: 400 13.5px var(--font); color: var(--muted); letter-spacing: 0; }
+  .pr-price .pr-custom { font-size: 28px; padding-top: 8px; }
+  .pr-price small { display: block; margin-top: 8px; color: var(--muted); font-size: 13px; }
+  [data-mode="y"] .m, [data-mode="m"] .y { display: none; }
+  .pr-cta { width: 100%; }
+  .pr-feats { list-style: none; padding: 18px 0 0; margin: 20px 0 0; border-top: 1px solid var(--line); display: grid; gap: 10px; font-size: 14px; }
+  .pr-feats li { display: flex; gap: 9px; align-items: flex-start; line-height: 1.4; }
+  .pr-feats svg, .pr-tbl svg { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .pr-all { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 16px; }
+  .pr-all b { font-size: 14px; }
+  .pr-all ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .pr-all li { font-size: 13px; padding: 4px 10px; border-radius: 8px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+  .pr-note { margin: 18px auto 0; font-size: 13px; color: var(--muted); max-width: 760px; text-align: center; }
+  .pr-note a { color: var(--accent); }
+  .pr-h { margin-bottom: 28px; }
+  .pr-tbl-wrap { overflow-x: auto; border-radius: var(--radius); box-shadow: inset 0 0 0 1px var(--line); }
+  .pr-tbl { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 14px; }
+  .pr-tbl th, .pr-tbl td { padding: 13px 18px; text-align: center; border-bottom: 1px solid var(--line); }
+  .pr-tbl tbody th { text-align: left; font-weight: 400; color: #3b4050; }
+  .pr-tbl thead th { position: sticky; top: 0; background: var(--paper); font: 600 16px var(--font-d); padding-top: 20px; }
+  .pr-tbl thead th small { display: block; font: 400 12.5px var(--font); color: var(--muted); margin-top: 4px; }
+  .pr-tbl .hot { background: #f4f6ff; }
+  .pr-tbl thead th.hot { color: var(--accent); background: #f4f6ff; }
+  .pr-tbl .grp th { text-align: left; background: var(--bg); font: 600 13px var(--font); letter-spacing: .02em; color: var(--ink); padding-block: 10px; }
+  .pr-tbl td svg { display: inline-block; vertical-align: middle; }
+  .pr-tbl td.no { color: #b7bccb; }
+  .pr-tbl tr:last-child td, .pr-tbl tr:last-child th { border-bottom: 0; }
+  .pr-add-p { margin: 10px 0 8px; }
+  .pr-add-p b { font: 600 24px var(--font-d); }
+  .pr-add-p span { color: var(--muted); font-size: 13px; }
+  .pr-n { display: inline-block; font: 600 13px var(--font); color: var(--accent); background: var(--sky); padding: 3px 9px; border-radius: 999px; margin-bottom: 14px; }
+  .pr-why .h4 { margin-bottom: 6px; }
+  .pr-final { margin-top: 28px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding: 28px 32px; border-radius: var(--radius); background: var(--night); color: #fff; }
+  .pr-final .muted { color: #9aa1bd; margin: 6px 0 0; }
+  @media (max-width: 1100px) { .pr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 26px; } .pr-add { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .pr-grid, .pr-add { grid-template-columns: 1fr; } .pr-desc, .pr-price { min-height: 0; } .pr-final { padding: 22px; } }
+</style>

@@ -23,9 +23,9 @@ const canonical = new URL(href(lang, path), site).toString();
 /** Same structure as the original site: Business capability ▾ / Products and Services ▾ / Company Profile / Our Partners (+ Insights, new here).
  *  Top bar uses short labels so every language fits one line at the same height; the mobile menu shows the full names. */
 const short: Record<Lang, string[]> = {
-  en: ['Solutions', 'Products', 'About Us', 'Partners', 'Insights'],
-  vi: ['Giải pháp', 'Sản phẩm', 'Về Spark', 'Đối tác', 'Tin tức'],
-  zh: ['业务能力', '产品与服务', '公司介绍', '合作伙伴', '资讯'],
+  en: ['Solutions', 'Products', 'Pricing', 'About Us', 'Partners', 'Insights'],
+  vi: ['Giải pháp', 'Sản phẩm', 'Bảng giá', 'Về Spark', 'Đối tác', 'Tin tức'],
+  zh: ['业务能力', '产品与服务', '价格', '公司介绍', '合作伙伴', '资讯'],
 };
 const business = [
   { title: 'Lark', sub: 'Lark Platinum Partner for consulting, rollout and training', path: '/lark', icon: '/images/icon-lark.png' },
@@ -34,6 +34,7 @@ const business = [
 const nav = [
   { full: 'Business capability', path: '/lark', menu: 'biz' },
   { full: 'Products and Services', path: '/products', menu: 'products' },
+  { full: 'Pricing', path: '/pricing' },
   { full: 'Company Profile', path: '/company' },
   { full: 'Our Partners', path: '/partners' },
   { full: 'Insights', path: '/insights' },
@@ -167,6 +168,7 @@ const year = new Date().getFullYear();
             <b>{t('Company', lang)}</b>
             <a href={href(lang, '/company')}>{t('Company Profile', lang)}</a>
             <a href={href(lang, '/partners')}>{t('Our Partners', lang)}</a>
+            <a href={href(lang, '/pricing')}>{t('Pricing', lang)}</a>
             <a href={href(lang, '/insights')}>{t('Insights', lang)}</a>
             <b class="mt">{t('Business capability', lang)}</b>
             {business.map((b) => <a href={href(lang, b.path)}>{t(b.title, lang)}</a>)}
