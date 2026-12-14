@@ -5,6 +5,7 @@
  */
 import Layout from '../../layouts/Layout.astro';
 import lib from '../../data/library.json';
+import { docIcon, groupIcons } from '../../data/libIcons';
 
 export function getStaticPaths() {
   return [{ params: { lang: undefined }, props: { lang: 'vi' } }];
@@ -17,35 +18,6 @@ const LEAD = 'Từ hướng dẫn cơ bản đến ứng dụng chuyên sâu, kh
 type Doc = (typeof lib.groups)[number]['docs'][number] & { sub?: string };
 const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 
-/** Icon = the Lark product the guide is about (official app icons), not the file format. */
-const APP = '/images/site/lark-official/apps/';
-const rules: [RegExp, string][] = [
-  [/phe duyet|approval/, 'approval'],
-  [/okr/, 'okr'],
-  [/email|lark mail/, 'email'],
-  [/cham cong|attendance|xep ca|phieu luong|tinh luong/, 'calendar'],
-  [/anycross|integration|mysql/, 'anycross'],
-  [/\bcli\b|claude code|\bapi\b/, 'developer'],
-  [/video|meeting|hop /, 'meetings'],
-  [/\bwiki\b/, 'wiki'],
-  [/drive|migration/, 'docs'],
-  [/lark tasks|\btask\b/, 'task'],
-  [/\bbase\b|docugenius|mau base/, 'base'],
-];
-const groupIcon: Record<string, string> = { base: 'base', 'base-template': 'base', ai: 'ai', 'bao-mat': 'shield' };
-function icon(d: Doc, gid: string) {
-  if (gid === 'bao-mat') return 'shield';
-  if (gid === 'base-template') return 'base';
-  const t = fold(d.title);
-  if (/dola/.test(t) || d.sub === 'Dola Work') return 'dola';
-  for (const [re, name] of rules) if (re.test(t)) return name;
-  return groupIcon[gid] ?? 'lark';
-}
-const iconSrc = (ic: string) => (ic === 'lark' ? '/images/icon-lark.png' : ic === 'dola' ? '/images/site/lark-official/dola-mascot.webp' : ic === 'task' ? `${APP}task.svg` : `${APP}${ic}.png`);
-const svg: Record<string, string> = {
-  ai: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg>',
-  shield: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>',
-};
 /** Only formats a reader should know about before clicking (Wiki vs Doc makes no difference to them). */
 const format: Record<string, string> = { slides: 'Slide', pdf: 'PDF', web: 'Trang web', base: 'Mẫu Base' };
 
@@ -75,20 +47,17 @@ const ld = [{
       <input id="lib-q" type="search" placeholder="Tìm tài liệu, ví dụ: phê duyệt, Base, AI..." autocomplete="off" aria-label="Tìm tài liệu" />
       <span id="lib-count" class="lib-count" hidden></span>
     </div>
+    <nav class="lib-cats" aria-label="Chuyên mục">
+      {lib.groups.map((g) => <a href={`#${g.id}`}><img src={groupIcons[g.id] ?? '/images/icon-lark.png'} alt="" width="20" height="20" />{g.name}</a>)}
+    </nav>
     <p class="lib-note">Mỗi thẻ mở tài liệu gốc trên Lark. Chọn chuyên mục bên dưới hoặc tìm theo từ khoá, gõ không dấu cũng được.</p>
   </section>
-
-  <div class="lib-bar">
-    <nav class="wrap lib-cats" aria-label="Chuyên mục">
-      {lib.groups.map((g) => <a href={`#${g.id}`} data-cat={g.id}>{g.name}</a>)}
-    </nav>
-  </div>
 
   <div class="wrap lib-body">
     {lib.groups.map((g) => (
       <section class="lib-sec" id={g.id} data-sec>
         <div class="lib-head">
-          <h2 class="h2">{g.name}</h2>
+          <h2 class="h2 lib-h2"><span class="lib-gi"><img src={groupIcons[g.id] ?? '/images/icon-lark.png'} alt="" width="28" height="28" /></span>{g.name}</h2>
           <p class="lib-lead">{g.lead}</p>
         </div>
 
@@ -111,13 +80,11 @@ const ld = [{
 
         <div class="lib-grid">
           {(g.docs as Doc[]).map((d) => {
-            const ic = icon(d, g.id);
             return (
               <a class="lib-card" href={d.url} target="_blank" rel="noopener" data-sub={d.sub ?? ''}
                  data-hay={fold(`${d.title} ${d.desc} ${g.name} ${d.sub ?? ''}`)}>
                 <div class="lib-meta">
-                  {svg[ic] ? <span class={`ic ic-${ic}`} set:html={svg[ic]} /> :
-                    <img src={iconSrc(ic)} alt="" width="24" height="24" loading="lazy" />}
+                  <img src={docIcon(d, g.id)} alt="" width="26" height="26" loading="lazy" />
                   {format[d.kind] && <span class="f">{format[d.kind]}</span>}
                   {d.level && <span>{d.level}</span>}
                   {d.lang === 'EN' && <span class="en">Tiếng Anh</span>}
@@ -141,7 +108,6 @@ const ld = [{
   const count = document.getElementById('lib-count');
   const empty = document.getElementById('lib-empty');
   const secs = [...document.querySelectorAll<HTMLElement>('[data-sec]')];
-  const cats = [...document.querySelectorAll<HTMLAnchorElement>('.lib-cats a')];
   const tabOf = new Map<HTMLElement, string>();
 
   function apply() {
@@ -159,7 +125,6 @@ const ld = [{
       s.querySelector<HTMLElement>('.lib-tabs')?.toggleAttribute('hidden', terms.length > 0);
       s.querySelector<HTMLElement>('.lib-chans')?.toggleAttribute('hidden', terms.length > 0);
       shown += n;
-      cats.find((a) => a.dataset.cat === s.id)?.classList.toggle('dim', terms.length > 0 && n === 0);
     }
     if (count) { count.hidden = !terms.length; count.textContent = `${shown} kết quả`; }
     if (empty) empty.hidden = shown > 0;
@@ -180,23 +145,6 @@ const ld = [{
     }));
   }
 
-  // highlight the category being read and keep it visible in the scrolling chip bar
-  const bar = document.querySelector<HTMLElement>('.lib-cats');
-  let current = '';
-  const spy = () => {
-    const line = 180;
-    let id = '';
-    for (const s of secs) if (!s.hidden && s.getBoundingClientRect().top <= line) id = s.id;
-    if (id === current) return;
-    current = id;
-    for (const a of cats) {
-      const on = a.dataset.cat === id;
-      a.classList.toggle('on', on);
-      if (on && bar) bar.scrollTo({ left: a.offsetLeft - bar.clientWidth / 2 + a.clientWidth / 2, behavior: 'smooth' });
-    }
-  };
-  addEventListener('scroll', spy, { passive: true });
-  spy();
 </script>
 
 <style>
@@ -216,16 +164,15 @@ const ld = [{
   .lib-count { position: absolute; right: 16px; top: 50%; translate: 0 -50%; font-size: 13.5px; color: var(--muted); }
   .lib-note { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
 
-  .lib-bar { position: sticky; top: 70px; z-index: 30; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: saturate(1.5) blur(14px); border-block: 1px solid var(--line); }
-  .lib-cats { display: flex; gap: 6px; overflow-x: auto; padding-block: 10px; scrollbar-width: none; }
-  .lib-cats::-webkit-scrollbar { display: none; }
-  .lib-cats a { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border-radius: 10px; font-size: 14px; font-weight: 500; color: var(--ink-2); white-space: nowrap; transition: background-color .15s, color .15s; }
-  .lib-cats a:hover { background: #0c0e140a; }
-  .lib-cats a.on { background: var(--sky); color: var(--accent); }
-  .lib-cats a.dim { opacity: .4; }
-
+  .lib-cats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .lib-cats a { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px 0 10px; border-radius: 999px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); font-size: 14px; font-weight: 500; color: var(--ink-2); white-space: nowrap; transition: box-shadow .15s, color .15s; }
+  .lib-cats a:hover { box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent); }
+  .lib-cats img { width: 20px; height: 20px; object-fit: contain; border-radius: 5px; }
+  .lib-h2 { display: flex; align-items: center; gap: 14px; }
+  .lib-gi { flex: none; width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+  .lib-gi img { width: 28px; height: 28px; object-fit: contain; }
   .lib-body { padding-bottom: clamp(56px, 7vw, 96px); }
-  .lib-sec { padding-top: clamp(44px, 5vw, 72px); scroll-margin-top: 140px; }
+  .lib-sec { padding-top: clamp(44px, 5vw, 72px); scroll-margin-top: 90px; }
   .lib-head { margin-bottom: 24px; }
   .lib-lead { margin: 10px 0 0; color: var(--muted); max-width: 70ch; }
   .lib-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
@@ -237,13 +184,8 @@ const ld = [{
   .lib-card:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px var(--sky-2), var(--shadow); }
   .lib-card[hidden] { display: none; }
   .lib-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-height: 26px; }
-  .lib-meta img, .lib-meta .ic { width: 26px; height: 26px; border-radius: 7px; margin-right: 4px; flex: none; }
-  .lib-meta .ic { display: grid; place-items: center; padding: 0; }
-  .lib-meta .ic :global(svg) { width: 17px; height: 17px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .lib-meta .ic-ai { background: linear-gradient(135deg, #3370ff, #8b5cf6); }
-  .lib-meta img[src*='dola'] { object-fit: cover; background: #eef2ff; }
-  .lib-meta .ic-shield { background: #12203f; }
-  .lib-meta span:not(.ic) { font-size: 11.5px; font-weight: 500; padding: 2px 8px; border-radius: 999px; background: #0c0e140a; color: var(--ink-2); }
+  .lib-meta img { width: 26px; height: 26px; border-radius: 7px; margin-right: 4px; flex: none; object-fit: contain; }
+  .lib-meta span { font-size: 11.5px; font-weight: 500; padding: 2px 8px; border-radius: 999px; background: #0c0e140a; color: var(--ink-2); }
   .lib-meta .f { background: var(--sky); color: var(--accent); font-weight: 600; }
   .lib-meta .en { background: #fff4e5; color: #9a5b00; }
   .lib-card h3 { margin: 0; font: 600 17px/1.3 var(--font-d); letter-spacing: -.01em; }
