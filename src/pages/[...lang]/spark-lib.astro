@@ -5,7 +5,7 @@
  */
 import Layout from '../../layouts/Layout.astro';
 import lib from '../../data/library.json';
-import { docIcon, groupIcons, channelIcons } from '../../data/libIcons';
+import { groupIcons, channelIcons } from '../../data/libIcons';
 
 export function getStaticPaths() {
   return [{ params: { lang: undefined }, props: { lang: 'vi' } }];
@@ -18,8 +18,6 @@ const LEAD = 'Từ hướng dẫn cơ bản đến ứng dụng chuyên sâu, kh
 type Doc = (typeof lib.groups)[number]['docs'][number] & { sub?: string };
 const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 
-/** Only formats a reader should know about before clicking (Wiki vs Doc makes no difference to them). */
-const format: Record<string, string> = { slides: 'Slide', pdf: 'PDF', web: 'Trang web', base: 'Mẫu Base' };
 
 const allDocs = lib.groups.flatMap((g) => g.docs.map((d) => ({ ...d, gid: g.id })));
 const find = (title: string) => allDocs.find((d) => d.title.startsWith(title));
@@ -125,13 +123,6 @@ const ld = [{
             return (
               <a class:list={['lib-card', { 'is-hl': (d as { highlight?: boolean }).highlight }]} href={d.url} target="_blank" rel="noopener" data-sub={d.sub ?? ''}
                  data-hay={fold(`${d.title} ${d.desc} ${g.name} ${d.sub ?? ''}`)}>
-                <div class="lib-meta">
-                  <img src={docIcon(d, g.id)} alt="" width="26" height="26" loading="lazy" />
-                  {format[d.kind] && <span class="f">{format[d.kind]}</span>}
-                  {d.level && <span>{d.level}</span>}
-                  {d.lang === 'EN' && <span class="en">Tiếng Anh</span>}
-                  {(d as { highlight?: boolean }).highlight && <span class="hl">Nổi bật</span>}
-                </div>
                 <h3>{d.title}</h3>
                 <p>{d.desc}</p>
                 <div class="lib-foot"><span>{d.minutes} phút đọc</span><b>Mở ↗</b></div>
@@ -237,7 +228,6 @@ const ld = [{
   .lib-gi img { width: 28px; height: 28px; object-fit: contain; }
   .lib-head { margin-bottom: 24px; }
   .lib-lead { margin: 10px 0 0; color: var(--muted); max-width: 70ch; }
-  .lib-meta .hl { margin-left: auto; color: #fff; background: linear-gradient(90deg, #ff8a3d, #f04438); font-weight: 600; }
   .lib-card.is-hl { box-shadow: inset 0 0 0 1.5px #ffb37a; }
 
   .lib-sec.white .lib-card, .lib-sec.white .lib-steps li { background: var(--bg); }
@@ -250,11 +240,6 @@ const ld = [{
   .lib-card { display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 18px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); transition: transform .2s, box-shadow .2s; }
   .lib-card:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px var(--sky-2), var(--shadow); }
   .lib-card[hidden] { display: none; }
-  .lib-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-height: 26px; }
-  .lib-meta img { width: 26px; height: 26px; border-radius: 7px; margin-right: 4px; flex: none; object-fit: contain; }
-  .lib-meta span { font-size: 11.5px; font-weight: 500; padding: 2px 8px; border-radius: 999px; background: #0c0e140a; color: var(--ink-2); }
-  .lib-meta .f { background: var(--sky); color: var(--accent); font-weight: 600; }
-  .lib-meta .en { background: #fff4e5; color: #9a5b00; }
   .lib-card h3 { margin: 0; font: 600 17px/1.3 var(--font-d); letter-spacing: -.01em; }
   .lib-card p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .lib-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
