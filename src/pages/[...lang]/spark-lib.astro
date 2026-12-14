@@ -1,122 +1,101 @@
 ---
 /**
- * Spark Library: index of Lark guides. Data = src/data/library.json, synced from the
- * spark-vn-library repo with `python scripts/sync-library.py`. Documents keep their own language (mostly VI).
+ * Spark Library (Vietnamese only): index of Lark guides. Data = src/data/library.json, synced from the
+ * spark-vn-library repo with `python scripts/sync-library.py`.
  */
 import Layout from '../../layouts/Layout.astro';
-import { href, langPaths, type Lang } from '../../i18n';
 import lib from '../../data/library.json';
 
-export const getStaticPaths = langPaths;
-const { lang } = Astro.props as { lang: Lang };
-type T = { en: string; vi: string; zh: string };
-const L = (x: T) => x[lang];
+export function getStaticPaths() {
+  return [{ params: { lang: undefined }, props: { lang: 'vi' } }];
+}
 
 const SLIDES = 'https://bytedance.larkoffice.com/wiki/PjXtw0JudiYY2WkFAPfcZBOhntc';
+const TITLE = 'Thư viện tài liệu Lark dành cho doanh nghiệp Việt Nam';
+const LEAD = 'Từ hướng dẫn cơ bản đến ứng dụng chuyên sâu, khám phá kho tài liệu tiếng Việt do Spark tổng hợp và biên soạn, giúp doanh nghiệp khai thác hiệu quả Lark, Lark Base và AI trong công việc.';
 
-const c = {
-  label: { en: 'Spark Library', vi: 'Spark Library', zh: 'Spark Library' },
-  title: { en: 'Lark guides for businesses in Vietnam', vi: 'Thư viện tài liệu Lark dành cho doanh nghiệp Việt Nam', zh: '面向越南企业的 Lark 资料库' },
-  lead: {
-    en: 'From first steps to advanced use: Vietnamese-language guides collected and written by Spark to help teams get the most out of Lark, Lark Base and AI.',
-    vi: 'Từ hướng dẫn cơ bản đến ứng dụng chuyên sâu, khám phá kho tài liệu tiếng Việt do Spark tổng hợp và biên soạn, giúp doanh nghiệp khai thác hiệu quả Lark, Lark Base và AI trong công việc.',
-    zh: '从入门到深度应用，Spark 整理编写的越南语资料，帮助企业充分发挥 Lark、多维表格与 AI 的价值。',
-  },
-  slides: { en: 'View the Lark intro deck', vi: 'Xem slide giới thiệu', zh: '查看 Lark 介绍幻灯片' },
-  consult: { en: 'Talk to Spark', vi: 'Đăng ký tư vấn', zh: '预约咨询' },
-  featured: { en: 'Must read', vi: 'Quan trọng', zh: '必读' },
-  read: { en: 'Read', vi: 'Đọc ngay', zh: '阅读' },
-  search: { en: 'Search guides, e.g. approval, Base, AI...', vi: 'Tìm tài liệu, ví dụ: phê duyệt, Base, AI...', zh: '搜索资料，例如：审批、Base、AI…' },
-  results: { en: 'results', vi: 'kết quả', zh: '条结果' },
-  clear: { en: 'Clear', vi: 'Xoá', zh: '清除' },
-  empty: { en: 'No guide matches this search.', vi: 'Không có tài liệu nào phù hợp với từ khoá này.', zh: '没有匹配的资料。' },
-  all: { en: 'All', vi: 'Tất cả', zh: '全部' },
-  min: { en: 'min', vi: 'phút', zh: '分钟' },
-  open: { en: 'Open', vi: 'Mở', zh: '打开' },
-  docsTitle: { en: 'Troubleshooting guides', vi: 'Tài liệu kèm theo', zh: '排障资料' },
-  note: {
-    en: 'Each card opens the original document on Lark. Most guides are in Vietnamese.',
-    vi: 'Mỗi thẻ mở tài liệu gốc trên Lark. Mời bạn chọn chuyên mục hoặc tìm theo từ khoá.',
-    zh: '每张卡片会打开 Lark 上的原始文档，大部分资料为越南语。',
-  },
-  docs: { en: 'guides', vi: 'tài liệu', zh: '份资料' },
-  cats: { en: 'categories', vi: 'chuyên mục', zh: '个分类' },
-};
-
-/** Category names and intros (documents themselves stay in their own language). */
-const groupText: Record<string, { name: T; lead: T }> = {
-  'gioi-thieu': { name: { en: 'Why Lark', vi: 'Giới thiệu Lark', zh: 'Lark 简介' }, lead: { en: 'For the question every team asks first: why bring all our tools onto one platform?', vi: 'Dùng khi cần trả lời câu hỏi vì sao doanh nghiệp nên gom công cụ về một nền tảng.', zh: '回答“为什么要把工具整合到一个平台”这一问题。' } },
-  'bat-dau': { name: { en: 'Getting started', vi: 'Bắt đầu sử dụng', zh: '快速上手' }, lead: { en: 'Guides for new users in the first week of a Lark rollout.', vi: 'Bộ tài liệu dành cho người dùng mới trong tuần đầu triển khai Lark.', zh: '面向新用户的 Lark 上线第一周资料。' } },
-  'tinh-nang': { name: { en: 'Lark features', vi: 'Tính năng Lark', zh: 'Lark 功能' }, lead: { en: 'Wiki, Workplace, OKR and system integration with AnyCross.', vi: 'Các module chính của Lark: quản lý tri thức, trang làm việc chung, thiết lập mục tiêu và tích hợp hệ thống.', zh: '知识库、工作台、OKR 以及 AnyCross 系统集成。' } },
-  base: { name: { en: 'Lark Base', vi: 'Lark Base', zh: '多维表格' }, lead: { en: 'From understanding the data model to packaging an app for end users.', vi: 'Lộ trình từ hiểu cấu trúc dữ liệu tới đóng gói thành ứng dụng cho người dùng cuối.', zh: '从理解数据结构到打包成面向终端用户的应用。' } },
-  ai: { name: { en: 'AI in Lark', vi: 'AI trong Lark', zh: 'Lark 中的 AI' }, lead: { en: 'Built-in Lark AI, plus third-party AI that plugs into Base.', vi: 'Năng lực AI có sẵn của Lark, và các giải pháp AI bên thứ ba cắm vào Base.', zh: 'Lark 内置 AI，以及接入多维表格的第三方 AI。' } },
-  'quan-tri': { name: { en: 'Administration', vi: 'Quản trị (Admin)', zh: '管理员' }, lead: { en: 'Set up the organisation, invite members, configure email and approvals, migrate data to Lark.', vi: 'Thiết lập tổ chức, mời thành viên, cấu hình email và phê duyệt, chuyển dữ liệu sang Lark: những việc quản trị viên cần làm khi triển khai.', zh: '设置组织、邀请成员、配置邮箱与审批、迁移数据：管理员上线必做事项。' } },
-  'bao-mat': { name: { en: 'Security and compliance', vi: 'Bảo mật & tuân thủ', zh: '安全与合规' }, lead: { en: 'Security policy, own storage and keys, safe AI governance: for IT and leadership before a security review.', vi: 'Chính sách bảo mật, lưu trữ và mã hoá riêng, quản trị AI an toàn: tài liệu cho IT và ban lãnh đạo trước vòng đánh giá bảo mật.', zh: '安全政策、自有存储与密钥、AI 安全治理：供 IT 与管理层在安全评估前参考。' } },
-  'spark-academy': { name: { en: 'Spark Academy', vi: 'Spark Academy', zh: 'Spark Academy' }, lead: { en: 'Free training series run by Spark, from basic to advanced.', vi: 'Chuỗi đào tạo miễn phí do Spark tổ chức, từ cơ bản đến nâng cao.', zh: 'Spark 举办的免费培训系列，从入门到进阶。' } },
-  'base-template': { name: { en: 'Base templates', vi: 'Mẫu Base', zh: '多维表格模板' }, lead: { en: 'Ready-made Lark Base templates: copy into your workspace and start.', vi: 'Các mẫu Lark Base sẵn dùng, sao chép về tổ chức và bắt đầu sử dụng ngay.', zh: '现成的多维表格模板：复制到组织即可使用。' } },
-  'ho-tro': { name: { en: 'Support and troubleshooting', vi: 'Hỗ trợ và báo lỗi', zh: '支持与排障' }, lead: { en: 'Send the right logs the first time and issues get solved much faster.', vi: 'Khi gặp sự cố, gửi đúng log ngay từ lần đầu sẽ rút ngắn thời gian xử lý rất nhiều.', zh: '首次反馈就附上正确日志，可大幅缩短处理时间。' } },
-};
-const gName = (g: (typeof lib.groups)[number]) => (groupText[g.id] ? L(groupText[g.id].name) : g.name);
-const gLead = (g: (typeof lib.groups)[number]) => (groupText[g.id] ? L(groupText[g.id].lead) : g.lead);
-
-const kindIcon: Record<string, string> = { wiki: 'wiki', docx: 'docs', base: 'base', slides: 'docs', file: 'docs', pdf: 'docs', web: 'docs' };
-const kindLabel: Record<string, string> = { wiki: 'Wiki', docx: 'Doc', base: 'Base', file: 'File', slides: 'Slides', pdf: 'PDF', web: 'Web' };
-const levelText: Record<string, T> = {
-  'Cơ bản': { en: 'Basic', vi: 'Cơ bản', zh: '入门' },
-  'Trung cấp': { en: 'Intermediate', vi: 'Trung cấp', zh: '进阶' },
-  'Nâng cao': { en: 'Advanced', vi: 'Nâng cao', zh: '高级' },
-};
-const total = lib.groups.reduce((n, g) => n + g.docs.length, 0);
+type Doc = (typeof lib.groups)[number]['docs'][number] & { sub?: string };
 const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 
+/** Icon = the Lark product the guide is about (official app icons), not the file format. */
+const APP = '/images/site/lark-official/apps/';
+const rules: [RegExp, string][] = [
+  [/phe duyet|approval/, 'approval'],
+  [/okr/, 'okr'],
+  [/email|lark mail/, 'email'],
+  [/cham cong|attendance|xep ca|phieu luong|tinh luong/, 'calendar'],
+  [/anycross|integration|mysql/, 'anycross'],
+  [/\bcli\b|claude code|\bapi\b/, 'developer'],
+  [/video|meeting|hop /, 'meetings'],
+  [/\bwiki\b/, 'wiki'],
+  [/drive|migration/, 'docs'],
+  [/lark tasks|\btask\b/, 'task'],
+  [/\bbase\b|docugenius|mau base/, 'base'],
+];
+const groupIcon: Record<string, string> = { base: 'base', 'base-template': 'base', ai: 'ai', 'bao-mat': 'shield' };
+function icon(d: Doc, gid: string) {
+  if (gid === 'bao-mat') return 'shield';
+  if (gid === 'base-template') return 'base';
+  const t = fold(d.title);
+  if (/dola/.test(t) || d.sub === 'Dola Work') return 'dola';
+  for (const [re, name] of rules) if (re.test(t)) return name;
+  return groupIcon[gid] ?? 'lark';
+}
+const iconSrc = (ic: string) => (ic === 'lark' ? '/images/icon-lark.png' : ic === 'dola' ? '/images/site/lark-official/dola-mascot.webp' : ic === 'task' ? `${APP}task.svg` : `${APP}${ic}.png`);
+const svg: Record<string, string> = {
+  ai: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg>',
+  shield: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>',
+};
+/** Only formats a reader should know about before clicking (Wiki vs Doc makes no difference to them). */
+const format: Record<string, string> = { slides: 'Slide', pdf: 'PDF', web: 'Trang web', base: 'Mẫu Base' };
+
 const ld = [{
-  '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Spark Library - ${L(c.title)}`, description: L(c.lead),
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Spark Library - ${TITLE}`, description: LEAD, inLanguage: 'vi',
   hasPart: lib.groups.flatMap((g) => g.docs.map((d) => ({ '@type': 'CreativeWork', name: d.title, url: d.url, inLanguage: d.lang === 'EN' ? 'en' : 'vi' }))),
 }];
 ---
-<Layout lang={lang} title={`Spark Library: ${L(c.title)}`} description={L(c.lead)} ld={ld}>
+<Layout lang="vi" title={`Spark Library: ${TITLE}`} description={LEAD} ld={ld} singleLang="/">
   <section class="wrap phero lib-hero">
-    <p class="label"><b>{total}</b>{L(c.label)}</p>
-    <h1 class="h1">{L(c.title)}</h1>
-    <p class="lead">{L(c.lead)}</p>
+    <p class="label">Spark Library</p>
+    <h1 class="h1">{TITLE}</h1>
+    <p class="lead">{LEAD}</p>
     <div class="lib-actions">
-      <a href={SLIDES} class="btn" target="_blank" rel="noopener">{L(c.slides)}</a>
-      <a href="#contact" class="btn btn-2">{L(c.consult)}</a>
+      <a href={SLIDES} class="btn" target="_blank" rel="noopener">Xem slide giới thiệu</a>
+      <a href="#contact" class="btn btn-2">Đăng ký tư vấn</a>
     </div>
     {lib.featured?.url && (
       <a class="lib-feat" href={lib.featured.url} target="_blank" rel="noopener">
-        <span class="lib-feat-tag">{L(c.featured)}</span>
+        <span class="lib-feat-tag">Quan trọng</span>
         <span class="lib-feat-t">{lib.featured.title}</span>
-        <span class="lib-feat-go">{L(c.read)} →</span>
+        <span class="lib-feat-go">Đọc ngay →</span>
       </a>
     )}
     <div class="lib-search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></svg>
-      <input id="lib-q" type="search" placeholder={L(c.search)} autocomplete="off" aria-label={L(c.search)} />
+      <input id="lib-q" type="search" placeholder="Tìm tài liệu, ví dụ: phê duyệt, Base, AI..." autocomplete="off" aria-label="Tìm tài liệu" />
       <span id="lib-count" class="lib-count" hidden></span>
     </div>
-    <p class="lib-note">{total} {L(c.docs)} · {lib.groups.length} {L(c.cats)} · {L(c.note)}</p>
+    <p class="lib-note">Mỗi thẻ mở tài liệu gốc trên Lark. Chọn chuyên mục bên dưới hoặc tìm theo từ khoá, gõ không dấu cũng được.</p>
   </section>
 
   <div class="lib-bar">
-    <nav class="wrap lib-cats" aria-label={L(c.label)}>
-      {lib.groups.map((g) => <a href={`#${g.id}`} data-cat={g.id}>{gName(g)}<span>{g.docs.length}</span></a>)}
+    <nav class="wrap lib-cats" aria-label="Chuyên mục">
+      {lib.groups.map((g) => <a href={`#${g.id}`} data-cat={g.id}>{g.name}</a>)}
     </nav>
   </div>
 
   <div class="wrap lib-body">
-    {lib.groups.map((g, gi) => (
+    {lib.groups.map((g) => (
       <section class="lib-sec" id={g.id} data-sec>
         <div class="lib-head">
-          <p class="label"><b>{String(gi + 1).padStart(2, '0')}</b>{gName(g)}</p>
-          <h2 class="h2">{gName(g)}</h2>
-          <p class="lib-lead">{gLead(g)}</p>
+          <h2 class="h2">{g.name}</h2>
+          <p class="lib-lead">{g.lead}</p>
         </div>
 
         {g.channels.length > 0 && (
           <div class="lib-chans">
             {g.channels.map((ch, i) => ch.url ? (
-              <a class="lib-chan" href={ch.url} target="_blank" rel="noopener"><b class="n">{i + 1}</b><b>{ch.name}</b><span>{ch.desc}</span><em>{ch.cta ?? L(c.open)} →</em></a>
+              <a class="lib-chan" href={ch.url} target="_blank" rel="noopener"><b class="n">{i + 1}</b><b>{ch.name}</b><span>{ch.desc}</span><em>{ch.cta ?? 'Mở'} →</em></a>
             ) : (
               <div class="lib-chan"><b class="n">{i + 1}</b><b>{ch.name}</b><span>{ch.desc}</span></div>
             ))}
@@ -125,30 +104,34 @@ const ld = [{
 
         {g.subs.length > 0 && (
           <div class="lib-tabs" role="tablist">
-            <button type="button" class="on" data-tab="">{L(c.all)}</button>
+            <button type="button" class="on" data-tab="">Tất cả</button>
             {g.subs.map((s) => <button type="button" data-tab={s}>{s}</button>)}
           </div>
         )}
 
         <div class="lib-grid">
-          {g.docs.map((d) => (
-            <a class="lib-card" href={d.url} target="_blank" rel="noopener" data-sub={(d as { sub?: string }).sub ?? ''}
-               data-hay={fold(`${d.title} ${d.desc} ${g.name} ${gName(g)} ${(d as { sub?: string }).sub ?? ''}`)}>
-              <div class="lib-meta">
-                <img src={`/images/site/lark-official/apps/${kindIcon[d.kind] ?? 'docs'}.png`} alt="" width="22" height="22" loading="lazy" />
-                <span class={`k k-${d.kind}`}>{kindLabel[d.kind] ?? d.kind}</span>
-                {d.level && <span class="t">{levelText[d.level] ? L(levelText[d.level]) : d.level}</span>}
-                <span class="t">{d.lang}</span>
-              </div>
-              <h3>{d.title}</h3>
-              <p>{d.desc}</p>
-              <div class="lib-foot"><span>{d.minutes} {L(c.min)}</span><b>{L(c.open)} ↗</b></div>
-            </a>
-          ))}
+          {(g.docs as Doc[]).map((d) => {
+            const ic = icon(d, g.id);
+            return (
+              <a class="lib-card" href={d.url} target="_blank" rel="noopener" data-sub={d.sub ?? ''}
+                 data-hay={fold(`${d.title} ${d.desc} ${g.name} ${d.sub ?? ''}`)}>
+                <div class="lib-meta">
+                  {svg[ic] ? <span class={`ic ic-${ic}`} set:html={svg[ic]} /> :
+                    <img src={iconSrc(ic)} alt="" width="24" height="24" loading="lazy" />}
+                  {format[d.kind] && <span class="f">{format[d.kind]}</span>}
+                  {d.level && <span>{d.level}</span>}
+                  {d.lang === 'EN' && <span class="en">Tiếng Anh</span>}
+                </div>
+                <h3>{d.title}</h3>
+                <p>{d.desc}</p>
+                <div class="lib-foot"><span>{d.minutes} phút đọc</span><b>Mở ↗</b></div>
+              </a>
+            );
+          })}
         </div>
       </section>
     ))}
-    <p id="lib-empty" class="lib-empty" hidden>{L(c.empty)}</p>
+    <p id="lib-empty" class="lib-empty" hidden>Không có tài liệu nào phù hợp với từ khoá này.</p>
   </div>
 </Layout>
 
@@ -159,7 +142,6 @@ const ld = [{
   const empty = document.getElementById('lib-empty');
   const secs = [...document.querySelectorAll<HTMLElement>('[data-sec]')];
   const cats = [...document.querySelectorAll<HTMLAnchorElement>('.lib-cats a')];
-  const resultsWord = document.documentElement.lang === 'en' ? 'results' : document.documentElement.lang.startsWith('zh') ? '条结果' : 'kết quả';
   const tabOf = new Map<HTMLElement, string>();
 
   function apply() {
@@ -179,7 +161,7 @@ const ld = [{
       shown += n;
       cats.find((a) => a.dataset.cat === s.id)?.classList.toggle('dim', terms.length > 0 && n === 0);
     }
-    if (count) { count.hidden = !terms.length; count.textContent = `${shown} ${resultsWord}`; }
+    if (count) { count.hidden = !terms.length; count.textContent = `${shown} kết quả`; }
     if (empty) empty.hidden = shown > 0;
   }
 
@@ -238,16 +220,13 @@ const ld = [{
   .lib-cats { display: flex; gap: 6px; overflow-x: auto; padding-block: 10px; scrollbar-width: none; }
   .lib-cats::-webkit-scrollbar { display: none; }
   .lib-cats a { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border-radius: 10px; font-size: 14px; font-weight: 500; color: var(--ink-2); white-space: nowrap; transition: background-color .15s, color .15s; }
-  .lib-cats a span { font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
   .lib-cats a:hover { background: #0c0e140a; }
   .lib-cats a.on { background: var(--sky); color: var(--accent); }
-  .lib-cats a.on span { color: var(--accent); }
   .lib-cats a.dim { opacity: .4; }
 
   .lib-body { padding-bottom: clamp(56px, 7vw, 96px); }
   .lib-sec { padding-top: clamp(44px, 5vw, 72px); scroll-margin-top: 140px; }
   .lib-head { margin-bottom: 24px; }
-  .lib-head .label { margin-bottom: 14px; }
   .lib-lead { margin: 10px 0 0; color: var(--muted); max-width: 70ch; }
   .lib-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
   .lib-tabs button { height: 36px; padding: 0 14px; border: 0; border-radius: 10px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); font: inherit; font-size: 14px; color: var(--ink-2); cursor: pointer; }
@@ -257,15 +236,16 @@ const ld = [{
   .lib-card { display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 18px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); transition: transform .2s, box-shadow .2s; }
   .lib-card:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px var(--sky-2), var(--shadow); }
   .lib-card[hidden] { display: none; }
-  .lib-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .lib-meta img { width: 22px; height: 22px; border-radius: 6px; margin-right: 2px; }
-  .lib-meta span { font-size: 11.5px; font-weight: 500; padding: 2px 8px; border-radius: 999px; background: #0c0e140a; color: var(--ink-2); }
-  .lib-meta .k { font-weight: 600; letter-spacing: .03em; }
-  .lib-meta .k-wiki { background: #e7f8ef; color: #127a45; }
-  .lib-meta .k-docx, .lib-meta .k-file { background: var(--sky); color: var(--accent); }
-  .lib-meta .k-base { background: #f1ebff; color: #6a3fd6; }
-  .lib-meta .k-pdf { background: #fdeceb; color: #b42318; }
-  .lib-meta .k-web { background: #e6f6fd; color: #0b6e99; }
+  .lib-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-height: 26px; }
+  .lib-meta img, .lib-meta .ic { width: 26px; height: 26px; border-radius: 7px; margin-right: 4px; flex: none; }
+  .lib-meta .ic { display: grid; place-items: center; padding: 0; }
+  .lib-meta .ic :global(svg) { width: 17px; height: 17px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .lib-meta .ic-ai { background: linear-gradient(135deg, #3370ff, #8b5cf6); }
+  .lib-meta img[src*='dola'] { object-fit: cover; background: #eef2ff; }
+  .lib-meta .ic-shield { background: #12203f; }
+  .lib-meta span:not(.ic) { font-size: 11.5px; font-weight: 500; padding: 2px 8px; border-radius: 999px; background: #0c0e140a; color: var(--ink-2); }
+  .lib-meta .f { background: var(--sky); color: var(--accent); font-weight: 600; }
+  .lib-meta .en { background: #fff4e5; color: #9a5b00; }
   .lib-card h3 { margin: 0; font: 600 17px/1.3 var(--font-d); letter-spacing: -.01em; }
   .lib-card p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .lib-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
