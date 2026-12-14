@@ -46,7 +46,7 @@ Dola 内置于 Lark，用户使用自己的 Lark 账号登录，Dola 只能看�
 - **选择模型**，并可调整推理程度。
 
 <figure>
-<img src="/images/site/news/dola-ui-skills.webp" alt="Dola 对话框，显示技能列表及本地电脑、项目、需要时询问、企业知识等选项" width="744" height="386" loading="lazy" />
+<img src="/images/site/news/dola-ui-skills.webp" alt="Dola 对话框，显示技能列表及本地电脑、项目、需要时询问、企业知识等选项" width="1322" height="696" loading="lazy" />
 <figcaption>Dola 对话框：选择技能、运行位置、项目、企业知识和模型。</figcaption>
 </figure>
 

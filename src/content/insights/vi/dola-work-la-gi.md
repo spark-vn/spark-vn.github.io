@@ -46,7 +46,7 @@ Dola có sẵn trong Lark, người dùng đăng nhập bằng chính tài kho�
 - **Chọn model** cho từng việc và chỉnh mức độ suy luận.
 
 <figure>
-<img src="/images/site/news/dola-ui-skills.webp" alt="Ô chat của Dola với danh sách kỹ năng và các tùy chọn Máy tính cục bộ, Dự án, Hỏi khi cần, Kiến thức doanh nghiệp" width="744" height="386" loading="lazy" />
+<img src="/images/site/news/dola-ui-skills.webp" alt="Ô chat của Dola với danh sách kỹ năng và các tùy chọn Máy tính cục bộ, Dự án, Hỏi khi cần, Kiến thức doanh nghiệp" width="1322" height="696" loading="lazy" />
 <figcaption>Ô chat của Dola: chọn kỹ năng, nơi chạy, dự án, kiến thức doanh nghiệp và model.</figcaption>
 </figure>
 

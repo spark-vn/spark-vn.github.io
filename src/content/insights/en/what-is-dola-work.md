@@ -46,7 +46,7 @@ Dola is available inside Lark, people sign in with their own Lark account, and D
 - **Model picker** for each task, plus a reasoning level setting.
 
 <figure>
-<img src="/images/site/news/dola-ui-skills.webp" alt="Dola chat box with the skills list and options for local computer, project, ask when needed and enterprise knowledge" width="744" height="386" loading="lazy" />
+<img src="/images/site/news/dola-ui-skills.webp" alt="Dola chat box with the skills list and options for local computer, project, ask when needed and enterprise knowledge" width="1322" height="696" loading="lazy" />
 <figcaption>The Dola chat box: pick skills, where it runs, the project, enterprise knowledge and the model.</figcaption>
 </figure>
 

@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Layout from '../../../layouts/Layout.astro';
+import LatestPosts from '../../../components/LatestPosts.astro';
 import { t, href, htmlLang, defaultLang, type Lang } from '../../../i18n';
 
 export async function getStaticPaths() {
@@ -88,6 +89,7 @@ const toc = headings.filter((h: any) => h.depth === 2);
         <div class="cta-row"><a href="#contact" class="btn">{t('Contact us', lang)}</a><a href={href(lang, '/lark')} class="btn btn-2">{L(ui.more)}</a></div>
       </div>
     </aside>
+    <nav class="wrap more" aria-label={t('Insights', lang)}><LatestPosts lang={lang} exclude={post.id} /></nav>
   </article>
 </Layout>
 
@@ -142,6 +144,7 @@ const toc = headings.filter((h: any) => h.depth === 2);
   .art-cta .h3 { margin: 0 0 6px; color: #fff; }
   .art-cta p { margin: 0; color: #c3c9dd; max-width: 56ch; }
   .art-cta .btn-2 { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px #ffffff55; }
+  .more { max-width: 1100px; margin-top: clamp(56px, 7vw, 88px); }
   @media (max-width: 900px) { .art-body { grid-template-columns: minmax(0, 1fr); } .toc { position: static; } }
   @media (max-width: 600px) { .prose :global(.cards), .prose :global(.duo) { grid-template-columns: minmax(0, 1fr); } .prose :global(table) { display: block; overflow-x: auto; } }
 </style>
