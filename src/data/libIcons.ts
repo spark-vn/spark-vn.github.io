@@ -1,4 +1,4 @@
-// Spark Library icons. Official Lark icons from larksuite.com (en_us/plans + vi_vn home), saved in public/images/site/lark-official/lib.
+// Spark Library icons. Official Lark icons from larksuite.com (en_us/plans, en_us product menu and resources), saved in public/images/site/lark-official/lib.
 const LIB = '/images/site/lark-official/lib/';
 
 /** One icon per category: used by the "Thư viện" menu and the library page. */
@@ -7,12 +7,12 @@ export const groupIcons: Record<string, string> = {
   'bat-dau': LIB + 'messenger.png',
   'tinh-nang': LIB + 'knowledge.svg',
   base: LIB + 'base.png',
-  ai: LIB + 'aiassist.png',
-  'quan-tri': LIB + 'org.svg',
+  ai: LIB + 'aimeeting.png',
+  'quan-tri': LIB + 'it.png',
   'bao-mat': LIB + 'security.svg',
   'spark-academy': LIB + 'slides.png',
-  'base-template': LIB + 'forms.png',
-  'ho-tro': LIB + 'support.svg',
+  'base-template': LIB + 'templates.png',
+  'ho-tro': LIB + 'helpcenter.png',
 };
 
 const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
@@ -40,7 +40,7 @@ export function docIcon(d: { title: string; kind?: string; sub?: string }, gid: 
   if (gid === 'base-template') return LIB + 'base.png';
   for (const [re, src] of rules) if (re.test(t)) return src;
   if (d.kind === 'slides') return LIB + 'slides.png';
-  if (gid === 'ai') return LIB + 'aiassist.png';
+  if (gid === 'ai') return LIB + 'aimeeting.png';
   if (gid === 'base') return LIB + 'base.png';
   return '/images/icon-lark.png';
 }
