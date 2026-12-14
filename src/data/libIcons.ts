@@ -16,7 +16,7 @@ export const groupIcons: Record<string, string> = {
   'bao-mat': LIB + 'data-security.png',
   'spark-academy': LIB + 'spark-bolt.svg',
   'base-template': LIB + 'templates.png',
-  'ho-tro': LIB + 'hc-contact.svg',
+  'ho-tro': LIB + 'support-desk.svg',
 };
 
 const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
