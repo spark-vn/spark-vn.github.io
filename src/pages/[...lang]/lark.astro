@@ -202,7 +202,7 @@ const inAction: [string, string, string][] = [
           <img src={img('lark-official', 'lark-partner-white')} alt="Lark Partner" width="346" height="102" class="lib-badge" />
           <h2 class="h2">{t('Spark Library: Lark guides for businesses in Vietnam', lang)}</h2>
           <p class="lib-p">{t('From first steps to Lark Base and AI, guides written in Vietnamese by Spark and updated with each release. Plus Spark Academy, our free training series.', lang)}</p>
-          <a href="https://sparklarkgroup.com/spark-lib/" class="btn btn-2" target="_blank" rel="noopener">{t('Open the library', lang)}</a>
+          <a href={href(lang, '/spark-lib')} class="btn btn-2">{t('Open the library', lang)}</a>
         </div>
         <img src={img('lark-official', 'ecosystem')} alt={t('Spark Library: Lark guides for businesses in Vietnam', lang)} width="1422" height="1392" loading="lazy" class="lib-art" />
       </div>
