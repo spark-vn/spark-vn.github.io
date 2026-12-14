@@ -59,7 +59,10 @@ export function t(en: string, lang: Lang): string {
 
 /** Build a path for a language: vi has no prefix, others get /en or /zh. */
 export function href(lang: Lang, path = '/'): string {
-  const p = path.startsWith('/') ? path : '/' + path;
+  let p = path.startsWith('/') ? path : '/' + path;
+  // GitHub Pages serves folders at "/x/" and 301-redirects "/x": link to the final URL so search engines see one address per page.
+  const m = p.match(/^([^?#]*)(.*)$/)!;
+  if (!m[1].endsWith('/') && !/\.[a-z0-9]+$/i.test(m[1])) p = m[1] + '/' + m[2];
   if (lang === defaultLang) return p;
   return '/' + lang + (p === '/' ? '/' : p);
 }
