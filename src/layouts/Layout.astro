@@ -196,10 +196,10 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Sp
               <a href={contact.facebook} target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M15 8h-2a2 2 0 0 0-2 2v11M8 13h6"/></svg></span>Facebook</a>
             </div>
             <div class="qr-box">
-              <p class="qr-t">{L({ en: 'Scan to chat with us on Lark', vi: 'Quét mã để kết nối qua Lark', zh: '扫码添加飞书/Lark 联系人' })}</p>
+              <p class="qr-t">{L({ en: 'Scan to chat with us on Lark or Zalo', vi: 'Quét mã để kết nối qua Lark hoặc Zalo', zh: '扫码添加 Lark 或 Zalo 联系人' })}</p>
               <div class="qrs">
                 {contact.qr.map((q) => (
-                  <figure><img src={q.img} alt={`QR Lark ${q.label}`} width="96" height="96" loading="lazy" /><figcaption>{q.label}</figcaption></figure>
+                  <figure><img src={q.img} alt={`QR ${q.via} ${q.label}`} width="96" height="96" loading="lazy" /><figcaption>{q.label}<small>{q.via}</small></figcaption></figure>
                 ))}
               </div>
             </div>
@@ -303,6 +303,7 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Sp
   .ftr-contact li > div { display: grid; min-width: 0; line-height: 1.35; }
   .ftr-contact small { font-size: 12px; color: #8088a6; letter-spacing: .02em; }
   .ftr-contact a, .ftr-contact span:not(.ci) { color: #fff; overflow-wrap: anywhere; }
+  .qrs figcaption small { display: block; font-size: 11px; font-weight: 500; color: #6f7794; }
   .ftr-contact a:hover { color: #9db1ff; }
   .ci { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: linear-gradient(145deg, #2f5bff33, #2f5bff14); box-shadow: inset 0 0 0 1px #6f8cff40; flex: none; }
   .ci svg { width: 17px; height: 17px; fill: none; stroke: #a9bbff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -313,7 +314,7 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Sp
   .ftr-social .ci svg { width: 14px; height: 14px; }
   .qr-box { margin-top: 24px; padding: 16px; border-radius: 18px; background: #ffffff08; box-shadow: inset 0 0 0 1px #ffffff17; max-width: 420px; }
   .qr-t { margin: 0 0 12px; font-size: 13px; color: #9aa1bd; }
-  .qrs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .qrs { display: grid; grid-template-columns: repeat(2, minmax(0, 132px)); gap: 12px; }
   .qrs figure { margin: 0; background: #fff; color: var(--ink); border-radius: 14px; padding: 8px 8px 6px; text-align: center; transition: transform .25s; }
   .qrs figure:hover { transform: translateY(-3px); }
   .qrs img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 6px; }
