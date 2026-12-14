@@ -19,14 +19,6 @@ export const seo: Record<string, { title: L; desc: L }> = {
       zh: 'Lark 将消息、视频会议、云文档、多维表格、审批与 AI 整合在一个平台。Spark 是 Lark 官方白金合作伙伴，提供采购咨询、部署实施与培训。',
     },
   },
-  '/spark-lib': {
-    title: { en: 'Spark Library: Lark guides in Vietnamese', vi: 'Spark Library: Thư viện tài liệu Lark tiếng Việt', zh: 'Spark Library：越南语 Lark 资料库' },
-    desc: {
-      en: 'Free Lark guides for businesses in Vietnam: getting started, Lark Base, AI, admin, security, Base templates and Spark Academy training notes.',
-      vi: 'Thư viện tài liệu Lark miễn phí cho doanh nghiệp Việt Nam: bắt đầu sử dụng, Lark Base, AI, quản trị, bảo mật, mẫu Base và tài liệu Spark Academy.',
-      zh: '面向越南企业的免费 Lark 资料：快速上手、多维表格、AI、管理员、安全合规、Base 模板与 Spark Academy 培训资料。',
-    },
-  },
   '/pricing': {
     title: { en: 'Lark pricing: Starter, Basic, Pro, Enterprise', vi: 'Bảng giá Lark: Starter, Basic, Pro, Enterprise', zh: 'Lark 价格：Starter、Basic、Pro、Enterprise 套餐对比' },
     desc: {

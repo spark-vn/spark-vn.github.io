@@ -41,7 +41,6 @@ export const ui: Record<string, { vi?: string; zh?: string }> = {
   'staff fill in forms on their phones; the numbers flow straight into dashboards.': { vi: 'Nhân viên điền biểu mẫu trên điện thoại, số liệu chảy thẳng vào dashboard.', zh: '员工在手机上填写表单，数据直接汇入仪表盘。' },
   'ai agents for operations': { vi: 'AI Agent cho vận hành', zh: '运营 AI 智能体' },
   'agents watch daily operations and flag what needs attention before it becomes a problem.': { vi: 'AI Agent theo dõi vận hành hằng ngày và cảnh báo những điểm cần chú ý trước khi thành vấn đề.', zh: '智能体持续关注日常运营，在问题发生前提示需要关注的事项。' },
-  'spark library': { vi: 'Thư viện Spark Library', zh: 'Spark Library 资料库' },
   'spark library: lark guides for businesses in vietnam': { vi: 'Spark Library: Thư viện tài liệu Lark cho doanh nghiệp Việt Nam', zh: 'Spark Library：面向越南企业的 Lark 资料库' },
   'from first steps to lark base and ai, guides written in vietnamese by spark and updated with each release. plus spark academy, our free training series.': { vi: 'Từ hướng dẫn nhập môn đến Lark Base và AI, tài liệu tiếng Việt do Spark biên soạn và cập nhật theo từng phiên bản. Kèm Spark Academy, chuỗi đào tạo miễn phí của Spark.', zh: '从入门到多维表格与 AI，由 Spark 编写的越南语指南，随版本持续更新。另有 Spark Academy 免费培训系列。' },
   'open the library': { vi: 'Mở thư viện', zh: '打开资料库' },
