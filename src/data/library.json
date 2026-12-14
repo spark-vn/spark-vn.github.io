@@ -760,26 +760,6 @@
      "created": "2026-10-16"
     },
     {
-     "title": "Admin Console Onboarding Plan",
-     "desc": "Mẫu Base theo dõi tiến độ triển khai Lark cho Admin: checklist cấu hình, phân công nhiệm vụ và timeline onboarding.",
-     "level": "Trung cấp",
-     "lang": "EN",
-     "minutes": 10,
-     "kind": "base",
-     "url": "https://y0z8ee0s0xq.feishu.cn/base/OhD4bCNaHa2up8sFjIScf3bfnde",
-     "created": "2026-09-01"
-    },
-    {
-     "title": "Lark Base CRM",
-     "desc": "Mẫu CRM bán hàng gồm Leads, Contacts, Accounts, Deals, Client Projects và Activities, theo dõi trọn hành trình từ khách tiềm năng tới dự án.",
-     "level": "Trung cấp",
-     "lang": "EN",
-     "minutes": 10,
-     "kind": "base",
-     "url": "https://y0z8ee0s0xq.feishu.cn/base/Fvhhb1B7ZaaaTPszy0IuE7KHske",
-     "created": "2026-10-16"
-    },
-    {
      "title": "Hệ thống Vận hành Bán lẻ",
      "desc": "Hơn 20 bảng cho chuỗi cửa hàng: mở cửa hàng mới, phân ca, mua hàng và nhà cung cấp, doanh thu, kiểm tra cửa hàng, khiếu nại khách hàng, khuyến mãi, SOP và đào tạo.",
      "level": "Nâng cao",

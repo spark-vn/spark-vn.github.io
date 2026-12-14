@@ -1,5 +1,5 @@
 // Spark Library icons. Official Lark icons from larksuite.com (Help Center hc/vi-VN = hc-*.svg, en_us/plans, product menu, resources).
-// spark-bolt.svg = the old Spark Library favicon., saved in public/images/site/lark-official/lib.
+// Saved in public/images/site/lark-official/lib. spark-bolt.svg = the old Spark Library favicon, recoloured to the Lark blue gradient.
 const LIB = '/images/site/lark-official/lib/';
 
 /** Support channels, in the order people should try them. */
@@ -7,16 +7,16 @@ export const channelIcons = [LIB + 'helpcenter.png', LIB + 'hc-messenger.svg', L
 
 /** One icon per category: used by the "Thư viện" menu and the library page. */
 export const groupIcons: Record<string, string> = {
-  'gioi-thieu': '/images/icon-lark.png',
-  'bat-dau': LIB + 'hc-messenger.svg',
+  'gioi-thieu': LIB + 'slides.png',
+  'bat-dau': LIB + 'lark-app.png',
   'tinh-nang': LIB + 'knowledge.svg',
   base: LIB + 'hc-base.svg',
   ai: LIB + 'aimeeting.png',
   'quan-tri': LIB + 'hc-admin.svg',
-  'bao-mat': LIB + 'security.svg',
+  'bao-mat': LIB + 'data-security.png',
   'spark-academy': LIB + 'spark-bolt.svg',
   'base-template': LIB + 'templates.png',
-  'ho-tro': LIB + 'helpcenter.png',
+  'ho-tro': LIB + 'hc-contact.svg',
 };
 
 const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
