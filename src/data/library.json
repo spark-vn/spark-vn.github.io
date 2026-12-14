@@ -35,6 +35,17 @@
    "channels": [],
    "docs": [
     {
+     "title": "Hướng dẫn sử dụng Lark bằng Video",
+     "desc": "Tuyển tập video hướng dẫn trực quan các thao tác trên Lark, phù hợp cho buổi training nội bộ.",
+     "level": "Cơ bản",
+     "lang": "VI",
+     "minutes": 20,
+     "kind": "docx",
+     "url": "https://y0z8ee0s0xq.feishu.cn/docx/Vf5udMA7tokzgoxKlo9ctCiYn3d",
+     "created": "2026-09-05",
+     "highlight": true
+    },
+    {
      "title": "Sử dụng các tính năng cơ bản trên Lark",
      "desc": "Hướng dẫn từng bước sử dụng các tính năng cơ bản: chat, gọi thoại, video call, lịch, tài liệu và drive.",
      "level": "Cơ bản",
@@ -43,16 +54,6 @@
      "kind": "docx",
      "url": "https://y0z8ee0s0xq.feishu.cn/docx/O1W5d6BLmoIa0bx9heXcVrDnnEg",
      "created": "2026-09-10"
-    },
-    {
-     "title": "Hướng dẫn sử dụng Lark bằng Video",
-     "desc": "Tuyển tập video hướng dẫn trực quan các thao tác trên Lark, phù hợp cho buổi training nội bộ.",
-     "level": "Cơ bản",
-     "lang": "VI",
-     "minutes": 20,
-     "kind": "docx",
-     "url": "https://y0z8ee0s0xq.feishu.cn/docx/Vf5udMA7tokzgoxKlo9ctCiYn3d",
-     "created": "2026-09-05"
     },
     {
      "title": "Hướng dẫn bắt đầu nhanh với Lark",
