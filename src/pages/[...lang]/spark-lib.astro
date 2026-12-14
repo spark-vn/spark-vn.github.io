@@ -22,11 +22,16 @@ const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,
 const LIB = '/images/site/lark-official/lib/';
 const intro = lib.groups.find((g) => g.id === 'gioi-thieu')?.docs[0];
 const bodyGroups = lib.groups.filter((g) => g.id !== 'gioi-thieu');
-/** Product icons around the Lark logo on the "Vì sao nên chọn Lark" showcase (as on the old library). */
-const hub = [
-  { n: 'Nhắn tin', i: 'messenger.png', x: 20, y: 20 }, { n: 'Họp video', i: 'meetings.png', x: 14, y: 50 }, { n: 'Tài liệu', i: 'docs.png', x: 20, y: 80 },
-  { n: 'Base', i: 'base.png', x: 80, y: 20 }, { n: 'Lịch', i: 'calendar.png', x: 86, y: 50 }, { n: 'Email', i: 'email.png', x: 80, y: 80 },
-];
+/** Lark product icons orbiting the Lark logo on the "Vì sao nên chọn Lark" showcase. a = angle in degrees, r = ring. */
+const orbit = [
+  { i: 'messenger.png', a: 160, r: 1 }, { i: 'docs.png', a: 205, r: 1 }, { i: 'base.png', a: 20, r: 1 }, { i: 'calendar.png', a: 335, r: 1 },
+  { i: 'meetings.png', a: 100, r: 1 }, { i: 'email.png', a: 262, r: 1 }, { i: 'wiki.png', a: 165, r: 0 }, { i: 'minutes.png', a: 345, r: 0 },
+].map((o) => {
+  const [rx, ry] = o.r ? [230, 84] : [140, 46];
+  const t = (o.a * Math.PI) / 180;
+  return { ...o, x: Math.round(Math.cos(t) * rx), y: Math.round(-Math.sin(t) * ry) };
+});
+const helpChannels = lib.groups.find((g) => g.id === 'ho-tro')?.channels ?? [];
 const allDocs = lib.groups.flatMap((g) => g.docs.map((d) => ({ ...d, gid: g.id })));
 const find = (title: string) => allDocs.find((d) => d.title.startsWith(title));
 /** "Start here" by role, like the Lark Help Center's guides for new users. */
@@ -69,11 +74,9 @@ const ld = [{
         {intro && (
           <a class="lib-show" href={intro.url} target="_blank" rel="noopener">
             <div class="lib-hub" aria-hidden="true">
-              <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-                {hub.map((h) => <path d={`M${h.x} ${h.y} C ${(h.x + 50) / 2} ${h.y}, ${(h.x + 50) / 2} 50, 50 50`} />)}
-              </svg>
-              {hub.map((h) => <span class="hub-n" style={`left:${h.x}%;top:${h.y}%`}><img src={LIB + h.i} alt="" width="26" height="26" />{h.n}</span>)}
-              <span class="hub-c"><img src="/images/icon-lark.png" alt="" width="44" height="44" /></span>
+              <span class="hub-ring r1"></span><span class="hub-ring r0"></span>
+              {orbit.map((o, k) => <span class="hub-n" style={`--x:${o.x}px;--y:${o.y}px;--d:${k * 0.4}s`}><img src={LIB + o.i} alt="" width="28" height="28" /></span>)}
+              <span class="hub-c"><img src="/images/icon-lark.png" alt="" width="46" height="46" /></span>
             </div>
             <div class="lib-show-body">
               <span class="lib-eyebrow">Giới thiệu Lark</span>
@@ -88,7 +91,8 @@ const ld = [{
             <a class="lib-imp" href={lib.featured.url} target="_blank" rel="noopener">
               <span class="lib-imp-tag">Quan trọng</span>
               <h3>{lib.featured.title}</h3>
-              <p>Bốn kênh hỗ trợ theo thứ tự ưu tiên và cách liên hệ khi gặp vấn đề sử dụng Lark. Nên đọc trước khi bắt đầu.</p>
+              <p>Bốn kênh hỗ trợ theo thứ tự ưu tiên, nên đọc trước khi bắt đầu.</p>
+              <ol class="lib-imp-list">{helpChannels.map((c, i) => <li><b>{i + 1}</b>{c.name}</li>)}</ol>
               <span class="lib-imp-go">Đọc ngay <b>→</b></span>
             </a>
           )}
@@ -261,12 +265,15 @@ const ld = [{
   .lib-spot { display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; }
   .lib-show { display: grid; grid-template-rows: auto 1fr; border-radius: 24px; overflow: hidden; background: #fff; box-shadow: inset 0 0 0 1px var(--sky-2); transition: transform .3s cubic-bezier(.2,.7,.3,1), box-shadow .3s; }
   .lib-show:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px #b9c8ff, 0 26px 50px -30px rgb(35 80 240 / .55); }
-  .lib-hub { position: relative; height: 230px; background: radial-gradient(420px 200px at 50% 50%, #ffffff 0%, transparent 70%), linear-gradient(160deg, #e3ecff 0%, #eef3ff 55%, #f4efff 100%); }
-  .lib-hub svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #9fb6ff; stroke-width: .5; stroke-dasharray: 1.5 1.5; vector-effect: non-scaling-stroke; }
-  .lib-hub svg path { stroke-width: 1.4; }
-  .hub-n { position: absolute; translate: -50% -50%; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px 0 8px; border-radius: 12px; background: #fff; box-shadow: 0 8px 20px -12px rgb(35 80 240 / .45), inset 0 0 0 1px #e6ebfa; font-size: 13px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
-  .hub-n img { width: 26px; height: 26px; object-fit: contain; }
-  .hub-c { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: #fff; box-shadow: 0 0 0 10px rgb(255 255 255 / .55), 0 0 0 22px rgb(255 255 255 / .25), 0 16px 34px -14px rgb(35 80 240 / .6); }
+  .lib-hub { position: relative; height: 250px; overflow: hidden; background: radial-gradient(260px 130px at 50% 50%, #fff 0%, rgb(255 255 255 / 0) 100%), linear-gradient(180deg, #f2f6ff 0%, #f7f5ff 100%); }
+  .hub-ring { position: absolute; left: 50%; top: 50%; translate: -50% -50%; border-radius: 50%; border: 1px solid #dfe6fb; }
+  .hub-ring.r1 { width: 460px; height: 168px; }
+  .hub-ring.r0 { width: 280px; height: 92px; border-style: dashed; border-color: #d6def7; }
+  .hub-n { position: absolute; left: calc(50% + var(--x)); top: calc(50% + var(--y)); translate: -50% -50%; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: #fff; box-shadow: 0 8px 20px -12px rgb(35 80 240 / .35), inset 0 0 0 1px #edf0fa; animation: hubFloat 5s ease-in-out var(--d) infinite; }
+  .hub-n img { width: 28px; height: 28px; object-fit: contain; }
+  .hub-c { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 80px; height: 80px; border-radius: 24px; display: grid; place-items: center; background: #fff; box-shadow: 0 0 0 10px rgb(255 255 255 / .6), 0 18px 36px -16px rgb(35 80 240 / .45); }
+  @keyframes hubFloat { 50% { transform: translateY(-5px); } }
+  @media (prefers-reduced-motion: reduce) { .hub-n { animation: none; } }
   .lib-show-body { padding: 24px 28px 26px; display: flex; flex-direction: column; gap: 8px; }
   .lib-eyebrow { font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
   .lib-show h2 { margin: 0; font: 600 clamp(22px, 2.2vw, 28px)/1.2 var(--font-d); letter-spacing: -.02em; }
@@ -276,14 +283,14 @@ const ld = [{
   .lib-show:hover .lib-show-go b, .lib-imp:hover .lib-imp-go b { transform: translateX(4px); }
 
   .lib-side { display: grid; grid-template-rows: 1fr auto; gap: 16px; }
-  .lib-imp { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 10px; padding: 26px; border-radius: 24px; color: #fff;
-    background: radial-gradient(300px 180px at 100% 0%, rgb(255 255 255 / .22), transparent 70%), linear-gradient(140deg, #2350f0 0%, #3a63ff 55%, #6a4ff0 100%);
-    box-shadow: 0 24px 44px -26px rgb(35 80 240 / .8); transition: transform .3s cubic-bezier(.2,.7,.3,1); }
-  .lib-imp:hover { transform: translateY(-3px); }
-  .lib-imp-tag { align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #fff; color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .02em; }
-  .lib-imp h3 { margin: 4px 0 0; font: 600 22px/1.25 var(--font-d); letter-spacing: -.015em; }
-  .lib-imp p { margin: 0; font-size: 14.5px; line-height: 1.55; color: rgb(255 255 255 / .82); }
-  .lib-imp-go { color: #fff; }
+  .lib-imp { display: flex; flex-direction: column; gap: 10px; padding: 24px 26px; border-radius: 24px; background: linear-gradient(160deg, #eef3ff 0%, #f5f3ff 100%); box-shadow: inset 0 0 0 1px var(--sky-2); transition: transform .3s cubic-bezier(.2,.7,.3,1), box-shadow .3s; }
+  .lib-imp:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px #b9c8ff, 0 22px 44px -28px rgb(35 80 240 / .5); }
+  .lib-imp-tag { align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #fff; color: var(--accent); box-shadow: inset 0 0 0 1px var(--sky-2); font-size: 12px; font-weight: 600; }
+  .lib-imp h3 { margin: 2px 0 0; font: 600 20px/1.3 var(--font-d); letter-spacing: -.015em; }
+  .lib-imp p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
+  .lib-imp-list { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .lib-imp-list li { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px; background: rgb(255 255 255 / .8); font-size: 13.5px; font-weight: 500; color: var(--ink-2); }
+  .lib-imp-list b { flex: none; width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; font-size: 12px; color: var(--accent); background: var(--sky); }
   .lib-deck { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: center; padding: 20px 22px; border-radius: 24px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
   .lib-deck img { width: 40px; height: 40px; object-fit: contain; }
   .lib-deck h3 { margin: 0; font: 600 17px/1.3 var(--font-d); }
@@ -378,7 +385,10 @@ const ld = [{
     .lib-card p { -webkit-line-clamp: 2; }
     .lib-search input { font-size: 15px; }
     .lib-hub { height: 200px; }
-    .hub-n { padding: 0 6px; font-size: 0; gap: 0; height: 40px; }
+    .lib-hub { --k: .62; }
+    .hub-n { left: calc(50% + var(--x) * .62); top: calc(50% + var(--y) * .8); width: 40px; height: 40px; }
+    .hub-ring.r1 { width: 270px; height: 150px; } .hub-ring.r0 { width: 150px; height: 80px; }
+    .lib-imp-list { grid-template-columns: minmax(0, 1fr); }
     .lib-show-body, .lib-imp { padding: 20px; }
     .lib-sec { padding-bottom: 40px; margin-bottom: 40px; }
   }
