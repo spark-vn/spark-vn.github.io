@@ -1,154 +1,193 @@
 ---
 /**
- * Spark Library: index of Lark guides. Data = src/data/library.json, synced from the
- * spark-vn-library repo with `python scripts/sync-library.py`. Documents keep their own language (mostly VI).
+ * Spark Library (Vietnamese only): index of Lark guides. Data = src/data/library.json, synced from the
+ * spark-vn-library repo with `python scripts/sync-library.py`.
  */
 import Layout from '../../layouts/Layout.astro';
-import { href, langPaths, type Lang } from '../../i18n';
 import lib from '../../data/library.json';
+import { groupIcons } from '../../data/libIcons';
 
-export const getStaticPaths = langPaths;
-const { lang } = Astro.props as { lang: Lang };
-type T = { en: string; vi: string; zh: string };
-const L = (x: T) => x[lang];
+export function getStaticPaths() {
+  return [{ params: { lang: undefined }, props: { lang: 'vi' } }];
+}
 
 const SLIDES = 'https://bytedance.larkoffice.com/wiki/PjXtw0JudiYY2WkFAPfcZBOhntc';
+const TITLE = 'Thư viện tài liệu Lark dành cho doanh nghiệp Việt Nam';
+const LEAD = 'Từ hướng dẫn cơ bản đến ứng dụng chuyên sâu, khám phá kho tài liệu tiếng Việt do Spark tổng hợp và biên soạn, giúp doanh nghiệp khai thác hiệu quả Lark, Lark Base và AI trong công việc.';
 
-const c = {
-  label: { en: 'Spark Library', vi: 'Spark Library', zh: 'Spark Library' },
-  title: { en: 'Lark guides for businesses in Vietnam', vi: 'Thư viện tài liệu Lark dành cho doanh nghiệp Việt Nam', zh: '面向越南企业的 Lark 资料库' },
-  lead: {
-    en: 'From first steps to advanced use: Vietnamese-language guides collected and written by Spark to help teams get the most out of Lark, Lark Base and AI.',
-    vi: 'Từ hướng dẫn cơ bản đến ứng dụng chuyên sâu, khám phá kho tài liệu tiếng Việt do Spark tổng hợp và biên soạn, giúp doanh nghiệp khai thác hiệu quả Lark, Lark Base và AI trong công việc.',
-    zh: '从入门到深度应用，Spark 整理编写的越南语资料，帮助企业充分发挥 Lark、多维表格与 AI 的价值。',
-  },
-  slides: { en: 'View the Lark intro deck', vi: 'Xem slide giới thiệu', zh: '查看 Lark 介绍幻灯片' },
-  consult: { en: 'Talk to Spark', vi: 'Đăng ký tư vấn', zh: '预约咨询' },
-  featured: { en: 'Must read', vi: 'Quan trọng', zh: '必读' },
-  read: { en: 'Read', vi: 'Đọc ngay', zh: '阅读' },
-  search: { en: 'Search guides, e.g. approval, Base, AI...', vi: 'Tìm tài liệu, ví dụ: phê duyệt, Base, AI...', zh: '搜索资料，例如：审批、Base、AI…' },
-  results: { en: 'results', vi: 'kết quả', zh: '条结果' },
-  clear: { en: 'Clear', vi: 'Xoá', zh: '清除' },
-  empty: { en: 'No guide matches this search.', vi: 'Không có tài liệu nào phù hợp với từ khoá này.', zh: '没有匹配的资料。' },
-  all: { en: 'All', vi: 'Tất cả', zh: '全部' },
-  min: { en: 'min', vi: 'phút', zh: '分钟' },
-  open: { en: 'Open', vi: 'Mở', zh: '打开' },
-  docsTitle: { en: 'Troubleshooting guides', vi: 'Tài liệu kèm theo', zh: '排障资料' },
-  note: {
-    en: 'Each card opens the original document on Lark. Most guides are in Vietnamese.',
-    vi: 'Mỗi thẻ mở tài liệu gốc trên Lark. Mời bạn chọn chuyên mục hoặc tìm theo từ khoá.',
-    zh: '每张卡片会打开 Lark 上的原始文档，大部分资料为越南语。',
-  },
-  docs: { en: 'guides', vi: 'tài liệu', zh: '份资料' },
-  cats: { en: 'categories', vi: 'chuyên mục', zh: '个分类' },
-};
-
-/** Category names and intros (documents themselves stay in their own language). */
-const groupText: Record<string, { name: T; lead: T }> = {
-  'gioi-thieu': { name: { en: 'Why Lark', vi: 'Giới thiệu Lark', zh: 'Lark 简介' }, lead: { en: 'For the question every team asks first: why bring all our tools onto one platform?', vi: 'Dùng khi cần trả lời câu hỏi vì sao doanh nghiệp nên gom công cụ về một nền tảng.', zh: '回答“为什么要把工具整合到一个平台”这一问题。' } },
-  'bat-dau': { name: { en: 'Getting started', vi: 'Bắt đầu sử dụng', zh: '快速上手' }, lead: { en: 'Guides for new users in the first week of a Lark rollout.', vi: 'Bộ tài liệu dành cho người dùng mới trong tuần đầu triển khai Lark.', zh: '面向新用户的 Lark 上线第一周资料。' } },
-  'tinh-nang': { name: { en: 'Lark features', vi: 'Tính năng Lark', zh: 'Lark 功能' }, lead: { en: 'Wiki, Workplace, OKR and system integration with AnyCross.', vi: 'Các module chính của Lark: quản lý tri thức, trang làm việc chung, thiết lập mục tiêu và tích hợp hệ thống.', zh: '知识库、工作台、OKR 以及 AnyCross 系统集成。' } },
-  base: { name: { en: 'Lark Base', vi: 'Lark Base', zh: '多维表格' }, lead: { en: 'From understanding the data model to packaging an app for end users.', vi: 'Lộ trình từ hiểu cấu trúc dữ liệu tới đóng gói thành ứng dụng cho người dùng cuối.', zh: '从理解数据结构到打包成面向终端用户的应用。' } },
-  ai: { name: { en: 'AI in Lark', vi: 'AI trong Lark', zh: 'Lark 中的 AI' }, lead: { en: 'Built-in Lark AI, plus third-party AI that plugs into Base.', vi: 'Năng lực AI có sẵn của Lark, và các giải pháp AI bên thứ ba cắm vào Base.', zh: 'Lark 内置 AI，以及接入多维表格的第三方 AI。' } },
-  'quan-tri': { name: { en: 'Administration', vi: 'Quản trị (Admin)', zh: '管理员' }, lead: { en: 'Set up the organisation, invite members, configure email and approvals, migrate data to Lark.', vi: 'Thiết lập tổ chức, mời thành viên, cấu hình email và phê duyệt, chuyển dữ liệu sang Lark: những việc quản trị viên cần làm khi triển khai.', zh: '设置组织、邀请成员、配置邮箱与审批、迁移数据：管理员上线必做事项。' } },
-  'bao-mat': { name: { en: 'Security and compliance', vi: 'Bảo mật & tuân thủ', zh: '安全与合规' }, lead: { en: 'Security policy, own storage and keys, safe AI governance: for IT and leadership before a security review.', vi: 'Chính sách bảo mật, lưu trữ và mã hoá riêng, quản trị AI an toàn: tài liệu cho IT và ban lãnh đạo trước vòng đánh giá bảo mật.', zh: '安全政策、自有存储与密钥、AI 安全治理：供 IT 与管理层在安全评估前参考。' } },
-  'spark-academy': { name: { en: 'Spark Academy', vi: 'Spark Academy', zh: 'Spark Academy' }, lead: { en: 'Free training series run by Spark, from basic to advanced.', vi: 'Chuỗi đào tạo miễn phí do Spark tổ chức, từ cơ bản đến nâng cao.', zh: 'Spark 举办的免费培训系列，从入门到进阶。' } },
-  'base-template': { name: { en: 'Base templates', vi: 'Mẫu Base', zh: '多维表格模板' }, lead: { en: 'Ready-made Lark Base templates: copy into your workspace and start.', vi: 'Các mẫu Lark Base sẵn dùng, sao chép về tổ chức và bắt đầu sử dụng ngay.', zh: '现成的多维表格模板：复制到组织即可使用。' } },
-  'ho-tro': { name: { en: 'Support and troubleshooting', vi: 'Hỗ trợ và báo lỗi', zh: '支持与排障' }, lead: { en: 'Send the right logs the first time and issues get solved much faster.', vi: 'Khi gặp sự cố, gửi đúng log ngay từ lần đầu sẽ rút ngắn thời gian xử lý rất nhiều.', zh: '首次反馈就附上正确日志，可大幅缩短处理时间。' } },
-};
-const gName = (g: (typeof lib.groups)[number]) => (groupText[g.id] ? L(groupText[g.id].name) : g.name);
-const gLead = (g: (typeof lib.groups)[number]) => (groupText[g.id] ? L(groupText[g.id].lead) : g.lead);
-
-const kindIcon: Record<string, string> = { wiki: 'wiki', docx: 'docs', base: 'base', slides: 'docs', file: 'docs', pdf: 'docs', web: 'docs' };
-const kindLabel: Record<string, string> = { wiki: 'Wiki', docx: 'Doc', base: 'Base', file: 'File', slides: 'Slides', pdf: 'PDF', web: 'Web' };
-const levelText: Record<string, T> = {
-  'Cơ bản': { en: 'Basic', vi: 'Cơ bản', zh: '入门' },
-  'Trung cấp': { en: 'Intermediate', vi: 'Trung cấp', zh: '进阶' },
-  'Nâng cao': { en: 'Advanced', vi: 'Nâng cao', zh: '高级' },
-};
-const total = lib.groups.reduce((n, g) => n + g.docs.length, 0);
+type Doc = (typeof lib.groups)[number]['docs'][number] & { sub?: string };
 const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 
+
+const LIB = '/images/site/lark-official/lib/';
+const intro = lib.groups.find((g) => g.id === 'gioi-thieu')?.docs[0];
+const bodyGroups = lib.groups.filter((g) => g.id !== 'gioi-thieu');
+/** Lark product icons orbiting the Lark logo on the "Vì sao nên chọn Lark" showcase. a = angle in degrees, r = ring. */
+const orbit = [
+  { i: 'messenger.png', a: 160, r: 1 }, { i: 'docs.png', a: 205, r: 1 }, { i: 'base.png', a: 20, r: 1 }, { i: 'calendar.png', a: 335, r: 1 },
+  { i: 'meetings.png', a: 100, r: 1 }, { i: 'email.png', a: 262, r: 1 }, { i: 'wiki.png', a: 165, r: 0 }, { i: 'minutes.png', a: 345, r: 0 },
+].map((o) => {
+  const [rx, ry] = o.r ? [230, 84] : [140, 46];
+  const t = (o.a * Math.PI) / 180;
+  return { ...o, x: Math.round(Math.cos(t) * rx), y: Math.round(-Math.sin(t) * ry) };
+});
+const helpChannels = lib.groups.find((g) => g.id === 'ho-tro')?.channels ?? [];
+const allDocs = lib.groups.flatMap((g) => g.docs.map((d) => ({ ...d, gid: g.id })));
+const find = (title: string) => allDocs.find((d) => d.title.startsWith(title));
+/** "Start here" by role, like the Lark Help Center's guides for new users. */
+const starts = [
+  { id: 'new', tone: 's-0', icon: groupIcons['bat-dau'], title: 'Người mới dùng Lark', desc: 'Cài đặt, đăng nhập và làm quen các tính năng cơ bản trong tuần đầu.', go: '#bat-dau',
+    docs: ['Tải xuống và đăng nhập Lark', 'Hướng dẫn sử dụng Lark bằng Video', 'Hướng dẫn bắt đầu nhanh với Lark'] },
+  { id: 'admin', tone: 's-1', icon: groupIcons['quan-tri'], title: 'Quản trị viên', desc: 'Dựng tổ chức, mời thành viên, cấu hình email và phê duyệt.', go: '#quan-tri',
+    docs: ['Hướng dẫn thiết lập Lark cho Admin', 'Lark Admin Console', 'Hướng dẫn mời thành viên tham gia Lark'] },
+  { id: 'eval', tone: 's-2', icon: groupIcons['gioi-thieu'], title: 'Doanh nghiệp đang tìm hiểu', desc: 'Vì sao nên chọn Lark, bảo mật dữ liệu và những gì Lark làm được.', go: '#gioi-thieu',
+    docs: ['Vì sao nên chọn Lark', 'Lark Security White Paper', 'Bắt đầu với Lark AI'] },
+  { id: 'help', tone: 's-3', icon: groupIcons['ho-tro'], title: 'Cần hỗ trợ', desc: 'Biết hỏi ai trước và chuẩn bị đúng thông tin để được xử lý nhanh.', go: '#ho-tro',
+    docs: ['Giải đáp thắc mắc về Lark', 'Cách lấy UID và MessID', 'Cách lấy file HAR'] },
+].map((p) => ({ ...p, docs: p.docs.map(find).filter(Boolean) as typeof allDocs }));
+
 const ld = [{
-  '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Spark Library - ${L(c.title)}`, description: L(c.lead),
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Spark Library - ${TITLE}`, description: LEAD, inLanguage: 'vi',
   hasPart: lib.groups.flatMap((g) => g.docs.map((d) => ({ '@type': 'CreativeWork', name: d.title, url: d.url, inLanguage: d.lang === 'EN' ? 'en' : 'vi' }))),
 }];
 ---
-<Layout lang={lang} title={`Spark Library: ${L(c.title)}`} description={L(c.lead)} ld={ld}>
-  <section class="wrap phero lib-hero">
-    <p class="label"><b>{total}</b>{L(c.label)}</p>
-    <h1 class="h1">{L(c.title)}</h1>
-    <p class="lead">{L(c.lead)}</p>
-    <div class="lib-actions">
-      <a href={SLIDES} class="btn" target="_blank" rel="noopener">{L(c.slides)}</a>
-      <a href="#contact" class="btn btn-2">{L(c.consult)}</a>
+<Layout lang="vi" title={`Spark Library: ${TITLE}`} description={LEAD} ld={ld} singleLang="/">
+  <section class="lib-hero sec-sm">
+    <div class="wrap">
+      <p class="lib-kicker">Spark Library</p>
+      <h1 class="h1">{TITLE}</h1>
+      <p class="lead">{LEAD}</p>
+      <div class="lib-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></svg>
+        <input id="lib-q" type="search" placeholder="Tìm tài liệu, ví dụ: phê duyệt, Base, AI..." autocomplete="off" aria-label="Tìm tài liệu" />
+        <span id="lib-count" class="lib-count" hidden></span>
+      </div>
+      <nav class="lib-topics" aria-label="Chủ đề">
+        <ul>{lib.groups.map((g) => <li><a href={`#${g.id}`}><img src={groupIcons[g.id] ?? '/images/icon-lark.png'} alt="" width="36" height="36" /><span>{g.name.replace(' (Admin)', '').replace(' và báo lỗi', '')}</span></a></li>)}</ul>
+      </nav>
     </div>
-    {lib.featured?.url && (
-      <a class="lib-feat" href={lib.featured.url} target="_blank" rel="noopener">
-        <span class="lib-feat-tag">{L(c.featured)}</span>
-        <span class="lib-feat-t">{lib.featured.title}</span>
-        <span class="lib-feat-go">{L(c.read)} →</span>
-      </a>
-    )}
-    <div class="lib-search">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></svg>
-      <input id="lib-q" type="search" placeholder={L(c.search)} autocomplete="off" aria-label={L(c.search)} />
-      <span id="lib-count" class="lib-count" hidden></span>
-    </div>
-    <p class="lib-note">{total} {L(c.docs)} · {lib.groups.length} {L(c.cats)} · {L(c.note)}</p>
   </section>
 
-  <div class="lib-bar">
-    <nav class="wrap lib-cats" aria-label={L(c.label)}>
-      {lib.groups.map((g) => <a href={`#${g.id}`} data-cat={g.id}>{gName(g)}<span>{g.docs.length}</span></a>)}
-    </nav>
-  </div>
-
-  <div class="wrap lib-body">
-    {lib.groups.map((g, gi) => (
-      <section class="lib-sec" id={g.id} data-sec>
-        <div class="lib-head">
-          <p class="label"><b>{String(gi + 1).padStart(2, '0')}</b>{gName(g)}</p>
-          <h2 class="h2">{gName(g)}</h2>
-          <p class="lib-lead">{gLead(g)}</p>
-        </div>
-
-        {g.channels.length > 0 && (
-          <div class="lib-chans">
-            {g.channels.map((ch, i) => ch.url ? (
-              <a class="lib-chan" href={ch.url} target="_blank" rel="noopener"><b class="n">{i + 1}</b><b>{ch.name}</b><span>{ch.desc}</span><em>{ch.cta ?? L(c.open)} →</em></a>
-            ) : (
-              <div class="lib-chan"><b class="n">{i + 1}</b><b>{ch.name}</b><span>{ch.desc}</span></div>
-            ))}
-          </div>
+  <section class="lib-start sec-sm white" id="gioi-thieu">
+    <div class="wrap">
+      <div class="lib-spot">
+        {intro && (
+          <a class="lib-show" href={intro.url} target="_blank" rel="noopener">
+            <div class="lib-hub" aria-hidden="true">
+              <span class="hub-ring r1"></span><span class="hub-ring r0"></span>
+              {orbit.map((o, k) => <span class="hub-n" style={`--x:${o.x}px;--y:${o.y}px;--d:${k * 0.4}s`}><img src={LIB + o.i} alt="" width="28" height="28" /></span>)}
+              <span class="hub-c"><img src="/images/icon-lark.png" alt="" width="46" height="46" /></span>
+            </div>
+            <div class="lib-show-body">
+              <span class="lib-eyebrow">Giới thiệu Lark</span>
+              <h2>{intro.title}</h2>
+              <p>{intro.desc}</p>
+              <span class="lib-show-go">Đọc tài liệu <b>→</b></span>
+            </div>
+          </a>
         )}
-
-        {g.subs.length > 0 && (
-          <div class="lib-tabs" role="tablist">
-            <button type="button" class="on" data-tab="">{L(c.all)}</button>
-            {g.subs.map((s) => <button type="button" data-tab={s}>{s}</button>)}
-          </div>
-        )}
-
-        <div class="lib-grid">
-          {g.docs.map((d) => (
-            <a class="lib-card" href={d.url} target="_blank" rel="noopener" data-sub={(d as { sub?: string }).sub ?? ''}
-               data-hay={fold(`${d.title} ${d.desc} ${g.name} ${gName(g)} ${(d as { sub?: string }).sub ?? ''}`)}>
-              <div class="lib-meta">
-                <img src={`/images/site/lark-official/apps/${kindIcon[d.kind] ?? 'docs'}.png`} alt="" width="22" height="22" loading="lazy" />
-                <span class={`k k-${d.kind}`}>{kindLabel[d.kind] ?? d.kind}</span>
-                {d.level && <span class="t">{levelText[d.level] ? L(levelText[d.level]) : d.level}</span>}
-                <span class="t">{d.lang}</span>
-              </div>
-              <h3>{d.title}</h3>
-              <p>{d.desc}</p>
-              <div class="lib-foot"><span>{d.minutes} {L(c.min)}</span><b>{L(c.open)} ↗</b></div>
+        <div class="lib-side">
+          {lib.featured?.url && (
+            <a class="lib-imp" href={lib.featured.url} target="_blank" rel="noopener">
+              <span class="lib-imp-tag">Quan trọng</span>
+              <h3>{lib.featured.title}</h3>
+              <p>Bốn kênh hỗ trợ theo thứ tự ưu tiên, nên đọc trước khi bắt đầu.</p>
+              <ol class="lib-imp-list">{helpChannels.map((c, i) => <li><b>{i + 1}</b>{c.name}</li>)}</ol>
+              <span class="lib-imp-go">Đọc ngay <b>→</b></span>
             </a>
-          ))}
+          )}
+          <div class="lib-deck">
+            <img src={LIB + 'slides.png'} alt="" width="40" height="40" />
+            <div>
+              <h3>Slide giới thiệu Lark</h3>
+              <p>Tổng quan về Lark và cách Spark đồng hành triển khai.</p>
+            </div>
+            <div class="lib-actions">
+              <a href={SLIDES} class="btn" target="_blank" rel="noopener">Xem slide giới thiệu</a>
+              <a href="#contact" class="btn btn-2">Đăng ký tư vấn</a>
+            </div>
+          </div>
         </div>
-      </section>
-    ))}
-    <p id="lib-empty" class="lib-empty" hidden>{L(c.empty)}</p>
+      </div>
+
+      <h2 class="lib-mini">Bắt đầu theo vai trò</h2>
+      <div class="lib-roles">
+        {starts.map((r) => (
+          <article class={`lib-role ${r.tone}`}>
+            <span class="lib-role-ic"><img src={r.icon} alt="" width="28" height="28" /></span>
+            <h3>{r.title}</h3>
+            <p>{r.desc}</p>
+            <ul>
+              {r.docs.map((d) => <li><a href={d.url} target="_blank" rel="noopener">{d.title}{d.highlight && <em>Nổi bật</em>}</a></li>)}
+            </ul>
+            <a class="lib-role-go" href={r.go}>Xem cả chuyên mục →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="lib-body wrap">
+    <aside class="lib-toc" aria-label="Chuyên mục">
+      <p>Chuyên mục</p>
+      <ul>{bodyGroups.map((g) => <li><a href={`#${g.id}`} data-toc={g.id}><img src={groupIcons[g.id]} alt="" width="20" height="20" />{g.name.replace(' (Admin)', '').replace(' và báo lỗi', '')}</a></li>)}</ul>
+    </aside>
+    <div class="lib-main">
+      {bodyGroups.map((g, gi) => (
+        <section class="lib-sec" id={g.id} data-sec>
+          <div class="lib-head">
+            <span class="lib-gi"><img src={groupIcons[g.id] ?? '/images/icon-lark.png'} alt="" width="28" height="28" /></span>
+            <div>
+              <span class="lib-num">Chuyên mục {String(gi + 1).padStart(2, '0')}</span>
+              <h2 class="lib-h2">{g.name}</h2>
+            </div>
+          </div>
+          <p class="lib-lead">{g.lead}</p>
+
+          {g.channels.length > 0 ? (
+            <div class="lib-help">
+              <ol class="lib-chans">
+                {g.channels.map((ch, i) => {
+                  const inner = <><span class="ch-n">{i + 1}</span><h3>{ch.name}</h3><p>{ch.desc}</p></>;
+                  return ch.url
+                    ? <li><a class="ch is-link" href={ch.url} target="_blank" rel="noopener">{inner}<span class="ch-go">{ch.cta ?? 'Mở'} →</span></a></li>
+                    : <li><div class="ch">{inner}</div></li>;
+                })}
+              </ol>
+              <div class="lib-links">
+                <h3>Tài liệu kèm theo</h3>
+                {g.docs.map((d) => (
+                  <a class="lib-card lib-link" href={d.url} target="_blank" rel="noopener" data-sub="" data-hay={fold(`${d.title} ${d.desc} ${g.name}`)}>
+                    <span class="ll-t">{d.title}</span><span class="ll-d">{d.desc}</span><span class="ll-a">→</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <>
+              {g.subs.length > 0 && (
+                <div class="lib-tabs" role="tablist">
+                  <button type="button" class="on" data-tab="">Tất cả</button>
+                  {g.subs.map((s) => <button type="button" data-tab={s}>{s}</button>)}
+                </div>
+              )}
+              <div class="lib-grid">
+                {(g.docs as Doc[]).map((d) => (
+                  <a class="lib-card" href={d.url} target="_blank" rel="noopener" data-sub={d.sub ?? ''}
+                     data-hay={fold(`${d.title} ${d.desc} ${g.name} ${d.sub ?? ''}`)}>
+                    {(d as { highlight?: boolean }).highlight && <span class="lib-hl">Nổi bật</span>}
+                    <h3>{d.title}</h3>
+                    <p>{d.desc}</p>
+                    <div class="lib-foot"><span>{d.minutes} phút đọc</span><b>Mở ↗</b></div>
+                  </a>
+                ))}
+              </div>
+            </>
+          )}
+        </section>
+      ))}
+      <p id="lib-empty" class="lib-empty" hidden>Không có tài liệu nào phù hợp với từ khoá này.</p>
+    </div>
   </div>
 </Layout>
 
@@ -158,8 +197,6 @@ const ld = [{
   const count = document.getElementById('lib-count');
   const empty = document.getElementById('lib-empty');
   const secs = [...document.querySelectorAll<HTMLElement>('[data-sec]')];
-  const cats = [...document.querySelectorAll<HTMLAnchorElement>('.lib-cats a')];
-  const resultsWord = document.documentElement.lang === 'en' ? 'results' : document.documentElement.lang.startsWith('zh') ? '条结果' : 'kết quả';
   const tabOf = new Map<HTMLElement, string>();
 
   function apply() {
@@ -176,10 +213,11 @@ const ld = [{
       s.hidden = terms.length > 0 && n === 0;
       s.querySelector<HTMLElement>('.lib-tabs')?.toggleAttribute('hidden', terms.length > 0);
       s.querySelector<HTMLElement>('.lib-chans')?.toggleAttribute('hidden', terms.length > 0);
+      document.querySelector<HTMLElement>(`[data-toc="${s.id}"]`)?.parentElement?.toggleAttribute('hidden', s.hidden);
       shown += n;
-      cats.find((a) => a.dataset.cat === s.id)?.classList.toggle('dim', terms.length > 0 && n === 0);
     }
-    if (count) { count.hidden = !terms.length; count.textContent = `${shown} ${resultsWord}`; }
+    document.querySelector<HTMLElement>('.lib-start')?.toggleAttribute('hidden', terms.length > 0);
+    if (count) { count.hidden = !terms.length; count.textContent = `${shown} kết quả`; }
     if (empty) empty.hidden = shown > 0;
   }
 
@@ -198,96 +236,160 @@ const ld = [{
     }));
   }
 
-  // highlight the category being read and keep it visible in the scrolling chip bar
-  const bar = document.querySelector<HTMLElement>('.lib-cats');
-  let current = '';
-  const spy = () => {
-    const line = 180;
-    let id = '';
-    for (const s of secs) if (!s.hidden && s.getBoundingClientRect().top <= line) id = s.id;
-    if (id === current) return;
-    current = id;
-    for (const a of cats) {
-      const on = a.dataset.cat === id;
-      a.classList.toggle('on', on);
-      if (on && bar) bar.scrollTo({ left: a.offsetLeft - bar.clientWidth / 2 + a.clientWidth / 2, behavior: 'smooth' });
-    }
-  };
-  addEventListener('scroll', spy, { passive: true });
-  spy();
+  // Highlight the category in the side list that is currently on screen.
+  const toc = new Map([...document.querySelectorAll<HTMLAnchorElement>('[data-toc]')].map((a) => [a.dataset.toc!, a]));
+  const io = new IntersectionObserver((es) => {
+    for (const e of es) if (e.isIntersecting) toc.forEach((a, id) => a.classList.toggle('on', id === e.target.id));
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  secs.forEach((s) => io.observe(s));
 </script>
 
 <style>
-  .lib-hero { padding-bottom: 28px; }
-  .lib-hero .h1 { max-width: 20ch; }
-  .lib-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-  .lib-feat { margin-top: 16px; display: inline-flex; align-items: center; gap: 12px; max-width: 100%; padding: 6px 16px 6px 6px; border-radius: 999px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .2s; }
-  .lib-feat:hover { box-shadow: inset 0 0 0 1px var(--accent); }
-  .lib-feat-tag { flex: none; padding: 4px 10px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 600; }
-  .lib-feat-t { font-size: 14.5px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .lib-feat-go { flex: none; font-size: 14px; font-weight: 500; color: var(--accent); }
-  .lib-search { position: relative; margin-top: 32px; max-width: 640px; }
-  .lib-search svg { position: absolute; left: 16px; top: 50%; translate: 0 -50%; width: 19px; height: 19px; fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; pointer-events: none; }
-  .lib-search input { width: 100%; height: 54px; padding: 0 16px 0 46px; border: 0; border-radius: 14px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line-2); font: inherit; font-size: 16px; color: var(--ink); outline: none; transition: box-shadow .2s; }
-  .lib-search input:focus { box-shadow: inset 0 0 0 2px var(--accent), 0 8px 24px -12px rgb(35 80 240 / .4); }
+  .lib-hero { text-align: center; background: linear-gradient(180deg, #e6efff 0%, #f1f6ff 45%, var(--paper) 100%); padding-bottom: 28px; }
+  .lib-hero .h1 { max-width: 22ch; margin-inline: auto; }
+  .lib-hero .lead { margin-inline: auto; }
+  .lib-kicker { display: inline-block; margin: 0 0 14px; padding: 5px 12px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--sky-2); color: var(--accent); font-size: 13px; font-weight: 600; }
+  .lib-search { position: relative; margin: 30px auto 0; max-width: 680px; text-align: left; }
+  .lib-search svg { position: absolute; left: 18px; top: 50%; translate: 0 -50%; width: 20px; height: 20px; fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; pointer-events: none; }
+  .lib-search input { width: 100%; height: 58px; padding: 0 18px 0 50px; border: 0; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px var(--line-2), 0 12px 30px -18px rgb(35 80 240 / .35); font: inherit; font-size: 16px; color: var(--ink); outline: none; transition: box-shadow .2s; }
+  .lib-search input:focus { box-shadow: inset 0 0 0 2px var(--accent), 0 12px 30px -14px rgb(35 80 240 / .45); }
   .lib-search:has(.lib-count:not([hidden])) input { padding-right: 110px; }
-  .lib-count { position: absolute; right: 16px; top: 50%; translate: 0 -50%; font-size: 13.5px; color: var(--muted); }
-  .lib-note { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+  .lib-count { position: absolute; right: 18px; top: 50%; translate: 0 -50%; font-size: 13.5px; color: var(--muted); }
+  .lib-topics ul { list-style: none; margin: 34px auto 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 6px; max-width: 1000px; }
+  .lib-topics a { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 94px; padding: 10px 4px; border-radius: 14px; font-size: 13px; line-height: 1.3; color: var(--ink-2); transition: background-color .2s, transform .2s; }
+  .lib-topics a:hover { background: #fff; transform: translateY(-2px); color: var(--accent); box-shadow: 0 10px 24px -16px rgb(35 80 240 / .5); }
+  .lib-topics img { width: 36px; height: 36px; object-fit: contain; }
 
-  .lib-bar { position: sticky; top: 70px; z-index: 30; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: saturate(1.5) blur(14px); border-block: 1px solid var(--line); }
-  .lib-cats { display: flex; gap: 6px; overflow-x: auto; padding-block: 10px; scrollbar-width: none; }
-  .lib-cats::-webkit-scrollbar { display: none; }
-  .lib-cats a { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border-radius: 10px; font-size: 14px; font-weight: 500; color: var(--ink-2); white-space: nowrap; transition: background-color .15s, color .15s; }
-  .lib-cats a span { font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .lib-cats a:hover { background: #0c0e140a; }
-  .lib-cats a.on { background: var(--sky); color: var(--accent); }
-  .lib-cats a.on span { color: var(--accent); }
-  .lib-cats a.dim { opacity: .4; }
+  /* spotlight: why Lark + important + slides */
+  .lib-start { padding-top: 24px; }
+  .lib-spot { display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; }
+  .lib-show { display: grid; grid-template-rows: auto 1fr; border-radius: 24px; overflow: hidden; background: #fff; box-shadow: inset 0 0 0 1px var(--sky-2); transition: transform .3s cubic-bezier(.2,.7,.3,1), box-shadow .3s; }
+  .lib-show:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px #b9c8ff, 0 26px 50px -30px rgb(35 80 240 / .55); }
+  .lib-hub { position: relative; height: 250px; overflow: hidden; background: radial-gradient(260px 130px at 50% 50%, #fff 0%, rgb(255 255 255 / 0) 100%), linear-gradient(180deg, #f2f6ff 0%, #f7f5ff 100%); }
+  .hub-ring { position: absolute; left: 50%; top: 50%; translate: -50% -50%; border-radius: 50%; border: 1px solid #dfe6fb; }
+  .hub-ring.r1 { width: 460px; height: 168px; }
+  .hub-ring.r0 { width: 280px; height: 92px; border-style: dashed; border-color: #d6def7; }
+  .hub-n { position: absolute; left: calc(50% + var(--x)); top: calc(50% + var(--y)); translate: -50% -50%; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: #fff; box-shadow: 0 8px 20px -12px rgb(35 80 240 / .35), inset 0 0 0 1px #edf0fa; animation: hubFloat 5s ease-in-out var(--d) infinite; }
+  .hub-n img { width: 28px; height: 28px; object-fit: contain; }
+  .hub-c { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 80px; height: 80px; border-radius: 24px; display: grid; place-items: center; background: #fff; box-shadow: 0 0 0 10px rgb(255 255 255 / .6), 0 18px 36px -16px rgb(35 80 240 / .45); }
+  @keyframes hubFloat { 50% { transform: translateY(-5px); } }
+  @media (prefers-reduced-motion: reduce) { .hub-n { animation: none; } }
+  .lib-show-body { padding: 24px 28px 26px; display: flex; flex-direction: column; gap: 8px; }
+  .lib-eyebrow { font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  .lib-show h2 { margin: 0; font: 600 clamp(22px, 2.2vw, 28px)/1.2 var(--font-d); letter-spacing: -.02em; }
+  .lib-show p { margin: 0; color: var(--muted); line-height: 1.6; max-width: 60ch; }
+  .lib-show-go, .lib-imp-go { margin-top: auto; padding-top: 8px; font-weight: 500; color: var(--accent); }
+  .lib-show-go b, .lib-imp-go b { display: inline-block; transition: transform .2s; }
+  .lib-show:hover .lib-show-go b, .lib-imp:hover .lib-imp-go b { transform: translateX(4px); }
 
-  .lib-body { padding-bottom: clamp(56px, 7vw, 96px); }
-  .lib-sec { padding-top: clamp(44px, 5vw, 72px); scroll-margin-top: 140px; }
-  .lib-head { margin-bottom: 24px; }
-  .lib-head .label { margin-bottom: 14px; }
-  .lib-lead { margin: 10px 0 0; color: var(--muted); max-width: 70ch; }
+  .lib-side { display: grid; grid-template-rows: 1fr auto; gap: 16px; }
+  .lib-imp { display: flex; flex-direction: column; gap: 10px; padding: 24px 26px; border-radius: 24px; background: linear-gradient(160deg, #eef3ff 0%, #f5f3ff 100%); box-shadow: inset 0 0 0 1px var(--sky-2); transition: transform .3s cubic-bezier(.2,.7,.3,1), box-shadow .3s; }
+  .lib-imp:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px #b9c8ff, 0 22px 44px -28px rgb(35 80 240 / .5); }
+  .lib-imp-tag { align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #fff; color: var(--accent); box-shadow: inset 0 0 0 1px var(--sky-2); font-size: 12px; font-weight: 600; }
+  .lib-imp h3 { margin: 2px 0 0; font: 600 20px/1.3 var(--font-d); letter-spacing: -.015em; }
+  .lib-imp p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
+  .lib-imp-list { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .lib-imp-list li { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px; background: rgb(255 255 255 / .8); font-size: 13.5px; font-weight: 500; color: var(--ink-2); }
+  .lib-imp-list b { flex: none; width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; font-size: 12px; color: var(--accent); background: var(--sky); }
+  .lib-deck { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: center; padding: 20px 22px; border-radius: 24px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
+  .lib-deck img { width: 40px; height: 40px; object-fit: contain; }
+  .lib-deck h3 { margin: 0; font: 600 17px/1.3 var(--font-d); }
+  .lib-deck p { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
+  .lib-actions { grid-column: 1 / -1; margin-top: 10px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .lib-actions .btn { flex: 1 1 0; }
+
+  .lib-mini { margin: 44px 0 16px; font: 600 20px/1.3 var(--font-d); letter-spacing: -.01em; }
+  .lib-roles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .lib-role { display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: var(--radius); background: linear-gradient(180deg, var(--t) 0%, #fff 70%); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 18%, #e3e8f3); transition: transform .3s cubic-bezier(.2,.7,.3,1), box-shadow .3s; }
+  .lib-role:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 40%, #e3e8f3), 0 22px 40px -28px color-mix(in srgb, var(--c) 65%, transparent); }
+  .s-0 { --c: #0f9f8f; --t: #e4f8f4; } .s-1 { --c: #2f63f0; --t: #e8f0ff; } .s-2 { --c: #5a5cf0; --t: #ebebff; } .s-3 { --c: #d9730d; --t: #fff1e3; }
+  .lib-role-ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: #fff; box-shadow: 0 6px 16px -10px color-mix(in srgb, var(--c) 70%, transparent); margin-bottom: 6px; }
+  .lib-role-ic img { width: 28px; height: 28px; object-fit: contain; }
+  .lib-role h3 { margin: 0; font: 600 18px/1.3 var(--font-d); }
+  .lib-role > p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
+  .lib-role ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 2px; flex: 1; align-content: start; }
+  .lib-role li a { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid color-mix(in srgb, var(--c) 12%, #eef0f4); font-size: 14px; font-weight: 500; color: var(--ink-2); }
+  .lib-role li a::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
+  .lib-role li a:hover { color: var(--c); }
+  .lib-role li em, .lib-hl { font-style: normal; font-size: 11px; font-weight: 600; padding: 2px 8px; white-space: nowrap; flex: none; border-radius: 999px; color: #fff; background: linear-gradient(90deg, #ff8a3d, #f04438); }
+  .lib-role li em { margin-left: auto; }
+  .lib-role-go { margin-top: 8px; font-size: 14px; font-weight: 500; color: var(--c); }
+
+  /* library body: sticky category list + sections */
+  .lib-body { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 44px; padding-block: 56px 80px; align-items: start; }
+  .lib-toc { position: sticky; top: 84px; }
+  .lib-toc p { margin: 0 0 10px 12px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .lib-toc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .lib-toc li[hidden] { display: none; }
+  .lib-toc a { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 10px; font-size: 14.5px; color: var(--ink-2); transition: background-color .15s, color .15s; }
+  .lib-toc a img { width: 20px; height: 20px; object-fit: contain; }
+  .lib-toc a:hover { background: var(--paper); }
+  .lib-toc a.on { background: var(--paper); color: var(--accent); font-weight: 500; box-shadow: inset 0 0 0 1px var(--sky-2); }
+  .lib-sec { scroll-margin-top: 84px; padding-bottom: 56px; margin-bottom: 56px; border-bottom: 1px solid var(--line); }
+  .lib-sec:last-of-type { border-bottom: 0; margin-bottom: 0; }
+  .lib-head { display: flex; align-items: center; gap: 14px; }
+  .lib-gi { flex: none; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: #fff; box-shadow: inset 0 0 0 1px var(--line), 0 6px 16px -10px rgb(35 80 240 / .4); }
+  .lib-gi img { width: 30px; height: 30px; object-fit: contain; }
+  .lib-num { display: block; font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .lib-h2 { margin: 2px 0 0; font: 600 clamp(22px, 2.2vw, 28px)/1.2 var(--font-d); letter-spacing: -.02em; }
+  .lib-lead { margin: 12px 0 22px; color: var(--muted); max-width: 70ch; }
   .lib-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .lib-tabs[hidden] { display: none; }
   .lib-tabs button { height: 36px; padding: 0 14px; border: 0; border-radius: 10px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); font: inherit; font-size: 14px; color: var(--ink-2); cursor: pointer; }
   .lib-tabs button.on { background: var(--ink); color: #fff; box-shadow: none; }
 
-  .lib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
-  .lib-card { display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 18px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); transition: transform .2s, box-shadow .2s; }
+  .lib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+  .lib-card { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 18px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); transition: transform .2s, box-shadow .2s; }
   .lib-card:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px var(--sky-2), var(--shadow); }
   .lib-card[hidden] { display: none; }
-  .lib-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .lib-meta img { width: 22px; height: 22px; border-radius: 6px; margin-right: 2px; }
-  .lib-meta span { font-size: 11.5px; font-weight: 500; padding: 2px 8px; border-radius: 999px; background: #0c0e140a; color: var(--ink-2); }
-  .lib-meta .k { font-weight: 600; letter-spacing: .03em; }
-  .lib-meta .k-wiki { background: #e7f8ef; color: #127a45; }
-  .lib-meta .k-docx, .lib-meta .k-file { background: var(--sky); color: var(--accent); }
-  .lib-meta .k-base { background: #f1ebff; color: #6a3fd6; }
-  .lib-meta .k-pdf { background: #fdeceb; color: #b42318; }
-  .lib-meta .k-web { background: #e6f6fd; color: #0b6e99; }
+  .lib-hl { align-self: flex-start; margin-bottom: -2px; }
   .lib-card h3 { margin: 0; font: 600 17px/1.3 var(--font-d); letter-spacing: -.01em; }
   .lib-card p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .lib-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
   .lib-foot b { font-weight: 500; color: var(--accent); }
 
-  .lib-chans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
-  .lib-chan { display: flex; flex-direction: column; gap: 6px; padding: 20px; border-radius: 18px; background: var(--night); color: #dfe4f5; font-size: 14px; line-height: 1.55; }
-  .lib-chan b { color: #fff; font-weight: 600; font-size: 15.5px; }
-  .lib-chan .n { display: grid; place-items: center; width: 28px; height: 28px; margin-bottom: 4px; border-radius: 9px; background: #2f5bff40; color: #a9bbff; font-size: 13px; }
-  .lib-chan span { color: #9aa1bd; }
-  .lib-chan em { margin-top: auto; padding-top: 8px; font-style: normal; font-weight: 500; color: #9db1ff; }
-  a.lib-chan:hover { background: var(--night-2); }
+  /* support: numbered channels + linked docs, as on the old library */
+  .lib-help { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; align-items: start; }
+  .lib-chans { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .lib-chans[hidden] { display: none; }
+  .lib-chans li { display: flex; }
+  .ch { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 22px; border-radius: 18px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+  .ch.is-link { transition: transform .2s, box-shadow .2s; }
+  .ch.is-link:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px var(--sky-2), var(--shadow); }
+  .ch-n { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; margin-bottom: 8px; font: 700 14px var(--font-d); color: #fff; background: linear-gradient(135deg, #2350f0, #6a4ff0); }
+  .ch h3 { margin: 0; font: 600 16px/1.3 var(--font-d); }
+  .ch p { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--muted); flex: 1; }
+  .ch-go { padding-top: 10px; font-size: 14px; font-weight: 500; color: var(--accent); }
+  .lib-links { padding: 6px 24px 10px; border-radius: 18px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+  .lib-links h3 { margin: 0; padding: 16px 0 8px; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .lib-link { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: center; padding: 14px 0; border-radius: 0; background: none; box-shadow: none; border-top: 1px solid var(--line); }
+  .lib-link:hover { transform: none; box-shadow: none; }
+  .ll-t { font-size: 15px; font-weight: 600; transition: color .2s; }
+  .ll-d { grid-column: 1; font-size: 13px; line-height: 1.5; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ll-a { grid-column: 2; grid-row: 1 / 3; color: var(--muted); font-size: 17px; transition: transform .2s, color .2s; }
+  .lib-link:hover .ll-t, .lib-link:hover .ll-a { color: var(--accent); }
+  .lib-link:hover .ll-a { transform: translateX(4px); }
   .lib-empty { padding: 60px 0; text-align: center; color: var(--muted); }
 
-  @media (max-width: 900px) { .lib-chans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 1100px) {
+    .lib-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lib-body { grid-template-columns: minmax(0, 1fr); padding-top: 40px; }
+    .lib-toc { display: none; }
+    .lib-help { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 900px) { .lib-spot { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 560px) {
-    .lib-chans { grid-template-columns: minmax(0, 1fr); }
+    .lib-roles, .lib-chans { grid-template-columns: minmax(0, 1fr); }
+    .lib-topics a { width: 76px; font-size: 12px; }
     .lib-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
     .lib-card p { -webkit-line-clamp: 2; }
-    .lib-actions .btn { flex: 1 1 0; }
-    .lib-feat { border-radius: 14px; flex-wrap: wrap; row-gap: 6px; }
-    .lib-feat-t { white-space: normal; flex: 1 1 60%; }
     .lib-search input { font-size: 15px; }
+    .lib-hub { height: 200px; }
+    .lib-hub { --k: .62; }
+    .hub-n { left: calc(50% + var(--x) * .62); top: calc(50% + var(--y) * .8); width: 40px; height: 40px; }
+    .hub-ring.r1 { width: 270px; height: 150px; } .hub-ring.r0 { width: 150px; height: 80px; }
+    .lib-imp-list { grid-template-columns: minmax(0, 1fr); }
+    .lib-show-body, .lib-imp { padding: 20px; }
+    .lib-sec { padding-bottom: 40px; margin-bottom: 40px; }
   }
 </style>

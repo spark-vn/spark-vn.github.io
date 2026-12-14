@@ -5,6 +5,8 @@ import { products, contact, img } from '../data/content';
 import { seo } from '../data/seo';
 import ContactForm from '../components/ContactForm.astro';
 import QuoteWidget from '../components/QuoteWidget.astro';
+import library from '../data/library.json';
+import { groupIcons } from '../data/libIcons';
 
 interface Props {
   lang: Lang; title?: string; description?: string;
@@ -41,9 +43,9 @@ const canonical = abs(lang, path);
 /** Same structure as the original site: Business capability ▾ / Products and Services ▾ / Company Profile / Our Partners (+ Insights, new here).
  *  Top bar uses short labels so every language fits one line at the same height; the mobile menu shows the full names. */
 const short: Record<Lang, string[]> = {
-  en: ['Solutions', 'Products', 'Pricing', 'Library', 'About Us', 'Partners', 'Insights'],
-  vi: ['Giải pháp', 'Sản phẩm', 'Bảng giá', 'Thư viện', 'Về Spark', 'Đối tác', 'Tin tức'],
-  zh: ['业务能力', '产品与服务', '价格', '资料库', '公司介绍', '合作伙伴', '资讯'],
+  en: ['Solutions', 'Products', 'Pricing', 'About Us', 'Partners', 'Insights'],
+  vi: ['Giải pháp', 'Sản phẩm', 'Bảng giá', 'Về Spark', 'Đối tác', 'Tin tức', 'Thư viện'],
+  zh: ['业务能力', '产品与服务', '价格', '公司介绍', '合作伙伴', '资讯'],
 };
 const business = [
   { title: 'Lark', sub: 'Lark Platinum Partner for consulting, rollout and training', path: '/lark', icon: '/images/icon-lark.png' },
@@ -53,14 +55,17 @@ const nav = [
   { full: 'Business capability', path: '/lark', menu: 'biz' },
   { full: 'Products and Services', path: '/products', menu: 'products' },
   { full: 'Pricing', path: '/pricing' },
-  { full: 'Spark Library', path: '/spark-lib' },
   { full: 'Company Profile', path: '/company' },
   { full: 'Our Partners', path: '/partners' },
   { full: 'Insights', path: '/insights' },
+  // Spark Library is written in Vietnamese: menu item only on the Vietnamese site
+  ...(lang === 'vi' ? [{ full: 'Spark Library', path: '/spark-lib', menu: 'lib' }] : []),
 ].map((n, i) => ({ ...n, label: short[lang][i], full: t(n.full, lang) }));
 const langCode: Record<Lang, string> = { en: 'EN', vi: 'VI', zh: '中文' };
 const isActive = (p: string) => path === p || path.startsWith(p + '/');
 const navOn = (n: { menu?: string; path: string }) => n.menu === 'biz' ? business.some((b) => isActive(b.path)) : isActive(n.path);
+/** Spark Library categories for the "Thư viện" menu (Vietnamese site only). */
+const libGroups = library.groups.map((g) => ({ id: g.id, name: g.name, icon: groupIcons[g.id] ?? '/images/icon-lark.png' }));
 const flag = (l: Lang) => `/images/flags/${l}.svg`;
 const switchHref = (l: Lang) => (altPaths?.[l] && l !== lang ? href(l, altPaths[l]!) : singleLang && l !== lang ? href(l, singleLang) : href(l, path));
 const altList: { l: Lang; p: string }[] = altPaths
@@ -129,7 +134,16 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Sp
           {nav.map((n) => n.menu ? (
             <div class="dd">
               <a href={href(lang, n.path)} class:list={['nav-a', { on: navOn(n) }]}>{n.label}<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 4l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
-              {n.menu === 'biz' ? (
+              {n.menu === 'lib' ? (
+                <div class="dd-panel dd-lib">
+                  {libGroups.map((g) => (
+                    <a href={`${href('vi', '/spark-lib')}#${g.id}`} class="dd-item">
+                      <span class="icon-tile"><img src={g.icon} alt="" /></span>
+                      <span><b>{g.name}</b></span>
+                    </a>
+                  ))}
+                </div>
+              ) : n.menu === 'biz' ? (
                 <div class="dd-panel dd-biz">
                   {business.map((b) => (
                     <a href={href(lang, b.path)} class="dd-item">
@@ -228,7 +242,7 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Sp
             <a href={href(lang, '/insights')}>{t('Insights', lang)}</a>
             <b class="mt">{t('Business capability', lang)}</b>
             {business.map((b) => <a href={href(lang, b.path)}>{t(b.title, lang)}</a>)}
-            <a href={href(lang, '/spark-lib')}>Spark Library</a>
+            {lang === 'vi' && <a href={href('vi', '/spark-lib')}>Spark Library</a>}
           </div>
           <div class="ftr-prod">
             <b>{t('Products and Services', lang)}</b>
@@ -353,5 +367,6 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Sp
   .flag { width: 22px; height: 15px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px #0c0e141f; flex: none; }
   .lang-panel a { display: flex; align-items: center; gap: 10px; }
   .dd-biz { width: 400px; grid-template-columns: 1fr; }
+  .dd-lib { left: auto; right: -16px; width: 520px; }
   .dd-item small { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
 </style>

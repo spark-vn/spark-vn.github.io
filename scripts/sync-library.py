@@ -20,6 +20,8 @@ def doc(d, base, sub=None):
     url = d.get("url") or base + KIND_PATH.get(d.get("kind", "docx"), "/docx/") + d["token"]
     out = {k: clean(d[k]) for k in ("title", "desc", "level", "lang", "minutes") if k in d}
     out.update(kind=d.get("kind", "docx"), url=url, created=d.get("created", ""))
+    if d.get("highlight"):
+        out["highlight"] = True
     if sub:
         out["sub"] = sub
     return out
@@ -34,7 +36,7 @@ for g in data["groups"]:
     else:
         docs = [doc(d, base) for d in g.get("docs", [])]
     if g["template"] != "split" and not g.get("keep_order"):
-        docs.sort(key=lambda x: x["created"], reverse=True)
+        docs.sort(key=lambda x: (bool(x.get("highlight")), x["created"]), reverse=True)
     groups.append({
         "id": g["id"], "name": clean(g["name"]), "nav": g.get("nav", g["name"]), "lead": clean(g["lead"]),
         "subs": [sg["name"] for sg in g.get("subgroups", [])],
