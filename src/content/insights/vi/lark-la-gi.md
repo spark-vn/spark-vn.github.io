@@ -1,0 +1,91 @@
+---
+title: "Lark là gì? Nền tảng làm việc tất cả trong một cho doanh nghiệp"
+seoTitle: "Lark là gì? Tính năng, ứng dụng và cách bắt đầu (2026)"
+description: "Lark là nền tảng làm việc tất cả trong một do ByteDance phát triển: chat, họp, email, lịch, tài liệu, wiki, Base, phê duyệt, OKR trong một ứng dụng. Tìm hiểu Lark gồm những gì, có AI gì và bắt đầu thế nào."
+date: 2026-12-16
+key: what-is-lark
+lang: vi
+cover: /images/site/news/lark-la-gi-cover.webp
+category: Lark
+author: Đội ngũ Spark
+---
+
+**Lark** là nền tảng làm việc tất cả trong một do ByteDance phát triển. Thay vì dùng một ứng dụng để chat, một ứng dụng để họp, một nơi để lưu tài liệu và một phần mềm khác để duyệt đề nghị, doanh nghiệp làm tất cả trong cùng một ứng dụng, với cùng một tài khoản và một sơ đồ tổ chức.
+
+Tại Trung Quốc, sản phẩm này có tên **Feishu (飞书)**. Lark là phiên bản dành cho doanh nghiệp ở các thị trường quốc tế.
+
+## Lark gồm những ứng dụng nào
+
+Theo trang bảng giá chính thức, mọi gói Lark, kể cả gói miễn phí, đều có đủ 11 ứng dụng sau:
+
+<div class="cards">
+<div><b>Messenger</b><span>Chat 1-1 và nhóm, dịch tin nhắn theo thời gian thực, ghim và tìm lại tin nhắn.</span></div>
+<div><b>Meetings</b><span>Họp video, chia sẻ màn hình, ghi lại cuộc họp.</span></div>
+<div><b>Calendar</b><span>Lịch cá nhân và lịch nhóm, xem lịch trống của đồng nghiệp để đặt họp.</span></div>
+<div><b>Email</b><span>Hộp thư doanh nghiệp theo tên miền công ty, nằm ngay trong Lark.</span></div>
+<div><b>Docs</b><span>Soạn thảo tài liệu cùng lúc, bình luận, giao việc ngay trong tài liệu.</span></div>
+<div><b>Wiki</b><span>Kho kiến thức của công ty: quy trình, hướng dẫn, tài liệu đào tạo.</span></div>
+<div><b>Base</b><span>Bảng dữ liệu kết hợp biểu mẫu, dashboard và tự động hóa không cần code.</span></div>
+<div><b>Approval</b><span>Đề nghị và phê duyệt online, tự đi theo đúng cấp quản lý.</span></div>
+<div><b>OKR</b><span>Đặt mục tiêu, theo dõi kết quả then chốt và tiến độ của từng người.</span></div>
+<div><b>AnyCross</b><span>Kết nối Lark với các hệ thống khác bằng thao tác kéo thả.</span></div>
+<div><b>Lark Developer</b><span>Nền tảng để xây ứng dụng và bot riêng trên Lark.</span></div>
+</div>
+
+Điểm khác biệt của Lark không nằm ở từng ứng dụng riêng lẻ, mà ở chỗ chúng dùng chung dữ liệu. Tài liệu gửi trong chat mở ra ngay trong khung chat, cuộc họp lấy người tham dự từ lịch, đề nghị phê duyệt tự tìm quản lý theo sơ đồ tổ chức.
+
+## Lark trông như thế nào khi dùng hằng ngày
+
+<figure>
+<img src="/images/site/lark-official/tw-chat.webp" alt="Giao diện chat nhóm trong Lark Messenger" width="1280" height="720" loading="lazy" />
+<figcaption>Chat nhóm là nơi bắt đầu phần lớn công việc trong Lark. Ảnh: Lark.</figcaption>
+</figure>
+
+<figure>
+<img src="/images/site/lark-official/tw-docs.webp" alt="Soạn thảo tài liệu cùng lúc trong Lark Docs" width="1920" height="1080" loading="lazy" />
+<figcaption>Nhiều người cùng soạn và bình luận trên một tài liệu. Ảnh: Lark.</figcaption>
+</figure>
+
+<figure>
+<img src="/images/site/lark-official/base-dashboard.webp" alt="Dashboard trong Lark Base với biểu đồ và chỉ số" width="2400" height="1211" loading="lazy" />
+<figcaption>Lark Base biến dữ liệu thành dashboard theo dõi mà không cần lập trình. Ảnh: Lark.</figcaption>
+</figure>
+
+## AI trong Lark
+
+Lark có hai lớp AI chính:
+
+- **AI Teammate:** trợ lý AI có mặt trong chat, tài liệu, cuộc họp và Base, giúp tóm tắt, soạn nội dung, ghi biên bản và xử lý dữ liệu.
+- **Dola:** AI agent tự lập kế hoạch, lấy bối cảnh từ tin nhắn, tài liệu, Base và giao lại thành phẩm. Xem chi tiết trong bài [Dola Work là gì?](/insights/dola-work-la-gi/) và [Dola for Business: gói Team, giá và bảo mật](/insights/dola-for-business-gia-bao-mat/).
+
+## Dùng trên máy tính và điện thoại
+
+Lark có ứng dụng cho máy tính, điện thoại và bản web. Dữ liệu đồng bộ giữa các thiết bị, nên nhân viên văn phòng và nhân viên tuyến đầu, cửa hàng, công trường đều dùng chung một hệ thống.
+
+<figure>
+<img src="/images/site/lark-official/why-devices.webp" alt="Lark trên máy tính và điện thoại" width="1467" height="579" loading="lazy" />
+<figcaption>Làm việc liền mạch giữa máy tính và điện thoại. Ảnh: Lark.</figcaption>
+</figure>
+
+## Bảo mật
+
+Lark đạt các chứng nhận bảo mật quốc tế như ISO/IEC 27001, 27017, 27018, 27701, SOC 1/2/3 và CSA STAR. Quản trị viên quản lý tài khoản, phân quyền và thiết bị đăng nhập từ trang quản trị. Các gói cao hơn có thêm kiểm soát bảo mật và tổ chức, đăng nhập một lần (SSO).
+
+## Lark phù hợp với ai
+
+Lark hợp với doanh nghiệp đang dùng nhiều công cụ rời rạc và muốn gom về một nơi, doanh nghiệp có nhiều chi nhánh hoặc đội ngũ ở nhiều quốc gia, và doanh nghiệp muốn tự xây quy trình (phê duyệt, quản lý bán hàng, nhân sự, kho) mà không cần đội lập trình. Bài [Vì sao doanh nghiệp đang tăng trưởng chuyển sang Lark](/insights/vi-sao-doanh-nghiep-chon-lark/) có các ví dụ cụ thể từ khách hàng.
+
+## Bắt đầu với Lark
+
+Gói **Starter** miễn phí cho tối đa 20 người dùng, không cần thẻ thanh toán, đủ để một nhóm nhỏ dùng thử. Khi đội ngũ lớn hơn, bạn chọn gói trả phí phù hợp. Xem so sánh chi tiết trong bài [Bảng giá Lark 2026](/insights/bang-gia-lark-2026/).
+
+<ol class="steps">
+<li><b>Đăng ký và tạo không gian làm việc</b> cho công ty.</li>
+<li><b>Nhập sơ đồ tổ chức</b> và mời nhân viên.</li>
+<li><b>Chuyển các nhóm chat và tài liệu</b> đang dùng sang Lark.</li>
+<li><b>Số hóa một quy trình đầu tiên</b>, thường là phê duyệt hoặc báo cáo bằng Base.</li>
+</ol>
+
+Spark là Lark Platinum Partner tại TP. Hồ Chí Minh. [Liên hệ](#contact) để được demo Lark và tư vấn triển khai cho doanh nghiệp bạn.
+
+**Nguồn tham khảo:** [Lark](https://www.larksuite.com/), [Bảng giá Lark](https://www.larksuite.com/en_us/plans).
