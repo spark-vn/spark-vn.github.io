@@ -124,6 +124,8 @@ const toc = headings.filter((h: any) => h.depth === 2);
   .prose :global(img) { width: 100%; height: auto; border-radius: 16px; box-shadow: 0 0 0 1px var(--line); background: #fff; }
   .prose :global(figure) { margin: 28px 0; }
   .prose :global(video) { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 0 0 1px var(--line); background: #f4f6fb; }
+  .prose :global(.embed) { position: relative; aspect-ratio: 16 / 9; margin: 24px 0; border-radius: 16px; overflow: hidden; background: #0b0f1d; box-shadow: 0 0 0 1px var(--line); }
+  .prose :global(.embed iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .prose :global(.duo) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 24px 0; }
   .prose :global(.duo figure) { margin: 0; }
   .prose :global(h3) { margin-top: 32px; }
