@@ -3,6 +3,9 @@
 // Why each one is here: the table's text had a wrong meaning, lost separators where a line break used to be,
 // a typo (e.g. "IS0"), or a stray character.
 export const fixes: Record<string, { vi?: string; zh?: string }> = {
+  // ── Products page headline: these systems are not part of Lark (2026-12-17)
+  'Industry management systems for your business': { vi: 'Hệ thống quản trị chuyên ngành cho doanh nghiệp', zh: '面向企业的行业管理系统' },
+  'HR, ERP, BI, retail store, asset and competency management systems, with consulting and rollout by Spark.': { vi: 'Hệ thống quản trị nhân sự, ERP, BI, điểm bán, tài sản và đánh giá năng lực, do Spark tư vấn và triển khai.', zh: '人事、ERP、BI、门店、资产与能力评估管理系统，由 Spark 提供咨询与实施。' },
   // ── Lark licence and rollout pages (added 2026-12-17)
   'Buy Lark licences': { vi: 'Mua bản quyền Lark', zh: '购买 Lark 许可' },
   'Official licences, VND quotes and local invoices': { vi: 'Bản quyền chính hãng, báo giá VNĐ, hóa đơn trong nước', zh: '正版许可、越南盾报价与本地发票' },
