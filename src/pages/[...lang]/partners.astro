@@ -1,7 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ServiceCards from '../../components/ServiceCards.astro';
-import QuickFacts from '../../components/QuickFacts.astro';
 import { t, href, langPaths, type Lang } from '../../i18n';
 import { partners as p, partnerPage as pp, home, lark, svcIcons, homeHero, img } from '../../data/content';
 
@@ -43,11 +42,6 @@ const benIcons = ['revenue', 'smile', 'globe', 'growth'];
       </div>
       <div class="ph-art"><img src={off('tw-docs')} alt="Lark Docs, Sheets, Mindnotes and Slides working together" width="1920" height="1080" fetchpriority="high" /></div>
     </div>
-  </section>
-
-  <!-- SPARK AT A GLANCE -->
-  <section class="sec-sm" id="about-spark">
-    <div class="wrap"><QuickFacts lang={lang} /></div>
   </section>
 
   <!-- SPARK'S PARTNER ECOSYSTEM -->
