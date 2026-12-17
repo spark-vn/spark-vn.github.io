@@ -34,6 +34,11 @@ author: Spark 团队
 
 Lark 的不同之处不在某一个应用，而在于这些应用共享数据：聊天里发送的文档直接在聊天中打开，会议从日历中带入参会人，审批根据组织架构自动找到对应的管理者。
 
+<figure class="narrow">
+<img src="/images/site/lark-official/app-wheel.webp" alt="以消息为中心的 Lark 应用" width="1024" height="1024" loading="lazy" />
+<figcaption>消息位于中心，连接日历、会议、文档、邮箱、OKR 和项目。图片：Lark。</figcaption>
+</figure>
+
 ## 日常使用中的 Lark
 
 <figure>
@@ -58,6 +63,11 @@ Lark 主要有两层 AI 能力：
 - **AI Teammate：** 存在于聊天、文档、会议和多维表格中的 AI 助手，可总结、起草内容、记录会议纪要并处理数据。
 - **Dola：** 能自主规划步骤、从消息、文档和多维表格获取上下文并交付成果的 AI 智能体。详见[什么是 Dola Work？](/zh/insights/shen-me-shi-dola-work/)和 [Dola for Business：团队版价格、功能与安全承诺](/zh/insights/dola-for-business-jia-ge-an-quan/)。
 
+<figure>
+<img src="/images/site/lark-official/ai-teammate.webp" alt="AI Teammate 汇总当天工作" width="1340" height="936" loading="lazy" />
+<figcaption>AI Teammate 汇总当天的会议、邮件和待关注事项。图片：Lark。</figcaption>
+</figure>
+
 ## 电脑与手机均可使用
 
 Lark 提供电脑端、手机端和网页版，数据在各设备间同步。办公室员工与门店、仓库、现场的一线员工都在同一个系统中工作。
@@ -74,6 +84,11 @@ Lark 获得 ISO/IEC 27001、27017、27018、27701、SOC 1/2/3 和 CSA STAR 等�
 ## Lark 适合谁
 
 Lark 适合使用多个分散工具、希望集中到一个平台的企业，有多个分支机构或跨国团队的企业，以及希望不依赖开发团队、自行搭建流程（审批、销售、人事、库存）的企业。[为什么成长型企业纷纷转向 Lark](/zh/insights/wei-shen-me-xuan-ze-lark/) 一文中有具体的客户案例。
+
+<figure>
+<img src="/images/site/lark-official/tw-wiki.webp" alt="Lark 中的企业知识库" width="1920" height="1080" loading="lazy" />
+<figcaption>知识库集中存放公司知识、战略和指南。图片：Lark。</figcaption>
+</figure>
 
 ## 开始使用 Lark
 

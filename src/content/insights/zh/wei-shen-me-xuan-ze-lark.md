@@ -23,6 +23,11 @@ Lark 客户案例中的企业描述了非常相似的问题：
 - **规模越大越混乱。** 马来西亚的 IO Esports 人员快速增长，而 WhatsApp 和钉钉彼此割裂，成为公司扩张的障碍。
 - **账号多、许可证多。** 每多一个工具，就多一次登录、一笔费用，新员工入职也多一个步骤。
 
+<figure>
+<img src="/images/site/lark-official/app-hub.webp" alt="应用汇聚到 Lark 平台" width="820" height="660" loading="lazy" />
+<figcaption>告别零散工具，各应用汇聚到一处。图片：Lark。</figcaption>
+</figure>
+
 ## Lark 把日常工作集中到一处
 
 根据 GoTo 案例的介绍，Lark 将消息、会议、文档、日历、知识库和流程自动化放在同一个工作空间中。
@@ -40,6 +45,11 @@ Lark 客户案例中的企业描述了非常相似的问题：
 </div>
 
 真正的差别不在于某一个功能，而在于功能之间的联动。在 GoTo，员工通过 Lark 审批提交 IT 和行政服务申请，在聊天中接收进度更新，审批数据自动同步到 Lark Base，用于仪表盘和运营规划。
+
+<figure>
+<img src="/images/site/lark-official/why-chat.webp" alt="带文档和公告的 Lark 群聊" width="2400" height="1800" loading="lazy" />
+<figcaption>沟通、文档和待办都在群聊中。图片：Lark。</figcaption>
+</figure>
 
 ## 审批不再困在邮件里
 
@@ -61,6 +71,11 @@ GoTo 表示，由于员工数据和汇报关系都已在 Lark 中，审批流可
 - **Ailytics：** 告别了包括 Microsoft Teams 在内的多个协作平台，全部集中到 Lark，不再需要维护多个工具和多套账号。
 
 以上是具体企业的结果。每家公司的变化幅度会因现有流程和实施方式而不同。
+
+<figure>
+<img src="/images/site/lark-official/base-views.webp" alt="多维表格的多种视图" width="1216" height="912" loading="lazy" />
+<figcaption>先在多维表格上从一个小流程开始，再逐步扩展。图片：Lark。</figcaption>
+</figure>
 
 ## 从哪里开始
 

@@ -10,7 +10,7 @@ category: Lark
 author: Spark 团队
 ---
 
-越南企业在了解 Lark 时，常常会问同一个问题：应该直接购买 Lark，还是通过**越南本地的 Lark 合作伙伴（经销商）**购买？又如何判断哪家是官方合作伙伴？本文帮你快速判断。
+越南企业在了解 Lark 时，常常会问同一个问题：应该直接购买 Lark，还是通过<strong>越南本地的 Lark 合作伙伴（经销商）</strong>购买？又如何判断哪家是官方合作伙伴？本文帮你快速判断。
 
 ## Lark 合作伙伴做什么
 
@@ -22,6 +22,11 @@ Lark 合作伙伴是经 Lark 认可、在当地市场销售许可并协助客户
 <div><b>部署实施</b><span>组织与权限配置、数据迁移、审批流程与多维表格应用搭建。</span></div>
 <div><b>培训与支持</b><span>越南语员工培训，以及使用过程中的支持。</span></div>
 </div>
+
+<figure>
+<img src="/images/site/lark-official/tw-approval.webp" alt="Lark 中的采购审批流程" width="1920" height="1080" loading="lazy" />
+<figcaption>合作伙伴帮助在 Lark 上搭建实际流程，例如采购审批。图片：Lark。</figcaption>
+</figure>
 
 ## 直接购买还是通过合作伙伴购买
 
@@ -46,6 +51,11 @@ Lark 在 **[Lark Partner Directory](https://www.larksuite.com/en_us/apac-partner
 
 如果为你提供咨询的公司不在名录中，付款前请先确认其许可来源。
 
+<figure>
+<img src="/images/site/lark-official/base-form-dashboard.webp" alt="多维表格中的门店报告表单与仪表盘" width="1248" height="936" loading="lazy" />
+<figcaption>按企业流程搭建的多维表格应用：员工提交报告，仪表盘自动更新。图片：Lark。</figcaption>
+</figure>
+
 ## 选择 Lark 合作伙伴的标准
 
 - **合作伙伴等级。** Lark 将合作伙伴分为多个等级，例如 Platinum（白金）。等级越高，通常经验越丰富、客户规模越大。
@@ -54,13 +64,18 @@ Lark 在 **[Lark Partner Directory](https://www.larksuite.com/en_us/apac-partner
 - **培训与资料。** 按角色培训，并提供越南语操作指南。
 - **上线后支持。** 员工遇到问题、Lark 推出新功能时有人支持。
 
+<figure>
+<img src="/images/site/lark-official/tw-wiki.webp" alt="Lark 中的企业知识库" width="1920" height="1080" loading="lazy" />
+<figcaption>知识库集中存放培训资料和内部指南。图片：Lark。</figcaption>
+</figure>
+
 ## Spark：Lark 越南白金合作伙伴
 
 Spark（Spark 科技有限公司）是 **Lark 白金合作伙伴（Platinum Partner）**，已列入 Lark 官方合作伙伴名录的越南分类，办公室位于胡志明市。Spark 提供：
 
 <ol class="steps">
-<li><b>[Lark 正版许可](/zh/lark-license/)</b>，越南盾报价与本地发票。</li>
-<li><b>[Lark 实施](/zh/lark-rollout/)</b>：调研、配置、数据迁移与多维表格应用。</li>
+<li><b><a href="/zh/lark-license/">Lark 正版许可</a></b>，越南盾报价与本地发票。</li>
+<li><b><a href="/zh/lark-rollout/">Lark 实施</a></b>：调研、配置、数据迁移与多维表格应用。</li>
 <li><b>越南语培训</b>，并提供 Spark Library 操作指南。</li>
 </ol>
 

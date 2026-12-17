@@ -34,6 +34,11 @@ Theo trang bảng giá chính thức, mọi gói Lark, kể cả gói miễn ph�
 
 Điểm khác biệt của Lark không nằm ở từng ứng dụng riêng lẻ, mà ở chỗ chúng dùng chung dữ liệu. Tài liệu gửi trong chat mở ra ngay trong khung chat, cuộc họp lấy người tham dự từ lịch, đề nghị phê duyệt tự tìm quản lý theo sơ đồ tổ chức.
 
+<figure class="narrow">
+<img src="/images/site/lark-official/app-wheel.webp" alt="Các ứng dụng Lark xoay quanh Messenger" width="1024" height="1024" loading="lazy" />
+<figcaption>Messenger là trung tâm, nối với Lịch, Họp, Tài liệu, Email, OKR và dự án. Ảnh: Lark.</figcaption>
+</figure>
+
 ## Lark trông như thế nào khi dùng hằng ngày
 
 <figure>
@@ -58,6 +63,11 @@ Lark có hai lớp AI chính:
 - **AI Teammate:** trợ lý AI có mặt trong chat, tài liệu, cuộc họp và Base, giúp tóm tắt, soạn nội dung, ghi biên bản và xử lý dữ liệu.
 - **Dola:** AI agent tự lập kế hoạch, lấy bối cảnh từ tin nhắn, tài liệu, Base và giao lại thành phẩm. Xem chi tiết trong bài [Dola Work là gì?](/insights/dola-work-la-gi/) và [Dola for Business: gói Team, giá và bảo mật](/insights/dola-for-business-gia-bao-mat/).
 
+<figure>
+<img src="/images/site/lark-official/ai-teammate.webp" alt="AI Teammate tóm tắt công việc trong ngày" width="1340" height="936" loading="lazy" />
+<figcaption>AI Teammate tóm tắt lịch họp, email và việc cần chú ý trong ngày. Ảnh: Lark.</figcaption>
+</figure>
+
 ## Dùng trên máy tính và điện thoại
 
 Lark có ứng dụng cho máy tính, điện thoại và bản web. Dữ liệu đồng bộ giữa các thiết bị, nên nhân viên văn phòng và nhân viên tuyến đầu, cửa hàng, công trường đều dùng chung một hệ thống.
@@ -74,6 +84,11 @@ Lark đạt các chứng nhận bảo mật quốc tế như ISO/IEC 27001, 2701
 ## Lark phù hợp với ai
 
 Lark hợp với doanh nghiệp đang dùng nhiều công cụ rời rạc và muốn gom về một nơi, doanh nghiệp có nhiều chi nhánh hoặc đội ngũ ở nhiều quốc gia, và doanh nghiệp muốn tự xây quy trình (phê duyệt, quản lý bán hàng, nhân sự, kho) mà không cần đội lập trình. Bài [Vì sao doanh nghiệp đang tăng trưởng chuyển sang Lark](/insights/vi-sao-doanh-nghiep-chon-lark/) có các ví dụ cụ thể từ khách hàng.
+
+<figure>
+<img src="/images/site/lark-official/vi-usecase-global-collab.webp" alt="Lark với giao diện tiếng Việt và dịch tin nhắn" width="544" height="552" loading="lazy" />
+<figcaption>Lark có giao diện tiếng Việt và dịch tin nhắn giữa các ngôn ngữ. Ảnh: Lark.</figcaption>
+</figure>
 
 ## Bắt đầu với Lark
 

@@ -4,6 +4,7 @@ seoTitle: "Dola for Business: giá gói Team, bảo mật và tính năng mới"
 description: "Dola chính thức có phiên bản cho doanh nghiệp. Tổng hợp từ nguồn chính thức: gói Team giá bao nhiêu, gồm những gì, ưu đãi tháng 12/2026, các tính năng mới và cách Dola bảo vệ dữ liệu doanh nghiệp."
 date: 2026-12-16
 key: dola-business
+pinned: true
 lang: vi
 cover: /images/site/news/dola-business-cover.webp
 category: Lark AI
@@ -38,6 +39,11 @@ Về AI, gói Team có tác vụ chạy theo lịch, tạo slide, bảng tính v
 Điểm đáng chú ý: gói Team đi kèm cả các tính năng làm việc của Lark, ví dụ dịch tin nhắn, lưu lịch sử chat vĩnh viễn, nhóm chat tối đa 500 người, Docs, Sheets, Slides, Wiki không giới hạn số không gian, tạo quy trình phê duyệt không cần code, và Lark Base với 50.000 lượt chạy tự động mỗi tháng, tối đa 20.000 dòng mỗi bảng.
 
 > **Ưu đãi tháng 12/2026:** mua, thêm hoặc gia hạn gói Team từ 1/12 đến 31/12/2026 được tặng thêm **1.000 credit/người/tháng** trong suốt thời hạn gói. Xem điều kiện chi tiết trên [trang giá của Dola](https://www.dola.com/en/pricing?type=business).
+
+<figure>
+<img src="/images/site/lark-official/ops-agent.webp" alt="Agent vận hành tóm tắt hiệu suất cửa hàng" width="1340" height="936" loading="lazy" />
+<figcaption>Ví dụ agent vận hành: tóm tắt hiệu suất cửa hàng và việc đã xử lý trong ngày. Ảnh: Lark.</figcaption>
+</figure>
 
 ## Những gì Dola for Business làm được thêm
 
@@ -79,6 +85,11 @@ Dola công bố hai cuốn sách trắng riêng về [bảo mật](https://www.d
 - **Đăng nhập an toàn:** hỗ trợ xác thực nhiều lớp, gồm mã xác minh và Passkey. Đăng nhập từ thiết bị lạ sẽ bị yêu cầu xác minh thêm.
 
 Sách trắng cũng nêu rõ doanh nghiệp giữ quyền đối với dữ liệu mình đưa vào Dola. Dola không có quyền sở hữu dữ liệu chỉ vì cung cấp dịch vụ AI.
+
+<figure>
+<img src="/images/site/lark-official/lark-ai-governance.webp" alt="Kiểm soát thao tác của AI trong Lark" width="820" height="660" loading="lazy" />
+<figcaption>Thao tác của AI được kiểm tra quyền, việc không được phép sẽ bị chặn. Ảnh: Lark.</figcaption>
+</figure>
 
 ## Xem Dola hoạt động
 

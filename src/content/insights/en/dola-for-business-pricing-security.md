@@ -4,6 +4,7 @@ seoTitle: "Dola for Business: Team plan pricing, security and new features"
 description: "Dola now has an official business edition. A summary from official sources: what the Team plan costs and includes, the December 2026 offer, new capabilities and how Dola protects company data."
 date: 2026-12-16
 key: dola-business
+pinned: true
 lang: en
 cover: /images/site/news/dola-business-cover.webp
 category: Lark AI
@@ -38,6 +39,11 @@ On the AI side, the Team plan includes scheduled tasks, slides, sheets and docs 
 Worth noting: the Team plan also includes Lark work features, such as message translation, permanent chat history, group chats of up to 500 people, Docs, Sheets and Slides, unlimited Wiki spaces, no-code approval building, and Lark Base with 50,000 automation runs per month and up to 20,000 rows per table.
 
 > **December 2026 offer:** buy, add or renew Team seats between December 1 and 31, 2026 to get an extra **1,000 promotional credits per seat per month** throughout the subscription term. See the details on [Dola's pricing page](https://www.dola.com/en/pricing?type=business).
+
+<figure>
+<img src="/images/site/lark-official/ops-agent.webp" alt="An operations agent summarising store performance" width="1340" height="936" loading="lazy" />
+<figcaption>An operations agent example: store performance and actions taken today. Image: Lark.</figcaption>
+</figure>
 
 ## What else Dola for Business can do
 
@@ -79,6 +85,11 @@ Dola publishes separate white papers on [security](https://www.dola.com/work/sec
 - **Secure sign-in:** multi-factor authentication including verification codes and Passkey, with extra checks for unrecognized devices.
 
 The white papers also state that companies keep their rights to the data they bring into Dola. Dola does not gain ownership of customer data simply by providing the AI service.
+
+<figure>
+<img src="/images/site/lark-official/lark-ai-governance.webp" alt="Controls on AI actions in Lark" width="820" height="660" loading="lazy" />
+<figcaption>AI actions are permission-checked; anything not allowed is blocked. Image: Lark.</figcaption>
+</figure>
 
 ## See Dola in action
 

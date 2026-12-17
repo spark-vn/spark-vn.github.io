@@ -19,6 +19,8 @@ const insights = defineCollection({
     sample: z.boolean().default(false),
     author: z.string().default('Spark'),
     category: z.string().optional(),
+    /** Pinned posts (the Dola articles) are listed first, newest pinned first, then the rest by date. */
+    pinned: z.boolean().default(false),
   }),
 });
 

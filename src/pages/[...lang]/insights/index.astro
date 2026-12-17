@@ -5,7 +5,7 @@ import { t, href, langPaths, htmlLang, type Lang } from '../../../i18n';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
-const posts = (await getCollection('insights', (p) => p.data.lang === lang)).sort((a, b) => +b.data.date - +a.data.date);
+const posts = (await getCollection('insights', (p) => p.data.lang === lang)).sort((a, b) => Number(b.data.pinned) - Number(a.data.pinned) || +b.data.date - +a.data.date);
 const fmt = new Intl.DateTimeFormat(htmlLang[lang], { year: 'numeric', month: 'long', day: 'numeric' });
 const slugOf = (id: string) => id.split('/').pop();
 ---

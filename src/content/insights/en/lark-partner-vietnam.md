@@ -23,6 +23,11 @@ Lark partners are companies recognized by Lark to sell licences and help custome
 <div><b>Training and support</b><span>Staff training in Vietnamese and support while you use Lark.</span></div>
 </div>
 
+<figure>
+<img src="/images/site/lark-official/tw-approval.webp" alt="A purchase approval flow in Lark" width="1920" height="1080" loading="lazy" />
+<figcaption>A partner helps build real workflows in Lark, such as a purchase approval flow. Image: Lark.</figcaption>
+</figure>
+
 ## Buying direct or through a partner
 
 | | Buy direct on Lark's website | Buy through a partner in Vietnam |
@@ -46,6 +51,11 @@ Lark publishes its partners on the **[Lark Partner Directory](https://www.larksu
 
 If the company advising you is not in the directory, ask where they buy their licences before you pay.
 
+<figure>
+<img src="/images/site/lark-official/base-form-dashboard.webp" alt="A store report form and dashboard in Lark Base" width="1248" height="936" loading="lazy" />
+<figcaption>A Base app built around your process: staff submit reports, the dashboard updates itself. Image: Lark.</figcaption>
+</figure>
+
 ## What to look for in a Lark partner
 
 - **Partner tier.** Lark ranks partners in several tiers, such as Platinum. Higher tiers usually come with more experience and larger customers.
@@ -54,13 +64,18 @@ If the company advising you is not in the directory, ask where they buy their li
 - **Training and guides.** Role-based training and guides in Vietnamese.
 - **Support after go-live.** Someone to help when staff get stuck and when Lark releases new features.
 
+<figure>
+<img src="/images/site/lark-official/tw-wiki.webp" alt="A company wiki in Lark" width="1920" height="1080" loading="lazy" />
+<figcaption>Wiki keeps training materials and internal guides in one place. Image: Lark.</figcaption>
+</figure>
+
 ## Spark: Lark Platinum Partner in Vietnam
 
 Spark (Spark Technology Company Limited) is a **Lark Platinum Partner**, listed in Lark's official partner directory under Vietnam, with an office in Ho Chi Minh City. Spark provides:
 
 <ol class="steps">
-<li><b>[Official Lark licences](/en/lark-license/)</b> with quotes in VND and local invoices.</li>
-<li><b>[Lark rollout](/en/lark-rollout/)</b>: discovery, setup, data migration and Lark Base apps.</li>
+<li><b><a href="/en/lark-license/">Official Lark licences</a></b> with quotes in VND and local invoices.</li>
+<li><b><a href="/en/lark-rollout/">Lark rollout</a></b>: discovery, setup, data migration and Lark Base apps.</li>
 <li><b>Training in Vietnamese</b> with the Spark Library guides.</li>
 </ol>
 

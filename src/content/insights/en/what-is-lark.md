@@ -34,6 +34,11 @@ According to the official pricing page, every Lark plan, including the free one,
 
 What sets Lark apart is not any single app but the fact that they share data. A document sent in chat opens inside the chat, a meeting pulls attendees from the calendar, and an approval finds the right manager from the org chart.
 
+<figure class="narrow">
+<img src="/images/site/lark-official/app-wheel.webp" alt="Lark apps around Messenger" width="1024" height="1024" loading="lazy" />
+<figcaption>Messenger sits at the centre, linked to Calendar, Meetings, Docs, Email, OKR and projects. Image: Lark.</figcaption>
+</figure>
+
 ## What Lark looks like day to day
 
 <figure>
@@ -58,6 +63,11 @@ Lark has two main layers of AI:
 - **AI Teammate:** an AI assistant in chats, docs, meetings and Base that summarizes, drafts content, takes meeting notes and works with data.
 - **Dola:** an AI agent that plans the steps, pulls context from your messages, docs and Base, and delivers finished work. See [What is Dola Work?](/en/insights/what-is-dola-work/) and [Dola for Business: Team plan, pricing and security](/en/insights/dola-for-business-pricing-security/).
 
+<figure>
+<img src="/images/site/lark-official/ai-teammate.webp" alt="AI Teammate summarising the day" width="1340" height="936" loading="lazy" />
+<figcaption>AI Teammate summarises meetings, emails and what needs attention today. Image: Lark.</figcaption>
+</figure>
+
 ## On desktop and mobile
 
 Lark has desktop, mobile and web apps. Data syncs across devices, so office staff and frontline teams in stores, warehouses or on site all work in the same system.
@@ -74,6 +84,11 @@ Lark holds international security certifications such as ISO/IEC 27001, 27017, 2
 ## Who Lark is for
 
 Lark suits companies juggling many separate tools that want one place to work, companies with several branches or teams across countries, and companies that want to build their own processes (approvals, sales, HR, inventory) without a development team. [Why growing companies are moving to Lark](/en/insights/why-growing-teams-choose-lark/) has concrete customer examples.
+
+<figure>
+<img src="/images/site/lark-official/tw-wiki.webp" alt="A company wiki in Lark" width="1920" height="1080" loading="lazy" />
+<figcaption>Wiki keeps company knowledge, strategy and guides in one place. Image: Lark.</figcaption>
+</figure>
 
 ## Getting started with Lark
 

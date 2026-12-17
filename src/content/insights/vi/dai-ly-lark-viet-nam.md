@@ -23,6 +23,11 @@ Khi tìm hiểu Lark, nhiều doanh nghiệp tại Việt Nam có chung câu h�
 <div><b>Đào tạo và hỗ trợ</b><span>Đào tạo nhân viên bằng tiếng Việt và hỗ trợ trong quá trình sử dụng.</span></div>
 </div>
 
+<figure>
+<img src="/images/site/lark-official/tw-approval.webp" alt="Luồng phê duyệt mua hàng trong Lark" width="1920" height="1080" loading="lazy" />
+<figcaption>Đối tác giúp dựng quy trình thực tế trên Lark, ví dụ luồng phê duyệt mua hàng. Ảnh: Lark.</figcaption>
+</figure>
+
 ## Mua Lark trực tiếp hay qua đối tác
 
 | | Mua trực tiếp trên website Lark | Mua qua đối tác tại Việt Nam |
@@ -46,6 +51,11 @@ Lark công bố danh sách đối tác trên trang **[Lark Partner Directory](ht
 
 Nếu đơn vị tư vấn cho bạn không có tên trong danh bạ này, hãy hỏi rõ họ mua bản quyền từ đâu trước khi thanh toán.
 
+<figure>
+<img src="/images/site/lark-official/base-form-dashboard.webp" alt="Biểu mẫu báo cáo cửa hàng và dashboard trong Lark Base" width="1248" height="936" loading="lazy" />
+<figcaption>Ứng dụng Base dựng theo quy trình riêng: nhân viên gửi báo cáo, dashboard tự cập nhật. Ảnh: Lark.</figcaption>
+</figure>
+
 ## Tiêu chí chọn đối tác Lark
 
 - **Cấp độ đối tác.** Lark xếp hạng đối tác theo nhiều cấp, ví dụ Platinum. Cấp cao thường đi kèm kinh nghiệm và quy mô khách hàng lớn hơn.
@@ -54,14 +64,25 @@ Nếu đơn vị tư vấn cho bạn không có tên trong danh bạ này, hãy 
 - **Đào tạo và tài liệu.** Có chương trình đào tạo theo vai trò và tài liệu hướng dẫn tiếng Việt.
 - **Hỗ trợ sau triển khai.** Có người hỗ trợ khi nhân viên gặp vấn đề và khi Lark ra tính năng mới.
 
+<div class="duo">
+<figure>
+<img src="/images/site/lark-official/vi-usecase-ai-workflow.webp" alt="Lark Base với giao diện tiếng Việt" width="544" height="552" loading="lazy" />
+<figcaption>Lark có giao diện tiếng Việt. Ảnh: Lark.</figcaption>
+</figure>
+<figure>
+<img src="/images/site/lark-official/vi-usecase-frontline.webp" alt="Thông báo quy trình cho nhân viên trên Lark" width="544" height="552" loading="lazy" />
+<figcaption>Gửi quy trình mới đến nhân viên tuyến đầu. Ảnh: Lark.</figcaption>
+</figure>
+</div>
+
 ## Spark: Đối tác Platinum của Lark tại Việt Nam
 
 Spark (Công ty TNHH Công nghệ Spark) là **Đối tác Platinum của Lark**, có tên trong danh bạ đối tác chính thức của Lark ở mục Vietnam, văn phòng tại TP. Hồ Chí Minh. Spark cung cấp:
 
 <ol class="steps">
-<li><b>[Bản quyền Lark chính hãng](/lark-license/)</b> với báo giá VNĐ và hóa đơn trong nước.</li>
-<li><b>[Triển khai Lark](/lark-rollout/)</b>: khảo sát, thiết lập, chuyển dữ liệu, ứng dụng Lark Base.</li>
-<li><b>Đào tạo bằng tiếng Việt</b> kèm thư viện hướng dẫn [Spark Library](/spark-lib/).</li>
+<li><b><a href="/lark-license/">Bản quyền Lark chính hãng</a></b> với báo giá VNĐ và hóa đơn trong nước.</li>
+<li><b><a href="/lark-rollout/">Triển khai Lark</a></b>: khảo sát, thiết lập, chuyển dữ liệu, ứng dụng Lark Base.</li>
+<li><b>Đào tạo bằng tiếng Việt</b> kèm thư viện hướng dẫn <a href="/spark-lib/">Spark Library</a>.</li>
 </ol>
 
 Chưa biết Lark là gì? Đọc bài [Lark là gì?](/insights/lark-la-gi/). Muốn nhận tư vấn và báo giá, hãy [liên hệ Spark](#contact).

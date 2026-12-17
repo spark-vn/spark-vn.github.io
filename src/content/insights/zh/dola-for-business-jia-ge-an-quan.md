@@ -4,6 +4,7 @@ seoTitle: "Dola for Business：团队版价格、安全与新功能"
 description: "Dola 正式推出企业版。根据官方资料整理：团队版价格与包含内容、2026 年 12 月优惠、新增能力，以及 Dola 如何保护企业数据。"
 date: 2026-12-16
 key: dola-business
+pinned: true
 lang: zh
 cover: /images/site/news/dola-business-cover.webp
 category: Lark AI
@@ -38,6 +39,11 @@ AI 方面，团队版包含定时任务、生成幻灯片、表格和文档、�
 值得注意的是，团队版同时包含 Lark 的办公功能，例如消息翻译、聊天记录永久保存、最多 500 人的群聊、文档、表格和幻灯片、不限数量的知识空间、无代码搭建审批流程，以及每月 50,000 次自动化运行、单表最多 20,000 行的多维表格 Base。
 
 > **2026 年 12 月优惠：** 在 2026 年 12 月 1 日至 31 日期间购买、增加或续订团队版席位，可在整个订阅期内每席位每月额外获得 **1,000 促销积分**。详情请见 [Dola 价格页](https://www.dola.com/en/pricing?type=business)。
+
+<figure>
+<img src="/images/site/lark-official/ops-agent.webp" alt="运营智能体汇总门店表现" width="1340" height="936" loading="lazy" />
+<figcaption>运营智能体示例：汇总门店表现和当天已处理事项。图片：Lark。</figcaption>
+</figure>
 
 ## Dola for Business 还能做什么
 
@@ -79,6 +85,11 @@ Dola 分别发布了[安全白皮书](https://www.dola.com/work/security-whitepa
 - **安全登录：** 支持多因素认证，包括动态验证码和 Passkey，陌生设备登录会触发额外验证。
 
 白皮书还明确，企业对其上传到 Dola 的数据保留相应权利，Dola 不会仅因提供 AI 服务而取得客户数据的所有权。
+
+<figure>
+<img src="/images/site/lark-official/lark-ai-governance.webp" alt="Lark 对 AI 操作的管控" width="820" height="660" loading="lazy" />
+<figcaption>AI 操作会经过权限校验，未授权的操作将被拦截。图片：Lark。</figcaption>
+</figure>
 
 ## 观看 Dola 实际演示
 

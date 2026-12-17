@@ -6,7 +6,7 @@ import { t, href, htmlLang, type Lang } from '../i18n';
 interface Props { lang: Lang; limit?: number; exclude?: string }
 const { lang, limit = 3, exclude } = Astro.props;
 const posts = (await getCollection('insights', (p) => p.data.lang === lang && !p.data.sample && p.id !== exclude))
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .sort((a, b) => Number(b.data.pinned) - Number(a.data.pinned) || +b.data.date - +a.data.date)
   .slice(0, limit);
 const fmt = new Intl.DateTimeFormat(htmlLang[lang], { year: 'numeric', month: 'long', day: 'numeric' });
 const slugOf = (id: string) => id.split('/').pop();

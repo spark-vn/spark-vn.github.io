@@ -25,6 +25,11 @@ Số liệu trong bài lấy từ [trang bảng giá chính thức của Lark](h
 
 Trả theo năm rẻ hơn khoảng 16,6% so với trả theo tháng. Gói Pro được Lark gắn nhãn phổ biến nhất.
 
+<figure>
+<img src="/images/site/lark-official/all-in-one.webp" alt="Các ứng dụng Lark trong một nền tảng" width="1340" height="936" loading="lazy" />
+<figcaption>Mọi gói Lark đều có đủ ứng dụng chính. Các gói chỉ khác nhau ở giới hạn sử dụng và quản trị. Ảnh: Lark.</figcaption>
+</figure>
+
 ## Các gói khác nhau ở đâu
 
 | Hạng mục | Starter | Basic | Pro | Enterprise |
@@ -42,6 +47,11 @@ Trả theo năm rẻ hơn khoảng 16,6% so với trả theo tháng. Gói Pro đ
 | Đăng nhập một lần (SSO) | - | - | - | Có |
 
 Mọi gói đều có dịch tin nhắn theo thời gian thực không giới hạn. Base AI có bản dùng thử giới hạn ở gói Starter và bản dùng thử mở rộng ở các gói trả phí.
+
+<figure>
+<img src="/images/site/lark-official/base-automation.webp" alt="Quy trình tự động trong Lark Base" width="2400" height="1800" loading="lazy" />
+<figcaption>Số lượt tự động hóa và số dòng mỗi bảng Base là hai giới hạn nên xem kỹ khi chọn gói. Ảnh: Lark.</figcaption>
+</figure>
 
 ## Ví dụ tính chi phí
 
@@ -76,6 +86,11 @@ Khi cần nhiều hơn giới hạn của gói, bạn có thể mua thêm:
 | Meegle Premium (quản lý dự án) | 12 USD/người/tháng |
 
 Nếu doanh nghiệp muốn dùng AI agent Dola, xem gói Team của Dola trong bài [Dola for Business: gói Team, giá và bảo mật](/insights/dola-for-business-gia-bao-mat/).
+
+<figure>
+<img src="/images/site/lark-official/meetings-ai-notes.webp" alt="Biên bản họp do AI tạo trong Lark" width="1340" height="936" loading="lazy" />
+<figcaption>AI Meeting Notes, gói mở rộng tạo biên bản và việc cần làm sau cuộc họp. Ảnh: Lark.</figcaption>
+</figure>
 
 ## Mua Lark qua Spark
 

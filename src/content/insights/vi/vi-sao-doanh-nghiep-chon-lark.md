@@ -23,6 +23,11 @@ Các doanh nghiệp trong câu chuyện khách hàng của Lark mô tả những
 - **Càng lớn càng rối.** IO Esports (Malaysia) tăng người nhanh, trong khi WhatsApp và DingTalk hoạt động quá tách biệt, trở thành rào cản khi công ty mở rộng.
 - **Nhiều tài khoản, nhiều giấy phép.** Mỗi công cụ là một lần đăng nhập, một khoản phí và thêm một bước khi nhận nhân viên mới.
 
+<figure>
+<img src="/images/site/lark-official/app-hub.webp" alt="Các ứng dụng kết nối về một nền tảng Lark" width="820" height="660" loading="lazy" />
+<figcaption>Thay vì nhiều công cụ rời rạc, các ứng dụng kết nối về một nơi. Ảnh: Lark.</figcaption>
+</figure>
+
 ## Lark gom công việc hằng ngày vào một nơi
 
 Theo mô tả trong câu chuyện của GoTo, Lark đặt tin nhắn, họp, tài liệu, lịch, wiki và tự động hóa quy trình trong cùng một không gian làm việc.
@@ -40,6 +45,11 @@ Theo mô tả trong câu chuyện của GoTo, Lark đặt tin nhắn, họp, tà
 </div>
 
 Điểm khác biệt không nằm ở từng tính năng, mà ở chỗ chúng liên kết với nhau. Ở GoTo, nhân viên gửi yêu cầu IT và hành chính qua Lark Approval, nhận cập nhật qua chat, và dữ liệu phê duyệt tự đồng bộ sang Lark Base để làm dashboard.
+
+<figure>
+<img src="/images/site/lark-official/why-chat.webp" alt="Nhóm chat Lark với tài liệu và thông báo" width="2400" height="1800" loading="lazy" />
+<figcaption>Trao đổi, tài liệu và việc cần làm nằm ngay trong nhóm chat. Ảnh: Lark.</figcaption>
+</figure>
 
 ## Phê duyệt không còn nằm trong email
 
@@ -61,6 +71,11 @@ Theo các câu chuyện do Lark công bố:
 - **Ailytics:** bỏ được nhiều nền tảng cộng tác, trong đó có Microsoft Teams, để gom mọi thứ về Lark. Không còn phải duy trì nhiều công cụ với nhiều tài khoản.
 
 Đây là kết quả của từng doanh nghiệp cụ thể. Mức thay đổi ở mỗi công ty sẽ khác nhau, tùy quy trình hiện tại và cách triển khai.
+
+<figure>
+<img src="/images/site/lark-official/base-views.webp" alt="Các kiểu xem dữ liệu trong Lark Base" width="1216" height="912" loading="lazy" />
+<figcaption>Bắt đầu từ một quy trình nhỏ trên Base, sau đó mở rộng. Ảnh: Lark.</figcaption>
+</figure>
 
 ## Bắt đầu từ đâu
 

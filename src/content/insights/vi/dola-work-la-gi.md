@@ -4,6 +4,7 @@ seoTitle: "Dola Work là gì? AI agent làm việc trong Lark"
 description: "Dola Work là AI agent nằm ngay trong Lark: bạn đặt mục tiêu, Dola lên kế hoạch, lấy bối cảnh từ Lark và trả về tài liệu, Base hay báo cáo dùng được ngay. Tổng hợp cách dùng, ví dụ thực tế và cơ chế quản trị."
 date: 2026-12-08
 key: dola-work
+pinned: true
 lang: vi
 cover: /images/site/news/dola-work.webp
 category: Lark AI

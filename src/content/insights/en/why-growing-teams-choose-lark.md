@@ -23,6 +23,11 @@ The companies in Lark's customer stories describe very similar problems:
 - **The bigger you get, the messier it gets.** IO Esports (Malaysia) was growing headcount fast, while WhatsApp and DingTalk were too siloed and became a hurdle as the company expanded.
 - **Many accounts, many licences.** Every tool means another login, another fee and another step when onboarding a new hire.
 
+<figure>
+<img src="/images/site/lark-official/app-hub.webp" alt="Apps connected into one Lark platform" width="820" height="660" loading="lazy" />
+<figcaption>Instead of scattered tools, apps connect into one place. Image: Lark.</figcaption>
+</figure>
+
 ## Lark brings daily work into one place
 
 As described in GoTo's story, Lark puts messaging, meetings, documents, calendars, wikis and workflow automation in one workspace.
@@ -40,6 +45,11 @@ As described in GoTo's story, Lark puts messaging, meetings, documents, calendar
 </div>
 
 The difference is not any single feature, but how they connect. At GoTo, employees submit IT and workplace requests through Lark Approval, get updates in chat, and approval data syncs automatically to Lark Base to power dashboards.
+
+<figure>
+<img src="/images/site/lark-official/why-chat.webp" alt="A Lark group chat with docs and announcements" width="2400" height="1800" loading="lazy" />
+<figcaption>Conversations, docs and tasks sit right inside the group chat. Image: Lark.</figcaption>
+</figure>
 
 ## Approvals leave the inbox
 
@@ -61,6 +71,11 @@ According to the stories published by Lark:
 - **Ailytics:** dropped multiple collaboration platforms, including Microsoft Teams, and brought everything onto Lark. No more maintaining many tools with many credentials.
 
 These are results from specific companies. How much changes for you will depend on your current processes and how Lark is rolled out.
+
+<figure>
+<img src="/images/site/lark-official/base-views.webp" alt="Views in Lark Base" width="1216" height="912" loading="lazy" />
+<figcaption>Start with one small process in Base, then expand. Image: Lark.</figcaption>
+</figure>
 
 ## Where to start
 

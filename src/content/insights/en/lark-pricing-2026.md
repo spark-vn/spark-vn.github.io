@@ -25,6 +25,11 @@ Figures in this article come from [Lark's official pricing page](https://www.lar
 
 Annual billing saves about 16.6% compared with monthly billing. Lark labels Pro as its most popular plan.
 
+<figure>
+<img src="/images/site/lark-official/all-in-one.webp" alt="Lark apps in one platform" width="1340" height="936" loading="lazy" />
+<figcaption>Every Lark plan includes the core apps. Plans differ in usage limits and admin features. Image: Lark.</figcaption>
+</figure>
+
 ## How the plans differ
 
 | Item | Starter | Basic | Pro | Enterprise |
@@ -42,6 +47,11 @@ Annual billing saves about 16.6% compared with monthly billing. Lark labels Pro 
 | Single sign-on (SSO) | - | - | - | Yes |
 
 Every plan has unlimited real-time message translation. Base AI is a limited trial on Starter and an expanded trial on paid plans.
+
+<figure>
+<img src="/images/site/lark-official/base-automation.webp" alt="An automation in Lark Base" width="2400" height="1800" loading="lazy" />
+<figcaption>Base automations and rows per table are two limits worth checking when you choose a plan. Image: Lark.</figcaption>
+</figure>
 
 ## A cost example
 
@@ -76,6 +86,11 @@ When you need more than your plan's limits, you can add:
 | Meegle Premium (project management) | USD 12/user/month |
 
 If you want to use the Dola AI agent, see Dola's Team plan in [Dola for Business: Team plan, pricing and security](/en/insights/dola-for-business-pricing-security/).
+
+<figure>
+<img src="/images/site/lark-official/meetings-ai-notes.webp" alt="AI-generated meeting notes in Lark" width="1340" height="936" loading="lazy" />
+<figcaption>AI Meeting Notes, the add-on that writes meeting notes and action items. Image: Lark.</figcaption>
+</figure>
 
 ## Buying Lark through Spark
 

@@ -25,6 +25,11 @@ Lark 共有四个套餐：**Starter**（免费）、**Basic**、**Pro** 和 **En
 
 按年付费比按月付费约节省 16.6%。Lark 将 Pro 标注为最受欢迎的套餐。
 
+<figure>
+<img src="/images/site/lark-official/all-in-one.webp" alt="一个平台中的 Lark 各应用" width="1340" height="936" loading="lazy" />
+<figcaption>每个 Lark 套餐都包含核心应用，区别在于使用上限和管理功能。图片：Lark。</figcaption>
+</figure>
+
 ## 各套餐的区别
 
 | 项目 | Starter | Basic | Pro | Enterprise |
@@ -42,6 +47,11 @@ Lark 共有四个套餐：**Starter**（免费）、**Basic**、**Pro** 和 **En
 | 单点登录（SSO） | - | - | - | 有 |
 
 所有套餐均支持不限量的实时消息翻译。Base AI 在 Starter 中为有限试用，付费套餐为扩展试用。
+
+<figure>
+<img src="/images/site/lark-official/base-automation.webp" alt="多维表格自动化流程" width="2400" height="1800" loading="lazy" />
+<figcaption>选择套餐时，多维表格自动化次数和每表行数是两个值得关注的限制。图片：Lark。</figcaption>
+</figure>
 
 ## 费用示例
 
@@ -76,6 +86,11 @@ Lark 共有四个套餐：**Starter**（免费）、**Basic**、**Pro** 和 **En
 | Meegle Premium（项目管理） | 12 美元/用户/月 |
 
 如果企业想使用 AI 智能体 Dola，请参阅 [Dola for Business：团队版价格、功能与安全承诺](/zh/insights/dola-for-business-jia-ge-an-quan/)。
+
+<figure>
+<img src="/images/site/lark-official/meetings-ai-notes.webp" alt="Lark 中由 AI 生成的会议纪要" width="1340" height="936" loading="lazy" />
+<figcaption>AI Meeting Notes 增值服务，自动生成会议纪要和待办事项。图片：Lark。</figcaption>
+</figure>
 
 ## 通过 Spark 购买 Lark
 
