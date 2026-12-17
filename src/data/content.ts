@@ -457,8 +457,8 @@ export const svcIcons: Record<string, string> = {
 
 /** Home hero: headline + ecosystem diagram labels. */
 export const homeHero = {
-  title: { en: 'Spark puts Lark to work in your business', vi: 'Spark đưa Lark vào vận hành thực tế của doanh nghiệp', zh: 'Spark 让 Lark 真正用进企业日常运营' },
-  lead: { en: 'Spark is a Lark Platinum Partner in Vietnam. Licensing advice, setup, data migration, training and custom Lark Base apps: the Spark team stays with you until Lark runs smoothly every day.', vi: 'Spark là Đối tác Platinum của Lark tại Việt Nam. Tư vấn bản quyền, thiết lập, chuyển đổi dữ liệu, đào tạo và xây dựng ứng dụng Lark Base: đội ngũ Spark đồng hành đến khi Lark chạy trơn tru mỗi ngày trong doanh nghiệp.', zh: 'Spark 是 Lark 在越南的白金合作伙伴。从授权咨询、配置、数据迁移、培训到多维表格定制应用，Spark 团队全程陪伴，直到 Lark 在企业日常稳定运行。' },
+  title: { en: 'Official Lark Platinum Partner in Vietnam', vi: 'Đại lý, đối tác Lark tại Việt Nam', zh: 'Lark 越南官方白金合作伙伴' },
+  lead: { en: 'Spark puts Lark to work in your business. As a Lark Platinum Partner based in Ho Chi Minh City, Spark covers licensing advice, setup, data migration, training and custom Lark Base apps: the Spark team stays with you until Lark runs smoothly every day.', vi: 'Spark là Lark Platinum Partner, văn phòng tại TP.HCM, đưa Lark vào vận hành thực tế của doanh nghiệp. Tư vấn mua Lark, thiết lập, chuyển đổi dữ liệu, đào tạo và xây dựng ứng dụng Lark Base: đội ngũ Spark đồng hành đến khi Lark chạy trơn tru mỗi ngày trong doanh nghiệp.', zh: 'Spark 是 Lark 在越南的白金合作伙伴，总部位于胡志明市，让 Lark 真正用进企业日常运营。从授权咨询、配置、数据迁移、培训到多维表格定制应用，Spark 团队全程陪伴，直到 Lark 在企业日常稳定运行。' },
   pill: { en: 'Consulting · Rollout · Training', vi: 'Tư vấn · Triển khai · Đào tạo', zh: '咨询 · 实施 · 培训' },
   dola: { en: 'AI agent in Lark: set the goal, get the finished work', vi: 'AI agent trong Lark: đặt mục tiêu, nhận thành phẩm', zh: 'Lark 内置 AI 智能体：设定目标，交付成果' },
   solTitle: { en: 'Industry management systems', vi: 'Hệ thống quản trị chuyên ngành', zh: '行业管理系统' },
