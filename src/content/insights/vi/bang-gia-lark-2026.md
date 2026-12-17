@@ -12,7 +12,7 @@ author: Đội ngũ Spark
 
 Lark có bốn gói: **Starter** (miễn phí), **Basic**, **Pro** và **Enterprise**. Mọi gói đều có đủ các ứng dụng chính như chat, họp, email, lịch, tài liệu, wiki, Base, phê duyệt và OKR. Các gói chỉ khác nhau ở giới hạn sử dụng và tính năng quản trị.
 
-Số liệu trong bài lấy từ [trang bảng giá chính thức của Lark](https://www.larksuite.com/en_us/plans), kiểm tra ngày 16/12/2026. Giá tính bằng USD, chưa gồm thuế.
+Số liệu trong bài lấy từ trang bảng giá chính thức của Lark, kiểm tra ngày 16/12/2026. Giá tính bằng USD, chưa gồm thuế.
 
 ## Giá các gói Lark
 
@@ -104,4 +104,4 @@ Spark là Lark Platinum Partner tại TP. Hồ Chí Minh. Khi mua qua Spark, b�
 
 Chưa biết Lark là gì? Đọc bài [Lark là gì?](/insights/lark-la-gi/) trước. Muốn nhận báo giá cho công ty bạn, hãy [liên hệ Spark](#contact).
 
-**Nguồn tham khảo:** [Bảng giá Lark](https://www.larksuite.com/en_us/plans).
+**Nguồn tham khảo:** Bảng giá Lark.

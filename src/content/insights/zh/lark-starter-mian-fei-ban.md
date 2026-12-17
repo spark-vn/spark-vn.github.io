@@ -12,7 +12,7 @@ author: Spark 团队
 
 **Lark Starter** 是 Lark 的免费套餐，适合沟通需求简单的小团队。价格为 **0 美元**，无需信用卡，最多 **20 人**使用。这是在为全公司购买许可之前试用 Lark 最快的方式。
 
-本文数据来自 [Lark 官方价格页](https://www.larksuite.com/en_us/plans)，核对日期为 2026 年 12 月 17 日。
+本文数据来自 Lark 官方价格页，核对日期为 2026 年 12 月 17 日。
 
 ## Lark Starter 包含什么
 
@@ -93,7 +93,7 @@ Starter 与 Lark 其他套餐一样，包含全部核心应用：
 
 ## 如何开始使用 Lark Starter
 
-打开 [Lark 价格页](https://www.larksuite.com/en_us/plans)，在 Starter 下点击 **Try for free** 创建账号，无需信用卡。
+打开[价格页](/zh/pricing/)，在 Starter 下点击 **免费试用** 创建 Lark 账号，无需信用卡。
 
 如果需要有人协助初始设置、选择套餐，或随公司发展准备升级，Spark 可以提供帮助：
 
@@ -102,4 +102,4 @@ Starter 与 Lark 其他套餐一样，包含全部核心应用：
 
 刚开始了解 Lark？先阅读 [Lark 是什么？](/zh/insights/lark-shi-shen-me/)。需要咨询，请[联系 Spark](#contact)。
 
-**参考来源：** [Lark 价格](https://www.larksuite.com/en_us/plans)。
+**参考来源：** Lark 价格。

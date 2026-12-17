@@ -103,4 +103,4 @@ Lark 适合使用多个分散工具、希望集中到一个平台的企业，有
 
 Spark 是 Lark 在胡志明市的 Platinum 合作伙伴。[联系我们](#contact)，预约 Lark 演示并获取落地建议。
 
-**参考来源：** [Lark](https://www.larksuite.com/)、[Lark 价格](https://www.larksuite.com/en_us/plans)。
+**参考来源：** [Lark](/zh/lark/)、Lark 价格。

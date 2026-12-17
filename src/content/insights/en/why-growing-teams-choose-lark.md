@@ -92,4 +92,4 @@ Spark is a Lark Platinum Partner in Ho Chi Minh City. We work with you through t
 
 [Contact us](#contact) and Spark will review your current processes and propose a rollout plan.
 
-**Sources:** customer stories on larksuite.com: [GoTo](https://www.larksuite.com/customer/stories/why-goto-chose-lark), [Ailytics](https://www.larksuite.com/customer/stories/ailytics), [IO Esports](https://www.larksuite.com/customer/stories/io-esports-featured).
+**Sources:** customer stories on larksuite.com: GoTo, Ailytics, IO Esports.

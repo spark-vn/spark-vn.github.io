@@ -41,7 +41,7 @@ Lark 合作伙伴是经 Lark 认可、在当地市场销售许可并协助客户
 
 ## 如何核实 Lark 合作伙伴是否为官方伙伴
 
-Lark 在 **[Lark Partner Directory](https://www.larksuite.com/en_us/apac-partner-directory)** 公布其合作伙伴名单，选择 **Vietnam** 即可查看在越南开展业务的合作伙伴。
+Lark 在 **Lark Partner Directory** 公布其合作伙伴名单，选择 **Vietnam** 即可查看在越南开展业务的合作伙伴。
 
 <ol class="steps">
 <li><b>打开 larksuite.com 上的 Lark Partner Directory。</b></li>
@@ -81,4 +81,4 @@ Spark（Spark 科技有限公司）是 **Lark 白金合作伙伴（Platinum Part
 
 还不了解 Lark？请阅读 [Lark 是什么？](/zh/insights/lark-shi-shen-me/)。如需咨询与报价，请[联系 Spark](#contact)。
 
-**参考来源：** [Lark Partner Directory](https://www.larksuite.com/en_us/apac-partner-directory)、[Lark 价格](https://www.larksuite.com/en_us/plans)。
+**参考来源：** Lark Partner Directory、Lark 价格。

@@ -12,7 +12,7 @@ author: Spark 团队
 
 Lark 共有四个套餐：**Starter**（免费）、**Basic**、**Pro** 和 **Enterprise**。所有套餐都包含核心应用：消息、会议、邮箱、日历、文档、知识库、多维表格、审批和 OKR，区别只在使用上限和管理功能。
 
-本文数据来自 [Lark 官方价格页](https://www.larksuite.com/en_us/plans)，核对日期为 2026 年 12 月 16 日。价格以美元计，不含税。
+本文数据来自 Lark 官方价格页，核对日期为 2026 年 12 月 16 日。价格以美元计，不含税。
 
 ## Lark 套餐价格
 
@@ -104,4 +104,4 @@ Spark 是 Lark 在胡志明市的 Platinum 合作伙伴。通过 Spark 购买，
 
 还不了解 Lark？请先阅读 [Lark 是什么？](/zh/insights/lark-shi-shen-me/)。如需为贵公司报价，请[联系 Spark](#contact)。
 
-**参考来源：** [Lark 价格](https://www.larksuite.com/en_us/plans)。
+**参考来源：** Lark 价格。

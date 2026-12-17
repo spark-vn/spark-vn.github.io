@@ -41,7 +41,7 @@ For a small team, the free Starter plan for up to 20 users is enough to start wi
 
 ## How to check whether a Lark partner is official
 
-Lark publishes its partners on the **[Lark Partner Directory](https://www.larksuite.com/en_us/apac-partner-directory)**. Choose **Vietnam** to see the partners operating in Vietnam.
+Lark publishes its partners on the **Lark Partner Directory**. Choose **Vietnam** to see the partners operating in Vietnam.
 
 <ol class="steps">
 <li><b>Open the Lark Partner Directory</b> on larksuite.com.</li>
@@ -81,4 +81,4 @@ Spark (Spark Technology Company Limited) is a **Lark Platinum Partner**, listed 
 
 New to Lark? Read [What is Lark?](/en/insights/what-is-lark/). For advice and a quote, [contact Spark](#contact).
 
-**Sources:** [Lark Partner Directory](https://www.larksuite.com/en_us/apac-partner-directory), [Lark pricing](https://www.larksuite.com/en_us/plans).
+**Sources:** Lark Partner Directory, Lark pricing.

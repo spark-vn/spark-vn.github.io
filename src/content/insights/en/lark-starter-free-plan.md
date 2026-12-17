@@ -12,7 +12,7 @@ author: Spark team
 
 **Lark Starter** is Lark's free plan, made for small teams with simple communication needs. It costs **$0**, needs no credit card and supports up to **20 users**. It is the quickest way to try Lark before buying licences for the whole company.
 
-Figures in this article come from [Lark's official pricing page](https://www.larksuite.com/en_us/plans), checked on 17 December 2026.
+Figures in this article come from Lark's official pricing page, checked on 17 December 2026.
 
 ## What Lark Starter includes
 
@@ -93,7 +93,7 @@ See all four plans, including Enterprise, in [Lark pricing 2026](/en/insights/la
 
 ## How to start with Lark Starter
 
-Go to [Lark's pricing page](https://www.larksuite.com/en_us/plans) and choose **Try for free** under Starter to create an account. No credit card is needed.
+Go to the [Pricing page](/en/pricing/) and choose **Start for free** under Starter to create a Lark account. No credit card is needed.
 
 If you want help with the initial setup, choosing a plan, or upgrading as the company grows, Spark can help:
 
@@ -102,4 +102,4 @@ If you want help with the initial setup, choosing a plan, or upgrading as the co
 
 New to Lark? Start with [What is Lark?](/en/insights/what-is-lark/). For advice, [contact Spark](#contact).
 
-**Source:** [Lark pricing](https://www.larksuite.com/en_us/plans).
+**Source:** Lark pricing.

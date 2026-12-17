@@ -92,4 +92,4 @@ Spark 是 Lark 在胡志明市的 Platinum 合作伙伴，我们按以下步骤�
 
 [联系我们](#contact)，Spark 将了解你目前的流程，并提出落地方案。
 
-**参考来源：** larksuite.com 客户案例：[GoTo](https://www.larksuite.com/customer/stories/why-goto-chose-lark)、[Ailytics](https://www.larksuite.com/customer/stories/ailytics)、[IO Esports](https://www.larksuite.com/customer/stories/io-esports-featured)。
+**参考来源：** larksuite.com 客户案例：GoTo、Ailytics、IO Esports。

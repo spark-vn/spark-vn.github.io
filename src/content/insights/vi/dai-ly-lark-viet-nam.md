@@ -41,7 +41,7 @@ Với nhóm nhỏ muốn thử, gói Starter miễn phí cho tối đa 20 ngư�
 
 ## Cách kiểm tra một đối tác Lark có chính thức không
 
-Lark công bố danh sách đối tác trên trang **[Lark Partner Directory](https://www.larksuite.com/en_us/apac-partner-directory)**. Chọn mục **Vietnam** để xem các đối tác đang hoạt động tại Việt Nam.
+Lark công bố danh sách đối tác trên trang **Lark Partner Directory**. Chọn mục **Vietnam** để xem các đối tác đang hoạt động tại Việt Nam.
 
 <ol class="steps">
 <li><b>Mở Lark Partner Directory</b> trên larksuite.com.</li>
@@ -87,4 +87,4 @@ Spark (Công ty TNHH Công nghệ Spark) là **Đối tác Platinum của Lark**
 
 Chưa biết Lark là gì? Đọc bài [Lark là gì?](/insights/lark-la-gi/). Muốn nhận tư vấn và báo giá, hãy [liên hệ Spark](#contact).
 
-**Nguồn tham khảo:** [Lark Partner Directory](https://www.larksuite.com/en_us/apac-partner-directory), [Bảng giá Lark](https://www.larksuite.com/en_us/plans).
+**Nguồn tham khảo:** Lark Partner Directory, Bảng giá Lark.

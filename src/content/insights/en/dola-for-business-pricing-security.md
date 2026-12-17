@@ -38,7 +38,7 @@ On the AI side, the Team plan includes scheduled tasks, slides, sheets and docs 
 
 Worth noting: the Team plan also includes Lark work features, such as message translation, permanent chat history, group chats of up to 500 people, Docs, Sheets and Slides, unlimited Wiki spaces, no-code approval building, and Lark Base with 50,000 automation runs per month and up to 20,000 rows per table.
 
-> **December 2026 offer:** buy, add or renew Team seats between December 1 and 31, 2026 to get an extra **1,000 promotional credits per seat per month** throughout the subscription term. See the details on [Dola's pricing page](https://www.dola.com/en/pricing?type=business).
+> **December 2026 offer:** buy, add or renew Team seats between December 1 and 31, 2026 to get an extra **1,000 promotional credits per seat per month** throughout the subscription term. See the details on Dola's pricing page.
 
 <figure>
 <img src="/images/site/lark-official/ops-agent.webp" alt="An operations agent summarising store performance" width="1340" height="936" loading="lazy" />
@@ -67,7 +67,7 @@ Dola can deliver interactive websites, documents and reports, videos, images, an
 
 ## How Dola protects company data
 
-Dola publishes separate white papers on [security](https://www.dola.com/work/security-whitepaper) and [privacy](https://www.dola.com/work/privacy-whitepaper). The key commitments:
+Dola publishes separate white papers on security and privacy. The key commitments:
 
 <figure>
 <img src="/images/site/news/dola-business-access.webp" alt="Access control illustration: view messages, calendar access, no editing, no copying" width="576" height="538" loading="lazy" />
@@ -110,4 +110,4 @@ As a Lark Platinum Partner in Ho Chi Minh City, Spark helps you:
 
 [Contact us](#contact) and Spark will advise on the right plan and rollout for Dola in your company.
 
-**Sources:** [Dola for Business](https://www.dola.com/business), [Dola pricing](https://www.dola.com/en/pricing?type=business), [Security white paper](https://www.dola.com/work/security-whitepaper), [Privacy white paper](https://www.dola.com/work/privacy-whitepaper), [BytePlus: Dola](https://www.byteplus.com/en/product/dola).
+**Sources:** Dola for Business, Dola pricing, Security white paper, Privacy white paper, BytePlus: Dola.

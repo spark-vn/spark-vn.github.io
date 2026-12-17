@@ -103,4 +103,4 @@ The **Starter** plan is free for up to 20 users with no credit card needed, enou
 
 Spark is a Lark Platinum Partner in Ho Chi Minh City. [Contact us](#contact) for a Lark demo and rollout advice for your company.
 
-**Sources:** [Lark](https://www.larksuite.com/), [Lark pricing](https://www.larksuite.com/en_us/plans).
+**Sources:** [Lark](/en/lark/), Lark pricing.

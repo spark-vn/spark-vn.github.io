@@ -38,7 +38,7 @@ AI 方面，团队版包含定时任务、生成幻灯片、表格和文档、�
 
 值得注意的是，团队版同时包含 Lark 的办公功能，例如消息翻译、聊天记录永久保存、最多 500 人的群聊、文档、表格和幻灯片、不限数量的知识空间、无代码搭建审批流程，以及每月 50,000 次自动化运行、单表最多 20,000 行的多维表格 Base。
 
-> **2026 年 12 月优惠：** 在 2026 年 12 月 1 日至 31 日期间购买、增加或续订团队版席位，可在整个订阅期内每席位每月额外获得 **1,000 促销积分**。详情请见 [Dola 价格页](https://www.dola.com/en/pricing?type=business)。
+> **2026 年 12 月优惠：** 在 2026 年 12 月 1 日至 31 日期间购买、增加或续订团队版席位，可在整个订阅期内每席位每月额外获得 **1,000 促销积分**。详情请见 Dola 价格页。
 
 <figure>
 <img src="/images/site/lark-official/ops-agent.webp" alt="运营智能体汇总门店表现" width="1340" height="936" loading="lazy" />
@@ -67,7 +67,7 @@ Dola 可以交付交互式网站、文档和报告、视频、图片，以及附
 
 ## Dola 如何保护企业数据
 
-Dola 分别发布了[安全白皮书](https://www.dola.com/work/security-whitepaper)和[隐私白皮书](https://www.dola.com/work/privacy-whitepaper)。主要承诺包括：
+Dola 分别发布了安全白皮书和隐私白皮书。主要承诺包括：
 
 <figure>
 <img src="/images/site/news/dola-business-access.webp" alt="访问控制示意：查看消息、日历访问、禁止编辑、禁止复制" width="576" height="538" loading="lazy" />
@@ -110,4 +110,4 @@ BytePlus 官方视频《Dola, Your AI for Work》：
 
 [联系我们](#contact)，Spark 将为你的企业推荐合适的 Dola 套餐与落地方案。
 
-**参考来源：** [Dola for Business](https://www.dola.com/business)、[Dola 价格](https://www.dola.com/en/pricing?type=business)、[安全白皮书](https://www.dola.com/work/security-whitepaper)、[隐私白皮书](https://www.dola.com/work/privacy-whitepaper)、[BytePlus：Dola](https://www.byteplus.com/en/product/dola)。
+**参考来源：** Dola for Business、Dola 价格、安全白皮书、隐私白皮书、BytePlus：Dola。

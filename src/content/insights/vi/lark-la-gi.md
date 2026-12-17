@@ -103,4 +103,4 @@ Gói **Starter** miễn phí cho tối đa 20 người dùng, không cần thẻ
 
 Spark là Lark Platinum Partner tại TP. Hồ Chí Minh. [Liên hệ](#contact) để được demo Lark và tư vấn triển khai cho doanh nghiệp bạn.
 
-**Nguồn tham khảo:** [Lark](https://www.larksuite.com/), [Bảng giá Lark](https://www.larksuite.com/en_us/plans).
+**Nguồn tham khảo:** [Lark](/lark/), Bảng giá Lark.

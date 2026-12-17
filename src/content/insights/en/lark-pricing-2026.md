@@ -12,7 +12,7 @@ author: Spark team
 
 Lark has four plans: **Starter** (free), **Basic**, **Pro** and **Enterprise**. Every plan includes the core apps: chat, meetings, email, calendar, docs, wiki, Base, approvals and OKRs. The plans differ only in usage limits and admin features.
 
-Figures in this article come from [Lark's official pricing page](https://www.larksuite.com/en_us/plans), checked on December 16, 2026. Prices are in USD, excluding tax.
+Figures in this article come from Lark's official pricing page, checked on December 16, 2026. Prices are in USD, excluding tax.
 
 ## Lark plan prices
 
@@ -104,4 +104,4 @@ Spark is a Lark Platinum Partner in Ho Chi Minh City. Buying through Spark gives
 
 New to Lark? Read [What is Lark?](/en/insights/what-is-lark/) first. For a quote for your company, [contact Spark](#contact).
 
-**Source:** [Lark pricing](https://www.larksuite.com/en_us/plans).
+**Source:** Lark pricing.

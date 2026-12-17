@@ -92,4 +92,4 @@ Spark là Platinum Partner của Lark tại TP. Hồ Chí Minh. Chúng tôi đ�
 
 [Liên hệ](#contact) để Spark xem quy trình hiện tại của doanh nghiệp bạn và đề xuất lộ trình triển khai.
 
-**Nguồn tham khảo:** câu chuyện khách hàng trên larksuite.com: [GoTo](https://www.larksuite.com/customer/stories/why-goto-chose-lark), [Ailytics](https://www.larksuite.com/customer/stories/ailytics), [IO Esports](https://www.larksuite.com/customer/stories/io-esports-featured).
+**Nguồn tham khảo:** câu chuyện khách hàng trên larksuite.com: GoTo, Ailytics, IO Esports.

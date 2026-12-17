@@ -12,7 +12,7 @@ author: Đội ngũ Spark
 
 **Lark Starter** là gói miễn phí của Lark, dành cho nhóm nhỏ có nhu cầu trao đổi công việc đơn giản. Gói này giá **0 USD**, không cần thẻ thanh toán, dùng được tối đa **20 người**. Đây là cách nhanh nhất để thử Lark trước khi quyết định mua bản quyền cho cả công ty.
 
-Số liệu trong bài lấy từ [trang bảng giá chính thức của Lark](https://www.larksuite.com/en_us/plans), kiểm tra ngày 17/12/2026.
+Số liệu trong bài lấy từ trang bảng giá chính thức của Lark, kiểm tra ngày 17/12/2026.
 
 ## Lark Starter có những gì
 
@@ -93,7 +93,7 @@ Xem đủ 4 gói, kể cả Enterprise, trong bài [Bảng giá Lark 2026](/insi
 
 ## Cách bắt đầu với Lark Starter
 
-Vào [trang bảng giá của Lark](https://www.larksuite.com/en_us/plans), chọn **Try for free** ở gói Starter để tạo tài khoản. Không cần thẻ thanh toán.
+Vào [trang Bảng giá](/pricing/), chọn **Dùng thử miễn phí** ở gói Starter để tạo tài khoản Lark. Không cần thẻ thanh toán.
 
 Nếu muốn có người hướng dẫn thiết lập ban đầu, chọn gói phù hợp, hoặc chuẩn bị nâng cấp khi công ty lớn lên, Spark có thể hỗ trợ:
 
@@ -102,4 +102,4 @@ Nếu muốn có người hướng dẫn thiết lập ban đầu, chọn gói p
 
 Mới tìm hiểu Lark? Đọc bài [Lark là gì?](/insights/lark-la-gi/) trước. Cần tư vấn, hãy [liên hệ Spark](#contact).
 
-**Nguồn tham khảo:** [Bảng giá Lark](https://www.larksuite.com/en_us/plans).
+**Nguồn tham khảo:** Bảng giá Lark.

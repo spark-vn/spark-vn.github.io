@@ -38,7 +38,7 @@ Về AI, gói Team có tác vụ chạy theo lịch, tạo slide, bảng tính v
 
 Điểm đáng chú ý: gói Team đi kèm cả các tính năng làm việc của Lark, ví dụ dịch tin nhắn, lưu lịch sử chat vĩnh viễn, nhóm chat tối đa 500 người, Docs, Sheets, Slides, Wiki không giới hạn số không gian, tạo quy trình phê duyệt không cần code, và Lark Base với 50.000 lượt chạy tự động mỗi tháng, tối đa 20.000 dòng mỗi bảng.
 
-> **Ưu đãi tháng 12/2026:** mua, thêm hoặc gia hạn gói Team từ 1/12 đến 31/12/2026 được tặng thêm **1.000 credit/người/tháng** trong suốt thời hạn gói. Xem điều kiện chi tiết trên [trang giá của Dola](https://www.dola.com/en/pricing?type=business).
+> **Ưu đãi tháng 12/2026:** mua, thêm hoặc gia hạn gói Team từ 1/12 đến 31/12/2026 được tặng thêm **1.000 credit/người/tháng** trong suốt thời hạn gói. Xem điều kiện chi tiết trên trang giá của Dola.
 
 <figure>
 <img src="/images/site/lark-official/ops-agent.webp" alt="Agent vận hành tóm tắt hiệu suất cửa hàng" width="1340" height="936" loading="lazy" />
@@ -67,7 +67,7 @@ Thành phẩm Dola giao có thể là website tương tác, tài liệu và báo
 
 ## Dola bảo vệ dữ liệu doanh nghiệp thế nào
 
-Dola công bố hai cuốn sách trắng riêng về [bảo mật](https://www.dola.com/work/security-whitepaper) và [quyền riêng tư](https://www.dola.com/work/privacy-whitepaper). Những cam kết chính:
+Dola công bố hai cuốn sách trắng riêng về bảo mật và quyền riêng tư. Những cam kết chính:
 
 <figure>
 <img src="/images/site/news/dola-business-access.webp" alt="Minh họa kiểm soát quyền truy cập: xem tin nhắn, truy cập lịch, không cho sửa, không cho sao chép" width="576" height="538" loading="lazy" />
@@ -110,4 +110,4 @@ Là Lark Platinum Partner tại TP. Hồ Chí Minh, Spark hỗ trợ doanh nghi�
 
 [Liên hệ](#contact) để Spark tư vấn gói và kế hoạch triển khai Dola cho doanh nghiệp bạn.
 
-**Nguồn tham khảo:** [Dola for Business](https://www.dola.com/business), [Bảng giá Dola](https://www.dola.com/en/pricing?type=business), [Sách trắng bảo mật](https://www.dola.com/work/security-whitepaper), [Sách trắng quyền riêng tư](https://www.dola.com/work/privacy-whitepaper), [BytePlus: Dola](https://www.byteplus.com/en/product/dola).
+**Nguồn tham khảo:** Dola for Business, Bảng giá Dola, Sách trắng bảo mật, Sách trắng quyền riêng tư, BytePlus: Dola.
