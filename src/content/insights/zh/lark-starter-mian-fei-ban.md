@@ -97,7 +97,7 @@ Starter 与 Lark 其他套餐一样，包含全部核心应用：
 
 如果需要有人协助初始设置、选择套餐，或随公司发展准备升级，Spark 可以提供帮助：
 
-- [购买 Lark 许可](/zh/lark-license/)：套餐建议、越南盾报价、本地发票。
+- [购买 Lark 许可](/zh/lark-license/)：套餐建议、报价、本地发票。
 - [Lark 部署实施](/zh/lark-rollout/)：设置、数据迁移、多维表格应用搭建和员工培训。
 
 刚开始了解 Lark？先阅读 [Lark 是什么？](/zh/insights/lark-shi-shen-me/)。需要咨询，请[联系 Spark](#contact)。

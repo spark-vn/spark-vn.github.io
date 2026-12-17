@@ -8,7 +8,7 @@ export const fixes: Record<string, { vi?: string; zh?: string }> = {
   'HR, ERP, BI, retail store, asset and competency management systems, with consulting and rollout by Spark.': { vi: 'Hệ thống quản trị nhân sự, ERP, BI, điểm bán, tài sản và đánh giá năng lực, do Spark tư vấn và triển khai.', zh: '人事、ERP、BI、门店、资产与能力评估管理系统，由 Spark 提供咨询与实施。' },
   // ── Lark licence and rollout pages (added 2026-12-17)
   'Buy Lark licences': { vi: 'Mua bản quyền Lark', zh: '购买 Lark 许可' },
-  'Official licences, VND quotes and local invoices': { vi: 'Bản quyền chính hãng, báo giá VNĐ, hóa đơn trong nước', zh: '正版许可、越南盾报价与本地发票' },
+  'Official licences, local quotes and invoices': { vi: 'Bản quyền chính hãng, báo giá và hóa đơn trong nước', zh: '正版许可、本地报价与发票' },
   'Lark rollout': { vi: 'Triển khai Lark', zh: 'Lark 实施' },
   'Setup, data migration and training': { vi: 'Thiết lập, chuyển dữ liệu và đào tạo', zh: '配置、数据迁移与培训' },
   // ── wrong or weakened meaning (VI)

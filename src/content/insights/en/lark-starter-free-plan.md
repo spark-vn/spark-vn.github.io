@@ -97,7 +97,7 @@ Go to the [Pricing page](/en/pricing/) and choose **Start for free** under Start
 
 If you want help with the initial setup, choosing a plan, or upgrading as the company grows, Spark can help:
 
-- [Buy Lark licences](/en/lark-license/): plan advice, quotes in VND and local invoices.
+- [Buy Lark licences](/en/lark-license/): plan advice, quotes and local invoices.
 - [Lark rollout](/en/lark-rollout/): setup, data migration, Base apps and staff training.
 
 New to Lark? Start with [What is Lark?](/en/insights/what-is-lark/). For advice, [contact Spark](#contact).

@@ -6,8 +6,8 @@ export const seo: Record<string, { title: L; desc: L }> = {
   '/': {
     title: { en: 'Lark Vietnam Partner: official Lark Platinum Partner', vi: 'Đại lý, đối tác Lark tại Việt Nam (Platinum Partner)', zh: 'Lark 越南官方白金合作伙伴：采购·部署·培训' },
     desc: {
-      en: 'Spark is the official Lark Vietnam Partner (Lark Platinum Partner) based in Ho Chi Minh City: buy Lark licences in VND, Lark pricing, rollout, data migration and training.',
-      vi: 'Spark là đại lý, đối tác Lark tại Việt Nam (Lark Platinum Partner, văn phòng TP.HCM): mua Lark chính hãng, bảng giá Lark VNĐ, triển khai Lark, chuyển dữ liệu và đào tạo.',
+      en: 'Spark is the official Lark Vietnam Partner (Lark Platinum Partner) based in Ho Chi Minh City: buy official Lark licences, Lark pricing, rollout, data migration and training.',
+      vi: 'Spark là đại lý, đối tác Lark tại Việt Nam (Lark Platinum Partner, văn phòng TP.HCM): mua Lark chính hãng, bảng giá Lark, triển khai Lark, chuyển dữ liệu và đào tạo.',
       zh: 'Spark Lark（Spark 科技有限公司）是 Lark 在越南的官方白金合作伙伴与经销商，位于胡志明市：Lark 正版许可、部署、数据迁移、培训及多维表格定制。',
     },
   },
@@ -31,7 +31,7 @@ export const seo: Record<string, { title: L; desc: L }> = {
     title: { en: 'Lark pricing in Vietnam: Starter, Basic, Pro, Enterprise', vi: 'Bảng giá Lark Việt Nam: Starter, Basic, Pro, Enterprise', zh: 'Lark 价格：Starter、Basic、Pro、Enterprise 套餐对比' },
     desc: {
       en: 'Lark list prices per user per month: Starter free, Basic from $6, Pro from $12, Enterprise on quote. Compare plans and buy official Lark licences through Spark.',
-      vi: 'Giá Lark niêm yết theo người dùng/tháng: Starter miễn phí, Basic từ $6, Pro từ $12, Enterprise theo báo giá. So sánh các gói, nhận báo giá VNĐ và mua bản quyền Lark qua Spark.',
+      vi: 'Giá Lark niêm yết theo người dùng/tháng: Starter miễn phí, Basic từ $6, Pro từ $12, Enterprise theo báo giá. So sánh các gói, nhận báo giá và mua bản quyền Lark qua Spark.',
       zh: 'Lark 官方标价（每用户每月）：Starter 免费，Basic $6 起，Pro $12 起，Enterprise 按需报价。对比各套餐，通过 Spark 采购 Lark 正版许可。',
     },
   },
@@ -76,11 +76,11 @@ export const seo: Record<string, { title: L; desc: L }> = {
     },
   },
   '/lark-license': {
-    title: { en: 'Buy Lark in Vietnam: official licences, VND quotes', vi: 'Mua Lark tại Việt Nam: bản quyền chính hãng, báo giá VNĐ', zh: '在越南购买 Lark 正版许可：越南盾报价与发票' },
+    title: { en: 'Buy Lark in Vietnam: official licences, local invoices', vi: 'Mua Lark tại Việt Nam: bản quyền chính hãng, hóa đơn trong nước', zh: '在越南购买 Lark 正版许可：本地报价与发票' },
     desc: {
-      en: 'Buy official Lark licences in Vietnam through Spark, a Lark Platinum Partner: plan advice, quotes in VND, local invoices and no international card needed.',
-      vi: 'Mua bản quyền Lark chính hãng tại Việt Nam qua Spark, Đối tác Platinum của Lark: tư vấn chọn gói, báo giá VNĐ, hóa đơn trong nước, không cần thẻ quốc tế.',
-      zh: '通过 Lark 白金合作伙伴 Spark 在越南购买 Lark 正版许可：套餐建议、越南盾报价、本地发票，无需国际信用卡。',
+      en: 'Buy official Lark licences in Vietnam through Spark, a Lark Platinum Partner: plan advice, quotes, local invoices and no international card needed.',
+      vi: 'Mua bản quyền Lark chính hãng tại Việt Nam qua Spark, Đối tác Platinum của Lark: tư vấn chọn gói, báo giá, hóa đơn trong nước, không cần thẻ quốc tế.',
+      zh: '通过 Lark 白金合作伙伴 Spark 在越南购买 Lark 正版许可：套餐建议、报价、本地发票，无需国际信用卡。',
     },
   },
   '/lark-rollout': {

@@ -1,7 +1,7 @@
 ---
 /**
  * Buy Lark licences in Vietnam through Spark. Prices match pricing.astro (larksuite.com/en_us/plans, checked 16/12/2026).
- * Only states what the site already says elsewhere: annual subscription, VND quotes, local invoices, partner pricing.
+ * Only states what the site already says elsewhere: annual subscription, local quotes and invoices, partner pricing.
  */
 import '../../styles/landing.css';
 import Layout from '../../layouts/Layout.astro';
@@ -19,20 +19,20 @@ const c = {
   pill: { en: 'Lark Platinum Partner in Vietnam', vi: 'Đối tác Platinum của Lark tại Việt Nam', zh: 'Lark 越南白金合作伙伴' },
   h1: { en: 'Buy Lark licences in Vietnam', vi: 'Mua bản quyền Lark tại Việt Nam', zh: '在越南购买 Lark 正版许可' },
   lead: {
-    en: 'Spark is an official Lark Platinum Partner and reseller in Vietnam. We help you choose the right plan, send a quote in VND and issue local invoices, then roll Lark out for your teams.',
-    vi: 'Spark là Đối tác Platinum, đại lý chính thức của Lark tại Việt Nam. Spark tư vấn chọn gói, gửi báo giá bằng VNĐ, xuất hóa đơn trong nước và triển khai Lark cho đội ngũ của bạn.',
-    zh: 'Spark 是 Lark 在越南的官方白金合作伙伴与经销商。我们协助选择合适的套餐，提供越南盾报价并开具本地发票，再为您的团队部署 Lark。',
+    en: 'Spark is an official Lark Platinum Partner and reseller in Vietnam. We help you choose the right plan, send a quote and issue local invoices, then roll Lark out for your teams.',
+    vi: 'Spark là Đối tác Platinum, đại lý chính thức của Lark tại Việt Nam. Spark tư vấn chọn gói, gửi báo giá, xuất hóa đơn trong nước và triển khai Lark cho đội ngũ của bạn.',
+    zh: 'Spark 是 Lark 在越南的官方白金合作伙伴与经销商。我们协助选择合适的套餐，提供报价并开具本地发票，再为您的团队部署 Lark。',
   },
   checks: [
     { en: 'Official Lark licences at partner pricing', vi: 'Bản quyền Lark chính hãng với giá đối tác', zh: '官方正版 Lark 许可，享合作伙伴价格' },
-    { en: 'Quotes in VND and local invoices', vi: 'Báo giá bằng VNĐ, hóa đơn trong nước', zh: '越南盾报价与本地发票' },
+    { en: 'Clear quotes and local invoices', vi: 'Báo giá rõ ràng, hóa đơn trong nước', zh: '清晰报价与本地发票' },
     { en: 'No international credit card needed', vi: 'Không cần thẻ thanh toán quốc tế', zh: '无需国际信用卡' },
   ] as T[],
   quote: { en: 'Get a quote', vi: 'Nhận báo giá', zh: '获取报价' },
   plansLabel: { en: 'Plans', vi: 'Các gói', zh: '套餐' },
   plansTitle: { en: 'Lark plans you can buy through Spark', vi: 'Các gói Lark bạn có thể mua qua Spark', zh: '可通过 Spark 购买的 Lark 套餐' },
   unit: { en: '/ user / month, billed annually', vi: '/ người / tháng, trả theo năm', zh: '/ 用户 / 月，按年付费' },
-  note: { en: 'Lark list prices in USD, excluding tax. Spark sends a quote in VND for your headcount.', vi: 'Giá niêm yết của Lark bằng USD, chưa gồm thuế. Spark gửi báo giá bằng VNĐ theo số người dùng của doanh nghiệp.', zh: 'Lark 官方美元标价，不含税。Spark 将按企业人数提供越南盾报价。' },
+  note: { en: 'Lark list prices in USD, excluding tax. Spark sends a quote for your headcount.', vi: 'Giá niêm yết của Lark bằng USD, chưa gồm thuế. Spark gửi báo giá theo số người dùng của doanh nghiệp.', zh: 'Lark 官方美元标价，不含税。Spark 将按企业人数提供报价。' },
   compare: { en: 'Compare all plans', vi: 'So sánh chi tiết các gói', zh: '查看完整套餐对比' },
   whyLabel: { en: 'Why Spark', vi: 'Vì sao chọn Spark', zh: '为什么选择 Spark' },
   whyTitle: { en: 'Why buy Lark through a partner in Vietnam', vi: 'Vì sao nên mua Lark qua đối tác tại Việt Nam', zh: '为什么通过越南本地合作伙伴购买 Lark' },
@@ -50,14 +50,14 @@ const plans = [
 
 const why: [T, T][] = [
   [{ en: 'Plan advice', vi: 'Tư vấn chọn gói', zh: '选型建议' }, { en: 'We look at your team size and processes and recommend the plan you actually need, so you do not pay for what you will not use.', vi: 'Spark xem quy mô và quy trình của đội ngũ để đề xuất gói vừa đủ dùng, không mua thừa tính năng.', zh: '根据团队规模与流程推荐真正需要的套餐，不为用不上的功能付费。' }],
-  [{ en: 'VND quotes and local invoices', vi: 'Báo giá VNĐ, hóa đơn trong nước', zh: '越南盾报价与本地发票' }, { en: 'Quotes and invoices from a company registered in Vietnam. No international credit card, easier for your accounting team.', vi: 'Báo giá và hóa đơn từ công ty đăng ký tại Việt Nam, không cần thẻ quốc tế, thuận tiện cho kế toán.', zh: '由越南注册公司报价并开票，无需国际信用卡，方便财务处理。' }],
+  [{ en: 'Local quotes and invoices', vi: 'Báo giá, hóa đơn trong nước', zh: '本地报价与发票' }, { en: 'Quotes and invoices from a company registered in Vietnam. No international credit card, easier for your accounting team.', vi: 'Báo giá và hóa đơn từ công ty đăng ký tại Việt Nam, không cần thẻ quốc tế, thuận tiện cho kế toán.', zh: '由越南注册公司报价并开票，无需国际信用卡，方便财务处理。' }],
   [{ en: 'Rollout and training', vi: 'Đồng hành triển khai và đào tạo', zh: '实施与培训全程陪伴' }, { en: 'Setup, data migration, Lark Base apps and training in Vietnamese, so your team uses Lark from day one.', vi: 'Thiết lập, chuyển dữ liệu, xây ứng dụng Lark Base và đào tạo bằng tiếng Việt để đội ngũ dùng được ngay.', zh: '配置、数据迁移、多维表格应用搭建及越南语培训，让团队即刻上手。' }],
 ];
 
 const steps: [T, T][] = [
   [{ en: 'Tell us about your team', vi: 'Trao đổi nhu cầu', zh: '沟通需求' }, { en: 'Headcount, the tools you use today and what you want Lark to do.', vi: 'Số người dùng, công cụ đang dùng và việc bạn muốn Lark giải quyết.', zh: '人数、现有工具以及希望 Lark 解决的问题。' }],
   [{ en: 'Plan advice and trial', vi: 'Tư vấn gói và dùng thử', zh: '套餐建议与试用' }, { en: 'Spark recommends a plan. You can start on the free Starter plan to try Lark first.', vi: 'Spark đề xuất gói phù hợp. Bạn có thể dùng thử với gói Starter miễn phí trước.', zh: 'Spark 推荐合适的套餐，您也可以先用免费的 Starter 版试用。' }],
-  [{ en: 'Quote in VND', vi: 'Nhận báo giá VNĐ', zh: '越南盾报价' }, { en: 'An annual subscription quote for your headcount, with a local invoice.', vi: 'Báo giá đăng ký theo năm theo số người dùng, kèm hóa đơn trong nước.', zh: '按人数提供年度订阅报价，并开具本地发票。' }],
+  [{ en: 'Get a quote', vi: 'Nhận báo giá', zh: '获取报价' }, { en: 'An annual subscription quote for your headcount, with a local invoice.', vi: 'Báo giá đăng ký theo năm theo số người dùng, kèm hóa đơn trong nước.', zh: '按人数提供年度订阅报价，并开具本地发票。' }],
   [{ en: 'Rollout and training', vi: 'Triển khai và đào tạo', zh: '部署与培训' }, { en: 'Spark sets up your workspace, moves your data and trains your teams.', vi: 'Spark thiết lập không gian làm việc, chuyển dữ liệu và đào tạo đội ngũ.', zh: 'Spark 配置工作空间、迁移数据并培训团队。' }],
 ];
 ---

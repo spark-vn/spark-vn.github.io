@@ -98,7 +98,7 @@ Spark is a Lark Platinum Partner in Ho Chi Minh City. Buying through Spark gives
 
 <ol class="steps">
 <li><b>Plan advice</b> based on your size and real processes, so you buy only what you need.</li>
-<li><b>Quotes in VND and local invoices</b>, no international credit card needed.</li>
+<li><b>Quotes and local invoices</b>, no international credit card needed.</li>
 <li><b>Rollout and training</b>: setup, data migration, Base apps and staff training.</li>
 </ol>
 

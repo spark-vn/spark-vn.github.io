@@ -97,7 +97,7 @@ Vào [trang Bảng giá](/pricing/), chọn **Dùng thử miễn phí** ở gói
 
 Nếu muốn có người hướng dẫn thiết lập ban đầu, chọn gói phù hợp, hoặc chuẩn bị nâng cấp khi công ty lớn lên, Spark có thể hỗ trợ:
 
-- [Mua bản quyền Lark](/lark-license/): tư vấn chọn gói, báo giá bằng VNĐ, hóa đơn trong nước.
+- [Mua bản quyền Lark](/lark-license/): tư vấn chọn gói, báo giá, hóa đơn trong nước.
 - [Triển khai Lark](/lark-rollout/): thiết lập, chuyển dữ liệu, dựng ứng dụng Base và đào tạo nhân viên.
 
 Mới tìm hiểu Lark? Đọc bài [Lark là gì?](/insights/lark-la-gi/) trước. Cần tư vấn, hãy [liên hệ Spark](#contact).

@@ -18,7 +18,7 @@ Lark partners are companies recognized by Lark to sell licences and help custome
 
 <div class="cards">
 <div><b>Plan advice</b><span>Look at your size and processes to choose between Starter, Basic, Pro and Enterprise.</span></div>
-<div><b>Quotes and invoices</b><span>Quotes in VND and local invoices for your accounting team.</span></div>
+<div><b>Quotes and invoices</b><span>Quotes and local invoices for your accounting team.</span></div>
 <div><b>Rollout</b><span>Org and permission setup, data migration, approval flows and Lark Base apps.</span></div>
 <div><b>Training and support</b><span>Staff training in Vietnamese and support while you use Lark.</span></div>
 </div>
@@ -32,7 +32,7 @@ Lark partners are companies recognized by Lark to sell licences and help custome
 
 | | Buy direct on Lark's website | Buy through a partner in Vietnam |
 |---|---|---|
-| List price | Lark's price list (USD) | Lark's price list, quoted in VND |
+| List price | Lark's price list (USD) | Lark's price list, with local invoices |
 | Payment | Online in USD | Local bank transfer |
 | Invoice | Through Lark's online purchase process | Invoice from a company in Vietnam |
 | Rollout, training | Your team, using Lark's documentation | The partner works with you, training in Vietnamese |
@@ -74,7 +74,7 @@ If the company advising you is not in the directory, ask where they buy their li
 Spark (Spark Technology Company Limited) is a **Lark Platinum Partner**, listed in Lark's official partner directory under Vietnam, with an office in Ho Chi Minh City. Spark provides:
 
 <ol class="steps">
-<li><b><a href="/en/lark-license/">Official Lark licences</a></b> with quotes in VND and local invoices.</li>
+<li><b><a href="/en/lark-license/">Official Lark licences</a></b> with quotes and local invoices.</li>
 <li><b><a href="/en/lark-rollout/">Lark rollout</a></b>: discovery, setup, data migration and Lark Base apps.</li>
 <li><b>Training in Vietnamese</b> with the Spark Library guides.</li>
 </ol>

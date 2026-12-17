@@ -16,6 +16,11 @@ const L = (x: T) => x[lang];
 const same = (s: string): T => ({ en: s, vi: s, zh: s });
 const SIGNUP = 'https://www.larksuite.com/global/register';
 
+const cost: [T, string, T][] = [
+  [{ en: 'Up to 20 users, Starter', vi: 'Tối đa 20 người, gói Starter', zh: '20 人以内，Starter' }, '$0', { en: 'Free, no credit card', vi: 'Miễn phí, không cần thẻ', zh: '免费，无需信用卡' }],
+  [{ en: '30 users, Basic', vi: '30 người, gói Basic', zh: '30 人，Basic' }, '$2,160', { en: '30 × $6 × 12 months, per year', vi: '30 × $6 × 12 tháng, mỗi năm', zh: '30 × $6 × 12 个月，每年' }],
+  [{ en: '50 users, Pro', vi: '50 người, gói Pro', zh: '50 人，Pro' }, '$7,200', { en: '50 × $12 × 12 months, per year', vi: '50 × $12 × 12 tháng, mỗi năm', zh: '50 × $12 × 12 个月，每年' }],
+];
 const c = {
   title: { en: 'Lark pricing in Vietnam', vi: 'Bảng giá Lark tại Việt Nam', zh: 'Lark 越南价格与套餐' },
   sub: { en: 'Four plans, from free for small teams to Enterprise. Spark helps you pick the right plan, buy the licences and roll Lark out across your company.', vi: 'Bốn gói, từ miễn phí cho nhóm nhỏ đến Enterprise cho doanh nghiệp lớn. Spark tư vấn chọn gói, cung cấp bản quyền và triển khai Lark cho toàn công ty.', zh: '四个套餐，从小团队免费版到大型企业版。Spark 协助选型、提供授权，并在全公司落地 Lark。' },
@@ -30,10 +35,13 @@ const c = {
   tryFree: { en: 'Start for free', vi: 'Dùng thử miễn phí', zh: '免费试用' },
   quote: { en: 'Get a quote from Spark', vi: 'Nhận báo giá từ Spark', zh: '获取 Spark 报价' },
   allIn: { en: 'Included in every plan', vi: 'Có trong mọi gói', zh: '所有套餐均包含' },
-  usd: { en: 'Lark list prices in USD, excluding tax. Contact Spark for a quote in VND and invoicing.', vi: 'Giá niêm yết của Lark bằng USD, chưa gồm thuế. Liên hệ Spark để nhận báo giá bằng VNĐ và xuất hóa đơn.', zh: 'Lark 官方美元标价，不含税。如需越南盾报价与发票，请联系 Spark。' },
+  usd: { en: 'Lark list prices in USD, excluding tax. Contact Spark for a quote and invoicing.', vi: 'Giá niêm yết của Lark bằng USD, chưa gồm thuế. Liên hệ Spark để nhận báo giá và xuất hóa đơn.', zh: 'Lark 官方美元标价，不含税。如需报价与发票，请联系 Spark。' },
   cmpTitle: { en: 'Compare plans', vi: 'So sánh chi tiết các gói', zh: '套餐对比' },
   addTitle: { en: 'Add-ons', vi: 'Gói mở rộng', zh: '增值服务' },
   addSub: { en: 'Extend any paid plan when your team needs more.', vi: 'Mở rộng thêm khi doanh nghiệp cần nhiều hơn.', zh: '按需扩展付费套餐。' },
+  costTitle: { en: 'How to estimate your Lark cost', vi: 'Cách tính chi phí Lark cho doanh nghiệp', zh: '如何估算 Lark 费用' },
+  costSub: { en: 'Annual cost = users × plan price × 12 months. Examples at Lark list prices, excluding tax:', vi: 'Chi phí một năm = số người dùng × giá gói × 12 tháng. Ví dụ theo giá niêm yết của Lark, chưa gồm thuế:', zh: '年度费用 = 用户数 × 套餐单价 × 12 个月。以下按 Lark 官方标价（不含税）举例：' },
+  costNote: { en: 'Basic and Pro cover up to 500 users. For more than 500 users, ask Spark for an Enterprise quote.', vi: 'Gói Basic và Pro tối đa 500 người dùng. Trên 500 người dùng, liên hệ Spark để nhận báo giá gói Enterprise.', zh: 'Basic 与 Pro 最多支持 500 名用户。超过 500 人请联系 Spark 获取 Enterprise 报价。' },
   whyTitle: { en: 'Why buy Lark through Spark', vi: 'Vì sao mua Lark qua Spark', zh: '为什么通过 Spark 购买 Lark' },
   ctaTitle: { en: 'Not sure which plan fits?', vi: 'Chưa biết chọn gói nào?', zh: '不确定选哪个套餐？' },
   ctaSub: { en: 'Tell us your team size and how you work. Spark will recommend a plan and send you a quote.', vi: 'Cho Spark biết quy mô và cách đội ngũ đang làm việc, chúng tôi sẽ đề xuất gói phù hợp và gửi báo giá.', zh: '告诉我们团队规模与工作方式，Spark 将推荐合适的套餐并提供报价。' },
@@ -220,11 +228,23 @@ const nm = (n: string | T) => (typeof n === 'string' ? n : L(n));
     </div>
   </section>
 
-  <section class="sec white">
-    <div class="wrap"><ProcessSteps lang={lang} /></div>
+  <section class="sec white" id="cost">
+    <div class="wrap">
+      <div class="head"><div><h2 class="h2">{L(c.costTitle)}</h2><p class="lead">{L(c.costSub)}</p></div></div>
+      <div class="grid g3">
+        {cost.map(([h, v, d]) => (
+          <div class="card pr-why"><h3 class="h4">{L(h)}</h3><p class="pr-add-p"><b>{v}</b></p><p class="small muted">{L(d)}</p></div>
+        ))}
+      </div>
+      <p class="small muted pr-cost-note">{L(c.costNote)}</p>
+    </div>
   </section>
 
   <section class="sec">
+    <div class="wrap"><ProcessSteps lang={lang} /></div>
+  </section>
+
+  <section class="sec white">
     <div class="wrap">
       <div class="head"><div><h2 class="h2">{L(c.whyTitle)}</h2></div></div>
       <div class="grid g3">
@@ -238,7 +258,7 @@ const nm = (n: string | T) => (typeof n === 'string' ? n : L(n));
       </div>
     </div>
   </section>
-  <section class="sec white" id="faq">
+  <section class="sec" id="faq">
     <div class="wrap"><Faq lang={lang} /></div>
   </section>
 </Layout>
@@ -327,6 +347,7 @@ const nm = (n: string | T) => (typeof n === 'string' ? n : L(n));
   .ad0 { --p: #e4f8f4; --g: #0f9f8f; } .ad1 { --p: #e8f0ff; --g: #2f63f0; } .ad2 { --p: #efebff; --g: #6a4ff0; } .ad3 { --p: #fff3e0; --g: #d9820b; }
   .pr-ad .pr-add-p b { color: var(--g); }
   .pr-why { background: #fff; }
+  .pr-cost-note { margin-top: 16px; }
   .pr-n.n0 { color: #0f8f81; background: #e4f8f4; } .pr-n.n1 { color: #2350f0; background: #e8f0ff; } .pr-n.n2 { color: #6a4ff0; background: #efebff; }
   .pr-final { color: var(--ink); background: linear-gradient(110deg, #e4f8f4 0%, #e8f0ff 50%, #efebff 100%); box-shadow: inset 0 0 0 1px #dfe6f5; }
   .pr-final .muted { color: var(--muted); }

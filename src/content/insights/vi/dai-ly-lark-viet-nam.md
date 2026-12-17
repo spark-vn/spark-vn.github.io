@@ -32,7 +32,7 @@ Khi tìm hiểu Lark, nhiều doanh nghiệp tại Việt Nam có chung câu h�
 
 | | Mua trực tiếp trên website Lark | Mua qua đối tác tại Việt Nam |
 |---|---|---|
-| Giá niêm yết | Theo bảng giá của Lark (USD) | Theo bảng giá của Lark, báo giá bằng VNĐ |
+| Giá niêm yết | Theo bảng giá của Lark (USD) | Theo bảng giá của Lark, hóa đơn trong nước |
 | Thanh toán | Trực tuyến bằng USD | Chuyển khoản trong nước |
 | Hóa đơn | Theo quy trình mua trực tuyến của Lark | Hóa đơn của công ty tại Việt Nam |
 | Triển khai, đào tạo | Doanh nghiệp tự làm theo tài liệu của Lark | Đối tác đồng hành, đào tạo bằng tiếng Việt |
@@ -80,7 +80,7 @@ Nếu đơn vị tư vấn cho bạn không có tên trong danh bạ này, hãy 
 Spark (Công ty TNHH Công nghệ Spark) là **Đối tác Platinum của Lark**, có tên trong danh bạ đối tác chính thức của Lark ở mục Vietnam, văn phòng tại TP. Hồ Chí Minh. Spark cung cấp:
 
 <ol class="steps">
-<li><b><a href="/lark-license/">Bản quyền Lark chính hãng</a></b> với báo giá VNĐ và hóa đơn trong nước.</li>
+<li><b><a href="/lark-license/">Bản quyền Lark chính hãng</a></b> với báo giá và hóa đơn trong nước.</li>
 <li><b><a href="/lark-rollout/">Triển khai Lark</a></b>: khảo sát, thiết lập, chuyển dữ liệu, ứng dụng Lark Base.</li>
 <li><b>Đào tạo bằng tiếng Việt</b> kèm thư viện hướng dẫn <a href="/spark-lib/">Spark Library</a>.</li>
 </ol>

@@ -18,7 +18,7 @@ Lark 合作伙伴是经 Lark 认可、在当地市场销售许可并协助客户
 
 <div class="cards">
 <div><b>套餐建议</b><span>根据规模与流程，在 Starter、Basic、Pro 和 Enterprise 之间做选择。</span></div>
-<div><b>报价与发票</b><span>越南盾报价，并为财务部门开具本地发票。</span></div>
+<div><b>报价与发票</b><span>提供报价，并为财务部门开具本地发票。</span></div>
 <div><b>部署实施</b><span>组织与权限配置、数据迁移、审批流程与多维表格应用搭建。</span></div>
 <div><b>培训与支持</b><span>越南语员工培训，以及使用过程中的支持。</span></div>
 </div>
@@ -32,7 +32,7 @@ Lark 合作伙伴是经 Lark 认可、在当地市场销售许可并协助客户
 
 | | 在 Lark 官网直接购买 | 通过越南合作伙伴购买 |
 |---|---|---|
-| 标价 | Lark 官方价格（美元） | Lark 官方价格，越南盾报价 |
+| 标价 | Lark 官方价格（美元） | Lark 官方价格，本地发票 |
 | 付款 | 美元在线支付 | 越南境内转账 |
 | 发票 | 按 Lark 在线购买流程 | 越南公司开具的发票 |
 | 实施与培训 | 企业按 Lark 文档自行完成 | 合作伙伴陪伴实施，越南语培训 |
@@ -74,7 +74,7 @@ Lark 在 **Lark Partner Directory** 公布其合作伙伴名单，选择 **Vietn
 Spark（Spark 科技有限公司）是 **Lark 白金合作伙伴（Platinum Partner）**，已列入 Lark 官方合作伙伴名录的越南分类，办公室位于胡志明市。Spark 提供：
 
 <ol class="steps">
-<li><b><a href="/zh/lark-license/">Lark 正版许可</a></b>，越南盾报价与本地发票。</li>
+<li><b><a href="/zh/lark-license/">Lark 正版许可</a></b>，本地报价与发票。</li>
 <li><b><a href="/zh/lark-rollout/">Lark 实施</a></b>：调研、配置、数据迁移与多维表格应用。</li>
 <li><b>越南语培训</b>，并提供 Spark Library 操作指南。</li>
 </ol>

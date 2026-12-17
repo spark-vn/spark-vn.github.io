@@ -98,7 +98,7 @@ Spark là Lark Platinum Partner tại TP. Hồ Chí Minh. Khi mua qua Spark, b�
 
 <ol class="steps">
 <li><b>Tư vấn chọn gói</b> theo quy mô và quy trình thực tế, chỉ mua đúng cái cần dùng.</li>
-<li><b>Báo giá bằng VNĐ và hóa đơn trong nước</b>, không cần thẻ thanh toán quốc tế.</li>
+<li><b>Báo giá và hóa đơn trong nước</b>, không cần thẻ thanh toán quốc tế.</li>
 <li><b>Triển khai và đào tạo</b>: thiết lập, chuyển dữ liệu, dựng ứng dụng Base, đào tạo nhân viên.</li>
 </ol>
 
