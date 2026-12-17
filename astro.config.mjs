@@ -11,12 +11,21 @@ const samplePaths = ['vi', 'zh', 'en'].flatMap((l) =>
     .map((f) => `${l === 'vi' ? '' : `/${l}`}/insights/${f.replace(/\.md$/, '')}/`),
 );
 
+// Old Vietnamese URLs had a /vi/ prefix (Vietnamese now lives at /): send them to their new address so Google drops the 404s.
+const viPages = ['', 'lark', 'pricing', 'partners', 'company', 'digitalization', 'products', 'insights', 'spark-lib', 'lark-license', 'lark-rollout'];
+const viProducts = ['bi-system', 'data-low-code', 'erp-system', 'evaluation-system', 'fixed-assets', 'hr-system', 'instant-messaging', 'senke-employment', 'terminal-management'];
+const viRedirects = Object.fromEntries([
+  ...viPages.map((p) => [`/vi${p ? `/${p}` : ''}`, `/${p ? `${p}/` : ''}`]),
+  ...viProducts.map((p) => [`/vi/products/${p}`, `/products/${p}/`]),
+]);
+
 // Temporary address until a custom domain is set: change `site` then (canonical, hreflang, sitemap, structured data).
 export default defineConfig({
   site: 'https://sparklarkgroup.com',
+  redirects: viRedirects,
   integrations: [
     sitemap({
-      filter: (page) => !samplePaths.some((p) => page.endsWith(p)),
+      filter: (page) => !samplePaths.some((p) => page.endsWith(p)) && !page.includes('sparklarkgroup.com/vi/'),
       i18n: { defaultLocale: 'vi', locales: { vi: 'vi', zh: 'zh-CN', en: 'en' } },
     }),
   ],
