@@ -399,11 +399,12 @@ export const partnerPage: {
   kicker: { en: 'Lark Platinum Partner', vi: 'Đối tác Platinum của Lark', zh: 'Lark 白金合作伙伴' },
   title: { en: 'Official Lark Platinum Partner in Vietnam', vi: 'Đối tác Platinum chính thức của Lark tại Việt Nam', zh: 'Lark 越南官方白金合作伙伴' },
   sub: {
-    en: 'Spark is an official Lark Platinum Partner. We help your company buy, roll out and get the most from Lark - the all-in-one workspace for chat, meetings, docs, Base and AI.',
-    vi: 'Spark là Đối tác Platinum chính thức của Lark. Chúng tôi đồng hành cùng doanh nghiệp từ mua bản quyền, triển khai đến khai thác tối đa Lark - không gian làm việc tất cả trong một cho nhắn tin, họp, tài liệu, Base và AI.',
-    zh: 'Spark 是 Lark 官方白金合作伙伴，帮助企业完成 Lark 的采购、部署与深度使用-一个集即时沟通、视频会议、云文档、多维表格与 AI 于一体的协作平台。',
+    en: 'Spark is an official Lark Platinum Partner and reseller in Vietnam, listed in Lark\'s partner directory. We help your company buy, roll out and get the most from Lark - the all-in-one workspace for chat, meetings, docs, Base and AI.',
+    vi: 'Spark là Đối tác Platinum, đại lý chính thức của Lark tại Việt Nam, có tên trong danh bạ đối tác của Lark. Chúng tôi đồng hành cùng doanh nghiệp từ mua bản quyền, triển khai đến khai thác tối đa Lark - không gian làm việc tất cả trong một cho nhắn tin, họp, tài liệu, Base và AI.',
+    zh: 'Spark 是 Lark 在越南的官方白金合作伙伴与经销商，已列入 Lark 官方合作伙伴名录，帮助企业完成 Lark 的采购、部署与深度使用-一个集即时沟通、视频会议、云文档、多维表格与 AI 于一体的协作平台。',
   },
   checks: [
+    { en: 'Listed in Lark\'s official partner directory for Vietnam', vi: 'Có tên trong danh bạ đối tác chính thức của Lark tại Việt Nam', zh: '列入 Lark 官方越南合作伙伴名录' },
     { en: 'Official Lark licences at partner pricing', vi: 'Bản quyền Lark chính hãng với giá đối tác', zh: '官方授权 Lark 许可，享合作伙伴价格' },
     { en: 'Rollout, migration and training by a local team', vi: 'Đội ngũ tại Việt Nam triển khai, chuyển đổi dữ liệu và đào tạo', zh: '本地团队负责部署、迁移与培训' },
     { en: 'AI + human support, 24/7', vi: 'Hỗ trợ AI + chuyên viên 24/7', zh: 'AI + 人工 7×24 小时支持' },

@@ -44,7 +44,7 @@ export const seo: Record<string, { title: L; desc: L }> = {
     },
   },
   '/partners': {
-    title: { en: 'Lark Vietnam Partner: official Platinum Partner', vi: 'Đối tác Lark tại Việt Nam: Platinum Partner chính thức', zh: 'Lark 越南官方白金合作伙伴' },
+    title: { en: 'Lark Vietnam Partner: official Platinum Partner', vi: 'Đại lý, đối tác chính thức của Lark tại Việt Nam', zh: 'Lark 越南官方白金合作伙伴' },
     desc: {
       en: 'Spark is an official Lark Platinum Partner in Vietnam: official Lark licences at partner pricing, rollout, data migration and hands-on training for your teams.',
       vi: 'Spark là Đối tác Platinum chính thức của Lark tại Việt Nam: bản quyền Lark chính hãng với giá đối tác, triển khai, chuyển đổi dữ liệu và đào tạo cho đội ngũ.',
