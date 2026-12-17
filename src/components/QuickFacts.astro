@@ -1,0 +1,60 @@
+---
+/**
+ * "Spark at a glance": short, quotable facts for people and search/AI answers (who, tier, where, what, contact).
+ * Only facts stated elsewhere on the site: Platinum tier, Lark partner directory listing, HCMC address, services,
+ * VND quotes + local invoices, founded 2024, tax code, phone, email.
+ */
+import { href, type Lang } from '../i18n';
+import { contact } from '../data/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+type T = { en: string; vi: string; zh: string };
+const L = (x: T) => x[lang];
+const DIR = 'https://www.larksuite.com/en_us/apac-partner-directory';
+
+const title: T = { en: 'Spark at a glance', vi: 'Thông tin nhanh về Spark', zh: 'Spark 简介' };
+const lead: T = {
+  en: `Spark (Spark Lark) is an official Lark Platinum Partner and reseller in Vietnam, based in Ho Chi Minh City. Spark sells official Lark licences with quotes in VND and local invoices, and rolls Lark out with setup, data migration and training in Vietnamese. Phone ${contact.phone}.`,
+  vi: `Spark (Spark Lark) là Đối tác Platinum, đại lý chính thức của Lark tại Việt Nam, trụ sở tại TP. Hồ Chí Minh. Spark cung cấp bản quyền Lark chính hãng với báo giá VNĐ và hóa đơn trong nước, triển khai, chuyển dữ liệu và đào tạo Lark bằng tiếng Việt. Điện thoại ${contact.phone}.`,
+  zh: `Spark（Spark Lark）是 Lark 在越南的官方白金合作伙伴与经销商，总部位于胡志明市。Spark 提供 Lark 正版许可（越南盾报价、本地发票），以及部署、数据迁移和越南语培训。电话 ${contact.phone}。`,
+};
+const rows: [T, string | T, string?][] = [
+  [{ en: 'Company', vi: 'Tên công ty', zh: '公司名称' }, { en: `${contact.legalEn} (Spark Lark)`, vi: `${contact.legalVi} (Spark Lark)`, zh: `${contact.legalEn}（Spark Lark）` }],
+  [{ en: 'Lark partner tier', vi: 'Cấp đối tác Lark', zh: 'Lark 合作伙伴等级' }, { en: 'Platinum Partner, listed in the Lark Partner Directory (Vietnam)', vi: 'Platinum Partner, có tên trong Lark Partner Directory (mục Vietnam)', zh: '白金合作伙伴，已列入 Lark Partner Directory（越南）' }, DIR],
+  [{ en: 'Head office', vi: 'Trụ sở', zh: '办公地址' }, contact.address, contact.maps],
+  [{ en: 'Services', vi: 'Dịch vụ', zh: '服务' }, { en: 'Lark licences, rollout, data migration, training, Lark Base apps', vi: 'Bản quyền Lark, triển khai, chuyển dữ liệu, đào tạo, ứng dụng Lark Base', zh: 'Lark 许可、部署实施、数据迁移、培训、多维表格应用' }],
+  [{ en: 'Buying', vi: 'Mua hàng', zh: '采购' }, { en: 'Annual subscription, quotes in VND, local invoices', vi: 'Đăng ký theo năm, báo giá VNĐ, hóa đơn trong nước', zh: '按年订阅，越南盾报价，本地发票' }, href(lang, '/lark-license')],
+  [{ en: 'Founded', vi: 'Thành lập', zh: '成立' }, contact.founded],
+  [{ en: 'Tax code', vi: 'Mã số thuế', zh: '税号' }, contact.taxCode],
+  [{ en: 'Contact', vi: 'Liên hệ', zh: '联系方式' }, `${contact.phone} · ${contact.email}`, `tel:${contact.phoneIntl}`],
+];
+---
+<div class="qf">
+  <div class="qf-l">
+    <h2 class="h3">{L(title)}</h2>
+    <p>{L(lead)}</p>
+  </div>
+  <dl class="qf-r">
+    {rows.map(([k, v, link]) => {
+      const text = typeof v === 'string' ? v : L(v);
+      return (
+        <div><dt>{L(k)}</dt><dd>{link ? <a href={link} {...(link.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{text}</a> : text}</dd></div>
+      );
+    })}
+  </dl>
+</div>
+
+<style>
+  .qf { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 56px); padding: clamp(24px, 3.5vw, 40px); border-radius: 22px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+  .qf-l .h3 { margin: 0 0 12px; }
+  .qf-l p { margin: 0; color: var(--ink-2); line-height: 1.7; }
+  .qf-r { margin: 0; display: grid; }
+  .qf-r div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .qf-r div:last-child { border-bottom: 0; }
+  .qf-r dt { font-size: 14px; color: var(--muted); }
+  .qf-r dd { margin: 0; font-size: 14.5px; color: var(--ink); }
+  .qf-r a { color: var(--accent); text-decoration: none; }
+  .qf-r a:hover { text-decoration: underline; }
+  @media (max-width: 900px) { .qf { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 520px) { .qf-r div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+</style>

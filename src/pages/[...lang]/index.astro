@@ -4,6 +4,7 @@ import ServiceCards from '../../components/ServiceCards.astro';
 import ProcessSteps from '../../components/ProcessSteps.astro';
 import LatestPosts from '../../components/LatestPosts.astro';
 import Faq from '../../components/Faq.astro';
+import QuickFacts from '../../components/QuickFacts.astro';
 import { t, href, langPaths, type Lang } from '../../i18n';
 import { lark, products, partnerPage as pp, homeCta, homeHero, homeLark as hl, svcIcons, img } from '../../data/content';
 
@@ -127,8 +128,13 @@ const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${Strin
     <div class="wrap"><LatestPosts lang={lang} /></div>
   </section>
 
+  <!-- SPARK AT A GLANCE -->
+  <section class="sec" id="about-spark">
+    <div class="wrap"><QuickFacts lang={lang} /></div>
+  </section>
+
   <!-- FAQ -->
-  <section class="sec">
+  <section class="sec white">
     <div class="wrap"><Faq lang={lang} pick={[3, 4, 5, 2]} more={{ href: href(lang, '/pricing') + '#faq', label: L({ en: 'More questions about Lark plans', vi: 'Xem thêm câu hỏi về gói và bảng giá', zh: '更多套餐与价格问题' }) }} /></div>
   </section>
 
