@@ -1,0 +1,98 @@
+---
+/**
+ * Lark implementation (rollout) service in Vietnam. Reuses ProcessSteps (5 steps), ServiceCards and the FAQ.
+ * No durations or prices are promised: they depend on each project.
+ */
+import '../../styles/landing.css';
+import Layout from '../../layouts/Layout.astro';
+import Faq from '../../components/Faq.astro';
+import ProcessSteps from '../../components/ProcessSteps.astro';
+import { href, langPaths, type Lang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+type T = { en: string; vi: string; zh: string };
+const L = (x: T) => x[lang];
+const off = (n: string) => `/images/site/lark-official/${n}.webp`;
+const ins = (vi: string, en: string, zh: string) => href(lang, `/insights/${L({ vi, en, zh })}`);
+
+const c = {
+  pill: { en: 'Lark Platinum Partner in Vietnam', vi: 'Đối tác Platinum của Lark tại Việt Nam', zh: 'Lark 越南白金合作伙伴' },
+  h1: { en: 'Lark implementation in Vietnam', vi: 'Triển khai Lark tại Việt Nam', zh: '越南 Lark 实施服务' },
+  lead: {
+    en: 'Spark rolls Lark out for businesses in Vietnam: org and permission setup, data migration from the tools you use today, Lark Base apps and automations, and training in Vietnamese until your teams work in Lark every day.',
+    vi: 'Spark triển khai Lark cho doanh nghiệp tại Việt Nam: thiết lập tổ chức và phân quyền, chuyển dữ liệu từ công cụ đang dùng, xây ứng dụng Lark Base và tự động hóa, đào tạo bằng tiếng Việt đến khi đội ngũ làm việc trên Lark mỗi ngày.',
+    zh: 'Spark 为越南企业实施 Lark：配置组织架构与权限，从现有工具迁移数据，搭建多维表格应用与自动化，并提供越南语培训，直到团队每天都在 Lark 上工作。',
+  },
+  checks: [
+    { en: 'A local team in Ho Chi Minh City', vi: 'Đội ngũ tại TP. Hồ Chí Minh', zh: '胡志明市本地团队' },
+    { en: 'Training and guides in Vietnamese', vi: 'Đào tạo và tài liệu hướng dẫn tiếng Việt', zh: '越南语培训与操作指南' },
+    { en: 'AI + human support, 24/7', vi: 'Hỗ trợ AI + chuyên viên 24/7', zh: 'AI + 人工 7×24 小时支持' },
+  ] as T[],
+  cta: { en: 'Book a consultation', vi: 'Đặt lịch tư vấn', zh: '预约咨询' },
+  buy: { en: 'Buy Lark licences', vi: 'Mua bản quyền Lark', zh: '购买 Lark 许可' },
+  incLabel: { en: 'What we set up', vi: 'Spark làm gì', zh: '实施内容' },
+  incTitle: { en: 'What a Lark rollout with Spark covers', vi: 'Một dự án triển khai Lark cùng Spark gồm những gì', zh: 'Spark 的 Lark 实施包含哪些内容' },
+  useLabel: { en: 'Where to start', vi: 'Bắt đầu từ đâu', zh: '从哪里开始' },
+  useTitle: { en: 'Processes companies often move to Lark first', vi: 'Những quy trình doanh nghiệp thường đưa lên Lark đầu tiên', zh: '企业通常最先迁移到 Lark 的流程' },
+};
+
+const inc: [T, T][] = [
+  [{ en: 'Organization and permissions', vi: 'Tổ chức và phân quyền', zh: '组织架构与权限' }, { en: 'Departments, roles, admins and access rules set up to match how your company is organized.', vi: 'Thiết lập phòng ban, vai trò, quản trị viên và quyền truy cập đúng với cơ cấu doanh nghiệp.', zh: '按企业组织方式配置部门、角色、管理员与访问规则。' }],
+  [{ en: 'Data migration', vi: 'Chuyển dữ liệu', zh: '数据迁移' }, { en: 'Spreadsheets, documents and records moved from the tools you use today into Lark.', vi: 'Chuyển bảng tính, tài liệu và dữ liệu từ các công cụ đang dùng sang Lark.', zh: '将现有工具中的表格、文档和数据迁移到 Lark。' }],
+  [{ en: 'Approvals and Lark Base apps', vi: 'Phê duyệt và ứng dụng Lark Base', zh: '审批与多维表格应用' }, { en: 'Approval flows, Base apps, dashboards and automations built around your real processes.', vi: 'Xây luồng phê duyệt, ứng dụng Base, dashboard và tự động hóa theo quy trình thực tế.', zh: '围绕实际流程搭建审批流、Base 应用、仪表盘与自动化。' }],
+  [{ en: 'Integrations', vi: 'Tích hợp hệ thống', zh: '系统集成' }, { en: 'Lark connected with the other systems your company runs, for example through AnyCross.', vi: 'Kết nối Lark với các hệ thống khác doanh nghiệp đang dùng, ví dụ qua AnyCross.', zh: '将 Lark 与企业现有系统连接，例如通过 AnyCross。' }],
+  [{ en: 'Role-based training', vi: 'Đào tạo theo vai trò', zh: '按角色培训' }, { en: 'Hands-on sessions for admins, managers and staff, plus the Spark Library guides in Vietnamese.', vi: 'Đào tạo thực hành cho quản trị viên, quản lý, nhân viên, kèm thư viện hướng dẫn tiếng Việt Spark Library.', zh: '为管理员、管理者和员工提供实操培训，并附越南语 Spark Library 指南。' }],
+  [{ en: 'Ongoing support', vi: 'Hỗ trợ sau triển khai', zh: '上线后支持' }, { en: 'Technical support, new Lark features explained and more processes moved onto Lark over time.', vi: 'Hỗ trợ kỹ thuật, cập nhật tính năng mới và mở rộng thêm quy trình lên Lark.', zh: '技术支持、新功能讲解，并逐步将更多流程迁移到 Lark。' }],
+];
+
+const uses: T[] = [
+  { en: 'Internal chat and announcements', vi: 'Nhắn tin nội bộ và thông báo', zh: '内部沟通与公告' },
+  { en: 'Purchase and payment requests', vi: 'Đề nghị mua hàng, thanh toán', zh: '采购与付款申请' },
+  { en: 'Leave, overtime and HR requests', vi: 'Nghỉ phép, tăng ca, đề nghị nhân sự', zh: '请假、加班与人事申请' },
+  { en: 'Sales and customer tracking in Base', vi: 'Quản lý bán hàng, khách hàng bằng Base', zh: '用 Base 管理销售与客户' },
+  { en: 'Tasks, projects and weekly reports', vi: 'Giao việc, dự án và báo cáo tuần', zh: '任务、项目与周报' },
+  { en: 'Company wiki and onboarding', vi: 'Wiki công ty và đào tạo nhân viên mới', zh: '公司知识库与新人入职' },
+];
+---
+<Layout lang={lang} title={L(c.h1)} description={L(c.lead)}>
+  <section class="lp-hero">
+    <div class="wrap lp-in">
+      <div>
+        <span class="lp-pill"><img src={off('lark-logo')} alt="Lark" width="250" height="73" />{L(c.pill)}</span>
+        <h1 class="display">{L(c.h1)}</h1>
+        <p class="lead">{L(c.lead)}</p>
+        <ul class="lp-checks">{c.checks.map((x) => <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.2l2.7 2.6L14 7.6"/></svg>{L(x)}</li>)}</ul>
+        <div class="cta-row"><a href="#contact" class="btn">{L(c.cta)}</a><a href={href(lang, '/lark-license')} class="btn btn-2">{L(c.buy)}</a></div>
+      </div>
+      <div class="lp-art"><img src={off('base-dashboard')} alt={L({ en: 'A Lark Base dashboard', vi: 'Dashboard trong Lark Base', zh: 'Lark 多维表格仪表盘' })} width="2400" height="1211" fetchpriority="high" /></div>
+    </div>
+  </section>
+
+  <section class="sec white">
+    <div class="wrap">
+      <div class="head"><div><p class="label"><b>01</b>{L(c.incLabel)}</p><h2 class="h2">{L(c.incTitle)}</h2></div></div>
+      <div class="lp-grid">{inc.map(([h, d]) => <div class="lp-card"><h3>{L(h)}</h3><p>{L(d)}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="sec" id="process">
+    <div class="wrap"><ProcessSteps lang={lang} label={`<b>02</b>${L({ en: 'Process', vi: 'Quy trình', zh: '流程' })}`} /></div>
+  </section>
+
+  <section class="sec white">
+    <div class="wrap">
+      <div class="head"><div><p class="label"><b>03</b>{L(c.useLabel)}</p><h2 class="h2">{L(c.useTitle)}</h2></div></div>
+      <div class="lp-grid">{uses.map((u, i) => <div class="lp-card"><span class="num">0{i + 1}</span><h3>{L(u)}</h3></div>)}</div>
+      <div class="lp-links">
+        <a href={href(lang, '/lark-license')}>{L(c.buy)} →</a>
+        <a href={ins('vi-sao-doanh-nghiep-chon-lark', 'why-growing-teams-choose-lark', 'wei-shen-me-xuan-ze-lark')}>{L({ en: 'Why growing companies move to Lark', vi: 'Vì sao doanh nghiệp chuyển sang Lark', zh: '为什么企业转向 Lark' })} →</a>
+        <a href={ins('lark-la-gi', 'what-is-lark', 'lark-shi-shen-me')}>{L({ en: 'What is Lark?', vi: 'Lark là gì?', zh: 'Lark 是什么？' })} →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="wrap"><Faq lang={lang} pick={[4, 5, 6, 3, 7]} /></div>
+  </section>
+</Layout>

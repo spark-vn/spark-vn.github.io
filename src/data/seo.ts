@@ -4,18 +4,18 @@
 type L = { en: string; vi: string; zh: string };
 export const seo: Record<string, { title: L; desc: L }> = {
   '/': {
-    title: { en: 'Lark Platinum Partner: consulting and rollout', vi: 'Đối tác Platinum của Lark: tư vấn, triển khai', zh: 'Lark 白金合作伙伴：咨询·部署·培训' },
+    title: { en: 'Lark Platinum Partner in Vietnam: licences, rollout', vi: 'Đối tác, đại lý Lark tại Việt Nam - Platinum Partner', zh: 'Lark 越南白金合作伙伴：许可采购·部署·培训' },
     desc: {
-      en: 'Spark Lark (Spark Technology) is an official Lark Platinum Partner in Ho Chi Minh City: Lark licences, setup, data migration, training and Lark Base apps.',
-      vi: 'Spark Lark (Công ty TNHH Công nghệ Spark) là Đối tác Platinum của Lark tại TP.HCM: bản quyền Lark, triển khai, chuyển đổi dữ liệu, đào tạo, Lark Base.',
-      zh: 'Spark Lark（Spark 科技有限公司）是位于胡志明市的 Lark 官方白金合作伙伴：Lark 正版许可、部署、数据迁移、培训及多维表格定制。',
+      en: 'Spark Lark (Spark Technology) is an official Lark Platinum Partner and reseller in Vietnam, based in Ho Chi Minh City: Lark licences, rollout, data migration, training and Lark Base.',
+      vi: 'Spark Lark là Đối tác Platinum, đại lý chính thức của Lark tại Việt Nam (TP.HCM): mua bản quyền Lark, báo giá VNĐ, triển khai, chuyển dữ liệu, đào tạo, Lark Base.',
+      zh: 'Spark Lark（Spark 科技有限公司）是 Lark 在越南的官方白金合作伙伴与经销商，位于胡志明市：Lark 正版许可、部署、数据迁移、培训及多维表格定制。',
     },
   },
   '/lark': {
     title: { en: 'What is Lark? All-in-one workspace for business', vi: 'Lark là gì? Nền tảng làm việc hợp nhất', zh: 'Lark 是什么？一体化企业协作平台' },
     desc: {
       en: 'Lark brings chat, meetings, docs, Base, approvals and AI into one platform. Spark is an official Lark Platinum Partner for licensing, rollout and training.',
-      vi: 'Lark gom nhắn tin, họp video, tài liệu, Base, phê duyệt và AI vào một nền tảng. Spark là Đối tác Platinum của Lark: tư vấn bản quyền, triển khai, đào tạo.',
+      vi: 'Lark gom nhắn tin, họp video, tài liệu, Base, phê duyệt và AI vào một nền tảng. Spark là Đối tác Platinum của Lark tại Việt Nam: bản quyền, triển khai, đào tạo.',
       zh: 'Lark 将消息、视频会议、云文档、多维表格、审批与 AI 整合在一个平台。Spark 是 Lark 官方白金合作伙伴，提供采购咨询、部署实施与培训。',
     },
   },
@@ -28,10 +28,10 @@ export const seo: Record<string, { title: L; desc: L }> = {
     },
   },
   '/pricing': {
-    title: { en: 'Lark pricing: Starter, Basic, Pro, Enterprise', vi: 'Bảng giá Lark: Starter, Basic, Pro, Enterprise', zh: 'Lark 价格：Starter、Basic、Pro、Enterprise 套餐对比' },
+    title: { en: 'Lark pricing in Vietnam: Starter, Basic, Pro, Enterprise', vi: 'Bảng giá Lark tại Việt Nam: Starter, Basic, Pro, Enterprise', zh: 'Lark 价格：Starter、Basic、Pro、Enterprise 套餐对比' },
     desc: {
       en: 'Lark list prices per user per month: Starter free, Basic from $6, Pro from $12, Enterprise on quote. Compare plans and buy official Lark licences through Spark.',
-      vi: 'Giá Lark niêm yết theo người dùng/tháng: Starter miễn phí, Basic từ $6, Pro từ $12, Enterprise theo báo giá. So sánh các gói và mua bản quyền Lark qua Spark.',
+      vi: 'Giá Lark niêm yết theo người dùng/tháng: Starter miễn phí, Basic từ $6, Pro từ $12, Enterprise theo báo giá. So sánh các gói, nhận báo giá VNĐ và mua bản quyền Lark qua Spark.',
       zh: 'Lark 官方标价（每用户每月）：Starter 免费，Basic $6 起，Pro $12 起，Enterprise 按需报价。对比各套餐，通过 Spark 采购 Lark 正版许可。',
     },
   },
@@ -44,11 +44,11 @@ export const seo: Record<string, { title: L; desc: L }> = {
     },
   },
   '/partners': {
-    title: { en: 'Official Lark Platinum Partner', vi: 'Đối tác Platinum chính thức của Lark', zh: 'Lark 官方白金合作伙伴' },
+    title: { en: 'Lark Vietnam Partner: official Platinum Partner', vi: 'Đối tác Lark tại Việt Nam: Platinum Partner chính thức', zh: 'Lark 越南官方白金合作伙伴' },
     desc: {
-      en: 'Spark is an official Lark Platinum Partner: official Lark licences at partner pricing, rollout, data migration and hands-on training for your teams.',
-      vi: 'Spark là Đối tác Platinum chính thức của Lark: bản quyền Lark chính hãng với giá đối tác, triển khai, chuyển đổi dữ liệu và đào tạo thực hành cho đội ngũ.',
-      zh: 'Spark 是 Lark 官方白金合作伙伴：以合作伙伴价格提供 Lark 正版许可，并负责部署实施、数据迁移和团队实操培训。',
+      en: 'Spark is an official Lark Platinum Partner in Vietnam: official Lark licences at partner pricing, rollout, data migration and hands-on training for your teams.',
+      vi: 'Spark là Đối tác Platinum chính thức của Lark tại Việt Nam: bản quyền Lark chính hãng với giá đối tác, triển khai, chuyển đổi dữ liệu và đào tạo cho đội ngũ.',
+      zh: 'Spark 是 Lark 在越南的官方白金合作伙伴：以合作伙伴价格提供 Lark 正版许可，并负责部署实施、数据迁移和团队实操培训。',
     },
   },
   '/digitalization': {
@@ -73,6 +73,22 @@ export const seo: Record<string, { title: L; desc: L }> = {
       en: 'Articles on Lark, Dola Work, Lark Base and rollout experience from the Spark team, an official Lark Platinum Partner.',
       vi: 'Bài viết về Lark, Dola Work, Lark Base và kinh nghiệm triển khai từ đội ngũ Spark, Đối tác Platinum chính thức của Lark.',
       zh: '来自 Lark 官方白金合作伙伴 Spark 团队的文章：Lark、Dola Work、多维表格与实施经验。',
+    },
+  },
+  '/lark-license': {
+    title: { en: 'Buy Lark licences in Vietnam: VND quotes, invoices', vi: 'Mua bản quyền Lark tại Việt Nam: báo giá VNĐ, hóa đơn', zh: '在越南购买 Lark 正版许可：越南盾报价与发票' },
+    desc: {
+      en: 'Buy official Lark licences in Vietnam through Spark, a Lark Platinum Partner: plan advice, quotes in VND, local invoices and no international card needed.',
+      vi: 'Mua bản quyền Lark chính hãng tại Việt Nam qua Spark, Đối tác Platinum của Lark: tư vấn chọn gói, báo giá VNĐ, hóa đơn trong nước, không cần thẻ quốc tế.',
+      zh: '通过 Lark 白金合作伙伴 Spark 在越南购买 Lark 正版许可：套餐建议、越南盾报价、本地发票，无需国际信用卡。',
+    },
+  },
+  '/lark-rollout': {
+    title: { en: 'Lark implementation in Vietnam: setup and training', vi: 'Triển khai Lark tại Việt Nam: thiết lập, chuyển dữ liệu, đào tạo', zh: '越南 Lark 实施：配置、迁移与培训' },
+    desc: {
+      en: 'Lark implementation in Vietnam by Spark, a Lark Platinum Partner: discovery, org and permission setup, data migration, Lark Base apps and training in Vietnamese.',
+      vi: 'Dịch vụ triển khai Lark tại Việt Nam của Spark, Đối tác Platinum của Lark: khảo sát, thiết lập tổ chức và phân quyền, chuyển dữ liệu, ứng dụng Lark Base, đào tạo.',
+      zh: 'Lark 白金合作伙伴 Spark 在越南提供 Lark 实施服务：调研、组织与权限配置、数据迁移、多维表格应用搭建及培训。',
     },
   },
 };

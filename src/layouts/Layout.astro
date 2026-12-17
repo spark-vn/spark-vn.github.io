@@ -49,6 +49,8 @@ const short: Record<Lang, string[]> = {
 };
 const business = [
   { title: 'Lark', sub: 'Lark Platinum Partner for consulting, rollout and training', path: '/lark', icon: '/images/icon-lark.png' },
+  { title: 'Buy Lark licences', sub: 'Official licences, VND quotes and local invoices', path: '/lark-license', icon: '/images/icon-lark.png' },
+  { title: 'Lark rollout', sub: 'Setup, data migration and training', path: '/lark-rollout', icon: '/images/icon-lark.png' },
   { title: 'Enterprise Digitalization', sub: 'One-stop digital transformation solutions', path: '/digitalization', icon: img('digitalization', 'advantages_icon') },
 ];
 const nav = [
@@ -78,13 +80,13 @@ const orgLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
   '@id': new URL('/#organization', site).toString(),
-  name: 'Spark',
+  name: 'Spark Lark',
   legalName: contact.legalEn,
-  alternateName: ['Spark Lark', 'SparkLark', 'Spark Lark Group', 'Spark Technology', contact.legalVi],
+  alternateName: ['Spark', 'SparkLark', 'Spark Lark Group', 'Spark Technology', contact.legalVi],
   url: new URL('/', site).toString(),
   logo: new URL('/images/spark-logo.png', site).toString(),
   image: new URL('/images/og.png', site).toString(),
-  description: 'Spark is an official Lark Platinum Partner: Lark licensing, rollout, data migration, training and custom Lark Base solutions for businesses.',
+  description: 'Spark Lark is an official Lark Platinum Partner and reseller in Vietnam: Lark licensing, rollout, data migration, training and custom Lark Base solutions for businesses.',
   foundingDate: contact.founded,
   taxID: contact.taxCode,
   telephone: contact.phoneIntl,
@@ -92,7 +94,8 @@ const orgLd = {
   address: { '@type': 'PostalAddress', streetAddress: 'Tầng 1, Số 140 Đường B2', addressLocality: 'Phường An Khánh', addressRegion: 'Thành phố Hồ Chí Minh', addressCountry: 'VN' },
   hasMap: contact.maps,
   openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '17:00' }],
-  areaServed: 'VN',
+  areaServed: { '@type': 'Country', name: 'Vietnam' },
+  knowsAbout: ['Lark', 'Lark Suite', 'Lark Base', 'Lark licences', 'Lark implementation'],
   sameAs: [contact.linkedin, contact.facebook, contact.tiktok],
   contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', telephone: contact.phoneIntl, email: contact.email }],
 };

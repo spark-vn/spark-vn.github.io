@@ -6,8 +6,8 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const L = (x: { en: string; vi: string; zh: string }) => x[lang];
 const go: Record<string, { to: string; ext?: boolean; label: { en: string; vi: string; zh: string } }> = {
-  licence: { to: href(lang, '/pricing'), label: { en: 'See plans & pricing', vi: 'Xem bảng giá', zh: '查看价格' } },
-  rollout: { to: href(lang, '/lark') + '#process', label: { en: 'Rollout process', vi: 'Xem quy trình', zh: '实施流程' } },
+  licence: { to: href(lang, '/lark-license'), label: { en: 'Buy Lark licences', vi: 'Mua bản quyền Lark', zh: '购买 Lark 许可' } },
+  rollout: { to: href(lang, '/lark-rollout'), label: { en: 'Lark rollout', vi: 'Triển khai Lark', zh: 'Lark 实施' } },
   training: { to: href('vi', '/spark-lib'), label: { en: 'Open Spark Library', vi: 'Mở Spark Library', zh: '打开 Spark Library' } },
   solutions: { to: href(lang, '/products'), label: { en: 'See solutions', vi: 'Xem giải pháp', zh: '查看方案' } },
 };

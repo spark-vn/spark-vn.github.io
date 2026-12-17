@@ -1,0 +1,25 @@
+/* Shared styles for the /lark-license and /lark-rollout landing pages. */
+.lp-hero { padding-block: clamp(48px, 7vw, 96px) clamp(40px, 6vw, 72px); background: radial-gradient(60% 80% at 85% 30%, #dfe8ff 0%, transparent 70%), var(--bg); }
+.lp-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+.lp-hero .display { font-size: clamp(32px, 4vw, 50px); margin: 18px 0 16px; }
+.lp-pill { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 12px; background: var(--paper); box-shadow: 0 0 0 1px var(--line); font-size: 14px; color: var(--ink-2); }
+.lp-pill img { height: 20px; width: auto; }
+.lp-checks { list-style: none; padding: 0; margin: 20px 0 26px; display: grid; gap: 10px; }
+.lp-checks li { display: flex; align-items: center; gap: 10px; font-size: 16px; color: var(--ink-2); }
+.lp-checks svg { width: 20px; height: 20px; flex: none; fill: var(--sky); stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.lp-art { border-radius: 24px; overflow: hidden; box-shadow: 0 0 0 1px #fff, 0 50px 90px -50px rgb(40 50 160 / .55); }
+.lp-art img { display: block; width: 100%; height: auto; }
+.lp-grid { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 14px; }
+.lp-card { display: grid; align-content: start; gap: 8px; padding: 24px; border-radius: 18px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+.lp-card h3 { margin: 0; font-size: 18px; }
+.lp-card p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.6; }
+.lp-card .num { font: 600 13px/1 var(--font); color: var(--accent); letter-spacing: .04em; }
+.lp-price { font: 700 30px/1.1 var(--font-d, inherit); color: var(--ink); }
+.lp-price small { font-size: 14px; font-weight: 400; color: var(--muted); }
+.lp-card.hot { box-shadow: inset 0 0 0 2px var(--accent); }
+.lp-note { margin: 16px 0 0; font-size: 14px; color: var(--muted); }
+.lp-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.lp-links a { padding: 8px 14px; border-radius: 999px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); font-size: 14px; color: var(--ink-2); text-decoration: none; }
+.lp-links a:hover { color: var(--accent); }
+@media (max-width: 1000px) { .lp-in { grid-template-columns: minmax(0, 1fr); } .lp-grid { --cols: 2 !important; } }
+@media (max-width: 600px) { .lp-grid { --cols: 1 !important; } }

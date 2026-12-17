@@ -3,6 +3,11 @@
 // Why each one is here: the table's text had a wrong meaning, lost separators where a line break used to be,
 // a typo (e.g. "IS0"), or a stray character.
 export const fixes: Record<string, { vi?: string; zh?: string }> = {
+  // ── Lark licence and rollout pages (added 2026-12-17)
+  'Buy Lark licences': { vi: 'Mua bản quyền Lark', zh: '购买 Lark 许可' },
+  'Official licences, VND quotes and local invoices': { vi: 'Bản quyền chính hãng, báo giá VNĐ, hóa đơn trong nước', zh: '正版许可、越南盾报价与本地发票' },
+  'Lark rollout': { vi: 'Triển khai Lark', zh: 'Lark 实施' },
+  'Setup, data migration and training': { vi: 'Thiết lập, chuyển dữ liệu và đào tạo', zh: '配置、数据迁移与培训' },
   // ── wrong or weakened meaning (VI)
   'Intelligent Empowerment · Renew Everything': { vi: 'Số hóa thông minh · Đổi mới toàn diện' },
   'Your business success starts here.': { vi: 'Thành công của doanh nghiệp bạn bắt đầu từ đây.' },
