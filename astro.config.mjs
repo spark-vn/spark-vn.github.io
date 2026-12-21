@@ -17,6 +17,11 @@ const viProducts = ['bi-system', 'data-low-code', 'erp-system', 'evaluation-syst
 const viRedirects = Object.fromEntries([
   ...viPages.map((p) => [`/vi${p ? `/${p}` : ''}`, `/${p ? `${p}/` : ''}`]),
   ...viProducts.map((p) => [`/vi/products/${p}`, `/products/${p}/`]),
+  // English-only article slugs opened without the /en/ prefix: send them to the English article.
+  ...readdirSync('./src/content/insights/en')
+    .map((f) => f.replace(/\.md$/, ''))
+    .filter((s) => !readdirSync('./src/content/insights/vi').includes(`${s}.md`))
+    .map((s) => [`/insights/${s}`, `/en/insights/${s}/`]),
 ]);
 
 // Temporary address until a custom domain is set: change `site` then (canonical, hreflang, sitemap, structured data).
