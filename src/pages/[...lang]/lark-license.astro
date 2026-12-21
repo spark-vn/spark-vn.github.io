@@ -39,7 +39,16 @@ const c = {
   stepsLabel: { en: 'How to buy', vi: 'Cách mua', zh: '购买流程' },
   stepsTitle: { en: 'Four steps to buy Lark through Spark', vi: 'Bốn bước mua bản quyền Lark qua Spark', zh: '通过 Spark 购买 Lark 的四个步骤' },
   readLabel: { en: 'Read more', vi: 'Đọc thêm', zh: '延伸阅读' },
+  fitLabel: { en: 'Which plan', vi: 'Chọn gói', zh: '如何选择' },
+  fitTitle: { en: 'Which Lark plan to buy in Vietnam', vi: 'Mua Lark Việt Nam: chọn gói nào cho doanh nghiệp', zh: '在越南购买 Lark：如何选择套餐' },
 };
+
+const fit: [T, T][] = [
+  [{ en: 'Starter: try Lark first', vi: 'Starter: dùng thử trước', zh: 'Starter：先试用' }, { en: 'For teams of up to 20 people who want to try chat, meetings, Docs and Base before paying.', vi: 'Cho đội ngũ tối đa 20 người muốn dùng thử nhắn tin, họp, tài liệu và Base trước khi trả phí.', zh: '适合最多 20 人、希望付费前先试用消息、会议、文档和多维表格的团队。' }],
+  [{ en: 'Basic: chat and documents', vi: 'Basic: nhắn tin và tài liệu', zh: 'Basic：消息与文档' }, { en: 'For companies that mainly need messaging, shared documents and storage for up to 500 users.', vi: 'Cho doanh nghiệp chủ yếu cần nhắn tin, tài liệu chung và lưu trữ, tối đa 500 người dùng.', zh: '适合主要需要消息、共享文档和存储的企业，最多 500 人。' }],
+  [{ en: 'Pro: processes and automation', vi: 'Pro: quy trình và tự động hóa', zh: 'Pro：流程与自动化' }, { en: 'For companies that run approvals, Base apps and automations, with large meetings and advanced permissions.', vi: 'Cho doanh nghiệp chạy phê duyệt, ứng dụng Base và tự động hóa, cần họp đông người và phân quyền nâng cao.', zh: '适合运行审批、Base 应用与自动化，需要大型会议和高级权限的企业。' }],
+  [{ en: 'Enterprise: large organizations', vi: 'Enterprise: doanh nghiệp lớn', zh: 'Enterprise：大型组织' }, { en: 'For organizations with more than 500 users or that need SSO, advanced security and compliance.', vi: 'Cho tổ chức trên 500 người dùng hoặc cần SSO, bảo mật và tuân thủ nâng cao.', zh: '适合超过 500 人或需要 SSO、高级安全与合规的组织。' }],
+];
 
 const plans = [
   { n: 'Starter', p: { en: 'Free', vi: 'Miễn phí', zh: '免费' }, d: { en: 'Up to 20 users, 100 GB storage, 1-on-1 meetings.', vi: 'Tối đa 20 người, 100 GB lưu trữ, họp 1-1.', zh: '最多 20 人，100 GB 存储，1 对 1 会议。' } },
@@ -93,14 +102,21 @@ const steps: [T, T][] = [
 
   <section class="sec">
     <div class="wrap">
-      <div class="head"><div><p class="label"><b>02</b>{L(c.whyLabel)}</p><h2 class="h2">{L(c.whyTitle)}</h2></div></div>
-      <div class="lp-grid">{why.map(([h, d]) => <div class="lp-card"><h3>{L(h)}</h3><p>{L(d)}</p></div>)}</div>
+      <div class="head"><div><p class="label"><b>02</b>{L(c.fitLabel)}</p><h2 class="h2">{L(c.fitTitle)}</h2></div></div>
+      <div class="lp-grid" style="--cols:4">{fit.map(([h, d]) => <div class="lp-card"><h3>{L(h)}</h3><p>{L(d)}</p></div>)}</div>
     </div>
   </section>
 
   <section class="sec white">
     <div class="wrap">
-      <div class="head"><div><p class="label"><b>03</b>{L(c.stepsLabel)}</p><h2 class="h2">{L(c.stepsTitle)}</h2></div></div>
+      <div class="head"><div><p class="label"><b>03</b>{L(c.whyLabel)}</p><h2 class="h2">{L(c.whyTitle)}</h2></div></div>
+      <div class="lp-grid">{why.map(([h, d]) => <div class="lp-card"><h3>{L(h)}</h3><p>{L(d)}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="head"><div><p class="label"><b>04</b>{L(c.stepsLabel)}</p><h2 class="h2">{L(c.stepsTitle)}</h2></div></div>
       <div class="lp-grid" style="--cols:4">{steps.map(([h, d], i) => <div class="lp-card"><span class="num">0{i + 1}</span><h3>{L(h)}</h3><p>{L(d)}</p></div>)}</div>
       <div class="lp-links">
         <a href={href(lang, '/lark-rollout')}>{L({ en: 'Lark rollout service', vi: 'Dịch vụ triển khai Lark', zh: 'Lark 实施服务' })} →</a>
@@ -110,7 +126,7 @@ const steps: [T, T][] = [
     </div>
   </section>
 
-  <section class="sec" id="faq">
-    <div class="wrap"><Faq lang={lang} pick={[0, 1, 2, 3, 7]} /></div>
+  <section class="sec white" id="faq">
+    <div class="wrap"><Faq lang={lang} pick={[8, 0, 1, 2, 3, 10, 7]} /></div>
   </section>
 </Layout>

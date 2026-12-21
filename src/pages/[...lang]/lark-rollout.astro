@@ -35,7 +35,26 @@ const c = {
   incTitle: { en: 'What a Lark rollout with Spark covers', vi: 'Một dự án triển khai Lark cùng Spark gồm những gì', zh: 'Spark 的 Lark 实施包含哪些内容' },
   useLabel: { en: 'Where to start', vi: 'Bắt đầu từ đâu', zh: '从哪里开始' },
   useTitle: { en: 'Processes companies often move to Lark first', vi: 'Những quy trình doanh nghiệp thường đưa lên Lark đầu tiên', zh: '企业通常最先迁移到 Lark 的流程' },
+  sizeLabel: { en: 'By company size', vi: 'Theo quy mô', zh: '按企业规模' },
+  sizeTitle: { en: 'How a Lark rollout differs by company size', vi: 'Triển khai Lark Việt Nam theo quy mô doanh nghiệp', zh: '不同规模企业的 Lark 实施重点' },
+  sizeSub: { en: 'Every rollout starts from the same steps, but the scope depends on headcount, branches and how many processes you move to Lark.', vi: 'Mọi dự án đều đi qua cùng các bước, nhưng phạm vi phụ thuộc số người dùng, số chi nhánh và số quy trình đưa lên Lark.', zh: '所有项目都遵循相同步骤，但范围取决于人数、分支机构数量以及迁移到 Lark 的流程数量。' },
+  prepLabel: { en: 'Before you start', vi: 'Chuẩn bị', zh: '准备工作' },
+  prepTitle: { en: 'What to prepare before a Lark rollout', vi: 'Doanh nghiệp cần chuẩn bị gì trước khi triển khai Lark', zh: '实施 Lark 前企业需要准备什么' },
 };
+
+const sizes: [T, T][] = [
+  [{ en: 'Small teams', vi: 'Đội ngũ nhỏ', zh: '小型团队' }, { en: 'Chat, calendar, meetings, Docs and a few simple Base tables. Many teams start on the free Starter plan (up to 20 users) and upgrade when they need more.', vi: 'Nhắn tin, lịch, họp trực tuyến, tài liệu và vài bảng Base đơn giản. Nhiều đội ngũ bắt đầu với gói Starter miễn phí (tối đa 20 người) rồi nâng cấp khi cần.', zh: '消息、日历、会议、文档以及几张简单的多维表格。许多团队先使用免费的 Starter 版（最多 20 人），需要时再升级。' }],
+  [{ en: 'Growing companies', vi: 'Doanh nghiệp đang phát triển', zh: '成长型企业' }, { en: 'Departments and permissions, approval flows for purchasing, payments and HR, Base apps for sales or operations, and dashboards for managers.', vi: 'Phòng ban và phân quyền, luồng phê duyệt mua hàng, thanh toán, nhân sự, ứng dụng Base cho bán hàng hoặc vận hành và dashboard cho quản lý.', zh: '部门与权限、采购/付款/人事审批流、用于销售或运营的 Base 应用，以及管理层仪表盘。' }],
+  [{ en: 'Large and multi-branch companies', vi: 'Doanh nghiệp lớn, nhiều chi nhánh', zh: '大型及多分支企业' }, { en: 'Multi-level permissions across branches, integration with the systems you already run, data migration in phases and training by department.', vi: 'Phân quyền nhiều cấp theo chi nhánh, tích hợp với hệ thống đang dùng, chuyển dữ liệu theo từng giai đoạn và đào tạo theo phòng ban.', zh: '跨分支机构的多级权限、与现有系统集成、分阶段迁移数据以及按部门培训。' }],
+];
+
+const prep: [T, T][] = [
+  [{ en: 'Your org chart', vi: 'Sơ đồ tổ chức', zh: '组织架构' }, { en: 'Departments, managers and the list of people who will use Lark.', vi: 'Phòng ban, người quản lý và danh sách người sẽ dùng Lark.', zh: '部门、负责人以及将使用 Lark 的人员名单。' }],
+  [{ en: 'Processes to start with', vi: 'Quy trình ưu tiên', zh: '优先流程' }, { en: 'One or two processes that cause the most friction today, such as approvals or reporting.', vi: 'Một hai quy trình đang tốn thời gian nhất, ví dụ phê duyệt hoặc báo cáo.', zh: '目前最耗时的一两个流程，例如审批或报表。' }],
+  [{ en: 'Current data', vi: 'Dữ liệu hiện có', zh: '现有数据' }, { en: 'Where your data lives today: spreadsheets, shared drives, other software.', vi: 'Dữ liệu đang nằm ở đâu: file Excel, Google Sheets, ổ chia sẻ hay phần mềm khác.', zh: '数据目前存放在哪里：Excel、共享盘或其他软件。' }],
+  [{ en: 'A project owner', vi: 'Người phụ trách', zh: '项目负责人' }, { en: 'Someone on your side who decides on processes and coordinates with Spark.', vi: 'Một người phía doanh nghiệp quyết định quy trình và phối hợp với Spark.', zh: '企业方负责决定流程并与 Spark 协调的人员。' }],
+];
+
 
 const inc: [T, T][] = [
   [{ en: 'Organization and permissions', vi: 'Tổ chức và phân quyền', zh: '组织架构与权限' }, { en: 'Departments, roles, admins and access rules set up to match how your company is organized.', vi: 'Thiết lập phòng ban, vai trò, quản trị viên và quyền truy cập đúng với cơ cấu doanh nghiệp.', zh: '按企业组织方式配置部门、角色、管理员与访问规则。' }],
@@ -76,13 +95,27 @@ const uses: T[] = [
     </div>
   </section>
 
-  <section class="sec" id="process">
-    <div class="wrap"><ProcessSteps lang={lang} label={`<b>02</b>${L({ en: 'Process', vi: 'Quy trình', zh: '流程' })}`} /></div>
+  <section class="sec">
+    <div class="wrap">
+      <div class="head"><div><p class="label"><b>02</b>{L(c.sizeLabel)}</p><h2 class="h2">{L(c.sizeTitle)}</h2><p class="lead">{L(c.sizeSub)}</p></div></div>
+      <div class="lp-grid">{sizes.map(([h, d]) => <div class="lp-card"><h3>{L(h)}</h3><p>{L(d)}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="sec white" id="process">
+    <div class="wrap"><ProcessSteps lang={lang} label={`<b>03</b>${L({ en: 'Process', vi: 'Quy trình', zh: '流程' })}`} /></div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="head"><div><p class="label"><b>04</b>{L(c.prepLabel)}</p><h2 class="h2">{L(c.prepTitle)}</h2></div></div>
+      <div class="lp-grid" style="--cols:4">{prep.map(([h, d], i) => <div class="lp-card"><span class="num">0{i + 1}</span><h3>{L(h)}</h3><p>{L(d)}</p></div>)}</div>
+    </div>
   </section>
 
   <section class="sec white">
     <div class="wrap">
-      <div class="head"><div><p class="label"><b>03</b>{L(c.useLabel)}</p><h2 class="h2">{L(c.useTitle)}</h2></div></div>
+      <div class="head"><div><p class="label"><b>05</b>{L(c.useLabel)}</p><h2 class="h2">{L(c.useTitle)}</h2></div></div>
       <div class="lp-grid">{uses.map((u, i) => <div class="lp-card"><span class="num">0{i + 1}</span><h3>{L(u)}</h3></div>)}</div>
       <div class="lp-links">
         <a href={href(lang, '/lark-license')}>{L(c.buy)} →</a>
@@ -93,6 +126,6 @@ const uses: T[] = [
   </section>
 
   <section class="sec" id="faq">
-    <div class="wrap"><Faq lang={lang} pick={[8, 4, 5, 6, 7]} /></div>
+    <div class="wrap"><Faq lang={lang} pick={[8, 5, 9, 4, 6, 7]} /></div>
   </section>
 </Layout>
