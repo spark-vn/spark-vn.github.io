@@ -470,16 +470,6 @@
    "channels": [],
    "docs": [
     {
-     "title": "Hướng dẫn thiết lập Lark cho Admin",
-     "desc": "Từ tạo tổ chức, cấu hình Admin Console, phân quyền quản trị viên đến thiết lập bảo mật cơ bản.",
-     "level": "Trung cấp",
-     "lang": "VI",
-     "minutes": 20,
-     "kind": "docx",
-     "url": "https://y0z8ee0s0xq.feishu.cn/docx/N1n2dYNQAo1QGHxCkWQcE8MHnCc",
-     "created": "2026-09-15"
-    },
-    {
      "title": "Lark Admin Console",
      "desc": "Tài liệu dài nhất trong thư viện. Các loại quản trị viên, dựng phòng ban và mời thành viên, tạo vai trò quản trị, bảo mật, tuân thủ, tuỳ chỉnh thương hiệu và bộ báo cáo sử dụng.",
      "level": "Nâng cao",

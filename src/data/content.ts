@@ -15,7 +15,8 @@ export const contact = {
   tiktok: 'https://www.tiktok.com/@sparktech.larkpartner',
   linkedin: 'https://www.linkedin.com/company/sparktech-lark-platinum-partner/',
   facebook: 'https://www.facebook.com/sparktechnology.vn',
-  maps: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('140 Đường B2, Phường An Khánh, Thành phố Hồ Chí Minh, Việt Nam'),
+  // Google Business profile of Spark Technology (cid 0xa47e30554949c6be).
+  maps: 'https://maps.app.goo.gl/Pvv6QmbFv9dFTVAJ6',
   site: 'https://sparklarkgroup.com',
   form: 'https://y0z8ee0s0xq.feishu.cn/share/base/form/shrcnEXTYQjgQoMVqieukEACXKc',
   // Lark Base workflow "Webhook": adds a row to table "Yêu cầu tư vấn" (Spark Lark客户跟进看板).

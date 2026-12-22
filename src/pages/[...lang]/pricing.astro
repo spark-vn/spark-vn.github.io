@@ -1,7 +1,7 @@
 ---
 /**
  * Lark plans & pricing. Figures copied from Lark's official page https://www.larksuite.com/en_us/plans
- * (checked 11/12/2026, USD, excl. tax). Update here if Lark changes its list prices.
+ * (checked 22/12/2026, USD, excl. tax). Update here if Lark changes its list prices.
  */
 import LatestPosts from '../../components/LatestPosts.astro';
 import PriceCalc from '../../components/PriceCalc.astro';
@@ -9,12 +9,12 @@ import Layout from '../../layouts/Layout.astro';
 import ProcessSteps from '../../components/ProcessSteps.astro';
 import Faq from '../../components/Faq.astro';
 import { langPaths, type Lang } from '../../i18n';
+import { GROUPS, VALUES, OPEN_GROUPS } from '../../data/lark-plans';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 type T = { en: string; vi: string; zh: string };
 const L = (x: T) => x[lang];
-const same = (s: string): T => ({ en: s, vi: s, zh: s });
 const SIGNUP = 'https://www.larksuite.com/global/register';
 
 const c = {
@@ -53,8 +53,10 @@ const plans: Plan[] = [
       { en: '100 GB storage', vi: '100 GB lưu trữ', zh: '100 GB 存储' },
       { en: '1-on-1 video meetings', vi: 'Họp video 1-1', zh: '1 对 1 视频会议' },
       { en: '18 months message history', vi: 'Lưu tin nhắn 18 tháng', zh: '消息记录保存 18 个月' },
+      { en: 'Unlimited real-time translation', vi: 'Dịch thời gian thực không giới hạn', zh: '不限量实时翻译' },
       { en: '1,000 automations / month', vi: '1.000 lượt tự động hóa / tháng', zh: '每月 1,000 次自动化' },
       { en: '2,000 rows / table', vi: '2.000 dòng / bảng', zh: '每表 2,000 行' },
+      { en: 'Limited trial of Base AI', vi: 'Dùng thử Base AI giới hạn', zh: 'Base AI 有限试用' },
     ],
   },
   {
@@ -65,8 +67,10 @@ const plans: Plan[] = [
       { en: '5 TB storage', vi: '5 TB lưu trữ', zh: '5 TB 存储' },
       { en: '1-on-1 video meetings', vi: 'Họp video 1-1', zh: '1 对 1 视频会议' },
       { en: 'Unlimited message history', vi: 'Lưu tin nhắn không giới hạn', zh: '消息记录永久保存' },
+      { en: 'Unlimited real-time translation', vi: 'Dịch thời gian thực không giới hạn', zh: '不限量实时翻译' },
       { en: '1,000 automations / month', vi: '1.000 lượt tự động hóa / tháng', zh: '每月 1,000 次自动化' },
       { en: '2,000 rows / table', vi: '2.000 dòng / bảng', zh: '每表 2,000 行' },
+      { en: 'Expanded trial of Base AI', vi: 'Dùng thử Base AI mở rộng', zh: 'Base AI 扩展试用' },
     ],
   },
   {
@@ -76,10 +80,14 @@ const plans: Plan[] = [
       { en: 'Up to 500 users', vi: 'Tối đa 500 người dùng', zh: '最多 500 人' },
       { en: '15 TB storage', vi: '15 TB lưu trữ', zh: '15 TB 存储' },
       { en: '500-participant video meetings', vi: 'Họp video đến 500 người', zh: '500 人视频会议' },
+      { en: 'Unlimited message history', vi: 'Lưu tin nhắn không giới hạn', zh: '消息记录永久保存' },
+      { en: 'Unlimited real-time translation', vi: 'Dịch thời gian thực không giới hạn', zh: '不限量实时翻译' },
       { en: '50,000 automations / month', vi: '50.000 lượt tự động hóa / tháng', zh: '每月 50,000 次自动化' },
       { en: '20,000 rows / table', vi: '20.000 dòng / bảng', zh: '每表 20,000 行' },
+      { en: 'Expanded trial of Base AI', vi: 'Dùng thử Base AI mở rộng', zh: 'Base AI 扩展试用' },
       { en: 'Base advanced permissions', vi: 'Phân quyền nâng cao trong Base', zh: 'Base 高级权限' },
-      { en: 'Security & organizational controls', vi: 'Kiểm soát bảo mật và tổ chức', zh: '安全与组织管控' },
+      { en: 'Frontline solution compatible', vi: 'Hỗ trợ giải pháp cho nhân viên tuyến đầu', zh: '支持一线员工方案' },
+      { en: 'Communication and collaboration permissions', vi: 'Phân quyền liên lạc và cộng tác', zh: '沟通与协作权限' },
     ],
   },
   {
@@ -87,42 +95,23 @@ const plans: Plan[] = [
     desc: { en: 'For large companies with advanced security and organizational needs', vi: 'Cho doanh nghiệp lớn cần bảo mật và quản trị tổ chức nâng cao', zh: '适合有高级安全与组织管理需求的大型企业' },
     feats: [
       { en: 'Unlimited users', vi: 'Không giới hạn người dùng', zh: '人数不限' },
-      { en: '15 TB + 30 GB per user', vi: '15 TB + 30 GB mỗi người dùng', zh: '15 TB + 每人 30 GB' },
+      { en: '15 TB storage + 30 GB / user', vi: '15 TB lưu trữ + 30 GB mỗi người dùng', zh: '15 TB 存储 + 每人 30 GB' },
       { en: '500-participant video meetings', vi: 'Họp video đến 500 người', zh: '500 人视频会议' },
+      { en: 'Unlimited message history', vi: 'Lưu tin nhắn không giới hạn', zh: '消息记录永久保存' },
+      { en: 'Unlimited real-time translation', vi: 'Dịch thời gian thực không giới hạn', zh: '不限量实时翻译' },
       { en: '500,000 automations / month', vi: '500.000 lượt tự động hóa / tháng', zh: '每月 500,000 次自动化' },
       { en: '50,000 rows / table', vi: '50.000 dòng / bảng', zh: '每表 50,000 行' },
+      { en: 'Expanded trial of Base AI', vi: 'Dùng thử Base AI mở rộng', zh: 'Base AI 扩展试用' },
+      { en: 'Base advanced permissions', vi: 'Phân quyền nâng cao trong Base', zh: 'Base 高级权限' },
+      { en: 'Frontline solution compatible', vi: 'Hỗ trợ giải pháp cho nhân viên tuyến đầu', zh: '支持一线员工方案' },
+      { en: 'Communication and collaboration permissions', vi: 'Phân quyền liên lạc và cộng tác', zh: '沟通与协作权限' },
       { en: 'Single sign-on (SSO)', vi: 'Đăng nhập một lần (SSO)', zh: '单点登录 (SSO)' },
-      { en: 'Advanced security & compliance', vi: 'Bảo mật và tuân thủ nâng cao', zh: '高级安全与合规' },
+      { en: 'Advanced security & compliance controls', vi: 'Kiểm soát bảo mật và tuân thủ nâng cao', zh: '高级安全与合规管控' },
     ],
   },
 ];
 
-const Y = '✓';
-const rows: { g?: T; k?: T; v?: (T | string)[] }[] = [
-  { g: { en: 'Users & storage', vi: 'Người dùng & lưu trữ', zh: '用户与存储' } },
-  { k: { en: 'Maximum users', vi: 'Số người dùng tối đa', zh: '最大用户数' }, v: ['20', '500', '500', { en: 'Unlimited', vi: 'Không giới hạn', zh: '不限' }] },
-  { k: { en: 'Storage', vi: 'Dung lượng lưu trữ', zh: '存储空间' }, v: ['100 GB', '5 TB', '15 TB', { en: '15 TB + 30 GB / user', vi: '15 TB + 30 GB / người', zh: '15 TB + 每人 30 GB' }] },
-  { k: { en: 'Max upload size per file', vi: 'Dung lượng tối đa mỗi file', zh: '单文件上传上限' }, v: ['250 MB', '250 MB', '50 GB', '100 GB'] },
-  { g: same('Messenger') },
-  { k: { en: 'Message translation', vi: 'Dịch tin nhắn', zh: '消息翻译' }, v: [Y, Y, Y, Y] },
-  { k: { en: 'Chat history', vi: 'Lịch sử tin nhắn', zh: '聊天记录' }, v: [{ en: '18 months', vi: '18 tháng', zh: '18 个月' }, { en: 'Permanent', vi: 'Vĩnh viễn', zh: '永久' }, { en: 'Permanent', vi: 'Vĩnh viễn', zh: '永久' }, { en: 'Permanent', vi: 'Vĩnh viễn', zh: '永久' }] },
-  { k: { en: 'Group chat size', vi: 'Số thành viên mỗi nhóm chat', zh: '群聊人数' }, v: ['20', '500', '500', { en: 'Supergroups 5,000+', vi: 'Siêu nhóm từ 5.000', zh: '5,000+ 超大群' }] },
-  { g: { en: 'Calendar & meetings', vi: 'Lịch & họp trực tuyến', zh: '日历与会议' } },
-  { k: { en: 'Meeting participants', vi: 'Số người mỗi cuộc họp', zh: '会议人数' }, v: [{ en: '1-on-1', vi: '1-1', zh: '1 对 1' }, { en: '1-on-1', vi: '1-1', zh: '1 对 1' }, '500', '500'] },
-  { k: { en: 'Single meeting duration', vi: 'Thời lượng mỗi cuộc họp', zh: '单场会议时长' }, v: [{ en: '24 hours', vi: '24 giờ', zh: '24 小时' }, { en: '24 hours', vi: '24 giờ', zh: '24 小时' }, { en: '24 hours', vi: '24 giờ', zh: '24 小时' }, { en: '24 hours', vi: '24 giờ', zh: '24 小时' }] },
-  { k: { en: 'Webinar', vi: 'Webinar', zh: '网络研讨会' }, v: ['-', '-', '500', '500'] },
-  { g: { en: 'Base & automation', vi: 'Base & tự động hóa', zh: '多维表格与自动化' } },
-  { k: { en: 'Automations / month', vi: 'Lượt tự động hóa / tháng', zh: '每月自动化次数' }, v: ['1,000', '1,000', '50,000', '500,000'] },
-  { k: { en: 'Rows per table', vi: 'Số dòng mỗi bảng', zh: '每表行数' }, v: ['2,000', '2,000', '20,000', '50,000'] },
-  { k: { en: 'Base AI', vi: 'Base AI', zh: 'Base AI' }, v: [{ en: 'Limited trial', vi: 'Dùng thử giới hạn', zh: '有限试用' }, { en: 'Expanded trial', vi: 'Dùng thử mở rộng', zh: '扩展试用' }, { en: 'Expanded trial', vi: 'Dùng thử mở rộng', zh: '扩展试用' }, { en: 'Expanded trial', vi: 'Dùng thử mở rộng', zh: '扩展试用' }] },
-  { k: { en: 'Base advanced permissions', vi: 'Phân quyền nâng cao', zh: '高级权限' }, v: ['-', '-', Y, Y] },
-  { g: { en: 'Security & admin', vi: 'Bảo mật & quản trị', zh: '安全与管理' } },
-  { k: { en: 'Security & organizational controls', vi: 'Kiểm soát bảo mật và tổ chức', zh: '安全与组织管控' }, v: ['-', '-', Y, Y] },
-  { k: { en: 'Frontline solution compatible', vi: 'Hỗ trợ giải pháp cho nhân viên tuyến đầu', zh: '支持一线员工方案' }, v: ['-', '-', Y, Y] },
-  { k: { en: 'Single sign-on (SSO)', vi: 'Đăng nhập một lần (SSO)', zh: '单点登录 (SSO)' }, v: ['-', '-', '-', Y] },
-  { k: { en: 'Advanced security & compliance', vi: 'Bảo mật và tuân thủ nâng cao', zh: '高级安全与合规' }, v: ['-', '-', '-', Y] },
-];
-const cell = (v: T | string) => (typeof v === 'string' ? v : L(v));
+const cell = (v: string) => (lang === 'en' ? v : VALUES[v]?.[lang] ?? v);
 
 const addons = [
   { name: 'AI Meeting Notes', price: '$1,699', per: { en: '/ 1,800 notes', vi: '/ 1.800 biên bản', zh: '/ 1,800 份纪要' }, d: { en: 'Real-time summaries, auto-generated notes and action items, linked to Docs and Tasks.', vi: 'Tóm tắt theo thời gian thực, tự tạo biên bản và danh sách việc cần làm, liên kết với Docs và Tasks.', zh: '实时总结、自动生成纪要与待办，与文档和任务打通。' } },
@@ -190,19 +179,23 @@ const nm = (n: string | T) => (typeof n === 'string' ? n : L(n));
   <section class="sec white">
     <div class="wrap">
       <h2 class="h2 pr-h">{L(c.cmpTitle)}</h2>
-      <div class="pr-tbl-wrap">
+      <div class="pr-tbl-wrap" id="pr-cmp">
         <table class="pr-tbl">
           <thead>
             <tr><th></th>{plans.map((p) => <th class:list={{ hot: p.hot }}>{p.name}<small>{p.y === undefined ? L(c.custom) : p.y === '0' ? '$0' : `$${p.y} ${L(c.unit)}`}</small></th>)}</tr>
           </thead>
-          <tbody>
-            {rows.map((r) => r.g
-              ? <tr class="grp"><th colspan="5">{L(r.g)}</th></tr>
-              : <tr><th scope="row">{L(r.k!)}</th>{r.v!.map((v, i) => <td class:list={{ hot: i === 2, yes: v === Y, no: v === '-' }}>{v === Y ? <svg viewBox="0 0 20 20" aria-label="✓"><path d="M5 10.4l3.2 3.1L15 6.8" /></svg> : v === '-' ? <span aria-label="-">-</span> : cell(v)}</td>)}</tr>)}
-          </tbody>
+          {GROUPS.map((grp, gi) => (
+            <tbody class:list={{ 'pr-more': gi >= OPEN_GROUPS }}>
+              <tr class="grp"><th colspan="5">{L(grp.g)}<small>{L(grp.d)}</small></th></tr>
+              {grp.rows.map((r) => (
+                <tr><th scope="row">{L(r.k)}</th>{r.v.map((v, i) => <td class:list={{ hot: i === 2, yes: v === 'Y', no: v === '-' }}>{v === 'Y' ? <svg viewBox="0 0 20 20" aria-label="✓"><path d="M5 10.4l3.2 3.1L15 6.8" /></svg> : v === '-' ? <span aria-label="-">-</span> : cell(v)}</td>)}</tr>
+              ))}
+            </tbody>
+          ))}
         </table>
       </div>
-      <p class="pr-note">{L({ en: 'Prices in the header are billed annually.', vi: 'Giá ở tiêu đề bảng là giá thanh toán theo năm.', zh: '表头价格为按年计费。' })}</p>
+      <div class="pr-more-bar"><button type="button" class="btn btn-2 pr-toggle" aria-controls="pr-cmp" aria-expanded="false" data-show={L({ en: 'Show all features', vi: 'Xem tất cả tính năng', zh: '查看全部功能' })} data-hide={L({ en: 'Hide', vi: 'Thu gọn', zh: '收起' })}>{L({ en: 'Show all features', vi: 'Xem tất cả tính năng', zh: '查看全部功能' })}</button></div>
+      <p class="pr-note">{L({ en: 'Prices in the header are billed annually. Feature list from Lark\'s official plans page, checked 22/12/2026.', vi: 'Giá ở tiêu đề bảng là giá thanh toán theo năm. Danh sách tính năng theo trang bảng giá chính thức của Lark, cập nhật 22/12/2026.', zh: '表头价格为按年计费。功能列表来自 Lark 官方价格页，更新于 2026/12/22。' })}</p>
     </div>
   </section>
 
@@ -248,7 +241,28 @@ const nm = (n: string | T) => (typeof n === 'string' ? n : L(n));
   </section>
 </Layout>
 
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.pr-toggle').forEach((b) => {
+    const wrap = document.getElementById(b.getAttribute('aria-controls')!)!;
+    b.addEventListener('click', () => {
+      const open = wrap.classList.toggle('open');
+      b.setAttribute('aria-expanded', String(open));
+      b.textContent = (open ? b.dataset.hide : b.dataset.show) ?? '';
+      if (!open) wrap.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    });
+  });
+</script>
+
 <style>
+  .pr-tbl-wrap:not(.open) .pr-more { display: none; }
+  .pr-tbl { table-layout: fixed; }
+  .pr-tbl thead th:first-child { width: 26%; }
+  .pr-tbl td { line-height: 1.45; }
+  .pr-tbl-wrap:not(.open) tbody:nth-of-type(3) tr:last-child > * { border-bottom: 0; }
+  .pr-tbl .grp th small { display: block; margin-top: 2px; font-weight: 400; font-size: 12.5px; color: var(--muted); letter-spacing: 0; }
+  .pr-more-bar { display: flex; justify-content: center; margin-top: 22px; }
+  .pr-toggle::after { content: ""; width: 8px; height: 8px; margin-left: 10px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+  .pr-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(-135deg); }
   .pr-hero { text-align: center; }
   .pr-hero .lead { margin-inline: auto; }
   .pr-annual { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 500; color: #2350f0; background: #fff; box-shadow: inset 0 0 0 1px #d6e1fb; }
@@ -286,7 +300,7 @@ const nm = (n: string | T) => (typeof n === 'string' ? n : L(n));
   .pr-tbl .grp th { text-align: left; background: var(--bg); font: 600 13px var(--font); letter-spacing: .02em; color: var(--ink); padding-block: 10px; }
   .pr-tbl td svg { display: inline-block; vertical-align: middle; }
   .pr-tbl td.no { color: #b7bccb; }
-  .pr-tbl tr:last-child td, .pr-tbl tr:last-child th { border-bottom: 0; }
+  .pr-tbl tbody:last-of-type tr:last-child > * { border-bottom: 0; }
   .pr-add-p { margin: 10px 0 8px; }
   .pr-add-p b { font: 600 24px var(--font-d); }
   .pr-add-p span { color: var(--muted); font-size: 13px; }
