@@ -3,6 +3,7 @@
  * Buy Lark licences in Vietnam through Spark. Prices match pricing.astro (larksuite.com/en_us/plans, checked 16/12/2026).
  * Only states what the site already says elsewhere: annual subscription, local quotes and invoices, partner pricing.
  */
+import LatestPosts from '../../components/LatestPosts.astro';
 import '../../styles/landing.css';
 import Layout from '../../layouts/Layout.astro';
 import Faq from '../../components/Faq.astro';
@@ -128,5 +129,9 @@ const steps: [T, T][] = [
 
   <section class="sec white" id="faq">
     <div class="wrap"><Faq lang={lang} pick={[8, 0, 1, 2, 3, 10, 7]} /></div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap"><LatestPosts lang={lang} keys={['lark-pricing', 'lark-starter', 'lark-partner-vietnam']} /></div>
   </section>
 </Layout>

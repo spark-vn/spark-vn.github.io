@@ -1,4 +1,5 @@
 ---
+import LatestPosts from '../../components/LatestPosts.astro';
 import Layout from '../../layouts/Layout.astro';
 import ServiceCards from '../../components/ServiceCards.astro';
 import { t, href, langPaths, type Lang } from '../../i18n';
@@ -135,6 +136,10 @@ const benIcons = ['revenue', 'smile', 'globe', 'growth'];
         ))}
       </div>
     </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap"><LatestPosts lang={lang} keys={['lark-partner-vietnam', 'why-lark', 'lark-pricing']} /></div>
   </section>
 
   <!-- BROUGHT TO YOU BY -->

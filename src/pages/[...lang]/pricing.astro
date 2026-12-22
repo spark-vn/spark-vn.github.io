@@ -3,6 +3,7 @@
  * Lark plans & pricing. Figures copied from Lark's official page https://www.larksuite.com/en_us/plans
  * (checked 11/12/2026, USD, excl. tax). Update here if Lark changes its list prices.
  */
+import LatestPosts from '../../components/LatestPosts.astro';
 import PriceCalc from '../../components/PriceCalc.astro';
 import Layout from '../../layouts/Layout.astro';
 import ProcessSteps from '../../components/ProcessSteps.astro';
@@ -240,6 +241,10 @@ const nm = (n: string | T) => (typeof n === 'string' ? n : L(n));
   </section>
   <section class="sec white" id="faq">
     <div class="wrap"><Faq lang={lang} /></div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap"><LatestPosts lang={lang} keys={['lark-pricing', 'lark-starter', 'what-is-lark']} /></div>
   </section>
 </Layout>
 

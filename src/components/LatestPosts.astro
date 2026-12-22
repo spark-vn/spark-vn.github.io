@@ -3,16 +3,18 @@
 import { getCollection } from 'astro:content';
 import { t, href, htmlLang, type Lang } from '../i18n';
 // `exclude` (a post id) turns this into the "more articles" block at the end of an article.
-interface Props { lang: Lang; limit?: number; exclude?: string }
-const { lang, limit = 3, exclude } = Astro.props;
-const posts = (await getCollection('insights', (p) => p.data.lang === lang && !p.data.sample && p.id !== exclude))
-  .sort((a, b) => Number(b.data.pinned) - Number(a.data.pinned) || +b.data.date - +a.data.date)
-  .slice(0, limit);
+// `keys` (article keys, same in every language) picks related articles in that order, for service pages.
+interface Props { lang: Lang; limit?: number; exclude?: string; keys?: string[] }
+const { lang, limit = 3, exclude, keys } = Astro.props;
+const all = await getCollection('insights', (p) => p.data.lang === lang && !p.data.sample && p.id !== exclude);
+const posts = keys
+  ? keys.map((k) => all.find((p) => p.data.key === k)).filter((p): p is (typeof all)[number] => !!p)
+  : all.sort((a, b) => Number(b.data.pinned) - Number(a.data.pinned) || +b.data.date - +a.data.date).slice(0, limit);
 const fmt = new Intl.DateTimeFormat(htmlLang[lang], { year: 'numeric', month: 'long', day: 'numeric' });
 const slugOf = (id: string) => id.split('/').pop();
 const ui = {
   label: { en: 'Insights', vi: 'Kiến thức', zh: '资讯' },
-  title: exclude ? { en: 'More articles', vi: 'Bài viết khác', zh: '更多文章' } : { en: 'Latest from Spark', vi: 'Bài viết mới từ Spark', zh: 'Spark 最新文章' },
+  title: keys ? { en: 'Related articles', vi: 'Bài viết liên quan', zh: '相关文章' } : exclude ? { en: 'More articles', vi: 'Bài viết khác', zh: '更多文章' } : { en: 'Latest from Spark', vi: 'Bài viết mới từ Spark', zh: 'Spark 最新文章' },
   all: { en: 'All articles', vi: 'Xem tất cả bài viết', zh: '查看全部文章' },
   read: { en: 'Read article', vi: 'Đọc bài viết', zh: '阅读全文' },
 };

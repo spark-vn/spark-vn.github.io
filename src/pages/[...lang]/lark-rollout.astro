@@ -3,6 +3,7 @@
  * Lark implementation (rollout) service in Vietnam. Reuses ProcessSteps (5 steps), ServiceCards and the FAQ.
  * No durations or prices are promised: they depend on each project.
  */
+import LatestPosts from '../../components/LatestPosts.astro';
 import '../../styles/landing.css';
 import Layout from '../../layouts/Layout.astro';
 import Faq from '../../components/Faq.astro';
@@ -127,5 +128,9 @@ const uses: T[] = [
 
   <section class="sec" id="faq">
     <div class="wrap"><Faq lang={lang} pick={[8, 5, 9, 4, 6, 7]} /></div>
+  </section>
+
+  <section class="sec white">
+    <div class="wrap"><LatestPosts lang={lang} keys={['why-lark', 'what-is-lark', 'lark-partner-vietnam']} /></div>
   </section>
 </Layout>
