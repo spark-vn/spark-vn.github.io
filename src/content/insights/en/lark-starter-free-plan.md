@@ -1,6 +1,6 @@
 ---
 title: "Lark Starter: what the free Lark plan includes and when to upgrade"
-seoTitle: "Lark free plan (Starter): what you get for $0"
+seoTitle: "Lark Starter free plan: features and limits"
 description: "Lark Starter is free for up to 20 users with 100 GB storage, Messenger, Docs, Base and Approval. Limits, how it compares with Basic and Pro, when to upgrade."
 date: 2026-12-17
 key: lark-starter

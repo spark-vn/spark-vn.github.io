@@ -1,6 +1,6 @@
 ---
 title: "Dola for Business: Team plan, pricing and security commitments"
-seoTitle: "Dola for Business: Team plan price and security"
+seoTitle: "Dola for Business: Team plan, pricing, security"
 description: "Dola now has an official business edition. A summary from official sources: what the Team plan costs and includes, the December 2026 offer, new capabilities and how Dola protects company data."
 date: 2026-12-16
 key: dola-business

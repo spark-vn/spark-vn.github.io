@@ -1,6 +1,6 @@
 ---
 title: "Lark partners in Vietnam: how to choose an official Lark reseller"
-seoTitle: "Buying Lark in Vietnam: how to pick a partner"
+seoTitle: "Lark Vietnam Partner: how to choose a reseller"
 description: "Where to buy Lark in Vietnam? What a Lark partner or reseller does, how it differs from buying direct, how to check official partners in Lark's directory and what to look for in a rollout partner."
 date: 2026-12-17
 key: lark-partner-vietnam
