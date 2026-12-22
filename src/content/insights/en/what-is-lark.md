@@ -1,7 +1,7 @@
 ---
 title: "What is Lark? The all-in-one work platform for businesses"
-seoTitle: "What is Lark? Features, apps and how to get started (2026)"
-description: "Lark is an all-in-one work platform built by ByteDance: chat, meetings, email, calendar, docs, wiki, Base, approvals and OKRs in one app. Learn what Lark includes, its AI and how to get started."
+seoTitle: "What is Lark? The all-in-one work app, explained"
+description: "Lark puts chat, meetings, email, docs, wiki, Base, approvals and OKRs in one app, built by ByteDance. What each part does, its AI and how to start for free."
 date: 2026-12-16
 key: what-is-lark
 lang: en

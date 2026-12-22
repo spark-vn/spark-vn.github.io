@@ -1,7 +1,7 @@
 ---
 title: "Lark pricing 2026: plans compared and how to choose"
-seoTitle: "Lark pricing 2026: Starter, Basic, Pro, Enterprise"
-description: "Lark pricing 2026 from the official price list: Starter free, Basic USD 6, Pro USD 12 per user per month billed annually, Enterprise on quote. Plan limits compared, a cost example and how to choose."
+seoTitle: "Lark pricing 2026: free, $6 and $12 plans compared"
+description: "How much is Lark in 2026? Starter is free for 20 users, Basic USD 6 and Pro USD 12 per user/month, billed yearly. Plan limits, a cost example and how to choose."
 date: 2026-12-16
 key: lark-pricing
 lang: en

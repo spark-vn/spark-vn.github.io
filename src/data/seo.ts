@@ -28,7 +28,7 @@ export const seo: Record<string, { title: L; desc: L }> = {
     },
   },
   '/pricing': {
-    title: { en: 'Lark pricing in Vietnam: compare Lark plans', vi: 'Bảng giá Lark Việt Nam: so sánh các gói Lark', zh: 'Lark 价格：Starter、Basic、Pro、Enterprise 套餐对比' },
+    title: { en: 'Lark pricing in Vietnam: free, $6 and $12 plans', vi: 'Bảng giá Lark Việt Nam: so sánh các gói Lark', zh: 'Lark 价格：Starter、Basic、Pro、Enterprise 套餐对比' },
     desc: {
       en: 'Lark list prices per user per month: Starter free, Basic from $6, Pro from $12, Enterprise on quote. Compare plans and buy official Lark licences through Spark.',
       vi: 'Giá Lark niêm yết theo người dùng/tháng: Starter miễn phí, Basic từ $6, Pro từ $12, Enterprise theo báo giá. So sánh các gói, nhận báo giá và mua bản quyền Lark qua Spark.',

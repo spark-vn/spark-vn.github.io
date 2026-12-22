@@ -1,6 +1,6 @@
 ---
 title: Why growing companies are moving to Lark
-seoTitle: "Why growing companies are moving to Lark"
+seoTitle: "Why companies like GoTo are moving to Lark"
 description: As teams grow fast, scattered chat, email, spreadsheets and meeting tools start to slow work down. Why companies such as GoTo, Ailytics and IO Esports moved to Lark, and how Spark rolls it out.
 date: 2026-12-14
 key: why-lark
