@@ -150,14 +150,11 @@ const nm = (n: string | T) => (typeof n === 'string' ? n : L(n));
             <p class="pr-desc">{L(p.desc)}</p>
             <div class="pr-price">
               {p.m === undefined ? (
-                <><b class="pr-custom">{L(c.custom)}</b><small>{L(c.customSub)}</small></>
+                <b class="pr-custom">{L(c.custom)}</b>
               ) : p.m === '0' ? (
-                <><b><span>$0</span></b><small>{L(c.free)}</small></>
+                <b><span>$0</span></b>
               ) : (
-                <>
-                  <b><span>${p.y}</span><i>{L(c.unit)}</i></b>
-                  <small>{L(c.billY)} · ${Number(p.y) * 12} {L(c.perYear)}</small>
-                </>
+                <b><span>${p.y}</span><i>{L(c.unit)}</i></b>
               )}
             </div>
             {p.id === 'starter'
@@ -272,11 +269,14 @@ const nm = (n: string | T) => (typeof n === 'string' ? n : L(n));
   .pr-card { position: relative; display: flex; flex-direction: column; background: var(--paper); border-radius: var(--radius); box-shadow: inset 0 0 0 1px var(--line); padding: 26px 22px 24px; }
   .pr-card.hot { box-shadow: inset 0 0 0 2px var(--accent), 0 24px 48px -30px rgb(35 80 240 / .6); }
   .pr-pop { position: absolute; top: -12px; left: 22px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
-  .pr-desc { margin: 6px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; min-height: 63px; }
-  .pr-price { margin: 18px 0 18px; min-height: 74px; }
+  .pr-desc { margin: 6px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+  /* Rows shared across the cards (title, description, price, button, features) so buttons line up. */
+  .pr-card { display: grid; grid-template-rows: subgrid; grid-row: span 5; row-gap: 0; align-content: start; }
+  .pr-card .pr-feats { align-self: start; }
+  .pr-price { margin: 18px 0 20px; height: 44px; display: flex; align-items: flex-end; }
   .pr-price b { display: flex; align-items: baseline; gap: 6px; font: 600 40px/1 var(--font-d); letter-spacing: -.03em; }
   .pr-price b i { font: 400 13.5px var(--font); color: var(--muted); letter-spacing: 0; }
-  .pr-price .pr-custom { font-size: 28px; padding-top: 8px; }
+  .pr-price .pr-custom { font-size: 28px; padding-bottom: 3px; }
   .pr-price small { display: block; margin-top: 8px; color: var(--muted); font-size: 13px; }
   .pr-cta { width: 100%; }
   .pr-feats { list-style: none; padding: 18px 0 0; margin: 20px 0 0; border-top: 1px solid var(--line); display: grid; gap: 10px; font-size: 14px; }
