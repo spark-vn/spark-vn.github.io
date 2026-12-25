@@ -1,7 +1,7 @@
 ---
 title: "Lark là gì? Nền tảng làm việc tất cả trong một cho doanh nghiệp"
-seoTitle: "Lark là gì? Tính năng, ứng dụng và cách bắt đầu (2026)"
-description: "Lark là nền tảng làm việc tất cả trong một do ByteDance phát triển: chat, họp, email, lịch, tài liệu, wiki, Base, phê duyệt, OKR trong một ứng dụng. Tìm hiểu Lark gồm những gì, có AI gì và bắt đầu thế nào."
+seoTitle: "Lark là gì? App Larksuite dùng để làm gì, của nước nào"
+description: "Lark (Larksuite, Lark Suite) là phần mềm làm việc tất cả trong một của ByteDance: chat, họp, email, tài liệu, Base, phê duyệt. App Lark dùng để làm gì, có miễn phí không, tải ở đâu."
 date: 2026-12-16
 key: what-is-lark
 lang: vi
@@ -10,7 +10,7 @@ category: Lark
 author: Đội ngũ Spark
 ---
 
-**Lark** là nền tảng làm việc tất cả trong một do ByteDance phát triển. Thay vì dùng một ứng dụng để chat, một ứng dụng để họp, một nơi để lưu tài liệu và một phần mềm khác để duyệt đề nghị, doanh nghiệp làm tất cả trong cùng một ứng dụng, với cùng một tài khoản và một sơ đồ tổ chức.
+**Lark** (còn gọi là **Larksuite** hoặc **Lark Suite**) là phần mềm làm việc tất cả trong một do ByteDance phát triển. Thay vì dùng một ứng dụng để chat, một ứng dụng để họp, một nơi để lưu tài liệu và một phần mềm khác để duyệt đề nghị, doanh nghiệp làm tất cả trong cùng một ứng dụng, với cùng một tài khoản và một sơ đồ tổ chức.
 
 Tại Trung Quốc, sản phẩm này có tên **Feishu (飞书)**. Lark là phiên bản dành cho doanh nghiệp ở các thị trường quốc tế.
 
@@ -100,6 +100,48 @@ Gói **Starter** miễn phí cho tối đa 20 người dùng, không cần thẻ
 <li><b>Chuyển các nhóm chat và tài liệu</b> đang dùng sang Lark.</li>
 <li><b>Số hóa một quy trình đầu tiên</b>, thường là phê duyệt hoặc báo cáo bằng Base.</li>
 </ol>
+
+## Câu hỏi thường gặp về Lark
+
+### Lark Suite (Larksuite) là phần mềm gì?
+
+Lark Suite, Larksuite hay app Lark đều là tên gọi của cùng một phần mềm: nền tảng làm việc cho doanh nghiệp gồm chat, họp video, lịch, email, tài liệu, wiki, Base, phê duyệt và OKR trong một ứng dụng. Trang chính thức là larksuite.com.
+
+### App Lark của nước nào?
+
+Lark do ByteDance phát triển. Tại Trung Quốc, sản phẩm có tên Feishu (飞书); Lark là phiên bản dành cho doanh nghiệp ở các thị trường quốc tế, trong đó có Việt Nam.
+
+### App Lark dùng để làm gì?
+
+Doanh nghiệp dùng Lark để nhắn tin nội bộ, họp trực tuyến, soạn tài liệu chung, giao và theo dõi công việc, duyệt đề nghị online và quản lý dữ liệu bằng Lark Base thay cho nhiều file Excel rời rạc. Mọi thứ dùng chung một tài khoản và một sơ đồ tổ chức.
+
+### Lark có miễn phí không?
+
+Có. Gói Starter miễn phí cho tối đa 20 người dùng, không cần thẻ thanh toán. Đội ngũ lớn hơn chọn gói Basic, Pro hoặc Enterprise. Xem [bảng giá Lark](/pricing/) và bài [Lark Starter miễn phí](/insights/lark-starter-mien-phi/).
+
+### Lark có tiếng Việt không?
+
+Có. Lark có giao diện tiếng Việt và dịch tin nhắn giữa các ngôn ngữ, nên đội ngũ người Việt và đồng nghiệp nước ngoài làm việc chung dễ dàng.
+
+### Tải Lark ở đâu?
+
+Tải Lark cho máy tính tại trang chính thức larksuite.com, tải cho điện thoại trên App Store hoặc Google Play với tên "Lark". Lark cũng dùng được trực tiếp trên trình duyệt. Chỉ nên tải từ các nguồn chính thức này.
+
+### App Lark có an toàn không?
+
+Lark là phần mềm doanh nghiệp có các chứng nhận bảo mật quốc tế như ISO/IEC 27001 và SOC 2. Quản trị viên của công ty kiểm soát ai được tham gia không gian làm việc. Như với mọi ứng dụng nhắn tin, hãy cẩn trọng với lời mời tham gia nhóm từ người lạ.
+
+### Lark Base là gì?
+
+Lark Base là bảng dữ liệu kết hợp biểu mẫu, dashboard và tự động hóa không cần code. Doanh nghiệp dùng Base để quản lý bán hàng, nhân sự, kho, dự án thay cho bảng tính. Spark có nhiều mẫu Base và hướng dẫn trong [Spark Library](/spark-lib/).
+
+### Lark khác gì Slack, Microsoft Teams hay Notion?
+
+Slack tập trung vào nhắn tin, Notion tập trung vào tài liệu, Microsoft Teams đi kèm bộ Microsoft 365. Lark gom chat, họp, tài liệu, dữ liệu (Base) và phê duyệt vào một ứng dụng duy nhất, nên doanh nghiệp không phải ghép nhiều công cụ với nhau.
+
+### Mua Lark ở đâu tại Việt Nam?
+
+Spark là [đại lý, đối tác Lark tại Việt Nam](/partners/) (Lark Platinum Partner, TP.HCM). Spark [bán bản quyền Lark chính hãng](/lark-license/) với báo giá và hóa đơn trong nước, và [triển khai Lark](/lark-rollout/) cho doanh nghiệp.
 
 Spark là Lark Platinum Partner tại TP. Hồ Chí Minh. [Liên hệ](#contact) để được demo Lark và tư vấn triển khai cho doanh nghiệp bạn.
 

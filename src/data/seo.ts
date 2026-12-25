@@ -12,10 +12,10 @@ export const seo: Record<string, { title: L; desc: L }> = {
     },
   },
   '/lark': {
-    title: { en: 'What is Lark? All-in-one workspace for business', vi: 'Lark là gì? Nền tảng làm việc hợp nhất', zh: 'Lark 是什么？一体化企业协作平台' },
+    title: { en: 'What is Lark? All-in-one workspace for business', vi: 'Lark là gì? Larksuite - nền tảng làm việc hợp nhất', zh: 'Lark 是什么？一体化企业协作平台' },
     desc: {
       en: 'Lark brings chat, meetings, docs, Base, approvals and AI into one platform. Spark is an official Lark Platinum Partner for licensing, rollout and training.',
-      vi: 'Lark gom nhắn tin, họp video, tài liệu, Base, phê duyệt và AI vào một nền tảng. Spark là Đối tác Platinum của Lark tại Việt Nam: bản quyền, triển khai, đào tạo.',
+      vi: 'Lark (Larksuite) gom nhắn tin, họp video, tài liệu, Base, phê duyệt và AI vào một ứng dụng. Spark là đối tác Lark tại Việt Nam: mua Lark chính hãng, triển khai, đào tạo.',
       zh: 'Lark 将消息、视频会议、云文档、多维表格、审批与 AI 整合在一个平台。Spark 是 Lark 官方白金合作伙伴，提供采购咨询、部署实施与培训。',
     },
   },
