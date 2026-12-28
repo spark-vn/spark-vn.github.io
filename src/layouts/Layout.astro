@@ -97,6 +97,7 @@ const orgLd = {
   sameAs: [contact.linkedin, contact.facebook, contact.tiktok],
   contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', telephone: contact.phoneIntl, email: contact.email }],
 };
+const fontsCss = `https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&display=swap${lang === 'zh' ? '&family=Noto+Sans+SC:wght@400;500' : ''}`;
 const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Spark Lark', alternateName: ['Spark', 'SparkLark', 'Spark Technology'], url: new URL('/', site).toString(), inLanguage: ['vi', 'zh-CN', 'en'], publisher: { '@id': orgLd['@id'] } };
 ---
 <!doctype html>
@@ -124,7 +125,9 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Sp
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href={`https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&display=swap${lang === 'zh' ? '&family=Noto+Sans+SC:wght@400;500' : ''}`} rel="stylesheet" />
+    <link rel="preload" as="style" href={fontsCss} onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href={fontsCss} /></noscript>
+    <slot name="head" />
   </head>
   <body id="top">
     <header class="hdr">

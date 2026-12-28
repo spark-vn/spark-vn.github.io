@@ -17,6 +17,7 @@ const sols = ['hr-system', 'erp-system', 'bi-system', 'terminal-management', 'fi
 const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${String(n).padStart(2, '0')}-t`));
 ---
 <Layout lang={lang}>
+  <link slot="head" rel="preload" as="image" href={off('hero-workspace-poster')} fetchpriority="high" />
   <!-- HERO (layout after larksuite.com) -->
   <section class="hero">
     <div class="wrap hero-in">
@@ -40,9 +41,7 @@ const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${Strin
     </div>
     <div class="wrap">
       <div class="stage">
-        <video autoplay muted loop playsinline preload="metadata" poster={off('hero-workspace-poster')} width="1008" height="521" aria-label="Lark workspace">
-          <source src="/images/site/lark-official/hero-workspace.mp4" type="video/mp4" />
-        </video>
+        <video id="hero-video" muted loop playsinline preload="none" poster={off('hero-workspace-poster')} data-src="/images/site/lark-official/hero-workspace-1680.mp4" width="1008" height="521" aria-label="Lark workspace"></video>
       </div>
     </div>
   </section>
@@ -143,6 +142,18 @@ const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${Strin
     </div>
   </section>
 </Layout>
+
+<script>
+  // Load the hero video only after the page has rendered, so the poster is the first paint.
+  const v = document.getElementById('hero-video') as HTMLVideoElement | null;
+  const start = () => {
+    if (!v || !v.dataset.src || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    v.src = v.dataset.src;
+    v.play().catch(() => {});
+  };
+  const later = () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 2500 }) : setTimeout(start, 1200));
+  if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
+</script>
 
 <style>
   /* hero */
