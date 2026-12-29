@@ -167,25 +167,40 @@ Mọi gói Lark, kể cả gói Starter miễn phí, đều có Base với nhi�
 
 ## Câu hỏi thường gặp về Lark Base
 
-### Lark Base có miễn phí không?
+<details class="faq">
+<summary><h3>Lark Base có miễn phí không?</h3></summary>
 
 Có. Base có trong mọi gói Lark, kể cả gói Starter miễn phí cho tối đa 20 người, với giới hạn 2.000 dòng mỗi bảng và 1.000 lượt tự động hóa mỗi tháng.
 
-### Lark Base có thay được Excel không?
+</details>
+
+<details class="faq">
+<summary><h3>Lark Base có thay được Excel không?</h3></summary>
 
 Base thay tốt cho các bảng tính dùng để quản lý và theo dõi công việc có nhiều người cùng nhập. Với bảng tính toán phức tạp, doanh nghiệp vẫn có thể dùng Sheets trong Lark song song với Base.
 
-### Có cần biết lập trình để dùng Lark Base không?
+</details>
+
+<details class="faq">
+<summary><h3>Có cần biết lập trình để dùng Lark Base không?</h3></summary>
 
 Không. Bảng, biểu mẫu, dashboard và tự động hóa đều dựng bằng thao tác kéo thả và chọn cấu hình. Khi cần kết nối với phần mềm khác, có thể dùng AnyCross hoặc Lark Developer.
 
-### Lark Base khác gì Airtable?
+</details>
+
+<details class="faq">
+<summary><h3>Lark Base khác gì Airtable?</h3></summary>
 
 Cả hai đều là cơ sở dữ liệu dạng bảng không cần code. Điểm khác là Base nằm trong Lark, dùng chung tài khoản và sơ đồ tổ chức với chat, phê duyệt, tài liệu. Thông báo và quy trình chạy ngay trong công cụ nhân viên dùng hằng ngày, không phải mở thêm ứng dụng khác.
 
-### Dùng Lark Base trên điện thoại được không?
+</details>
+
+<details class="faq">
+<summary><h3>Dùng Lark Base trên điện thoại được không?</h3></summary>
 
 Được. Base có trong ứng dụng Lark trên điện thoại: xem bảng, nhập biểu mẫu, xem dashboard và nhận thông báo từ tự động hóa.
+
+</details>
 
 ## Cần người dựng Base cùng?
 

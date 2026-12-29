@@ -103,46 +103,76 @@ Gói **Starter** miễn phí cho tối đa 20 người dùng, không cần thẻ
 
 ## Câu hỏi thường gặp về Lark
 
-### Lark Suite (Larksuite) là phần mềm gì?
+<details class="faq">
+<summary><h3>Lark Suite (Larksuite) là phần mềm gì?</h3></summary>
 
 Lark Suite, Larksuite hay app Lark đều là tên gọi của cùng một phần mềm: nền tảng làm việc cho doanh nghiệp gồm chat, họp video, lịch, email, tài liệu, wiki, Base, phê duyệt và OKR trong một ứng dụng. Trang chính thức là larksuite.com.
 
-### App Lark của nước nào?
+</details>
+
+<details class="faq">
+<summary><h3>App Lark của nước nào?</h3></summary>
 
 Lark do ByteDance phát triển. Tại Trung Quốc, sản phẩm có tên Feishu (飞书); Lark là phiên bản dành cho doanh nghiệp ở các thị trường quốc tế, trong đó có Việt Nam.
 
-### App Lark dùng để làm gì?
+</details>
+
+<details class="faq">
+<summary><h3>App Lark dùng để làm gì?</h3></summary>
 
 Doanh nghiệp dùng Lark để nhắn tin nội bộ, họp trực tuyến, soạn tài liệu chung, giao và theo dõi công việc, duyệt đề nghị online và quản lý dữ liệu bằng Lark Base thay cho nhiều file Excel rời rạc. Mọi thứ dùng chung một tài khoản và một sơ đồ tổ chức.
 
-### Lark có miễn phí không?
+</details>
+
+<details class="faq">
+<summary><h3>Lark có miễn phí không?</h3></summary>
 
 Có. Gói Starter miễn phí cho tối đa 20 người dùng, không cần thẻ thanh toán. Đội ngũ lớn hơn chọn gói Basic, Pro hoặc Enterprise. Xem [bảng giá Lark](/pricing/) và bài [Lark Starter miễn phí](/insights/lark-starter-mien-phi/).
 
-### Lark có tiếng Việt không?
+</details>
+
+<details class="faq">
+<summary><h3>Lark có tiếng Việt không?</h3></summary>
 
 Có. Lark có giao diện tiếng Việt và dịch tin nhắn giữa các ngôn ngữ, nên đội ngũ người Việt và đồng nghiệp nước ngoài làm việc chung dễ dàng.
 
-### Tải Lark ở đâu?
+</details>
+
+<details class="faq">
+<summary><h3>Tải Lark ở đâu?</h3></summary>
 
 Tải Lark cho máy tính tại trang chính thức larksuite.com, tải cho điện thoại trên App Store hoặc Google Play với tên "Lark". Lark cũng dùng được trực tiếp trên trình duyệt. Chỉ nên tải từ các nguồn chính thức này.
 
-### App Lark có an toàn không?
+</details>
+
+<details class="faq">
+<summary><h3>App Lark có an toàn không?</h3></summary>
 
 Lark là phần mềm doanh nghiệp có các chứng nhận bảo mật quốc tế như ISO/IEC 27001 và SOC 2. Quản trị viên của công ty kiểm soát ai được tham gia không gian làm việc. Như với mọi ứng dụng nhắn tin, hãy cẩn trọng với lời mời tham gia nhóm từ người lạ.
 
-### Lark Base là gì?
+</details>
+
+<details class="faq">
+<summary><h3>Lark Base là gì?</h3></summary>
 
 Lark Base là bảng dữ liệu kết hợp biểu mẫu, dashboard và tự động hóa không cần code. Doanh nghiệp dùng Base để quản lý bán hàng, nhân sự, kho, dự án thay cho bảng tính. Xem chi tiết trong bài [Lark Base là gì](/insights/lark-base-la-gi/), và các mẫu Base trong [Spark Library](/spark-lib/).
 
-### Lark khác gì Slack, Microsoft Teams hay Notion?
+</details>
+
+<details class="faq">
+<summary><h3>Lark khác gì Slack, Microsoft Teams hay Notion?</h3></summary>
 
 Slack tập trung vào nhắn tin, Notion tập trung vào tài liệu, Microsoft Teams đi kèm bộ Microsoft 365. Lark gom chat, họp, tài liệu, dữ liệu (Base) và phê duyệt vào một ứng dụng duy nhất, nên doanh nghiệp không phải ghép nhiều công cụ với nhau.
 
-### Mua Lark ở đâu tại Việt Nam?
+</details>
+
+<details class="faq">
+<summary><h3>Mua Lark ở đâu tại Việt Nam?</h3></summary>
 
 Spark là [đại lý, đối tác Lark tại Việt Nam](/partners/) (Lark Platinum Partner, TP.HCM). Spark [bán bản quyền Lark chính hãng](/lark-license/) với báo giá và hóa đơn trong nước, và [triển khai Lark](/lark-rollout/) cho doanh nghiệp.
 
 Spark là Lark Platinum Partner tại TP. Hồ Chí Minh. [Liên hệ](#contact) để được demo Lark và tư vấn triển khai cho doanh nghiệp bạn.
 
 **Nguồn tham khảo:** [Lark](/lark/), Bảng giá Lark.
+
+</details>
