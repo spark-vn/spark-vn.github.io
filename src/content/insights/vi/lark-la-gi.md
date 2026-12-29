@@ -133,7 +133,7 @@ Lark là phần mềm doanh nghiệp có các chứng nhận bảo mật quốc 
 
 ### Lark Base là gì?
 
-Lark Base là bảng dữ liệu kết hợp biểu mẫu, dashboard và tự động hóa không cần code. Doanh nghiệp dùng Base để quản lý bán hàng, nhân sự, kho, dự án thay cho bảng tính. Spark có nhiều mẫu Base và hướng dẫn trong [Spark Library](/spark-lib/).
+Lark Base là bảng dữ liệu kết hợp biểu mẫu, dashboard và tự động hóa không cần code. Doanh nghiệp dùng Base để quản lý bán hàng, nhân sự, kho, dự án thay cho bảng tính. Xem chi tiết trong bài [Lark Base là gì](/insights/lark-base-la-gi/), và các mẫu Base trong [Spark Library](/spark-lib/).
 
 ### Lark khác gì Slack, Microsoft Teams hay Notion?
 
