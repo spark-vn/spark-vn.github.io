@@ -7,6 +7,7 @@ import ContactForm from '../components/ContactForm.astro';
 import QuoteWidget from '../components/QuoteWidget.astro';
 import library from '../data/library.json';
 import { groupIcons } from '../data/libIcons';
+import { industriesFor, indPath } from '../data/industries';
 
 interface Props {
   lang: Lang; title?: string; description?: string;
@@ -61,6 +62,10 @@ const nav = [
   // Spark Library is written in Vietnamese: menu item only on the Vietnamese site
   ...(lang === 'vi' ? [{ full: 'Spark Library', path: '/spark-lib', menu: 'lib' }] : []),
 ].map((n, i) => ({ ...n, label: short[lang][i], full: t(n.full, lang) }));
+/** Lark solutions by industry, shown beside "Lark" in the Solutions menu. */
+const inds = industriesFor(lang as 'vi' | 'en' | 'zh');
+const indHead = { en: 'Lark by industry', vi: 'Lark theo ngành', zh: 'Lark 行业方案' }[lang];
+const subHead = { en: 'Digital solutions', vi: 'Giải pháp chuyển đổi số', zh: '数字化解决方案' }[lang];
 const langCode: Record<Lang, string> = { en: 'EN', vi: 'VI', zh: '中文' };
 const isActive = (p: string) => path === p || path.startsWith(p + '/');
 const navOn = (n: { menu?: string; path: string }) => n.menu === 'biz' ? business.some((b) => isActive(b.path)) : isActive(n.path);
@@ -149,11 +154,27 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Sp
                 </div>
               ) : n.menu === 'biz' ? (
                 <div class="dd-panel dd-biz">
-                  {business.map((b) => (
-                    <a href={href(lang, b.path)} class="dd-item">
-                      <span class="icon-tile"><img src={b.icon} alt="" /></span>
-                      <span><b>{t(b.title, lang)}</b><small>{t(b.sub, lang)}</small></span>
-                    </a>
+                  {business.map((b, i) => (
+                    <div class="biz-row">
+                      <a href={href(lang, b.path)} class="dd-item">
+                        <span class="icon-tile"><img src={b.icon} alt="" /></span>
+                        <span><b>{t(b.title, lang)}</b><small>{t(b.sub, lang)}</small></span>
+                        <svg class="biz-chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                      </a>
+                      <div class="biz-sub">
+                        {i === 0 ? (
+                          <>
+                            <a href={`${href(lang, '/lark')}#giai-phap-nganh`} class="biz-h">{indHead}</a>
+                            {inds.map((x) => <a href={indPath(lang, x.slug)} class="biz-i">{x.name}</a>)}
+                          </>
+                        ) : (
+                          <>
+                            <a href={href(lang, '/products')} class="biz-h">{subHead}</a>
+                            {products.map((p) => <a href={href(lang, `/products/${p.slug}`)} class="biz-i biz-p"><img src={p.icon} alt="" width="20" height="20" />{t(p.title, lang)}</a>)}
+                          </>
+                        )}
+                      </div>
+                    </div>
                   ))}
                 </div>
               ) : (
@@ -187,7 +208,12 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Sp
           <details class="mnav">
             <summary aria-label={t('Menu', lang)}><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
             <div class="mnav-panel">
-              {business.map((b) => <a href={href(lang, b.path)}>{t(b.title, lang)}</a>)}
+              {business.map((b, i) => (
+                <>
+                  <a href={href(lang, b.path)}>{t(b.title, lang)}</a>
+                  {i === 0 && <div class="mnav-sub">{inds.map((x) => <a href={indPath(lang, x.slug)}>{x.name}</a>)}</div>}
+                </>
+              ))}
               {nav.slice(1).map((n) => <a href={href(lang, n.path)}>{n.full}</a>)}
               <a href="#contact" class="btn" style="margin-top:12px;justify-content:center">{t('Contact us', lang)}</a>
             </div>
@@ -370,7 +396,22 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Sp
 
   .flag { width: 22px; height: 15px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px #0c0e141f; flex: none; }
   .lang-panel a { display: flex; align-items: center; gap: 10px; }
-  .dd-biz { width: 400px; grid-template-columns: 1fr; }
+  .dd-biz { width: 400px; grid-template-columns: 1fr; overflow: visible; }
+  .biz-row { position: relative; }
+  .biz-row > .dd-item { padding-right: 12px; }
+  .biz-chev { margin-left: auto; flex: none; color: var(--muted); }
+  .biz-row:hover > .dd-item { background: var(--sky); }
+  .biz-row:hover .biz-chev { color: var(--accent); }
+  .biz-sub { position: absolute; top: -10px; left: calc(100% + 10px); width: 270px; display: grid; align-content: start; gap: 1px; padding: 10px; background: var(--paper); border-radius: 16px; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -24px rgb(12 14 20 / .3); opacity: 0; visibility: hidden; transform: translateX(-6px); transition: .15s; }
+  .biz-sub::before { content: ''; position: absolute; top: 0; bottom: 0; left: -14px; width: 14px; }
+  .biz-row:hover .biz-sub, .biz-row:focus-within .biz-sub { opacity: 1; visibility: visible; transform: none; }
+  .biz-h { padding: 6px 8px 8px; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+  .biz-h:hover { color: var(--accent); }
+  .biz-i { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 8px; font-size: 14px; color: var(--ink-2); }
+  .biz-i:hover { background: var(--sky); color: var(--accent); }
+  .biz-p img { width: 20px; height: 20px; object-fit: contain; flex: none; }
+  .mnav-sub { display: grid; padding: 4px 0 8px 14px; border-bottom: 1px solid var(--line); }
+  .mnav-panel .mnav-sub a { padding: 9px 2px; border-bottom: 0; font-size: 15px; font-weight: 400; color: var(--muted); }
   .dd-lib { left: auto; right: -16px; width: 520px; }
   .dd-item small { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
 </style>

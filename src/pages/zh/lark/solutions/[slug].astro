@@ -1,0 +1,11 @@
+---
+/** Lark solution for one industry (zh). The page itself is src/components/IndustryPage.astro. */
+import IndustryPage from '../../../../components/IndustryPage.astro';
+import { industriesFor, type Industry } from '../../../../data/industries';
+
+export function getStaticPaths() {
+  return industriesFor('zh').map((ind) => ({ params: { slug: ind.slug }, props: { ind } }));
+}
+const { ind } = Astro.props as { ind: Industry };
+---
+<IndustryPage lang="zh" ind={ind} />

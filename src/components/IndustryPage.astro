@@ -1,0 +1,274 @@
+---
+/**
+ * Lark solution page for one industry, in Vietnamese (/lark/giai-phap/<slug>/), English or Chinese (/en|zh/lark/solutions/<slug>/).
+ * Content lives in src/data/industries*.ts, industry-flows*.ts and lark-cases*.ts; images are Lark's own visuals from larksuite.com.
+ */
+import '../styles/landing.css';
+import Layout from '../layouts/Layout.astro';
+import Faq from './Faq.astro';
+import ProcessSteps from './ProcessSteps.astro';
+import FlowDiagram from './FlowDiagram.astro';
+import { flowFor } from '../data/industry-flows';
+import solDims from '../data/sol-dims.json';
+import { industriesFor, indPath, indLabel, type Industry } from '../data/industries';
+import { casesFor, caseImg } from '../data/lark-cases';
+import { href } from '../i18n';
+
+interface Props { lang: 'vi' | 'en' | 'zh'; ind: Industry }
+const { lang, ind } = Astro.props;
+type T = { vi: string; en: string; zh: string };
+const L = (o: T) => o[lang];
+const ui = {
+  back: { vi: '← Giải pháp Lark theo ngành', en: '← Lark solutions by industry', zh: '← Lark 行业解决方案' },
+  cta: { vi: 'Tư vấn giải pháp cho ngành của bạn', en: 'Get advice for your industry', zh: '咨询您所在行业的方案' },
+  pricing: { vi: 'Xem bảng giá Lark', en: 'See Lark pricing', zh: '查看 Lark 价格' },
+  painL: { vi: 'Thách thức', en: 'Challenges', zh: '挑战' },
+  painH: { vi: 'Những khó khăn thường gặp', en: 'Common problems', zh: '常见难题' },
+  shotL: { vi: 'Lark trong thực tế', en: 'Lark in practice', zh: 'Lark 实际应用' },
+  shotH: { vi: 'Lark hỗ trợ vận hành thế nào', en: 'How Lark supports daily operations', zh: 'Lark 如何支持日常运营' },
+  caseL: { vi: 'Khách hàng của Lark', en: 'Lark customers', zh: 'Lark 客户' },
+  caseH: { vi: 'Doanh nghiệp cùng ngành đang dùng Lark', en: 'Companies in your industry using Lark', zh: '同行业正在使用 Lark 的企业' },
+  caseLead: { vi: 'Câu chuyện thật từ khách hàng của Lark: họ gặp khó khăn gì, dùng tính năng nào của Lark và đạt được kết quả gì.', en: 'Real stories from Lark customers: the problems they faced, the Lark features they used and the results they achieved.', zh: '来自 Lark 客户的真实故事：他们遇到了什么难题、用了 Lark 的哪些功能、取得了什么成果。' },
+  caseNav: { vi: 'Chọn câu chuyện', en: 'Choose a story', zh: '选择案例' },
+  caseAlt: { vi: 'câu chuyện khách hàng Lark', en: 'Lark customer story', zh: 'Lark 客户案例' },
+  size: { vi: 'Quy mô', en: 'Size', zh: '规模' },
+  source: { vi: 'Đọc bài gốc trên larksuite.com', en: 'Read the full story on larksuite.com', zh: '在 larksuite.com 阅读原文' },
+  before: { vi: 'Trước khi dùng Lark', en: 'Before Lark', zh: '使用 Lark 之前' },
+  how: { vi: 'Cách dùng Lark', en: 'How they use Lark', zh: '如何使用 Lark' },
+  modL: { vi: 'Các phân hệ', en: 'Modules', zh: '功能模块' },
+  modH: { vi: 'Những gì doanh nghiệp dùng trên Lark', en: 'What companies use on Lark', zh: '企业在 Lark 上使用的功能' },
+  flowL: { vi: 'Sơ đồ quy trình', en: 'Process map', zh: '流程图' },
+  flowH: { vi: 'Một ngày vận hành trên Lark', en: 'A working day on Lark', zh: '在 Lark 上运营的一天' },
+  flowLead: { vi: 'Mỗi bước ai làm, dùng ứng dụng nào của Lark, và Lark tự động làm gì để không ai phải nhắc ai.', en: 'Who does each step, in which Lark app, and what Lark does automatically so nobody has to chase anyone.', zh: '每一步由谁完成、用 Lark 的哪个应用，以及 Lark 自动完成哪些工作，让大家不必互相催促。' },
+  tabL: { vi: 'Hệ thống mẫu', en: 'Sample system', zh: '参考系统' },
+  tabH: { vi: 'Lark Base gồm những bảng nào', en: 'Which tables go into Lark Base', zh: 'Lark 多维表格包含哪些数据表' },
+  tabLead: { vi: 'Cấu trúc tham khảo từ các hệ thống Spark đã dựng. Khi triển khai, Spark điều chỉnh theo quy trình thực tế của doanh nghiệp.', en: 'A reference structure from systems Spark has built. During rollout, Spark adapts it to your actual processes.', zh: '参考自 Spark 已搭建的系统。实施时，Spark 会按企业的实际流程调整。' },
+  roll: { vi: 'Triển khai cùng Spark', en: 'Roll out with Spark', zh: '与 Spark 一起实施' },
+  otherL: { vi: 'Ngành khác', en: 'Other industries', zh: '其他行业' },
+  otherH: { vi: 'Giải pháp Lark cho các ngành khác', en: 'Lark solutions for other industries', zh: '其他行业的 Lark 解决方案' },
+  rollout: { vi: 'Dịch vụ triển khai Lark', en: 'Lark rollout services', zh: 'Lark 实施服务' },
+  home: { vi: 'Trang chủ', en: 'Home', zh: '首页' },
+} satisfies Record<string, T>;
+
+const flow = flowFor(lang, ind.id!);
+const cases = casesFor(lang, ind.id!);
+const others = industriesFor(lang).filter((x) => x.id !== ind.id);
+const site = 'https://sparklarkgroup.com';
+const crumbs = {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: L(ui.home), item: site + href(lang, '/') },
+    { '@type': 'ListItem', position: 2, name: 'Lark', item: site + href(lang, '/lark') },
+    { '@type': 'ListItem', position: 3, name: indLabel(lang, ind.name), item: site + indPath(lang, ind.slug) },
+  ],
+};
+/** The same page in the other languages (paths without the language prefix). */
+const alt = Object.fromEntries((['vi', 'en', 'zh'] as const).map((l) => [l, indPath(l, industriesFor(l).find((x) => x.id === ind.id)!.slug).replace(/^\/(en|zh)/, '')]));
+/** Pixel sizes of the solution images (avoid layout shift). */
+const dims = solDims as Record<string, [number, number]>;
+const size = (src: string) => dims[src.split('/').pop()!.replace('.webp', '')] ?? [1216, 896];
+const [hw, hh] = size(ind.img);
+/** srcset with the 640px variant made for phones (see public/images/site/lark-official). */
+const ss = (src: string, w: number) => `${src.replace('.webp', '-640.webp')} 640w, ${src} ${w}w`;
+const cs = (src: string) => `${src.replace('.webp', '-560.webp')} 560w, ${src} 960w`;
+---
+<Layout lang={lang} title={ind.seo} description={ind.desc} altPaths={alt} ld={[crumbs]}>
+  <section class="lp-hero">
+    <div class="wrap lp-in">
+      <div>
+        <a href={`${href(lang, '/lark')}#giai-phap-nganh`} class="label back">{L(ui.back)}</a>
+        <h1 class="display">{ind.title}</h1>
+        <p class="lead">{ind.lead}</p>
+        <div class="cta-row"><a href="#contact" class="btn">{L(ui.cta)}</a><a href={href(lang, '/pricing')} class="btn btn-2">{L(ui.pricing)}</a></div>
+      </div>
+      <div class="sol-art"><img src={ind.img} srcset={ss(ind.img, hw)} sizes="(max-width: 900px) 92vw, 560px" alt={ind.imgAlt} width={hw} height={hh} fetchpriority="high" /></div>
+    </div>
+  </section>
+
+  <section class="sec white">
+    <div class="wrap">
+      <div class="head"><div><p class="label"><b>01</b>{L(ui.painL)}</p><h2 class="h2">{L(ui.painH)}</h2></div></div>
+      <div class="lp-grid" style="--cols:4">{ind.pains.map(([h, d], i) => <div class="lp-card"><span class="num">0{i + 1}</span><h3>{h}</h3><p>{d}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="head"><div><p class="label"><b>02</b>{L(ui.shotL)}</p><h2 class="h2">{L(ui.shotH)}</h2></div></div>
+      <div class="shots">
+        {ind.shots.map(([src, h, d]) => {
+          const [w, hgt] = size(src);
+          return (
+            <figure class="shot">
+              <div class="shot-img"><img src={src} srcset={ss(src, w)} sizes="(max-width: 700px) 88vw, (max-width: 1000px) 46vw, 560px" alt={h} width={w} height={hgt} loading="lazy" /></div>
+              <figcaption><h3>{h}</h3><p>{d}</p></figcaption>
+            </figure>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  {cases.length > 0 && (
+    <section class="sec cases-sec" id="khach-hang">
+      <div class="wrap">
+        <div class="head"><div><p class="label">{L(ui.caseL)}</p><h2 class="h2">{L(ui.caseH)}</h2></div></div>
+        <p class="cases-lead">{L(ui.caseLead)}</p>
+        {cases.length > 1 && (
+          <nav class="case-nav" aria-label={L(ui.caseNav)}>
+            {cases.map((x) => <a href={`#cs-${x.key}`}><img src={caseImg(x.key, 'logo')} alt="" height="22" loading="lazy" />{x.name}</a>)}
+          </nav>
+        )}
+        <div class="stories">
+          {cases.map((x) => (
+            <article class="story" id={`cs-${x.key}`}>
+              <div class="story-side">
+                <span class="case-img"><img src={caseImg(x.key, 'cover')} srcset={cs(caseImg(x.key, 'cover'))} sizes="(max-width: 640px) 92vw, (max-width: 960px) 220px, 340px" alt={`${x.name} - ${L(ui.caseAlt)}`} width="960" height="640" loading="lazy" /></span>
+                <div class="side-in">
+                  <div class="case-top"><img class="case-logo" src={caseImg(x.key, 'logo')} alt={x.name} height="30" loading="lazy" /><div><h3>{x.name}</h3><small>{x.meta}</small></div></div>
+                  {x.size && <p class="side-size">{L(ui.size)}: {x.size}</p>}
+                  <strong class="case-stat">{x.stat}</strong>
+                  <a class="arrow" href={x.url} target="_blank" rel="noopener">{L(ui.source)}</a>
+                </div>
+              </div>
+              <div class="story-main">
+                <p class="story-text">{x.text}</p>
+                <div class="results">{x.results.map(([n, d]) => <div class="res"><b>{n}</b><span>{d}</span></div>)}</div>
+                <div class="story-cols">
+                  <div>
+                    <h4><span class="dot pain"></span>{L(ui.before)}</h4>
+                    <ul class="pains">{x.pains.map((t) => <li>{t}</li>)}</ul>
+                  </div>
+                  <div>
+                    <h4><span class="dot use"></span>{L(ui.how)}</h4>
+                    <ul class="uses">{x.uses.map(([f, t]) => <li><em>{f}</em>{t}</li>)}</ul>
+                  </div>
+                </div>
+                {x.quote && <blockquote><p>“{x.quote[0]}”</p><cite>{x.quote[1]}</cite></blockquote>}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="sec white">
+    <div class="wrap">
+      <div class="head"><div><p class="label"><b>03</b>{L(ui.modL)}</p><h2 class="h2">{L(ui.modH)}</h2></div></div>
+      <div class="lp-grid">{ind.modules.map(([h, d]) => <div class="lp-card"><h3>{h}</h3><p>{d}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="sec" id="quy-trinh">
+    <div class="wrap">
+      <div class="head"><div><p class="label"><b>04</b>{L(ui.flowL)}</p><h2 class="h2">{L(ui.flowH)}</h2></div></div>
+      <p class="flow-lead">{L(ui.flowLead)}</p>
+      {flow && <FlowDiagram flow={flow} lang={lang} />}
+    </div>
+  </section>
+
+  <section class="sec white">
+    <div class="wrap">
+      <div class="head"><div><p class="label"><b>05</b>{L(ui.tabL)}</p><h2 class="h2">{L(ui.tabH)}</h2></div></div>
+      <p class="flow-lead">{L(ui.tabLead)}</p>
+      <dl class="ind-tables">{ind.tables.map(([h, d]) => <div><dt>{h}</dt><dd>{d}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="sec" id="process">
+    <div class="wrap"><ProcessSteps lang={lang} label={`<b>06</b>${L(ui.roll)}`} /></div>
+  </section>
+
+  <section class="sec white" id="faq">
+    <div class="wrap"><Faq lang={lang} custom={ind.faq} pick={[0, 4]} /></div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="head"><div><p class="label">{L(ui.otherL)}</p><h2 class="h2">{L(ui.otherH)}</h2></div></div>
+      <div class="lp-links">
+        {others.map((o) => <a href={indPath(lang, o.slug)}>{o.name} →</a>)}
+        <a href={href(lang, '/lark-rollout')}>{L(ui.rollout)} →</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .back { text-decoration: none; }
+  .lp-hero .display { font-size: clamp(28px, 3.2vw, 42px); }
+  .sol-art img { display: block; width: 100%; height: auto; }
+  .shots { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 18px; }
+  .shot { margin: 0; display: flex; flex-direction: column; padding: 12px; border-radius: 20px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+  .shot-img { display: block; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 12px; background: #f4f6fb; }
+  .shot-img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .shot figcaption { display: grid; gap: 6px; align-content: start; padding: 16px 8px 8px; }
+  .shot h3 { margin: 0; font-size: 17px; line-height: 1.4; }
+  .shot p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.6; }
+  .ind-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+  .flow-lead { margin: -6px 0 0; max-width: 760px; color: var(--muted); font-size: 16px; line-height: 1.65; }
+  .ind-tables { margin: 20px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .ind-tables div { padding: 16px 20px; border-radius: 14px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+  .ind-tables dt { font-weight: 600; margin-bottom: 4px; }
+  .ind-tables dd { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+  .ind-flow { list-style: none; margin: 20px 0 0; padding: 0; display: grid; counter-reset: s; }
+  .ind-flow li { counter-increment: s; position: relative; display: grid; gap: 4px; padding: 0 0 22px 52px; }
+  .ind-flow li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--sky, #e8f0ff); color: var(--accent); font-weight: 700; }
+  .ind-flow li:not(:last-child)::after { content: ""; position: absolute; left: 16px; top: 38px; bottom: 4px; width: 2px; background: var(--line); }
+  .ind-flow b { font-size: 17px; }
+  .ind-flow span { color: var(--muted); font-size: 15px; line-height: 1.55; }
+  .ind-sub { margin: 8px 0 0; font-size: 18px; }
+  @media (min-width: 1001px) { .shots:has(> :nth-child(3):last-child) { --n: 3; } }
+  @media (max-width: 900px) { .ind-two { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 700px) { .shots { --n: 1; } }
+
+  .cases-sec { background: linear-gradient(180deg, #f4f7ff, #fbfcff); scroll-margin-top: 80px; }
+  .cases-lead { margin: -6px 0 18px; max-width: 760px; color: var(--muted); font-size: 16px; line-height: 1.65; }
+  .case-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+  .case-nav a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); font-size: 14px; font-weight: 600; color: inherit; text-decoration: none; }
+  .case-nav a:hover { box-shadow: inset 0 0 0 1px #b9cbfa; }
+  .case-nav img { height: 22px; width: auto; max-width: 56px; object-fit: contain; }
+  .stories { display: grid; gap: 26px; }
+  .story { display: grid; grid-template-columns: 340px minmax(0, 1fr); border-radius: 24px; overflow: hidden; background: #fff; box-shadow: inset 0 0 0 1px var(--line), 0 24px 50px -40px rgb(40 50 160 / .45); scroll-margin-top: 90px; }
+  .story-side { background: #f7f9fe; border-right: 1px solid var(--line); }
+  .case-img { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #eef2fb; }
+  .case-img img { width: 100%; height: 100%; object-fit: cover; }
+  .side-in { display: grid; gap: 12px; padding: 20px 22px 24px; }
+  .case-top { display: flex; align-items: center; gap: 12px; }
+  .case-logo { height: 30px; width: auto; max-width: 90px; object-fit: contain; }
+  .case-top h3 { margin: 0; font-size: 18px; line-height: 1.3; }
+  .case-top small { display: block; font-size: 13px; color: var(--muted); }
+  .side-size { margin: 0; font-size: 13px; color: var(--muted); }
+  .case-stat { font-size: 19px; line-height: 1.35; color: #2f5fe0; }
+  .side-in .arrow { font-size: 14px; }
+  .story-main { display: grid; gap: 20px; padding: 26px 30px 30px; align-content: start; }
+  .story-text { margin: 0; font-size: 16px; line-height: 1.7; }
+  .results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .res { display: grid; gap: 4px; padding: 14px 16px; border-radius: 14px; background: linear-gradient(160deg, #eef3ff, #f6f8ff); }
+  .res b { font-size: 19px; line-height: 1.25; color: #1f3fb8; }
+  .res span { font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+  .story-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+  .story-cols h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 15px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; }
+  .dot.pain { background: #f2a33a; }
+  .dot.use { background: #3370ff; }
+  .story-cols ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .story-cols li { position: relative; padding-left: 16px; font-size: 14.5px; line-height: 1.6; color: #3b4256; }
+  .story-cols li::before { content: ''; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: #c7d1ea; }
+  .uses em { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 6px; background: #eaf0ff; color: #2f5fe0; font-style: normal; font-size: 12.5px; font-weight: 700; }
+  .story blockquote { margin: 0; padding: 16px 20px; border-left: 3px solid #3370ff; border-radius: 0 14px 14px 0; background: #f7f9ff; }
+  .story blockquote p { margin: 0 0 8px; font-size: 15px; line-height: 1.7; font-style: italic; }
+  .story blockquote cite { font-size: 13px; font-style: normal; color: var(--muted); }
+  @media (max-width: 960px) {
+    .story { grid-template-columns: minmax(0, 1fr); }
+    .story-side { border-right: 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 220px minmax(0, 1fr); }
+    .case-img { aspect-ratio: auto; height: 100%; }
+  }
+  @media (max-width: 640px) {
+    .story-side { grid-template-columns: minmax(0, 1fr); }
+    .case-img { aspect-ratio: 16 / 9; height: auto; }
+    .story-main { padding: 20px 18px 22px; }
+    .results, .story-cols { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

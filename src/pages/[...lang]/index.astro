@@ -15,6 +15,7 @@ const logoStrips = [1, 2, 3, 4].map((n) => img('lark', `caseStudy-icon_0${n}`));
 const larkApps = lark.features.map(([h], i) => [h, img('lark', `feature_icon_0${i + 1}`)]);
 const sols = ['hr-system', 'erp-system', 'bi-system', 'terminal-management', 'fixed-assets', 'evaluation-system'].map((s) => products.find((p) => p.slug === s)!);
 const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${String(n).padStart(2, '0')}-t`));
+import { industriesFor, indPath } from '../../data/industries';
 ---
 <Layout lang={lang}>
   <link slot="head" rel="preload" as="image" href={off('hero-workspace-poster')} fetchpriority="high" />
@@ -111,6 +112,11 @@ const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${Strin
           <a href={href(lang, '/products')} class="arrow">{L(homeHero.sparkMore)}</a>
         </div>
       </div>
+      <div class="ind-row">
+        <b>{({ vi: 'Giải pháp theo ngành:', en: 'Solutions by industry:', zh: '行业解决方案：' })[lang]}</b>
+        {industriesFor(lang).map((x) => <a href={indPath(lang, x.slug)}>{x.name}</a>)}
+        <a href={`${href(lang, '/lark')}#giai-phap-nganh`} class="arrow">{({ vi: 'Xem tất cả', en: 'See all', zh: '查看全部' })[lang]}</a>
+      </div>
     </div>
   </section>
 
@@ -199,6 +205,9 @@ const certs = [1, 2, 3, 4, 5, 9, 11].map((n) => img('lark', `safety-icon_${Strin
   .kpi span { color: var(--muted); font-size: 14px; }
 
   /* Lark | L·Chuang solutions */
+  .ind-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 10px; margin-top: 22px; font-size: 14.5px; }
+  .ind-row a:not(.arrow) { padding: 7px 14px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink-2); text-decoration: none; }
+  .ind-row a:not(.arrow):hover { color: var(--accent); }
   .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
   .duo-c { display: flex; flex-direction: column; gap: 14px; padding: 26px 28px; border-radius: 24px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -44px rgb(30 60 160 / .4); text-align: left; }
   .lark-c { background: linear-gradient(160deg, #eef3ff, #fff 55%); transition: box-shadow .2s; }

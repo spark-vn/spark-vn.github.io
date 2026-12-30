@@ -9,8 +9,10 @@ interface Props {
   pick?: number[];
   /** Link under the list, e.g. to the full FAQ. */
   more?: { href: string; label: string };
+  /** Page-specific questions in the page's language, shown before the picked general ones. */
+  custom?: [string, string][];
 }
-const { lang, pick, more } = Astro.props;
+const { lang, pick, more, custom = [] } = Astro.props;
 type T = { en: string; vi: string; zh: string };
 const L = (o: T) => o[lang] ?? o.en;
 
@@ -61,7 +63,8 @@ const qa: [T, T][] = [
     { en: 'The number of users, the plan you are interested in and your company details for the invoice (company name, tax code and address). If you already use Lark on the free Starter plan, tell us as well.', vi: 'Số người dùng, gói Lark quan tâm và thông tin công ty để xuất hóa đơn (tên công ty, mã số thuế, địa chỉ). Nếu doanh nghiệp đang dùng gói Starter miễn phí, hãy cho Spark biết.', zh: '用户人数、感兴趣的套餐以及开票所需的公司信息（公司名称、税号和地址）。如果已在使用免费的 Starter 版，也请告知。' },
   ],
 ];
-const shown = pick ? pick.map((i) => qa[i]).filter(Boolean) : qa;
+const same = (x: string): T => ({ en: x, vi: x, zh: x });
+const shown = [...custom.map(([q, a]) => [same(q), same(a)] as [T, T]), ...(pick ? pick.map((i) => qa[i]).filter(Boolean) : custom.length ? [] : qa)];
 const ld = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
   mainEntity: shown.map(([q, a]) => ({ '@type': 'Question', name: L(q), acceptedAnswer: { '@type': 'Answer', text: L(a) } })),

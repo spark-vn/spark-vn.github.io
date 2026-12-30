@@ -1,0 +1,93 @@
+---
+/** Swimlane-style process diagram: people's steps on top, what Lark does automatically below, results at the end. */
+import { appIcon, flowImg, type IndustryFlow } from '../data/industry-flows';
+import dims from '../data/sol-dims.json';
+const dim = (k: string) => (dims as Record<string, [number, number]>)[k] ?? [1216, 896];
+interface Props { flow: IndustryFlow; lang?: 'vi' | 'en' | 'zh' }
+const { flow, lang = 'vi' } = Astro.props;
+const tx = {
+  people: { vi: 'Con người làm trên Lark', en: 'People work in Lark', zh: '员工在 Lark 上操作' },
+  auto: { vi: 'Lark tự động làm', en: 'Lark does automatically', zh: 'Lark 自动完成' },
+  tag: { vi: 'Dashboard Lark Base, cập nhật tự động', en: 'Lark Base dashboard, updated automatically', zh: 'Lark 多维表格仪表盘，自动更新' },
+  note: { vi: 'Lưu ý khi áp dụng:', en: 'Good to know:', zh: '实施提示：' },
+  shot: { vi: 'Giao diện Lark', en: 'Lark screen', zh: 'Lark 界面' },
+};
+const L = (o: { vi: string; en: string; zh: string }) => o[lang];
+const autosAt = (i: number) => flow.autos.filter(([s]) => s === i).map(([, t]) => t);
+const bolt = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 1.5 4 11h5l-1 7.5L16 9h-5z"/></svg>';
+const user = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="6.5" r="3.5"/><path d="M3 18c.6-3.8 3.4-6 7-6s6.4 2.2 7 6z"/></svg>';
+---
+<div class="fd" style={`--n:${flow.steps.length}`}>
+  <p class="fd-lane"><Fragment set:html={user} />{L(tx.people)}</p>
+  <ol class="fd-steps">
+    {flow.steps.map((s, i) => (
+      <li class="fd-step">
+        {s.img && <span class="fd-shot"><img src={flowImg(s.img)} srcset={`${flowImg(s.img).replace('.webp', '-640.webp')} 640w, ${flowImg(s.img)} ${dim(s.img)[0]}w`} sizes="(max-width: 1000px) 88vw, 260px" alt={`${L(tx.shot)}: ${s.t}`} width={dim(s.img)[0]} height={dim(s.img)[1]} loading="lazy" /></span>}
+        <div class="fd-head">
+          <span class="fd-num">{i + 1}</span>
+          <img src={appIcon(s.app)} alt="" width="34" height="34" loading="lazy" />
+        </div>
+        <b class="fd-t">{s.t}</b>
+        <span class="fd-who">{s.who}</span>
+        <span class="fd-d">{s.d}</span>
+        <span class="fd-tool">{s.tool}</span>
+        {autosAt(i).map((a) => <span class="fd-auto fd-auto-m"><Fragment set:html={bolt} />{a}</span>)}
+      </li>
+    ))}
+  </ol>
+  <p class="fd-lane auto"><Fragment set:html={bolt} />{L(tx.auto)}</p>
+  <div class="fd-autos">
+    {flow.steps.map((_, i) => (
+      <div class="fd-cell">{autosAt(i).map((a) => <span class="fd-auto"><Fragment set:html={bolt} />{a}</span>)}</div>
+    ))}
+  </div>
+  <div class="fd-out">
+    <img src={appIcon('base')} alt="" width="40" height="40" loading="lazy" />
+    <div><b>{flow.out[0]}</b><span>{flow.out[1]}</span></div>
+    <span class="fd-out-tag">{L(tx.tag)}</span>
+  </div>
+  {flow.note && <p class="fd-note"><b>{L(tx.note)}</b> {flow.note}</p>}
+</div>
+
+<style>
+  .fd { --gap: 34px; margin-top: 26px; padding: clamp(18px, 3vw, 32px); border-radius: 26px; background: linear-gradient(165deg, #f3f6ff 0%, #fbfcff 55%, #f6f3ff 100%); box-shadow: inset 0 0 0 1px #e3e9f8; }
+  .fd-lane { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: #5a6a8f; }
+  .fd-lane :global(svg) { width: 16px; height: 16px; fill: #8aa0d6; }
+  .fd-lane.auto { margin-top: 22px; color: #8a5a00; }
+  .fd-lane.auto :global(svg) { fill: #f0a028; }
+  .fd-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--gap); }
+  .fd-step { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px 18px 16px; border-radius: 18px; background: #fff; box-shadow: 0 1px 0 #e6ebf6, 0 14px 30px -24px rgb(40 60 160 / .5); }
+  .fd-step:not(:last-child)::after { content: ''; position: absolute; top: 50%; right: calc(var(--gap) * -1 + 6px); width: calc(var(--gap) - 12px); height: 2px; background: #9db4f0; }
+  .fd-step:not(:last-child)::before { content: ''; position: absolute; top: calc(50% - 5px); right: calc(var(--gap) * -1 + 5px); border: 6px solid transparent; border-left: 8px solid #9db4f0; border-right: 0; }
+  .fd-shot { display: block; margin: -6px -6px 6px; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 12px; background: #f4f6fb; }
+  .fd-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .fd-note { margin: 18px 0 0; padding: 12px 16px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px #e3e9f8; font-size: 14px; line-height: 1.6; color: #4a5370; }
+  .fd-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+  .fd-num { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #3370ff; color: #fff; font-weight: 700; font-size: 15px; }
+  .fd-head img { width: 34px; height: 34px; border-radius: 9px; }
+  .fd-t { font-size: 16.5px; line-height: 1.35; }
+  .fd-who { align-self: flex-start; padding: 2px 10px; border-radius: 999px; background: #eef2fb; font-size: 12.5px; font-weight: 600; color: #4a5a80; }
+  .fd-d { font-size: 14px; line-height: 1.55; color: #586078; }
+  .fd-tool { margin-top: auto; padding-top: 8px; border-top: 1px dashed #e3e8f4; font-size: 12.5px; font-weight: 700; color: #2f5fe0; }
+  .fd-autos { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--gap); }
+  .fd-cell { position: relative; display: grid; gap: 8px; align-content: start; }
+  .fd-cell:has(.fd-auto)::before { content: ''; position: absolute; left: 50%; top: -60px; height: 56px; border-left: 2px dashed #f3c374; }
+  .fd-auto { display: flex; gap: 8px; align-items: flex-start; padding: 11px 13px; border-radius: 14px; background: #fff8ec; box-shadow: inset 0 0 0 1px #f8dfb3; font-size: 13.5px; line-height: 1.5; color: #5f4615; }
+  .fd-auto :global(svg) { flex: 0 0 15px; width: 15px; height: 15px; margin-top: 2px; fill: #f0a028; }
+  .fd-auto-m { display: none; }
+  .fd-out { display: flex; align-items: center; gap: 16px; margin-top: 26px; padding: 16px 20px; border-radius: 18px; background: linear-gradient(90deg, #2f5fe0, #5b4ff0); color: #fff; }
+  .fd-out img { width: 40px; height: 40px; border-radius: 11px; background: #fff; padding: 4px; }
+  .fd-out div { display: grid; gap: 2px; flex: 1; }
+  .fd-out b { font-size: 16px; }
+  .fd-out div span { font-size: 14px; opacity: .92; }
+  .fd-out-tag { padding: 6px 12px; border-radius: 999px; background: rgb(255 255 255 / .16); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+  @media (max-width: 1000px) {
+    .fd-steps { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    .fd-shot { aspect-ratio: 16 / 9; }
+    .fd-step:not(:last-child)::after { top: auto; right: auto; left: 34px; bottom: -20px; width: 2px; height: 18px; }
+    .fd-step:not(:last-child)::before { display: none; }
+    .fd-auto-m { display: flex; margin-top: 6px; }
+    .fd-lane.auto, .fd-autos { display: none; }
+    .fd-out { flex-wrap: wrap; }
+  }
+</style>

@@ -4,6 +4,8 @@ import Layout from '../../layouts/Layout.astro';
 import ProcessSteps from '../../components/ProcessSteps.astro';
 import { t, href, langPaths, type Lang } from '../../i18n';
 import { lark, larkSupport, img, limg } from '../../data/content';
+import { industriesFor, indPath, indLabel } from '../../data/industries';
+import { caseLogosFor, caseImg } from '../../data/lark-cases';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
@@ -160,6 +162,23 @@ const inAction: [string, string, string][] = [
             </ol>
           </article>
         ))}
+      </div>
+      <div id="giai-phap-nganh" class="ind-block">
+        <h3 class="h3 ind-h">{({ vi: 'Giải pháp Lark theo ngành', en: 'Lark solutions by industry', zh: 'Lark 行业解决方案' })[lang]}</h3>
+        <p class="ind-lead">{({ vi: 'Cách doanh nghiệp từng ngành vận hành trên Lark: quy trình hằng ngày, các bảng Lark Base cần có và những việc nên tự động hóa.', en: 'How companies in each industry run on Lark: daily processes, the Lark Base tables they need and what to automate.', zh: '各行业企业如何在 Lark 上运营：日常流程、所需的多维表格以及适合自动化的工作。' })[lang]}</p>
+        <div class="ind-cards">
+          {industriesFor(lang).map((x) => (
+            <a class="ind-c" href={indPath(lang, x.slug)}>
+              <span class="ind-img"><img src={x.img} srcset={`${x.img.replace('.webp', '-640.webp')} 640w, ${x.img} 1216w`} sizes="(max-width: 520px) 88vw, (max-width: 1000px) 44vw, 280px" alt="" width="1216" height="896" loading="lazy" /></span>
+              <b>{indLabel(lang, x.name)}</b>
+              <span class="arrow">{({ vi: 'Xem giải pháp', en: 'See the solution', zh: '查看方案' })[lang]}</span>
+            </a>
+          ))}
+        </div>
+        <div class="ind-logos">
+          <span>{({ vi: 'Doanh nghiệp đang dùng Lark', en: 'Companies using Lark', zh: '正在使用 Lark 的企业' })[lang]}</span>
+          <div>{caseLogosFor(lang).map((x) => <a href={x.url} target="_blank" rel="noopener" title={`${x.name}: ${x.stat}`}><img src={caseImg(x.key, 'logo')} alt={x.name} height="30" loading="lazy" /></a>)}</div>
+        </div>
       </div>
     </div>
   </section>
@@ -350,4 +369,23 @@ const inAction: [string, string, string][] = [
     .support { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .sup-1, .sup-2 { grid-row: auto; }
   }
+
+  .ind-block { margin-top: 44px; scroll-margin-top: 90px; }
+  .ind-h { margin: 0 0 6px; }
+  .ind-lead { margin: 0 0 18px; color: var(--muted); }
+  .ind-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .ind-c { display: grid; gap: 10px; align-content: start; padding: 12px 12px 16px; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); text-decoration: none; color: inherit; transition: box-shadow .2s, transform .2s; }
+  .ind-c:hover { box-shadow: inset 0 0 0 1px #c9d7fb, 0 18px 40px -28px rgb(40 50 160 / .5); transform: translateY(-2px); }
+  .ind-img { display: flex; align-items: center; justify-content: center; aspect-ratio: 3 / 2; padding: 0; border-radius: 12px; overflow: hidden; background: #f4f6fb; }
+  .ind-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .ind-c b { font-size: 16px; line-height: 1.35; }
+  .ind-c .arrow { font-size: 14px; }
+  @media (max-width: 1000px) { .ind-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .ind-cards { grid-template-columns: minmax(0, 1fr); } }
+
+  .ind-logos { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 22px; padding: 16px 20px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+  .ind-logos > span { font-size: 14px; color: var(--muted); white-space: nowrap; }
+  .ind-logos > div { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+  .ind-logos img { height: 30px; width: auto; max-width: 110px; object-fit: contain; transition: transform .2s; }
+  .ind-logos a:hover img { transform: scale(1.06); }
 </style>
