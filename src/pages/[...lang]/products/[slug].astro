@@ -18,8 +18,17 @@ const bgArt: Record<string, string> = {
   'hr-system': img('products', 'icon_product_hr_des_3_bg'),
   'fixed-assets': img('products', 'icon_product_asset_des_5_bg'),
 };
+// Fuller Chinese search descriptions (the shared short text is too brief for a zh snippet); facts come from each page.
+const zhDesc: Record<string, string> = {
+  'erp-system': '进销存系统：覆盖采购、入库、销售、出库全流程的货品管理，支持扫码出入库与调拨、跨门店实时库存，以及商品、门店、大盘多维度销售分析看板。',
+  'data-low-code': '数据同步低代码平台：可视化配置完成多系统数据对接，支持 API/SQL 业务编排、流程控制、细粒度权限与操作日志，并可基于 Docker 私有化部署。',
+  'hr-system': '人力资源系统：一体化 HR 数字化平台，覆盖从简历投递到员工离职全流程，提供 OA 审批流、员工自助与数据看板，支持多语言、多时区与多币种。',
+  'fixed-assets': '固定资产系统：从采购、入库、领用、维修、盘点、调拨到报废处置的全流程闭环管理，支持扫码盘点、一键批量打印资产标签与分公司数据隔离。',
+  'evaluation-system': '测评系统：为企业提供试卷考核、MBTI 与职业锚等测评工具及 360 度反馈，用于入职测试、培训评估、人才选拔与绩效管理，并输出分析报告。',
+  'terminal-management': '终端管理系统：为销售型公司管理终端门店与人员，支持品牌、经销商、零售商分销全链路，可自定义运营单元、任务分区与多角色权限，并对接企业 HR 架构。',
+};
 ---
-<Layout lang={lang} title={t(p.title, lang)} description={t(p.short, lang)}>
+<Layout lang={lang} title={t(p.title, lang)} description={lang === 'zh' && zhDesc[slug] ? zhDesc[slug] : t(p.short, lang)}>
   <section class="phero">
     <div class="wrap">
       <a href={href(lang, '/products')} class="label back">← {t('Products and Services', lang)}</a>

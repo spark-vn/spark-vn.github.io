@@ -64,7 +64,7 @@ export const seo: Record<string, { title: L; desc: L }> = {
     desc: {
       en: 'HR, ERP, BI, instant messaging, fixed assets, terminal management and low-code data products that Spark delivers alongside Lark for growing businesses.',
       vi: 'Các sản phẩm nhân sự, ERP, BI, nhắn tin nội bộ, quản lý tài sản, quản lý điểm bán và dữ liệu low-code mà Spark triển khai cùng Lark cho doanh nghiệp.',
-      zh: 'Spark 结合 Lark 为企业交付的人力资源、ERP、BI、即时通讯、固定资产、终端管理与低代码数据产品。',
+      zh: 'Spark 结合 Lark 为企业交付的数字化产品：人力资源、进销存（ERP）、BI、即时通讯、固定资产、终端门店管理、测评与数据同步低代码平台，按需选用、统一落地。',
     },
   },
   '/insights': {
@@ -72,7 +72,7 @@ export const seo: Record<string, { title: L; desc: L }> = {
     desc: {
       en: 'Articles on Lark, Dola Work, Lark Base and rollout experience from the Spark team, an official Lark Platinum Partner.',
       vi: 'Bài viết về Lark, Dola Work, Lark Base và kinh nghiệm triển khai từ đội ngũ Spark, Đối tác Platinum chính thức của Lark.',
-      zh: '来自 Lark 官方白金合作伙伴 Spark 团队的文章：Lark、Dola Work、多维表格与实施经验。',
+      zh: '来自 Lark 官方白金合作伙伴 Spark 团队的文章：Lark 是什么、价格与免费版、多维表格（Lark Base）、Dola Work 企业 AI，以及在越南部署 Lark 的实施经验。',
     },
   },
   '/lark-license': {
