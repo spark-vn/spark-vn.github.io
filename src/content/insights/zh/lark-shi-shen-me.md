@@ -1,6 +1,6 @@
 ---
 title: "Lark 是什么？面向企业的一站式办公平台"
-seoTitle: "Lark 是什么？功能、应用与上手指南（2026）"
+seoTitle: "Lark 是什么软件？功能、价格与免费版（2026）"
 description: "Lark 是字节跳动打造的一站式办公平台：消息、会议、邮箱、日历、文档、知识库、多维表格、审批和 OKR 集于一个应用。了解 Lark 包含什么、有哪些 AI 能力以及如何开始使用。"
 date: 2026-12-16
 key: what-is-lark
